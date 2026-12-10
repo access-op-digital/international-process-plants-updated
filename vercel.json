@@ -84,7 +84,17 @@
     { "source": "/equipment/mixer/disperser-mixer", "destination": "/equipment/mixer/disperser-mixer/INTERNAL-REVIEW-disperser-mixer.html" },
     { "source": "/equipment/mixer/disperser-mixer/", "destination": "/equipment/mixer/disperser-mixer/INTERNAL-REVIEW-disperser-mixer.html" },
     { "source": "/equipment/mixer/munson-rotary-mixer", "destination": "/equipment/mixer/munson-rotary-mixer/INTERNAL-REVIEW-munson-rotary-mixer.html" },
-    { "source": "/equipment/mixer/munson-rotary-mixer/", "destination": "/equipment/mixer/munson-rotary-mixer/INTERNAL-REVIEW-munson-rotary-mixer.html" }
+    { "source": "/equipment/mixer/munson-rotary-mixer/", "destination": "/equipment/mixer/munson-rotary-mixer/INTERNAL-REVIEW-munson-rotary-mixer.html" },
+    { "source": "/equipment/dust-collector/cyclone", "destination": "/equipment/dust-collector/cyclone/INTERNAL-REVIEW-cyclone.html" },
+    { "source": "/equipment/dust-collector/cyclone/", "destination": "/equipment/dust-collector/cyclone/INTERNAL-REVIEW-cyclone.html" },
+    { "source": "/equipment/pulverizer/hammer", "destination": "/equipment/pulverizer/hammer/INTERNAL-REVIEW-hammer.html" },
+    { "source": "/equipment/pulverizer/hammer/", "destination": "/equipment/pulverizer/hammer/INTERNAL-REVIEW-hammer.html" },
+    { "source": "/equipment/pulverizer/jet", "destination": "/equipment/pulverizer/jet/INTERNAL-REVIEW-jet.html" },
+    { "source": "/equipment/pulverizer/jet/", "destination": "/equipment/pulverizer/jet/INTERNAL-REVIEW-jet.html" },
+    { "source": "/equipment/pulverizer/granulator-disintegrator", "destination": "/equipment/pulverizer/granulator-disintegrator/INTERNAL-REVIEW-granulator-disintegrator.html" },
+    { "source": "/equipment/pulverizer/granulator-disintegrator/", "destination": "/equipment/pulverizer/granulator-disintegrator/INTERNAL-REVIEW-granulator-disintegrator.html" },
+    { "source": "/equipment/dust-collector/bag-house", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" },
+    { "source": "/equipment/dust-collector/bag-house/", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },

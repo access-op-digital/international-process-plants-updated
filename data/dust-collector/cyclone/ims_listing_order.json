@@ -1,0 +1,68 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/dust-collector/cyclone",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/dust-collector/cyclone",
+ "captured": "2026-12-11",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used dust collectors for sale: industrial air filtration for clean, compliant operations",
+ "items_found": 7,
+ "items_this_category": 7,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "232118",
+   0,
+   1,
+   "Carbon Steel Cyclone Dust Collector"
+  ],
+  [
+   2,
+   "217945",
+   0,
+   1,
+   "2,142 mm (84.3 in) Stainless Steel 321 Cyclone Dust Collector"
+  ],
+  [
+   3,
+   "219981",
+   0,
+   1,
+   "2,400 mm (94.5 in) Stainless Steel 321 Cyclone Dust Collector"
+  ],
+  [
+   4,
+   "219969",
+   0,
+   1,
+   "2,400 mm (94.5 in) Stainless Steel 321 Cyclone Dust Collector"
+  ],
+  [
+   5,
+   "219968",
+   0,
+   1,
+   "2,400 mm (94.5 in) Stainless Steel 321 Cyclone Dust Collector"
+  ],
+  [
+   6,
+   "217943",
+   0,
+   1,
+   "2,392 mm (94.2 in) Stainless Steel 321 Cyclone Dust Collector"
+  ],
+  [
+   7,
+   "217944",
+   0,
+   1,
+   "2,142 mm (84.3 in) Stainless Steel 321 Cyclone Dust Collector"
+  ]
+ ]
+}
