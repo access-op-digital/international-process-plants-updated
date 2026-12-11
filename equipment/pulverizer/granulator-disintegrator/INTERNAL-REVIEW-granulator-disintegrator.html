@@ -1478,6 +1478,74 @@
 .cf-dr-foot .cf-dr-show { background: #183947; color: #fff; border: 1px solid #183947; }
 html.cf-lock, html.cf-lock body { overflow: hidden; }
 
+/* ===== reference layout trial ===== */
+.ref-types { background: var(--bg-alt, #f4f7f9); }
+.ref-types .vt-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 20px; background: #fff; border: 1px solid var(--border, #e0e6eb);
+  border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(24,57,71,.06); }
+.ref-types .vt-list { display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow-y: auto; padding-right: 6px; }
+.ref-types .vt-list button { text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600; line-height: 1.35;
+  font-family: inherit; color: #000; cursor: pointer; transition: background .15s, color .15s; }
+.ref-types .vt-list button:hover { background: #eef4f7; }
+.ref-types .vt-list button.active { background: #183947; color: #fff; }
+.ref-types .vt-panel { display: none; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; padding: 12px 12px 12px 4px; }
+.ref-types .vt-panel.active { display: grid; }
+.ref-types .vt-panel h3 { font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+.ref-types .vt-panel p { line-height: 1.75; margin: 0 0 16px; }
+.ref-types .vt-points { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.ref-types .vt-points li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; }
+.ref-types .vt-points i { flex: 0 0 20px; height: 20px; border-radius: 50%; background: #1a8fc4; color: #fff; font-size: 10px;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ref-types .vt-show { border: 0; cursor: pointer; font-family: inherit; }
+.ref-types .vt-photo { display: block; background: #f4f7f9; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.ref-types .vt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.ref-types .vt-photo:hover img { transform: scale(1.03); }
+#process.ref-steps .process-grid { gap: 18px; }
+#process.ref-steps .process-step { background: #fff; border: 1px solid var(--border, #e0e6eb); border-radius: 14px; padding: 26px 20px 24px;
+  text-align: left; box-shadow: 0 6px 18px rgba(24,57,71,.05); }
+#process.ref-steps .process-step::before, #process.ref-steps .process-step::after { display: none !important; }
+#process.ref-steps .step-number { width: auto; height: auto; background: none; border-radius: 0; color: #183947; font-size: 38px; font-weight: 800;
+  line-height: 1; margin: 0 0 18px; display: block; box-shadow: none; }
+#process.ref-steps .step-number::after { content: ""; display: block; width: 28px; height: 3px; background: #1a8fc4; border-radius: 2px; margin-top: 12px; }
+#process.ref-steps .process-step h4 { font-size: 16px; margin-bottom: 8px; }
+#process.ref-steps .process-step p { font-size: 14px; line-height: 1.65; }
+#reviews .video-reviews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+#reviews .video-card { background: #fff; border: 1px solid var(--border, #e0e6eb); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 6px 18px rgba(24,57,71,.05); }
+#reviews .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #183947; }
+#reviews .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#reviews .play-icon { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(24,57,71,.85); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 3px; }
+#reviews blockquote, #reviews .video-title { margin: 16px 18px 8px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #000; border: 0; padding: 0; }
+#reviews .video-who { margin: auto 18px 18px; font-size: 13px; line-height: 1.5; }
+#reviews .video-who strong { display: block; font-size: 14px; }
+#reviews .rv-more { text-align: center; margin-top: 28px; }
+#reviews .rv-more .btn-secondary { color: #183947; border-color: #183947; }
+.cta-banner.ref-close { background: #fff !important; padding: 64px 0; }
+.ref-close .rc-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; text-align: left; border-radius: 20px;
+  padding: 44px; background: linear-gradient(135deg, #183947 0%, #134a62 60%, #1a6a8c 100%); color: #fff; }
+.ref-close .rc-card h2 { color: #fff !important; text-align: left; margin-bottom: 14px; }
+.ref-close .rc-card p { color: rgba(255,255,255,.9); text-align: left; margin: 0 0 24px; max-width: none; }
+.ref-close .rc-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.ref-close .rc-actions .btn-primary { background: #fff; color: #183947; border-color: #fff; }
+.ref-close .rc-actions .btn-secondary { border-color: rgba(255,255,255,.5); color: #fff; }
+.ref-close .rc-photo { display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.ref-close .rc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1024px) {
+  #reviews .video-reviews { grid-template-columns: repeat(2, 1fr); }
+  .ref-types .vt-panel { grid-template-columns: 1fr; }
+  .ref-types .vt-photo { max-width: 520px; }
+}
+@media (max-width: 767px) {
+  .ref-types .vt-wrap { grid-template-columns: 1fr; padding: 12px; }
+  .ref-types .vt-list { flex-direction: row; overflow-x: auto; max-height: none; padding: 0 0 6px; }
+  .ref-types .vt-list button { white-space: nowrap; flex: 0 0 auto; background: #eef4f7; }
+  .ref-types .vt-panel { padding: 8px 4px; }
+  .ref-types .vt-show { width: 100%; justify-content: center; }
+  #reviews .video-reviews { grid-template-columns: 1fr; }
+  .ref-close .rc-card { grid-template-columns: 1fr; padding: 28px 22px; }
+  .ref-close .rc-actions a { flex: 1 1 100%; justify-content: center; }
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1618,6 +1686,102 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
         <div class="trusted-row">
             <p class="trusted-label">Trusted around the world by</p>
             <div class="logo-carousel"><div class="logo-carousel-track"><div class="logo-carousel-group"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/shell.png" alt="Shell" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/sanofi.png" alt="Sanofi" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/lilly.png" alt="Lilly" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/pandg.png" alt="P&amp;G" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/exonnmobil.png" alt="ExxonMobil" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/chevron.png" alt="Chevron" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/DOW.png" alt="Dow" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/lonza.png" alt="Lonza" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/cepsa.png" alt="Cepsa" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/air-products.png" alt="Air Products" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/CMS.png" alt="CMS" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/mosaic.png" alt="Mosaic" width="80" height="40" loading="lazy"></div><div class="logo-carousel-group" aria-hidden="true"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/shell.png" alt="" data-alt="Shell" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/sanofi.png" alt="" data-alt="Sanofi" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/lilly.png" alt="" data-alt="Lilly" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/pandg.png" alt="" data-alt="P&amp;G" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/exonnmobil.png" alt="" data-alt="ExxonMobil" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/chevron.png" alt="" data-alt="Chevron" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/DOW.png" alt="" data-alt="Dow" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/lonza.png" alt="" data-alt="Lonza" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/cepsa.png" alt="" data-alt="Cepsa" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/air-products.png" alt="" data-alt="Air Products" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/CMS.png" alt="" data-alt="CMS" width="80" height="40" loading="lazy"><img src="https://internationalprocessplants.com/wp-content/uploads/2025/04/mosaic.png" alt="" data-alt="Mosaic" width="80" height="40" loading="lazy"></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TYPES (vertical tabs) ===== -->
+<section id="types" class="ref-types">
+    <div class="container">
+        <div class="section-header">
+            <h2>Types of <span>Used Granulators and Disintegrators</span></h2>
+            <p>International Process Plants sells eight types of used granulators and disintegrators: pin and stud mills, air classifying mills, oscillating granulators, conical screen mills, impact mills and disintegrators, cutting mills and granulators, high-shear granulators, and die granulators with other size reduction machines. Each type below names the makers, drive range, materials of construction and condition grades in our inventory.</p>
+        </div>
+        <div class="vt-wrap">
+            <div class="vt-list" role="tablist" aria-orientation="vertical" aria-label="Types of Used Granulators and Disintegrators">
+            <button type="button" role="tab" id="tab-type-pin" aria-controls="type-pin" aria-selected="true" class="active">Pin and Stud Mills</button>
+            <button type="button" role="tab" id="tab-type-acm" aria-controls="type-acm" aria-selected="false" tabindex="-1">Air Classifying Mills</button>
+            <button type="button" role="tab" id="tab-type-osc" aria-controls="type-osc" aria-selected="false" tabindex="-1">Oscillating Granulators</button>
+            <button type="button" role="tab" id="tab-type-cone" aria-controls="type-cone" aria-selected="false" tabindex="-1">Conical Screen Mills</button>
+            <button type="button" role="tab" id="tab-type-imp" aria-controls="type-imp" aria-selected="false" tabindex="-1">Impact Mills and Disintegrators</button>
+            <button type="button" role="tab" id="tab-type-cut" aria-controls="type-cut" aria-selected="false" tabindex="-1">Cutting Mills and Granulators</button>
+            <button type="button" role="tab" id="tab-type-hs" aria-controls="type-hs" aria-selected="false" tabindex="-1">High-Shear Granulators</button>
+            <button type="button" role="tab" id="tab-type-oth" aria-controls="type-oth" aria-selected="false" tabindex="-1">Die Granulators and Other Machines</button>
+            </div>
+            <div class="vt-panels">
+            <div class="vt-panel active" id="type-pin" role="tabpanel" aria-labelledby="tab-type-pin">
+                <div class="vt-text">
+                    <h3>Used Pin and Stud Mills</h3>
+                    <p>International Process Plants stocks Hosokawa Alpine Contraplex, UPZ and Multiplex pin mills and an unused Mach Anlagebau Nossen fine impact stud mill. Our Contraplex 710-CW mills deliver 1.2 t/h (2,646 lb/h) with Ex II T3 motors, and the polished 316L UPZ 315 reaches 9,200 rpm.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Hosokawa Alpine, Mach Anlagebau Nossen</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 5.22 kW (7 HP) to 48 kW (64.4 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Rotor speed:</strong> 2,000 to 9,200 rpm</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 316L, 321 and 304, carbon steel</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used and unused</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="pin">Show Used Pin and Stud Mills <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/242499" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjQyLzI0MjQ5OV8xMi5qcGc/1" alt="Pulverizer &amp; Packaging System Hosokawa Alpine UPZ 315 Granulator/Disintegrator Stainless Steel 316L highly polished, IPP stock number 242499" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-acm" role="tabpanel" aria-labelledby="tab-type-acm">
+                <div class="vt-text">
+                    <h3>Used Air Classifying Mills</h3>
+                    <p>International Process Plants carries Hosokawa Mikropul ACM 60-IS PSR-11 air classifying mills rated 1,500 kg/h (3,307 lb/h) at 3,100 rpm. Our air-swept range adds a Jacobson 16H mill in stainless steel 304 and a Raymond 50 Imp mill rated for a 74.6 kW (100 HP) drive.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Hosokawa Mikropul, Jacobson, Raymond</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 18.6 kW (25 HP) to 74.6 kW (100 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Rotor speed:</strong> 1,800 to 3,100 rpm</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 304, carbon steel</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="acm">Show Used Air Classifying Mills <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/235957" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjM1LzIzNTk1N181LmpwZw/1" alt="Stainless Steel 304 Hosokawa Mikropul ACM 60-IS PSR-11 Air Classifier mill, IPP stock number 235957" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-osc" role="tabpanel" aria-labelledby="tab-type-osc">
+                <div class="vt-text">
+                    <h3>Used Oscillating Granulators</h3>
+                    <p>International Process Plants lists Frewitt oscillating and drum-screen granulators in stainless steel 321 and 304, on drives of 1 kW (1.34 HP) to 4 kW (5.36 HP). Our Frewitt SG units handle 1,000 kg/h (2,205 lb/h) through a 120 mm (4.72 in) screen.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Maker:</strong> Frewitt</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Rotor speed:</strong> 310 to 350 rpm on the GBM-246 and MGF-620</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Models:</strong> MGE, MGHK-5, MGF-620, GBM-246, BMI-242-2 and SG</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 321 and 304</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="osc">Show Used Oscillating Granulators <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/208492" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjA4LzIwODQ5Mi5KUEc/1" alt="Granulator/Disintegrator Pulverizer Frewitt SG Stainless Steel 321, IPP stock number 208492" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-cone" role="tabpanel" aria-labelledby="tab-type-cone">
+                <div class="vt-text">
+                    <h3>Used Conical Screen Mills</h3>
+                    <p>International Process Plants offers a Quadro 194S Comil and a Frewitt Conwitt 250 conical sieve mill line for granule sizing and delumping. Our Conwitt 250 line runs up to 9,000 kg/h (19,842 lb/h), while the Quadro 194S moves 1,814 kg/h (4,000 lb/h) with the 203 mm (8 in) screen.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Quadro, Frewitt</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drive:</strong> 7.46 kW (10 HP) on the Quadro 194S</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Screen:</strong> 3.18 mm (0.125 in) on the Quadro 194S</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Contact path:</strong> Stainless steel 316 on the Quadro 194S</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="cone">Show Used Conical Screen Mills <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/207459" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1OS5qcGc/1" alt="Stainless Steel 316 Quadro Engineering 194S Granulator/Disintegrator Pulverizer, IPP stock number 207459" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-imp" role="tabpanel" aria-labelledby="tab-type-imp">
+                <div class="vt-text">
+                    <h3>Used Impact Mills and Disintegrators</h3>
+                    <p>International Process Plants supplies impact mills and disintegrators from Condux, Rietz, Fitzpatrick and Pallmann for high-speed size reduction against a screen or liner. Rotor speeds in our stock span 2,995 rpm on the Condux CUM 280 to 16,000 rpm on the Condux CUM 150, and unused Rietz RD-18-P32 disintegrators complete the range.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Condux, Rietz, Fitzpatrick, Pallmann</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 5.5 kW (7.38 HP) to 74.6 kW (100 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Screen:</strong> 3 mm (0.118 in) on the Rietz R12</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 316L, 316 and 304, carbon steel</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used and unused</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="imp">Show Used Impact Mills and Disintegrators <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/248272" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjQ4LzI0ODI3Ml8xLmpwZw/1" alt="Stainless Steel 316L Condux CUM 150/S-D-WG Universal impact mill, IPP stock number 248272" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-cut" role="tabpanel" aria-labelledby="tab-type-cut">
+                <div class="vt-text">
+                    <h3>Used Cutting Mills and Granulators</h3>
+                    <p>International Process Plants holds Condux PM300/800 and PM300/1200 cutting mills, Hosokawa Alpine 450 mm (17.7 in) rotor cutters with 16 fixed blades and X-proof motors, and a Pallmann PS8-126 with a 110 kW (148 HP) drive. Our range extends to a Cumberland 812SE portable granulator and a Shred Tech dual-shaft shredder.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Condux, Hosokawa Alpine, Pallmann, Cumberland, Shred Tech</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 3.73 kW (5 HP) to 110 kW (148 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Rotor speed:</strong> 63 to 340 rpm</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 304, austenitic stainless steel, carbon steel</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="cut">Show Used Cutting Mills and Granulators <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/99496" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/OTkvOTk0OTYuanBn/1" alt="Granulator/Disintegrator Pulverizer 15 kW (20.1 HP) Stainless Steel Austenitic, IPP stock number 99496" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-hs" role="tabpanel" aria-labelledby="tab-type-hs">
+                <div class="vt-text">
+                    <h3>Used High-Shear Granulators</h3>
+                    <p>International Process Plants features unused GEA PMA Advance 300 and PMA Advance 60 high-shear granulators polished to 0.1 Ra and designed for cGMP production. Our PMA Advance 300 runs a 15 kW (20.1 HP) drive in stainless steel 316L, and the PMA Advance 60 uses 4 kW (5.36 HP) in stainless steel 316.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Maker:</strong> GEA</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 4 kW (5.36 HP) and 15 kW (20.1 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 316L and 316</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Unused</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="hs">Show Used High-Shear Granulators <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/233969" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzk2OS5KUEc/1" alt="Unused Stainless Steel 316L Granulator/Disintegrator Pulverizer, IPP stock number 233969" loading="lazy" width="640" height="480"></a>
+            </div>
+            <div class="vt-panel" id="type-oth" role="tabpanel" aria-labelledby="tab-type-oth">
+                <div class="vt-text">
+                    <h3>Used Die Granulators and Other Size Reduction Machines</h3>
+                    <p>International Process Plants markets an Alexanderwerk SKM die granulator, jacketed Alexanderwerk R300 units, a Werner & Pfleiderer EXPR lump breaker, an Urschel 193S with explosion-proof controls and Buhler DMBQ units. The category's top drive, 224 kW (300 HP), belongs to a Black Clawson size reduction machine.</p>
+                    <ul class="vt-points"><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Makers:</strong> Alexanderwerk, Werner &amp; Pfleiderer, Urschel, Buhler, Black Clawson</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Drives:</strong> 1.49 kW (2 HP) to 224 kW (300 HP)</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Materials:</strong> Stainless steel 316 and 304, carbon steel</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Condition:</strong> Good used</span></li></ul>
+                    <button type="button" class="btn-primary vt-show" data-g="design" data-v="oth">Show Used Die Granulators and Other Size Reduction Machines <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <a class="vt-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/208494" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjA4LzIwODQ5NC5KUEc/1" alt="Stainless Steel 304 Diessel Hildesheim R300 Granulator/Disintegrator Pulverizer, IPP stock number 208494" loading="lazy" width="640" height="480"></a>
+            </div>
+            </div>
         </div>
     </div>
 </section>
@@ -1787,7 +1951,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 </section>
 
 <!-- ===== PROCESS ===== -->
-<section id="process">
+<section id="process" class="ref-steps">
     <div class="container">
         <div class="section-header">
             <h2>How Purchasing a <span>Used Granulator or Disintegrator</span> Works</h2>
@@ -1796,27 +1960,27 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
         <div class="process-grid">
             <div class="process-step">
-                <div class="step-number">1</div>
+                <div class="step-number">01</div>
                 <h4>Submit Requirements</h4>
                 <p>Send International Process Plants the granulator specifications: feed material, throughput, target particle size, screen and material of construction. Our searchable inventory is open to browse at any time.</p>
             </div>
             <div class="process-step">
-                <div class="step-number">2</div>
+                <div class="step-number">02</div>
                 <h4>Receive Data Package</h4>
                 <p>International Process Plants sends a detailed equipment data sheet with motor, rotor speed, screen, design pressure and throughput, dimensions and a condition report with photographs.</p>
             </div>
             <div class="process-step">
-                <div class="step-number">3</div>
+                <div class="step-number">03</div>
                 <h4>Inspect the Equipment</h4>
                 <p>International Process Plants arranges an on-site visit or a live video walkthrough of the mill with a member of our team at one of our global locations.</p>
             </div>
             <div class="process-step">
-                <div class="step-number">4</div>
+                <div class="step-number">04</div>
                 <h4>Refurbishment Options</h4>
                 <p>Refurbishment scope for a granulator depends on its condition report and the plant's process requirements. Contact International Process Plants for details on refurbishment services for a specific unit.</p>
             </div>
             <div class="process-step">
-                <div class="step-number">5</div>
+                <div class="step-number">05</div>
                 <h4>Packaging &amp; Delivery</h4>
                 <p>International Process Plants coordinates packaging, crating, freight and delivery to the plant site. We ship worldwide from offices in 15 countries. Contact our team for shipping details.</p>
             </div>
@@ -1852,6 +2016,39 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
             <div class="industry-tag"><i class="fas fa-droplet"></i> Paints &amp; Coatings</div>
             <div class="industry-tag"><i class="fas fa-oil-well"></i> Petrochemicals</div>
         </div>
+    </div>
+</section>
+
+<!-- ===== CUSTOMER VIDEO REVIEWS ===== -->
+<section id="reviews">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
+            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships, and buyers of used granulators and disintegrators work with the same team.</p>
+        </div>
+        <ul class="video-reviews">
+            <li class="video-card">
+                <a class="video-thumb" href="https://www.youtube.com/watch?v=1Qhma3r0Cas" target="_blank" rel="noopener noreferrer" aria-label="Play the video: The International Process Plants team is outstanding! They understand my business"><img src="/assets/chemical/reviews/1Qhma3r0Cas.webp" alt="Chuck Castley of Chemicals Incorporated in a video interview at the International Process Plants SOCMA 2024 booth" width="480" height="270" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">&#9654;</span></a>
+                <blockquote>&ldquo;The International Process Plants team is outstanding! They understand my business&rdquo;</blockquote>
+                <p class="video-who"><strong>Chuck Castley</strong>Commercial vice president, Chemicals Incorporated, Baytown, Texas</p>
+            </li>
+            <li class="video-card">
+                <a class="video-thumb" href="https://www.youtube.com/watch?v=WlsjZMptSZg" target="_blank" rel="noopener noreferrer" aria-label="Play the video: If somebody asked me to rate IPP 1-10, I’d give them a 10 every time!"><img src="/assets/chemical/reviews/WlsjZMptSZg.webp" alt="Joel Salzman of ChemDesign Products in a video interview at the International Process Plants SOCMA 2024 booth" width="480" height="270" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">&#9654;</span></a>
+                <blockquote>&ldquo;If somebody asked me to rate IPP 1-10, I’d give them a 10 every time!&rdquo;</blockquote>
+                <p class="video-who"><strong>Joel Salzman</strong>VP of Operations, ChemDesign Products, Inc., Marinette, Wisconsin</p>
+            </li>
+            <li class="video-card">
+                <a class="video-thumb" href="https://www.youtube.com/watch?v=BWWcZNOchrY" target="_blank" rel="noopener noreferrer" aria-label="Play the video: The power of partnership: A testimonial to International Process Plants’ customer commitment"><img src="/assets/chemical/reviews/BWWcZNOchrY.webp" alt="Clay Pace of Seatex in a video interview at the International Process Plants SOCMA 2024 booth" width="480" height="270" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">&#9654;</span></a>
+                <p class="video-title">The power of partnership: A testimonial to International Process Plants’ customer commitment</p>
+                <p class="video-who"><strong>Clay Pace</strong>President of Commercial &amp; Technology, Seatex, LLC, Houston</p>
+            </li>
+            <li class="video-card">
+                <a class="video-thumb" href="https://www.youtube.com/watch?v=Kz6N9uacqkY" target="_blank" rel="noopener noreferrer" aria-label="Play the video: Communication and quick customer response are what sets IPP apart"><img src="/assets/chemical/reviews/Kz6N9uacqkY.webp" alt="Anna Nguyen of Hoyer Global in a video interview with Keith West of International Process Plants at SOCMA 2024" width="480" height="270" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">&#9654;</span></a>
+                <p class="video-title">Communication and quick customer response are what sets IPP apart</p>
+                <p class="video-who"><strong>Anna Nguyen</strong>Commercial Sales &amp; Operations Manager, Hoyer Global</p>
+            </li>
+        </ul>
+        <div class="rv-more"><a class="btn-secondary" href="https://www.youtube.com/playlist?list=PLRlhdb05DXKSO3XMiN2gd5-DduvcVPWHx" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> Watch the Customer Testimonials Playlist</a></div>
     </div>
 </section>
 
@@ -1980,14 +2177,19 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== FINAL CTA ===== -->
-<div class="cta-banner">
+<!-- ===== FINAL CTA (banner card) ===== -->
+<div class="cta-banner ref-close">
     <div class="container">
-        <h2>Ready to Buy a Used Granulator or Disintegrator?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the requirements, and our team will respond with matched inventory and pricing.</p>
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
-            <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/pulverizer/granulator-disintegrator" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Granulator Inventory</a>
+        <div class="rc-card">
+            <div class="rc-text">
+                <h2>Ready to Buy a Used Granulator or Disintegrator?</h2>
+                <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the requirements, and our team will respond with matched inventory and pricing.</p>
+                <div class="rc-actions">
+                    <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
+                    <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/pulverizer/granulator-disintegrator" class="btn-secondary"><i class="fas fa-search"></i> Search Granulator Inventory</a>
+                </div>
+            </div>
+            <a class="rc-photo" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/granulator-disintegrator/229378" target="_blank" rel="noopener"><img src="https://ims.internationalprocessplants.com/productimage/MjI5LzIyOTM3OC5KUEc/1" alt="Stainless Steel 321 Alpine (Hosokawa) 710-CW Granulator/Disintegrator Pulverizer, IPP stock number 229378" loading="lazy" width="640" height="480"></a>
         </div>
     </div>
 </div>
@@ -2337,6 +2539,43 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+
+(function () {
+  document.querySelectorAll('.ref-types').forEach(function (sec) {
+    var tabs = [].slice.call(sec.querySelectorAll('.vt-list [role=tab]'));
+    function pick(t, focus) {
+      tabs.forEach(function (b) {
+        var on = b === t;
+        b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(b.getAttribute('aria-controls')); if (p) { p.classList.toggle('active', on); }
+      });
+      if (focus) { t.focus(); }
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b, false); });
+      b.addEventListener('keydown', function (ev) {
+        var k = ev.key, j = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') { j = (i + 1) % tabs.length; }
+        if (k === 'ArrowUp' || k === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+        if (j !== null) { ev.preventDefault(); pick(tabs[j], true); }
+      });
+    });
+    sec.querySelectorAll('.vt-show').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var g = btn.getAttribute('data-g'), v = btn.getAttribute('data-v');
+        var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+        boxes.forEach(function (b) { if (b.checked) { b.checked = false; b.dispatchEvent(new Event('change', { bubbles: true })); } });
+        var hit = boxes.filter(function (b) { return b.getAttribute('data-g') === g && b.value === v; })[0];
+        if (hit) { hit.checked = true; hit.dispatchEvent(new Event('change', { bubbles: true })); }
+        var rf = document.querySelector('section.rf'); if (!rf) { return; }
+        var top = rf.getBoundingClientRect().top + window.pageYOffset - 16, y0 = window.pageYOffset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        setTimeout(function () { if (Math.abs(window.pageYOffset - y0) < 2) { window.scrollTo(0, top); } }, 400);
+      });
+    });
   });
 })();
 
