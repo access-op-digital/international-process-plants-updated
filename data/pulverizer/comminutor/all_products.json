@@ -1,0 +1,77 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/comminutor/220787",
+  "stock_number": "220787",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Stainless Steel 304 Fitzpatrick Comminutor Comminutor Pulverizer - IPP# 220787",
+  "card_title": "Stainless Steel 304 Fitzpatrick Comminutor Comminutor Pulverizer",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIwLzIyMDc4Ny5KUEc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Pulverizer",
+   "Subtype": "Comminutor",
+   "Manufacturer": "Fitzpatrick",
+   "Model": "Comminutor",
+   "Condition": "Used",
+   "Material": "Stainless Steel 304",
+   "Motor Power (Design)": "7.46 kW (10 HP)",
+   "Motor Make": "Sterling B0104YFF2A0",
+   "Motor Serial": "29455-25",
+   "Motor Frame size": "215T",
+   "Motor Speed": "1,730",
+   "Motor Voltage": "460",
+   "Motor Hertz": "60",
+   "Motor Cycles": "3",
+   "Power Transmission": "Belt",
+   "Screen": "Yes",
+   "Screen Size": "6.35 mm (0.25 in)"
+  },
+  "card_attributes": {
+   "Motor Power (Design)": "10 HP"
+  },
+  "subheading": "",
+  "additional_info": "Code # DAS06 Fixed knife 6 blades 1/4\" mesh Belt driven by a 10 HP Sterling drive at 1730 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/comminutor/207450",
+  "stock_number": "207450",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Stainless Steel Other Fitzmill Comminutor Pulverizer - IPP# 207450",
+  "card_title": "Stainless Steel Other Fitzmill Comminutor Pulverizer",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1MC5qcGc/1",
+  "image_count": 3,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Pulverizer",
+   "Subtype": "Comminutor",
+   "Manufacturer": "Fitzmill",
+   "Condition": "Used",
+   "Material": "Stainless Steel Other",
+   "Outlet Discharge Diameter": "406 mm (16 in)",
+   "Inlet Diameter": "305 mm (12 in)",
+   "Inlet Height": "305 mm (12 in)",
+   "Outlet Discharge Height": "406 mm (16 in)",
+   "Outlet Discharge Width": "406 mm (16 in)",
+   "Portable": "Yes",
+   "Support Details": "mounted on a cart with casters.",
+   "Motor Power (Design)": "7.46 kW (10 HP)",
+   "Orientation": "Vertical",
+   "Length": "1,219 mm (48 in)",
+   "Width": "1,143 mm (45 in)",
+   "Height": "1,905 mm (75 in)"
+  },
+  "card_attributes": {
+   "Outlet Discharge Diameter": "16 in",
+   "Inlet Diameter": "12 in",
+   "Motor Power (Design)": "10 HP",
+   "Orientation": "Vertical"
+  },
+  "subheading": "",
+  "additional_info": "With XV Reeves vari drive for screw feed. Code # DA06 Throat size is 12\" X 12 Complete with GE explosion proof start stop station and starters"
+ }
+]

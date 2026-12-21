@@ -1,0 +1,26 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/gas",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/gas",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used turbines for sale – power generation and mechanical drive systems for industrial use IPP stocks used, secondhand, and surplus turbines ready to support chemical, utility, and processing plants Increase plant efficiency with ready-to-ship turbines from IPP’s global inventory {{Featured}}",
+ "items_found": 1,
+ "items_this_category": 1,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "216227",
+   0,
+   1,
+   "Carbon Steel GHH GTHR7/130 Gas Turbine"
+  ]
+ ]
+}

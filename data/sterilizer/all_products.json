@@ -1,0 +1,67 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/sterilizer/207687",
+  "stock_number": "207687",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Sterilizer - IPP# 207687",
+  "card_title": "Sterilizer",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzY4Ny5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Sterilizer",
+   "Condition": "Used",
+   "Pressure": "3.1 bar (45 psi)",
+   "Single Entry/ pass through": "Pass through",
+   "Temperature": "149 °C (300 °F)",
+   "Chamber Details": "Vacuum Sterilizer chamber",
+   "Controls": "Yes",
+   "Single door/ double door": "Double Door",
+   "Jacket MOC": "Stainless Steel 304",
+   "Jacket Pressure": "3.1 bar (45 psi)",
+   "Jacket Temperature": "149 °C (300 °F)"
+  },
+  "card_attributes": {
+   "Pressure": "45 psi",
+   "Single Entry/ pass through": "Pass through",
+   "Temperature": "300 °F"
+  },
+  "subheading": "",
+  "additional_info": "Designed for pass thru loading and unloading, with quick open doors front and back. Original Installation to a clean room 316 SS lined chamber Modified and re-rated in 1993 by Industrial Fabricating and Engineering in Howell, NJ. Shell rated for 45 psi/FV at 300 degrees F Shell thickness is 0.197 & Jacket thickness is 0.236 Includes vacuum skid with electric water seal vacuum pump, approximately 15 sq.ft condenser, loop controls and transmitters by Rosemont, and Automatic control valves for process liquids. Control Panel included with operator interface with Auto/Start/Stop/E-Stop push button station, Visual alarm windows, and digital readouts for time cycles, chamber and Jacket pressure and temperature. Chart recorder also included."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/sterilizer/71855",
+  "stock_number": "71855",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Stainless Steel 304 Getinge PACS50 Sterilizer - IPP# 71855",
+  "card_title": "Stainless Steel 304 Getinge PACS50 Sterilizer",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzEvNzE4NTUuanBn/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 12,
+  "attributes": {
+   "Type": "Sterilizer",
+   "Manufacturer": "Getinge",
+   "Model": "PACS50",
+   "Condition": "Used",
+   "Material": "Stainless Steel 304",
+   "Pressure": "3.1 bar (45 psi)",
+   "Single Entry/ pass through": "Single entry",
+   "Temperature": "149 °C (300 °F)",
+   "Chamber Details": "Chamber rated 45 psi @ 300 deg F",
+   "Electrical Voltage": "120",
+   "Jacket Pressure": "3.1 bar (45 psi)",
+   "Jacket Temperature": "149 °C (300 °F)"
+  },
+  "card_attributes": {
+   "Pressure": "45 psi",
+   "Single Entry/ pass through": "Single entry",
+   "Temperature": "300 °F"
+  },
+  "subheading": "",
+  "additional_info": "25\" wide x 48\" long x 36\" high, Steam 120 lbs/hr @ 60-80 psig, Water 5 gpm @ 40-60 psig, Chamber rated 45 psi @ 300 deg F Compressor air 2 cfm @ 80-100 psig, Hinged front door"
+ }
+]

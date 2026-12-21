@@ -1,0 +1,152 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/still",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/still",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used stills for sale – precision distillation systems for chemical and pharmaceutical production",
+ "items_found": 19,
+ "items_this_category": 19,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "216419",
+   1,
+   1,
+   "Finn Aqua Still"
+  ],
+  [
+   2,
+   "214768",
+   1,
+   1,
+   "Still Paul Mueller P7140 Stainless Steel 316"
+  ],
+  [
+   3,
+   "706854",
+   1,
+   1,
+   "Still Spirax Sarco CSM-C300 Stainless Steel 316L"
+  ],
+  [
+   4,
+   "239374",
+   0,
+   1,
+   "Stainless Steel 316L Zetterstoms-Molkom Still"
+  ],
+  [
+   5,
+   "226511",
+   0,
+   1,
+   "Glasslined Still"
+  ],
+  [
+   6,
+   "207509",
+   0,
+   1,
+   "Stainless Steel 316 Still"
+  ],
+  [
+   7,
+   "705369",
+   0,
+   1,
+   "Stainless Steel 316 Still"
+  ],
+  [
+   8,
+   "236163",
+   0,
+   1,
+   "Stainless Steel 321 Doring & Baumer Still"
+  ],
+  [
+   9,
+   "222624",
+   0,
+   1,
+   "Stainless Steel Austenitic Still"
+  ],
+  [
+   10,
+   "207512",
+   0,
+   1,
+   "Stainless Steel 316 Santasalo-Sohlberg Corp 500H6 Still"
+  ],
+  [
+   11,
+   "230719",
+   0,
+   1,
+   "Stainless Steel 316 Steris Finn-Aqua 1000-S-5 Still"
+  ],
+  [
+   12,
+   "230720",
+   0,
+   1,
+   "Stainless Steel 316 Steris Finn-Aqua 3000-G Still"
+  ],
+  [
+   13,
+   "207510",
+   0,
+   1,
+   "Stainless Steel 316 Santasalo-Sohlberg Corp 2000H1 Still"
+  ],
+  [
+   14,
+   "213174",
+   0,
+   1,
+   "Stainless Steel 316 Still"
+  ],
+  [
+   15,
+   "211719",
+   0,
+   1,
+   "Stainless Steel Other Still"
+  ],
+  [
+   16,
+   "211747",
+   0,
+   1,
+   "Stainless Steel 316L Kühni AG Still"
+  ],
+  [
+   17,
+   "225679",
+   0,
+   0,
+   "Still"
+  ],
+  [
+   18,
+   "225678",
+   0,
+   0,
+   "Still"
+  ],
+  [
+   19,
+   "225677",
+   0,
+   0,
+   "Still"
+  ]
+ ]
+}

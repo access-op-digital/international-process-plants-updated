@@ -1,0 +1,38 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/turbine/gas/216227",
+  "stock_number": "216227",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Carbon Steel GHH GTHR7/130 Gas Turbine - IPP# 216227",
+  "card_title": "Carbon Steel GHH GTHR7/130 Gas Turbine",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjIyNy5qcGc/1",
+  "image_count": 5,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Turbine",
+   "Subtype": "Gas",
+   "Manufacturer": "GHH",
+   "Model": "GTHR7/130",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Power": "16,152 kW (21,660 HP)",
+   "Speed (RPM)": "5733-6020",
+   "Pressure": "8.96 bar (130 psi)",
+   "Temperature": "621 °C (1,150 °F)",
+   "Trip Speed": "6,622",
+   "Equipment Driven": "Compressor",
+   "Outlet Pressure": "1.03 bar (15 psi)"
+  },
+  "card_attributes": {
+   "Power": "21,660 HP",
+   "Speed (RPM)": "5733-6020",
+   "Pressure": "130 psi",
+   "Temperature": "1,150 °F",
+   "Outlet Pressure": "15 psi"
+  },
+  "subheading": "",
+  "additional_info": "Designed for Nitric Acid Tailgas Used to drive compressor IPP # 216225 & 216226 Flow is 347-642 #/Hr. RPM is 5733 Inlet ; 130 psi at 1150 degrees F, Exhaust psi is 15 psi Maximum continuous speed is 6020. Max. operating temp. is 1318 degrees F Trip setting at 6622. Nozzles are 24\", orientation is one down & one up."
+ }
+]

@@ -96,7 +96,17 @@
     { "source": "/equipment/dust-collector/bag-house", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" },
     { "source": "/equipment/dust-collector/bag-house/", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" },
     { "source": "/equipment/turbine/steam", "destination": "/equipment/turbine/steam/INTERNAL-REVIEW-steam.html" },
-    { "source": "/equipment/turbine/steam/", "destination": "/equipment/turbine/steam/INTERNAL-REVIEW-steam.html" }
+    { "source": "/equipment/turbine/steam/", "destination": "/equipment/turbine/steam/INTERNAL-REVIEW-steam.html" },
+    { "source": "/equipment/mixer/static", "destination": "/equipment/mixer/static/INTERNAL-REVIEW-static.html" },
+    { "source": "/equipment/mixer/static/", "destination": "/equipment/mixer/static/INTERNAL-REVIEW-static.html" },
+    { "source": "/equipment/pulverizer/comminutor", "destination": "/equipment/pulverizer/comminutor/INTERNAL-REVIEW-comminutor.html" },
+    { "source": "/equipment/pulverizer/comminutor/", "destination": "/equipment/pulverizer/comminutor/INTERNAL-REVIEW-comminutor.html" },
+    { "source": "/equipment/sterilizer", "destination": "/equipment/sterilizer/INTERNAL-REVIEW-sterilizer.html" },
+    { "source": "/equipment/sterilizer/", "destination": "/equipment/sterilizer/INTERNAL-REVIEW-sterilizer.html" },
+    { "source": "/equipment/still", "destination": "/equipment/still/INTERNAL-REVIEW-still.html" },
+    { "source": "/equipment/still/", "destination": "/equipment/still/INTERNAL-REVIEW-still.html" },
+    { "source": "/equipment/turbine/gas", "destination": "/equipment/turbine/gas/INTERNAL-REVIEW-gas.html" },
+    { "source": "/equipment/turbine/gas/", "destination": "/equipment/turbine/gas/INTERNAL-REVIEW-gas.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
