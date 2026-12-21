@@ -1,0 +1,159 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/steam",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/steam",
+ "captured": "2026-12-21",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used turbines for sale – power generation and mechanical drive systems for industrial use IPP stocks used, secondhand, and surplus turbines ready to support chemical, utility, and processing plants Increase plant efficiency with ready-to-ship turbines from IPP’s global inventory {{Featured}}",
+ "items_found": 20,
+ "items_this_category": 20,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "230240",
+   1,
+   1,
+   "Unused Steam Turbine Dresser Rand E-1SU2B1SU4"
+  ],
+  [
+   2,
+   "212810",
+   1,
+   1,
+   "Steam Turbine Worthington 3TDFOV2"
+  ],
+  [
+   3,
+   "212616",
+   0,
+   1,
+   "Terry F26-10R Steam Turbine"
+  ],
+  [
+   4,
+   "600172",
+   0,
+   1,
+   "Escher Wyss REA 1600 Steam Turbine"
+  ],
+  [
+   5,
+   "701561",
+   0,
+   1,
+   "Unused Siemens EG-400-2 Steam Turbine"
+  ],
+  [
+   6,
+   "81166",
+   0,
+   1,
+   "Chrome-Molybdenum Alloy Turbodyne U-22575 Steam Turbine"
+  ],
+  [
+   7,
+   "212612",
+   0,
+   1,
+   "Carbon Steel Dresser Rand ET-5 Steam Turbine"
+  ],
+  [
+   8,
+   "210367",
+   0,
+   1,
+   "Worthington 1SU2 Steam Turbine"
+  ],
+  [
+   9,
+   "94657",
+   0,
+   1,
+   "Unused Siemens HG32/20/10 Steam Turbine"
+  ],
+  [
+   10,
+   "212817",
+   0,
+   1,
+   "Carbon Steel Worthington 3TDFOV2 Steam Turbine"
+  ],
+  [
+   11,
+   "81165",
+   0,
+   1,
+   "Chrome-Molybdenum Alloy Turbodyne U-22575 Steam Turbine"
+  ],
+  [
+   12,
+   "94663",
+   0,
+   1,
+   "Siemens HG40/25/25 Steam Turbine"
+  ],
+  [
+   13,
+   "94665",
+   0,
+   1,
+   "Siemens HG40/25/25 Steam Turbine"
+  ],
+  [
+   14,
+   "94661",
+   0,
+   1,
+   "Unused Siemens HG32/20/10 Steam Turbine"
+  ],
+  [
+   15,
+   "94660",
+   0,
+   1,
+   "Unused Siemens K-1100-2 Steam Turbine"
+  ],
+  [
+   16,
+   "222928",
+   0,
+   1,
+   "Turbodyne S5 Steam Turbine"
+  ],
+  [
+   17,
+   "212951",
+   0,
+   1,
+   "DeLaval KJDF Steam Turbine Rotor"
+  ],
+  [
+   18,
+   "212950",
+   0,
+   1,
+   "Murray RG4 Steam Turbine"
+  ],
+  [
+   19,
+   "212957",
+   0,
+   1,
+   "Unused Siemens EG-400-2 Steam Turbine Rotor"
+  ],
+  [
+   20,
+   "210371",
+   0,
+   1,
+   "Carbon Steel General Electric UY125R6 Steam Turbine"
+  ]
+ ]
+}

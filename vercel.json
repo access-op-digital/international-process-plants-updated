@@ -94,7 +94,9 @@
     { "source": "/equipment/pulverizer/granulator-disintegrator", "destination": "/equipment/pulverizer/granulator-disintegrator/INTERNAL-REVIEW-granulator-disintegrator.html" },
     { "source": "/equipment/pulverizer/granulator-disintegrator/", "destination": "/equipment/pulverizer/granulator-disintegrator/INTERNAL-REVIEW-granulator-disintegrator.html" },
     { "source": "/equipment/dust-collector/bag-house", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" },
-    { "source": "/equipment/dust-collector/bag-house/", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" }
+    { "source": "/equipment/dust-collector/bag-house/", "destination": "/equipment/dust-collector/bag-house/INTERNAL-REVIEW-bag-house.html" },
+    { "source": "/equipment/turbine/steam", "destination": "/equipment/turbine/steam/INTERNAL-REVIEW-steam.html" },
+    { "source": "/equipment/turbine/steam/", "destination": "/equipment/turbine/steam/INTERNAL-REVIEW-steam.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
