@@ -1,0 +1,18 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/gas-generator/nitrogen",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/gas-generator/nitrogen",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used gas generators for sale: reliable on-site energy solutions for industrial power and process gas needs",
+ "items_found": 0,
+ "items_this_category": 0,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": []
+}

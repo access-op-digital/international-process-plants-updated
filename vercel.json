@@ -116,7 +116,17 @@
     { "source": "/equipment/filter/plate-and-frame", "destination": "/equipment/filter/plate-and-frame/INTERNAL-REVIEW-plate-and-frame.html" },
     { "source": "/equipment/filter/plate-and-frame/", "destination": "/equipment/filter/plate-and-frame/INTERNAL-REVIEW-plate-and-frame.html" },
     { "source": "/equipment/filter/reverse-osmosis", "destination": "/equipment/filter/reverse-osmosis/INTERNAL-REVIEW-reverse-osmosis.html" },
-    { "source": "/equipment/filter/reverse-osmosis/", "destination": "/equipment/filter/reverse-osmosis/INTERNAL-REVIEW-reverse-osmosis.html" }
+    { "source": "/equipment/filter/reverse-osmosis/", "destination": "/equipment/filter/reverse-osmosis/INTERNAL-REVIEW-reverse-osmosis.html" },
+    { "source": "/equipment/filter/rotary-vacuum", "destination": "/equipment/filter/rotary-vacuum/INTERNAL-REVIEW-rotary-vacuum.html" },
+    { "source": "/equipment/filter/rotary-vacuum/", "destination": "/equipment/filter/rotary-vacuum/INTERNAL-REVIEW-rotary-vacuum.html" },
+    { "source": "/equipment/furnace", "destination": "/equipment/furnace/INTERNAL-REVIEW-furnace.html" },
+    { "source": "/equipment/furnace/", "destination": "/equipment/furnace/INTERNAL-REVIEW-furnace.html" },
+    { "source": "/equipment/gas-generator/nitrogen", "destination": "/equipment/gas-generator/nitrogen/INTERNAL-REVIEW-nitrogen.html" },
+    { "source": "/equipment/gas-generator/nitrogen/", "destination": "/equipment/gas-generator/nitrogen/INTERNAL-REVIEW-nitrogen.html" },
+    { "source": "/equipment/glass-lined-parts/manway-cover", "destination": "/equipment/glass-lined-parts/manway-cover/INTERNAL-REVIEW-manway-cover.html" },
+    { "source": "/equipment/glass-lined-parts/manway-cover/", "destination": "/equipment/glass-lined-parts/manway-cover/INTERNAL-REVIEW-manway-cover.html" },
+    { "source": "/equipment/extruder", "destination": "/equipment/extruder/INTERNAL-REVIEW-extruder.html" },
+    { "source": "/equipment/extruder/", "destination": "/equipment/extruder/INTERNAL-REVIEW-extruder.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },

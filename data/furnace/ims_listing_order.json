@@ -1,0 +1,40 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/furnace",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/furnace",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used furnaces for sale: high-temperature thermal processing for metals, chemicals and materials production",
+ "items_found": 3,
+ "items_this_category": 3,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "225315",
+   0,
+   1,
+   "Advanced Vacuum Systems (AVS) Graphite Vacuum Furnace w/ Robotic Spray Casting System"
+  ],
+  [
+   2,
+   "209027",
+   0,
+   1,
+   "K.H. Huppert ST Furnace"
+  ],
+  [
+   3,
+   "212800",
+   0,
+   1,
+   "4,396 kW Carbon Steel Econo_Therm Furnace"
+  ]
+ ]
+}

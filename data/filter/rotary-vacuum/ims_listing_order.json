@@ -1,0 +1,124 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/rotary-vacuum",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/rotary-vacuum",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used filters for sale: industrial solid-liquid separation for consistent, high-purity output",
+ "items_found": 15,
+ "items_this_category": 15,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "101310",
+   0,
+   1,
+   "Komline Sanderson Mini-filter Rotary Vacuum Filter"
+  ],
+  [
+   2,
+   "222599",
+   0,
+   1,
+   "Stainless Steel 316 Bird YU Filter Rotary Vacuum Filter"
+  ],
+  [
+   3,
+   "32116",
+   0,
+   1,
+   "Stainless Steel 304 Eimco Shriver Rotary Vacuum Filter"
+  ],
+  [
+   4,
+   "23449",
+   0,
+   1,
+   "Stainless Steel 304 Rotary Vacuum Filter"
+  ],
+  [
+   5,
+   "32117",
+   0,
+   1,
+   "Stainless Steel 304 Eimco Shriver Rotary Vacuum Filter"
+  ],
+  [
+   6,
+   "229422",
+   0,
+   1,
+   "2.9 m² (31.2 ft²) Stainless Steel Other Rotary Vacuum Filter"
+  ],
+  [
+   7,
+   "229421",
+   0,
+   1,
+   "2.9 m² (31.2 ft²) Stainless Steel Other Rotary Vacuum Filter"
+  ],
+  [
+   8,
+   "704670",
+   0,
+   1,
+   "Stainless Steel 316 BHS Werk K3-190 Rotary Vacuum Filter"
+  ],
+  [
+   9,
+   "246886",
+   0,
+   1,
+   "Carbon Steel Dorr Oliver Rotary Vacuum Filter"
+  ],
+  [
+   10,
+   "45431",
+   0,
+   1,
+   "8 m² (86.1 ft²) Stainless Steel 316 Rotary Vacuum Filter"
+  ],
+  [
+   11,
+   "70654",
+   0,
+   1,
+   "Stainless Steel 316 Ametek Rotary Vacuum Filter"
+  ],
+  [
+   12,
+   "71614",
+   0,
+   1,
+   "Stainless Steel 304 Komline Sanderson Rotary Vacuum Filter"
+  ],
+  [
+   13,
+   "207112",
+   0,
+   1,
+   "0.72 m² (7.75 ft²) Stainless Steel 304 Rotary Vacuum Filter"
+  ],
+  [
+   14,
+   "100563",
+   0,
+   1,
+   "Stainless Steel 316 Eimco Shriver Rotary Vacuum Filter"
+  ],
+  [
+   15,
+   "703613",
+   0,
+   1,
+   "Stainless Steel 316 Rotary Vacuum Filter"
+  ]
+ ]
+}
