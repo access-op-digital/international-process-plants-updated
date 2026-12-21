@@ -1510,18 +1510,6 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 #process.ref-steps .step-number::after { content: ""; display: block; width: 28px; height: 3px; background: #1a8fc4; border-radius: 2px; margin-top: 12px; }
 #process.ref-steps .process-step h4 { font-size: 16px; margin-bottom: 8px; }
 #process.ref-steps .process-step p { font-size: 14px; line-height: 1.65; }
-#reviews .video-reviews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-#reviews .video-card { background: #fff; border: 1px solid var(--border, #e0e6eb); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: 0 6px 18px rgba(24,57,71,.05); }
-#reviews .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #183947; }
-#reviews .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#reviews .play-icon { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(24,57,71,.85); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 3px; }
-#reviews blockquote, #reviews .video-title { margin: 16px 18px 8px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #000; border: 0; padding: 0; }
-#reviews .video-who { margin: auto 18px 18px; font-size: 13px; line-height: 1.5; }
-#reviews .video-who strong { display: block; font-size: 14px; }
-#reviews .rv-more { text-align: center; margin-top: 28px; }
-#reviews .rv-more .btn-secondary { color: #183947; border-color: #183947; }
 .cta-banner.ref-close { background: #fff !important; padding: 64px 0; }
 .ref-close .rc-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; text-align: left; border-radius: 20px;
   padding: 44px; background: linear-gradient(135deg, #183947 0%, #134a62 60%, #1a6a8c 100%); color: #fff; }
@@ -1547,6 +1535,21 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
   .ref-close .rc-card { grid-template-columns: 1fr; padding: 28px 22px; }
   .ref-close .rc-actions a { flex: 1 1 100%; justify-content: center; }
 }
+
+#reviews .video-reviews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+#reviews .video-card { background: #fff; border: 1px solid var(--border, #e0e6eb); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 6px 18px rgba(24,57,71,.05); }
+#reviews .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #183947; }
+#reviews .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#reviews .play-icon { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(24,57,71,.85); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 3px; }
+#reviews blockquote, #reviews .video-title { margin: 16px 18px 8px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #000; border: 0; padding: 0; }
+#reviews .video-who { margin: auto 18px 18px; font-size: 13px; line-height: 1.5; }
+#reviews .video-who strong { display: block; font-size: 14px; }
+#reviews .rv-more { text-align: center; margin-top: 28px; }
+#reviews .rv-more .btn-secondary { color: #183947; border-color: #183947; }
+@media (max-width: 900px) { #reviews .video-reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { #reviews .video-reviews { grid-template-columns: 1fr; } }
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
