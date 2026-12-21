@@ -1,0 +1,82 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/horizontal-belt",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/horizontal-belt",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used filters for sale: industrial solid-liquid separation for consistent, high-purity output",
+ "items_found": 9,
+ "items_this_category": 9,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "234217",
+   0,
+   1,
+   "Stainless Steel 316 Horizontal Belt Filter"
+  ],
+  [
+   2,
+   "703100",
+   0,
+   1,
+   "Stainless Steel 316 Horizontal Belt Filter"
+  ],
+  [
+   3,
+   "92669",
+   0,
+   1,
+   "Miller (Germany) Horizontal Belt Filter"
+  ],
+  [
+   4,
+   "220536",
+   0,
+   1,
+   "Horizontal Belt Filter AKBF-R 100/1500 by Erich Fetzer GmbH"
+  ],
+  [
+   5,
+   "204574",
+   0,
+   1,
+   "Stainless Steel 316 Horizontal Belt Filter"
+  ],
+  [
+   6,
+   "100707",
+   0,
+   1,
+   "Stainless Steel 304 Komline Sanderson GRS1/1 Horizontal Belt Filter"
+  ],
+  [
+   7,
+   "201453",
+   0,
+   1,
+   "Stainless Steel 304 Eimco Shriver 824 Horizontal Belt Filter"
+  ],
+  [
+   8,
+   "246954",
+   0,
+   1,
+   "Carbon Steel Roediger Ecopress, Type T.P. #60 Horizontal Belt Filter"
+  ],
+  [
+   9,
+   "201454",
+   0,
+   1,
+   "Stainless Steel 304 Horizontal Belt Filter"
+  ]
+ ]
+}

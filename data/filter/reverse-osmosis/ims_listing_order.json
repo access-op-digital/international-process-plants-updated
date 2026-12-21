@@ -1,0 +1,61 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/ro-and-ultra-ro",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/filter/ro-and-ultra-ro",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used filters for sale: industrial solid-liquid separation for consistent, high-purity output",
+ "items_found": 6,
+ "items_this_category": 6,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "242759",
+   1,
+   1,
+   "RO and Ultra RO Filter (Veolia) Vivendi Water Orion 2000 plus Stainless Steel 316L"
+  ],
+  [
+   2,
+   "233460",
+   0,
+   1,
+   "Evoqua M41RGP3V008D, RO and Ultra RO Filter"
+  ],
+  [
+   3,
+   "213577",
+   0,
+   1,
+   "Carbon Steel Membrane systems 413 RO and Ultra RO Filter"
+  ],
+  [
+   4,
+   "238450",
+   0,
+   1,
+   "Stainless Steel 316 Permionics Global technologies LLP RO and Ultra RO Filter"
+  ],
+  [
+   5,
+   "245822",
+   0,
+   1,
+   "Carbon Steel RO and Ultra RO Filter"
+  ],
+  [
+   6,
+   "242517",
+   0,
+   1,
+   "Stainless Steel 316 RO and Ultra RO Filter"
+  ]
+ ]
+}
