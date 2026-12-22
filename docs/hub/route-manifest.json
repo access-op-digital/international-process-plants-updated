@@ -710,14 +710,14 @@
     "category": "boiler",
     "title": "Boilers",
     "url": "/equipment/boiler/",
-    "file": "equipment/boiler/index.html",
+    "file": "equipment/boiler/INTERNAL-REVIEW-boiler.html",
     "overview": true
   },
   {
     "category": "chiller",
     "title": "Chillers",
     "url": "/equipment/chiller/",
-    "file": "equipment/chiller/index.html",
+    "file": "equipment/chiller/INTERNAL-REVIEW-chiller.html",
     "overview": true
   },
   {
