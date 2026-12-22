@@ -164,7 +164,9 @@
     { "source": "/equipment/compressor/centrifugal", "destination": "/equipment/compressor/centrifugal/INTERNAL-REVIEW-centrifugal.html" },
     { "source": "/equipment/compressor/centrifugal/", "destination": "/equipment/compressor/centrifugal/INTERNAL-REVIEW-centrifugal.html" },
     { "source": "/equipment/compressor/rotary", "destination": "/equipment/compressor/rotary/INTERNAL-REVIEW-rotary.html" },
-    { "source": "/equipment/compressor/rotary/", "destination": "/equipment/compressor/rotary/INTERNAL-REVIEW-rotary.html" }
+    { "source": "/equipment/compressor/rotary/", "destination": "/equipment/compressor/rotary/INTERNAL-REVIEW-rotary.html" },
+    { "source": "/equipment/compressor/reciprocating", "destination": "/equipment/compressor/reciprocating/INTERNAL-REVIEW-reciprocating.html" },
+    { "source": "/equipment/compressor/reciprocating/", "destination": "/equipment/compressor/reciprocating/INTERNAL-REVIEW-reciprocating.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
