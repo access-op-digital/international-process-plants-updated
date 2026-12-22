@@ -144,7 +144,9 @@
     { "source": "/equipment/bin", "destination": "/equipment/bin/INTERNAL-REVIEW-bin.html" },
     { "source": "/equipment/bin/", "destination": "/equipment/bin/INTERNAL-REVIEW-bin.html" },
     { "source": "/equipment/electrical/transformer", "destination": "/equipment/electrical/transformer/INTERNAL-REVIEW-transformer.html" },
-    { "source": "/equipment/electrical/transformer/", "destination": "/equipment/electrical/transformer/INTERNAL-REVIEW-transformer.html" }
+    { "source": "/equipment/electrical/transformer/", "destination": "/equipment/electrical/transformer/INTERNAL-REVIEW-transformer.html" },
+    { "source": "/equipment/boiler/hrsg", "destination": "/equipment/boiler/hrsg/INTERNAL-REVIEW-hrsg.html" },
+    { "source": "/equipment/boiler/hrsg/", "destination": "/equipment/boiler/hrsg/INTERNAL-REVIEW-hrsg.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
