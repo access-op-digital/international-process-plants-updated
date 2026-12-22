@@ -5,8 +5,17 @@
  "sort": "Featured (IMS default)",
  "ims_h1": "Used electrical equipment for sale: control panels, MCCs and switchgear for industrial operations",
  "items_found": 2,
- "items_this_category": 2,
- "excluded_other_types": [],
+ "items_this_category": 0,
+ "excluded_other_types": [
+  [
+   "222969",
+   "Siemens S7 controls, not switchgear"
+  ],
+  [
+   "78607",
+   "Toshiba transistorized drive, not switchgear"
+  ]
+ ],
  "columns": [
   "ims_order",
   "stock_number",
@@ -14,20 +23,5 @@
   "has_image",
   "ims_card_title"
  ],
- "rows": [
-  [
-   1,
-   "222969",
-   0,
-   1,
-   "Siemen's Starter And Switch Gear Electrical"
-  ],
-  [
-   2,
-   "78607",
-   0,
-   0,
-   "Starter And Switch Gear Electrical"
-  ]
- ]
+ "rows": []
 }

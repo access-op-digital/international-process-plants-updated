@@ -1,0 +1,47 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/starter-and-switch-gear/222969",
+  "stock_number": "222969",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Siemen's Starter And Switch Gear Electrical - IPP# 222969",
+  "card_title": "Siemen's Starter And Switch Gear Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjk2OS5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Starter And Switch Gear",
+   "Manufacturer": "Siemen's",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "S 7 controls for hydrogenation system"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/starter-and-switch-gear/78607",
+  "stock_number": "78607",
+  "ims_order": 2,
+  "featured": false,
+  "title": "IPP# 78607 - Starter And Switch Gear Electrical For Sale",
+  "card_title": "Starter And Switch Gear Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Starter And Switch Gear",
+   "Manufacturer": "Toshiba",
+   "Condition": "Used",
+   "Voltage": "460"
+  },
+  "card_attributes": {
+   "Voltage": "460"
+  },
+  "subheading": "",
+  "additional_info": "Transistorized 3.75 KW From 30 Hz to 120 Hz."
+ }
+]
