@@ -1,0 +1,285 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/compressor/centrifugal",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/compressor/centrifugal",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used compressors for sale: air and gas compression systems for industrial utilities",
+ "items_found": 38,
+ "items_this_category": 38,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "247406",
+   1,
+   1,
+   "Centrifugal Compressor"
+  ],
+  [
+   2,
+   "212987",
+   1,
+   1,
+   "Centrifugal Wet Gas Compressor Unused, Dresser-Rand Model D18R6B"
+  ],
+  [
+   3,
+   "246809",
+   1,
+   1,
+   "Centrifugal Compressor by Ingersoll Rand IRN100H-22"
+  ],
+  [
+   4,
+   "94668",
+   0,
+   1,
+   "Thomassen-Elliott 29M9-8 Centrifugal Compressor"
+  ],
+  [
+   5,
+   "94659",
+   0,
+   1,
+   "Thomassen-Elliott 60M8ISO Centrifugal Compressor"
+  ],
+  [
+   6,
+   "94670",
+   0,
+   1,
+   "Thomassen-Elliott 29M9-8 Centrifugal Compressor"
+  ],
+  [
+   7,
+   "217916",
+   0,
+   1,
+   "Unused Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   8,
+   "212639",
+   0,
+   1,
+   "Carbon Steel Ingersoll Rand 1ACII26A/E2 Centrifugal Compressor"
+  ],
+  [
+   9,
+   "211266",
+   0,
+   1,
+   "850 m3/h (500 CFM) Centrifugal Compressor"
+  ],
+  [
+   10,
+   "207569",
+   0,
+   1,
+   "Ingersoll Rand IGH5-21M1 Centrifugal Compressor"
+  ],
+  [
+   11,
+   "92812",
+   0,
+   1,
+   "Sundyne LMC-313 Centrifugal Compressor"
+  ],
+  [
+   12,
+   "94664",
+   0,
+   1,
+   "45,934 m3/h (27,036 CFM) Centrifugal Compressor"
+  ],
+  [
+   13,
+   "103848",
+   0,
+   1,
+   "Unused 15,819 m3/h (9,311 CFM) Centrifugal Compressor"
+  ],
+  [
+   14,
+   "222927",
+   0,
+   1,
+   "Cooper Bessemer RFB-24 Centrifugal Compressor"
+  ],
+  [
+   15,
+   "207567",
+   0,
+   1,
+   "Ingersoll Rand ICII 21M1 Centrifugal Compressor"
+  ],
+  [
+   16,
+   "207566",
+   0,
+   1,
+   "Ingersoll Rand ICII 21M1 Centrifugal Compressor"
+  ],
+  [
+   17,
+   "208890",
+   0,
+   1,
+   "Ingersoll Rand C12M2 Centrifugal Compressor"
+  ],
+  [
+   18,
+   "94655",
+   0,
+   1,
+   "72,038 m3/h (42,400 CFM) Centrifugal Compressor"
+  ],
+  [
+   19,
+   "225214",
+   0,
+   1,
+   "Ingersoll Rand Centac C140-MX3-2SH Centrifugal Compressor"
+  ],
+  [
+   20,
+   "225215",
+   0,
+   1,
+   "Ingersoll Rand Centac C140-MX3-2SH Centrifugal Compressor"
+  ],
+  [
+   21,
+   "94662",
+   0,
+   1,
+   "11,244 m3/h (6,618 CFM) Centrifugal Compressor"
+  ],
+  [
+   22,
+   "94666",
+   0,
+   1,
+   "45,934 m3/h (27,036 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   23,
+   "216226",
+   0,
+   1,
+   "Carbon Steel Clark 4M7-4 Centrifugal Compressor"
+  ],
+  [
+   24,
+   "210731",
+   0,
+   1,
+   "8,286 m3/h (4,877 CFM) Centrifugal Compressor"
+  ],
+  [
+   25,
+   "212816",
+   0,
+   1,
+   "19,985 m3/h (11,763 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   26,
+   "212809",
+   0,
+   1,
+   "Carbon Steel Clark 2M8-6 Centrifugal Compressor"
+  ],
+  [
+   27,
+   "225213",
+   0,
+   1,
+   "Centrifugal Compressor"
+  ],
+  [
+   28,
+   "210732",
+   0,
+   1,
+   "8,155 m3/h (4,800 CFM) Centrifugal Compressor"
+  ],
+  [
+   29,
+   "212815",
+   0,
+   1,
+   "Carbon Steel Clark 2M8-5 Centrifugal Compressor"
+  ],
+  [
+   30,
+   "212814",
+   0,
+   1,
+   "5,994 m3/h (3,528 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   31,
+   "212813",
+   0,
+   1,
+   "2,666 m3/h (1,569 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   32,
+   "212812",
+   0,
+   1,
+   "1,247 m3/h (734 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   33,
+   "212808",
+   0,
+   1,
+   "42,440 m3/h (24,979 CFM) Carbon Steel Centrifugal Compressor"
+  ],
+  [
+   34,
+   "210369",
+   0,
+   1,
+   "Clark-Dresser 553-B7 Centrifugal Compressor"
+  ],
+  [
+   35,
+   "210368",
+   0,
+   1,
+   "7,438 m3/h (4,378 CFM) Centrifugal Compressor"
+  ],
+  [
+   36,
+   "207980",
+   0,
+   1,
+   "7,727 m3/h (4,548 CFM) Centrifugal Compressor"
+  ],
+  [
+   37,
+   "246810",
+   0,
+   1,
+   "Carbon Steel Ingersoll Rand SSR-EP100 Centrifugal Compressor"
+  ],
+  [
+   38,
+   "248873",
+   0,
+   0,
+   "Centrifugal Compressor"
+  ]
+ ]
+}

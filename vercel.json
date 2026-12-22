@@ -160,7 +160,9 @@
     { "source": "/equipment/column", "destination": "/equipment/column/INTERNAL-REVIEW-column.html" },
     { "source": "/equipment/column/", "destination": "/equipment/column/INTERNAL-REVIEW-column.html" },
     { "source": "/equipment/conveyor/belt", "destination": "/equipment/conveyor/belt/INTERNAL-REVIEW-belt.html" },
-    { "source": "/equipment/conveyor/belt/", "destination": "/equipment/conveyor/belt/INTERNAL-REVIEW-belt.html" }
+    { "source": "/equipment/conveyor/belt/", "destination": "/equipment/conveyor/belt/INTERNAL-REVIEW-belt.html" },
+    { "source": "/equipment/compressor/centrifugal", "destination": "/equipment/compressor/centrifugal/INTERNAL-REVIEW-centrifugal.html" },
+    { "source": "/equipment/compressor/centrifugal/", "destination": "/equipment/compressor/centrifugal/INTERNAL-REVIEW-centrifugal.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
