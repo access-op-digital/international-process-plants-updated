@@ -1,0 +1,96 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/classifier",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/classifier",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used classifiers for sale: precision particle separation for bulk material processing",
+ "items_found": 11,
+ "items_this_category": 11,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "210185",
+   1,
+   1,
+   "Classifier NETZSCH-CODUX CSF 170 HD"
+  ],
+  [
+   2,
+   "229385",
+   1,
+   1,
+   "Classifier Alpine (Hosokawa) A 800 MP Stainless Steel 321"
+  ],
+  [
+   3,
+   "706699",
+   0,
+   1,
+   "Stainless Steel 316 Classifier"
+  ],
+  [
+   4,
+   "225388",
+   0,
+   1,
+   "Stainless Steel 304 Sweco TS-24S Classifier"
+  ],
+  [
+   5,
+   "225234",
+   0,
+   1,
+   "Stainless Steel 304 Sweco TS-24S Classifier"
+  ],
+  [
+   6,
+   "211991",
+   0,
+   1,
+   "610 mm (24 in) Stainless Steel 304 Classifier"
+  ],
+  [
+   7,
+   "229393",
+   0,
+   1,
+   "Stainless Steel 321 Classifier"
+  ],
+  [
+   8,
+   "210334",
+   0,
+   1,
+   "457 mm (18 in) Carbon Steel Classifier"
+  ],
+  [
+   9,
+   "207942",
+   0,
+   1,
+   "762 mm (30 in) Stainless Steel 304 Classifier"
+  ],
+  [
+   10,
+   "210333",
+   0,
+   1,
+   "Carbon Steel Classifier"
+  ],
+  [
+   11,
+   "706700",
+   0,
+   1,
+   "Stainless Steel 316 Classifier"
+  ]
+ ]
+}
