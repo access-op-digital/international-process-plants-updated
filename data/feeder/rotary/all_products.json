@@ -1,0 +1,96 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/rotary/200799",
+  "stock_number": "200799",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Stainless Steel 316 Rotary Feeder - IPP# 200799",
+  "card_title": "Stainless Steel 316 Rotary Feeder",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjAwLzIwMDc5OS5KUEc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 18,
+  "attributes": {
+   "Type": "Feeder",
+   "Subtype": "Rotary",
+   "Condition": "Used",
+   "Material": "Stainless Steel 316",
+   "Outlet Discharge Diameter": "406 mm (16 in)",
+   "Powered By": "Electric",
+   "Access Doors": "Yes",
+   "Gear Box Details": "Cyclo H0 3110 drive, input 0.98HP & 1750RPM, output 2840 inch-pounds torque",
+   "Gear Box Ratio": "87",
+   "Power Transmission": "Chain",
+   "Diameter": "254 mm (10 in)",
+   "Motor Make": "Magnetek CEE4S",
+   "Motor Serial": "BP04",
+   "Motor Frame Size": "213TC",
+   "Motor Power": "0.746 kW (1 HP)",
+   "Motor Speed": "1,765",
+   "Motor Voltage": "460",
+   "Motor Hertz": "60"
+  },
+  "card_attributes": {
+   "Outlet Discharge Diameter": "16 in",
+   "Powered By": "Electric"
+  },
+  "subheading": "",
+  "additional_info": "wetted parts,and all Body parts 316 SS otary air Lock assembly, with hinged side access. 10\" diameter straight through design. @\" deeep recessed vanes (7) total. With mechanical seal on driven shaft end. Opposite end has hinged acess door for easy cleaning and removal of valve. 16-1 hp, 256-1765 rpm, 213TC frame. Motor drives chain through a Cyclo gear drive. Diameter of valve flange is 16\". Flange face to face is 20\""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/rotary/207055",
+  "stock_number": "207055",
+  "ims_order": 2,
+  "featured": false,
+  "title": "IPP# 207055 - Rotary Feeder 229 mm (9 in) Stainless Steel 316 For Sale",
+  "card_title": "229 mm (9 in) Stainless Steel 316 Rotary Feeder",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzA1NS5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Feeder",
+   "Subtype": "Rotary",
+   "Manufacturer": "Premier Pnuematics",
+   "Condition": "Used",
+   "Material": "Stainless Steel 316",
+   "Diameter": "229 mm (9 in)"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "with drive motor and gearbox."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/rotary/96616",
+  "stock_number": "96616",
+  "ims_order": 3,
+  "featured": false,
+  "title": "IPP# 96616 - Unused Rotary Feeder 305 mm (12 in) Carbon Steel For Sale",
+  "card_title": "Unused 305 mm (12 in) Carbon Steel Rotary Feeder",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Feeder",
+   "Subtype": "Rotary",
+   "Manufacturer": "Sprout Waldron",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Inlet Size": "254 mm (10 in)",
+   "Outlet Discharge Diameter": "254 mm (10 in)",
+   "Pressure": "6.89 bar (100 psi)",
+   "Temperature": "177 °C (350 °F)",
+   "Power Transmission": "Chain",
+   "Diameter": "305 mm (12 in)"
+  },
+  "card_attributes": {
+   "Inlet Size": "10 in",
+   "Outlet Discharge Diameter": "10 in",
+   "Pressure": "100 psi",
+   "Temperature": "350 °F"
+  },
+  "subheading": "",
+  "additional_info": "rotary feeder valve. 16.17 rpm. Chain and sprocket driven. Has packing gland. Has Dazig speed switch."
+ }
+]

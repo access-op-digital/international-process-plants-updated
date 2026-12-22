@@ -1,0 +1,33 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/starter-and-switch-gear",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/starter-and-switch-gear",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used electrical equipment for sale: control panels, MCCs and switchgear for industrial operations",
+ "items_found": 2,
+ "items_this_category": 2,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "222969",
+   0,
+   1,
+   "Siemen's Starter And Switch Gear Electrical"
+  ],
+  [
+   2,
+   "78607",
+   0,
+   0,
+   "Starter And Switch Gear Electrical"
+  ]
+ ]
+}

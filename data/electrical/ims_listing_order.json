@@ -1,0 +1,650 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used electrical equipment for sale: control panels, MCCs and switchgear for industrial operations",
+ "items_found": 93,
+ "items_this_category": 86,
+ "excluded_other_types": [
+  [
+   "237081",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237080",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237078",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237033",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237023",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237000",
+   "amalgamator filed under misc electrical"
+  ],
+  [
+   "237495",
+   "amalgamator filed under misc electrical"
+  ]
+ ],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "216135",
+   0,
+   1,
+   "Unused Carbon Steel General Electric Motor Electrical"
+  ],
+  [
+   2,
+   "232249",
+   0,
+   1,
+   "Chiller Motor"
+  ],
+  [
+   3,
+   "216310",
+   0,
+   1,
+   "Delta Power Systems GSU Transformer Electrical"
+  ],
+  [
+   4,
+   "217934",
+   0,
+   1,
+   "Unused 0.55 kW (0.738 HP) Motor Electrical"
+  ],
+  [
+   5,
+   "217933",
+   0,
+   1,
+   "Unused 0.55 kW (0.738 HP) Motor Electrical"
+  ],
+  [
+   6,
+   "229021",
+   0,
+   1,
+   "37 kW (49.6 HP) Motor Electrical"
+  ],
+  [
+   7,
+   "222969",
+   0,
+   1,
+   "Siemen's Starter And Switch Gear Electrical"
+  ],
+  [
+   8,
+   "220545",
+   0,
+   1,
+   "10 kW (13.4 HP) Motor Electrical"
+  ],
+  [
+   9,
+   "217932",
+   0,
+   1,
+   "0.37 kW (0.496 HP) Motor Electrical"
+  ],
+  [
+   10,
+   "212927",
+   0,
+   1,
+   "Carbon Steel Westinghouse Lifeline \"D\" HSDP Motor Electrical"
+  ],
+  [
+   11,
+   "240360",
+   0,
+   1,
+   "Motor Electrical"
+  ],
+  [
+   12,
+   "235802",
+   0,
+   1,
+   "Unused Neomatrix Misc Electrical"
+  ],
+  [
+   13,
+   "211782",
+   0,
+   1,
+   "3 kW (4.02 HP) Motor Electrical"
+  ],
+  [
+   14,
+   "211781",
+   0,
+   1,
+   "5.5 kW (7.38 HP) Motor Electrical"
+  ],
+  [
+   15,
+   "211780",
+   0,
+   1,
+   "7.5 kW (10.1 HP) Motor Electrical"
+  ],
+  [
+   16,
+   "217929",
+   0,
+   1,
+   "10 kW (13.4 HP) Motor Electrical"
+  ],
+  [
+   17,
+   "706848",
+   0,
+   1,
+   "Areva UTHA Transformer Electrical"
+  ],
+  [
+   18,
+   "705873",
+   0,
+   1,
+   "90 kW ASEA MBM-280-M Motor"
+  ],
+  [
+   19,
+   "211811",
+   0,
+   1,
+   "Misc Electrical"
+  ],
+  [
+   20,
+   "216326",
+   0,
+   1,
+   "Siemans Motor Electrical"
+  ],
+  [
+   21,
+   "213541",
+   0,
+   1,
+   "Unused 14.9 kW (20 HP) Carbon Steel Motor Electrical"
+  ],
+  [
+   22,
+   "210277",
+   0,
+   1,
+   "Unused Carbon Steel Baldor Motor Electrical"
+  ],
+  [
+   23,
+   "216132",
+   0,
+   1,
+   "Unused Carbon Steel Reliance Motor Electrical"
+  ],
+  [
+   24,
+   "216052",
+   0,
+   1,
+   "Carbon Steel Reliance Motor Electrical"
+  ],
+  [
+   25,
+   "214127",
+   0,
+   1,
+   "13.5 kW (18.1 HP) Motor Electrical"
+  ],
+  [
+   26,
+   "213540",
+   0,
+   1,
+   "Unused 3.73 kW (5 HP) Carbon Steel Motor Electrical"
+  ],
+  [
+   27,
+   "222308",
+   0,
+   1,
+   "Unused 149 kW (200 HP) Carbon Steel Motor Electrical"
+  ],
+  [
+   28,
+   "211788",
+   0,
+   1,
+   "16 kW (21.5 HP) Motor Electrical"
+  ],
+  [
+   29,
+   "217865",
+   0,
+   1,
+   "5 kW (6.71 HP) Motor Electrical"
+  ],
+  [
+   30,
+   "217864",
+   0,
+   1,
+   "3.3 kW (4.43 HP) Motor Electrical"
+  ],
+  [
+   31,
+   "217863",
+   0,
+   1,
+   "22 kW (29.5 HP) Motor Electrical"
+  ],
+  [
+   32,
+   "217862",
+   0,
+   1,
+   "5.5 kW (7.38 HP) Motor Electrical"
+  ],
+  [
+   33,
+   "217860",
+   0,
+   1,
+   "11 kW (14.8 HP) Motor Electrical"
+  ],
+  [
+   34,
+   "217859",
+   0,
+   1,
+   "7.5 kW (10.1 HP) Motor Electrical"
+  ],
+  [
+   35,
+   "217858",
+   0,
+   1,
+   "3.3 kW (4.43 HP) Motor Electrical"
+  ],
+  [
+   36,
+   "217857",
+   0,
+   1,
+   "3.3 kW (4.43 HP) Motor Electrical"
+  ],
+  [
+   37,
+   "217856",
+   0,
+   1,
+   "6.8 kW (9.12 HP) Motor Electrical"
+  ],
+  [
+   38,
+   "216133",
+   0,
+   1,
+   "Unused Carbon Steel Reliance Motor Electrical"
+  ],
+  [
+   39,
+   "206704",
+   0,
+   1,
+   "Louis Allis CEEM Motor Electrical"
+  ],
+  [
+   40,
+   "207457",
+   0,
+   1,
+   "Unused Motor Electrical"
+  ],
+  [
+   41,
+   "207455",
+   0,
+   1,
+   "Toshiba 14502VLG3JF Motor Electrical"
+  ],
+  [
+   42,
+   "207454",
+   0,
+   1,
+   "186 kW (250 HP) Motor Electrical"
+  ],
+  [
+   43,
+   "207453",
+   0,
+   1,
+   "Seimens-Allis RGS Motor Electrical"
+  ],
+  [
+   44,
+   "207451",
+   0,
+   1,
+   "74.6 kW (100 HP) Motor Electrical"
+  ],
+  [
+   45,
+   "232776",
+   0,
+   1,
+   "AO Smith Motor Electrical"
+  ],
+  [
+   46,
+   "232775",
+   0,
+   1,
+   "Unused US Motors Motor Electrical"
+  ],
+  [
+   47,
+   "232774",
+   0,
+   1,
+   "Unused Reliance 03MN323323G011AC. Motor Electrical"
+  ],
+  [
+   48,
+   "216136",
+   0,
+   1,
+   "Unused Carbon Steel General Electric Motor Electrical"
+  ],
+  [
+   49,
+   "211422",
+   0,
+   1,
+   "Unused 3.73 kW (5 HP) Motor Electrical"
+  ],
+  [
+   50,
+   "212869",
+   0,
+   1,
+   "Motor Electrical"
+  ],
+  [
+   51,
+   "210246",
+   0,
+   1,
+   "Unused 7.46 kW (10 HP) Motor Electrical"
+  ],
+  [
+   52,
+   "210276",
+   0,
+   1,
+   "Unused Carbon Steel Reliance P-25G7405 Motor Electrical"
+  ],
+  [
+   53,
+   "102119",
+   0,
+   1,
+   "Motor Electrical"
+  ],
+  [
+   54,
+   "106690",
+   0,
+   1,
+   "149 kW (200 HP) Motor Electrical"
+  ],
+  [
+   55,
+   "238378",
+   0,
+   0,
+   "3.73 kW (5 HP) Motor Electrical"
+  ],
+  [
+   56,
+   "26242",
+   0,
+   0,
+   "186 kW (250 HP) Motor Electrical"
+  ],
+  [
+   57,
+   "29845",
+   0,
+   0,
+   "2.24 kW (3 HP) Motor Electrical"
+  ],
+  [
+   58,
+   "78607",
+   0,
+   0,
+   "Starter And Switch Gear Electrical"
+  ],
+  [
+   59,
+   "96613",
+   0,
+   0,
+   "Unused 18.6 kW (25 HP) Motor Electrical"
+  ],
+  [
+   60,
+   "229020",
+   0,
+   0,
+   "37 kW (49.6 HP) Motor Electrical"
+  ],
+  [
+   61,
+   "229019",
+   0,
+   0,
+   "15 kW (20.1 HP) Motor Electrical"
+  ],
+  [
+   62,
+   "229017",
+   0,
+   0,
+   "37 kW (49.6 HP) Motor Electrical"
+  ],
+  [
+   63,
+   "229016",
+   0,
+   0,
+   "15 kW (20.1 HP) Motor Electrical"
+  ],
+  [
+   64,
+   "220400",
+   0,
+   0,
+   "Unused Transformer Electrical"
+  ],
+  [
+   65,
+   "237494",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   66,
+   "237031",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   67,
+   "237030",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   68,
+   "240378",
+   0,
+   0,
+   "C184T17FK14C Motor Electrical"
+  ],
+  [
+   69,
+   "240377",
+   0,
+   0,
+   "Motor Electrical"
+  ],
+  [
+   70,
+   "240376",
+   0,
+   0,
+   "Motor Electrical"
+  ],
+  [
+   71,
+   "237085",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   72,
+   "237021",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   73,
+   "237020",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   74,
+   "237008",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   75,
+   "235721",
+   0,
+   0,
+   "6-962937-40 Motor Electrical"
+  ],
+  [
+   76,
+   "235720",
+   0,
+   0,
+   "Magnetek 6-372638-4 Motor Electrical"
+  ],
+  [
+   77,
+   "235718",
+   0,
+   0,
+   "6-692937-41 BMOS Motor Electrical"
+  ],
+  [
+   78,
+   "236180",
+   0,
+   0,
+   "Unused Electrical Motor ATB Nordenham"
+  ],
+  [
+   79,
+   "236179",
+   0,
+   0,
+   "Unused 30 kW (40.2 HP) Motor Electrical"
+  ],
+  [
+   80,
+   "802317",
+   0,
+   0,
+   "Unused 265 kW (355 HP) Motor Electrical"
+  ],
+  [
+   81,
+   "802316",
+   0,
+   0,
+   "Unused 265 kW (355 HP) Motor Electrical"
+  ],
+  [
+   82,
+   "212793",
+   0,
+   0,
+   "Unused ABB M3BP 315 SMA 4 Motor Electrical"
+  ],
+  [
+   83,
+   "217919",
+   0,
+   0,
+   "75 kW (101 HP) Motor Electrical"
+  ],
+  [
+   84,
+   "98939",
+   0,
+   0,
+   "Unused Motor Electrical"
+  ],
+  [
+   85,
+   "240379",
+   0,
+   0,
+   "Motor Electrical"
+  ],
+  [
+   86,
+   "240374",
+   0,
+   0,
+   "0.373 kW (0.5 HP) Motor Electrical"
+  ]
+ ]
+}

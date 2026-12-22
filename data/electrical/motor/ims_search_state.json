@@ -1,0 +1,28 @@
+{
+ "group_code": "EL",
+ "subgroup_code": "MO",
+ "attributes": [
+  {
+   "name": "Motor Power",
+   "group": "Motor",
+   "type": "Measure",
+   "primary": true,
+   "filterable": true,
+   "unit_us": "HP",
+   "unit_metric": "kW"
+  },
+  {
+   "name": "Motor RPM",
+   "group": "Motor",
+   "type": "Number",
+   "primary": true,
+   "filterable": true,
+   "unit_us": null,
+   "unit_metric": null
+  }
+ ],
+ "seo": {
+  "windowTitle": null,
+  "metaDescription": null
+ }
+}

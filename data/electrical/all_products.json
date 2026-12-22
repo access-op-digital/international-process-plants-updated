@@ -1,0 +1,2442 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216135",
+  "stock_number": "216135",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Unused Carbon Steel General Electric Motor Electrical - IPP# 216135",
+  "card_title": "Unused Carbon Steel General Electric Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjEzNS5qcGc/1",
+  "image_count": 15,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "General Electric (GE)",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "298 kW (400 HP)",
+   "Motor RPM": "1,785",
+   "Motor Frame Size": "L5011TP24",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "400 HP",
+   "Motor RPM": "1,785"
+  },
+  "subheading": "",
+  "additional_info": "AC electric motor. Vertical mount. 434 amps rated for Class I group D Oil lubrication Upper chamber 16 quarts Lower chamber 2.5 quarts."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/232249",
+  "stock_number": "232249",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Chiller Motor - IPP# 232249",
+  "card_title": "Chiller Motor",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMyLzIzMjI0OS5qcGc/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Material": "Carbon Steel"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Electric motor from chiller"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/216310",
+  "stock_number": "216310",
+  "ims_order": 3,
+  "featured": false,
+  "title": "Delta Power Systems GSU Transformer Electrical - IPP# 216310",
+  "card_title": "Delta Power Systems GSU Transformer Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjMxMF84LmpwZw/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Delta Power Systems",
+   "Model": "GSU",
+   "Condition": "Used",
+   "Amperage (amps)": "162",
+   "Voltage": "3,900",
+   "Electrical Phase": "3",
+   "Mounting Details": "Concrete Pad",
+   "Mounting Type": "Pads",
+   "Temperature": "65 °C (149 °F)",
+   "Transformer Type": "Wet",
+   "Voltage Rating": "High Voltage (75 kV)",
+   "Hertz": "60",
+   "Length": "29.3 m (96 ft)",
+   "Height": "2,134 mm (84 in)",
+   "Width": "16.5 m (54 ft)"
+  },
+  "card_attributes": {
+   "Amperage (amps)": "162",
+   "Voltage": "3,900",
+   "Electrical Phase": "3",
+   "Hertz": "60"
+  },
+  "subheading": "",
+  "additional_info": "2500-3900 KVA 60 Hz This has been sampled and is free of PCB's (AS) % impedance 5.45 at 65 degrees C HV=12470Y7200 amps 162, LV=480 delta amps 4200 Approximate weight in pounds 16,600"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217934",
+  "stock_number": "217934",
+  "ims_order": 4,
+  "featured": false,
+  "title": "IPP# 217934 - Unused Motor Electrical 0.55 kW (0.738 HP) For Sale",
+  "card_title": "Unused 0.55 kW (0.738 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzkzNC5qcGc/1",
+  "image_count": 14,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ATB",
+   "Condition": "Unused",
+   "Motor Power": "0.55 kW (0.738 HP)",
+   "Motor RPM": "2,825",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "0.55 kW",
+   "Motor RPM": "2,825"
+  },
+  "subheading": "",
+  "additional_info": "data 290V-500V/50Hz/2825 rpm ex proof (T3)"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217933",
+  "stock_number": "217933",
+  "ims_order": 5,
+  "featured": false,
+  "title": "IPP# 217933 - Unused Motor Electrical 0.55 kW (0.738 HP) For Sale",
+  "card_title": "Unused 0.55 kW (0.738 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzkzMy5qcGc/1",
+  "image_count": 14,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ATB",
+   "Condition": "Unused",
+   "Motor Power": "0.55 kW (0.738 HP)",
+   "Motor RPM": "1,400",
+   "Motor Hertz": "50",
+   "Motor Voltage": "525"
+  },
+  "card_attributes": {
+   "Motor Power": "0.55 kW",
+   "Motor RPM": "1,400"
+  },
+  "subheading": "",
+  "additional_info": "475V-525V - 275V-303V/50Hz/1400 rpm ex proof (T3)"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/229021",
+  "stock_number": "229021",
+  "ims_order": 6,
+  "featured": false,
+  "title": "IPP# 229021 - Motor Electrical 37 kW (49.6 HP) For Sale",
+  "card_title": "37 kW (49.6 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjI5LzIyOTAyMS5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "SEW-Eurodrive",
+   "Model": "A62204AA51225S",
+   "Condition": "Used",
+   "Motor Power": "37 kW (49.6 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "37 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "electrical motor IP 54."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/starter-and-switch-gear/222969",
+  "stock_number": "222969",
+  "ims_order": 7,
+  "featured": false,
+  "title": "Siemen's Starter And Switch Gear Electrical - IPP# 222969",
+  "card_title": "Siemen's Starter And Switch Gear Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjk2OS5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Starter And Switch Gear",
+   "Manufacturer": "Siemen's",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "S 7 controls for hydrogenation system"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/220545",
+  "stock_number": "220545",
+  "ims_order": 8,
+  "featured": false,
+  "title": "IPP# 220545 - Motor Electrical 10 kW (13.4 HP) For Sale",
+  "card_title": "10 kW (13.4 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIwLzIyMDU0NS5qcGc/1",
+  "image_count": 22,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Model": "EMGV-160MB-04A",
+   "Condition": "Used",
+   "Motor Power": "10 kW (13.4 HP)",
+   "Motor RPM": "1,465",
+   "Motor Hertz": "50",
+   "Motor Serial": "EExeIIT3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "10 kW",
+   "Motor RPM": "1,465"
+  },
+  "subheading": "",
+  "additional_info": "mounted on a carbon steel baseplate"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217932",
+  "stock_number": "217932",
+  "ims_order": 9,
+  "featured": false,
+  "title": "IPP# 217932 - Motor Electrical 0.37 kW (0.496 HP) For Sale",
+  "card_title": "0.37 kW (0.496 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzkzMi5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Condition": "Used",
+   "Motor Power": "0.37 kW (0.496 HP)",
+   "Motor RPM": "1,375",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "0.37 kW",
+   "Motor RPM": "1,375"
+  },
+  "subheading": "",
+  "additional_info": "ex proof (T4)"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/212927",
+  "stock_number": "212927",
+  "ims_order": 10,
+  "featured": false,
+  "title": "Carbon Steel Westinghouse Lifeline \"D\" HSDP Motor Electrical - IPP# 212927",
+  "card_title": "Carbon Steel Westinghouse Lifeline \"D\" HSDP Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEyLzIxMjkyNy5KUEc/1",
+  "image_count": 19,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Westinghouse Lifeline \"D\"",
+   "Model": "HSDP",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "671 kW (900 HP)",
+   "Motor RPM": "3,567",
+   "Motor Frame Size": "5609-HZ",
+   "Motor Hertz": "60",
+   "Motor Voltage": "2,300"
+  },
+  "card_attributes": {
+   "Motor Power": "900 HP",
+   "Motor RPM": "3,567"
+  },
+  "subheading": "",
+  "additional_info": "AC induction motor style 78F35332. Type LAC Induction Motor. 2 Pole FLA 19.5 Locked KVA code \"D\", Isulation class F ambient rated for 40 degrees C"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240360",
+  "stock_number": "240360",
+  "ims_order": 11,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 240360",
+  "card_title": "Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQwLzI0MDM2MC5qcGc/1",
+  "image_count": 21,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "0.373 kW (0.5 HP)",
+   "Motor RPM": "1,140"
+  },
+  "card_attributes": {
+   "Motor Power": "0.5 HP",
+   "Motor RPM": "1,140"
+  },
+  "subheading": "",
+  "additional_info": "Amps 2.5-2.4/1.2."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/235802",
+  "stock_number": "235802",
+  "ims_order": 12,
+  "featured": false,
+  "title": "Unused Neomatrix Misc Electrical - IPP# 235802",
+  "card_title": "Unused Neomatrix Misc Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjM1LzIzNTgwMi5qcGc/1",
+  "image_count": 5,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Neomatrix",
+   "Condition": "Unused"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Control system With a Dell PC and monitor Rexroth/Indroamat RES U Drive 500 series"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/211782",
+  "stock_number": "211782",
+  "ims_order": 13,
+  "featured": false,
+  "title": "IPP# 211782 - Motor Electrical 3 kW (4.02 HP) For Sale",
+  "card_title": "3 kW (4.02 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTc4Mi5qcGc/1",
+  "image_count": 15,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Felten & Guilleaume",
+   "Model": "CD 100L-2",
+   "Condition": "Used",
+   "Motor Power": "3 kW (4.02 HP)",
+   "Motor RPM": "2,850",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T4",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Motor Power": "3 kW",
+   "Motor RPM": "2,850"
+  },
+  "subheading": "",
+  "additional_info": "3~/50Hz/400-690V weight 45 kg"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/211781",
+  "stock_number": "211781",
+  "ims_order": 14,
+  "featured": false,
+  "title": "IPP# 211781 - Motor Electrical 5.5 kW (7.38 HP) For Sale",
+  "card_title": "5.5 kW (7.38 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTc4MS5qcGc/1",
+  "image_count": 15,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Felten & Guilleaume",
+   "Model": "CD 132S1-2",
+   "Condition": "Used",
+   "Motor Power": "5.5 kW (7.38 HP)",
+   "Motor RPM": "2,880",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T4",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Motor Power": "5.5 kW",
+   "Motor RPM": "2,880"
+  },
+  "subheading": "",
+  "additional_info": "3~/50Hz/400-690V weight 95 kg"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/211780",
+  "stock_number": "211780",
+  "ims_order": 15,
+  "featured": false,
+  "title": "IPP# 211780 - Motor Electrical 7.5 kW (10.1 HP) For Sale",
+  "card_title": "7.5 kW (10.1 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTc4MC5qcGc/1",
+  "image_count": 15,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Felten & Guilleaume",
+   "Model": "CD 132S2-2",
+   "Condition": "Used",
+   "Motor Power": "7.5 kW (10.1 HP)",
+   "Motor RPM": "2,910",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T4",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Motor Power": "7.5 kW",
+   "Motor RPM": "2,910"
+  },
+  "subheading": "",
+  "additional_info": "3~/50Hz/400-690V/2,910rpm weight 100 kg"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217929",
+  "stock_number": "217929",
+  "ims_order": 16,
+  "featured": false,
+  "title": "IPP# 217929 - Motor Electrical 10 kW (13.4 HP) For Sale",
+  "card_title": "10 kW (13.4 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzkyOS5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Model": "EMGV-160MD-02A",
+   "Condition": "Used",
+   "Motor Power": "10 kW (13.4 HP)",
+   "Motor RPM": "2,940",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "10 kW",
+   "Motor RPM": "2,940"
+  },
+  "subheading": "",
+  "additional_info": "500V/14,5A/50Hz/2.940 rpm ex proof ( T3)"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/706848",
+  "stock_number": "706848",
+  "ims_order": 17,
+  "featured": false,
+  "title": "Areva UTHA Transformer Electrical - IPP# 706848",
+  "card_title": "Areva UTHA Transformer Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjg0OF81LmpwZw/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Areva",
+   "Model": "UTHA",
+   "Condition": "Used",
+   "Electrical Phase": "3"
+  },
+  "card_attributes": {
+   "Electrical Phase": "3"
+  },
+  "subheading": "",
+  "additional_info": "2500 KVA 50 Hz isolation level 125-50/10, conforms to NF C 52 112-1 (06/94) coupling Dyn11, Primary tension 1=21000 volt, 2=20500 volt, 3=20000 volt, 4=19500 volt, 5=19000 volt, secondary tension 3=410 volt, primary current 72.2 Amps, secondary 3520 Amps, Ucc 6%, Aluminium windings, method of cooling ONAN,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/705873",
+  "stock_number": "705873",
+  "ims_order": 18,
+  "featured": false,
+  "title": "90 kW ASEA MBM-280-M Motor - IPP# 705873",
+  "card_title": "90 kW ASEA MBM-280-M Motor",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA1LzcwNTg3My5qcGc/1",
+  "image_count": 20,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ASEA",
+   "Model": "MBM-280-M",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "90 kW (121 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Voltage": "660"
+  },
+  "card_attributes": {
+   "Motor Power": "90 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "foot mounted"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/211811",
+  "stock_number": "211811",
+  "ims_order": 19,
+  "featured": false,
+  "title": "IPP# 211811 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTgxMS5KUEc/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 7,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Scheltex",
+   "Model": "ExH3F-U18000300",
+   "Condition": "Used",
+   "Voltage": "18,000",
+   "Voltage Rating": "Medium Voltage"
+  },
+  "card_attributes": {
+   "Voltage": "18,000"
+  },
+  "subheading": "",
+  "additional_info": "specific surface load 3,0 W/cm² @ 160 degrees C, with (12) heater 8,5mm diameter x 955mm length, with a DN125/PN16 mounting flange with 8 holes= 18mm diameter."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216326",
+  "stock_number": "216326",
+  "ims_order": 20,
+  "featured": false,
+  "title": "Siemans Motor Electrical - IPP# 216326",
+  "card_title": "Siemans Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjMyNi5KUEc/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemans",
+   "Condition": "Used",
+   "Motor Power": "224 kW (300 HP)",
+   "Motor RPM": "3,575",
+   "Motor Frame Size": "449 TS",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "480"
+  },
+  "card_attributes": {
+   "Motor Power": "300 HP",
+   "Motor RPM": "3,575"
+  },
+  "subheading": "",
+  "additional_info": "Premiunm Efficiency 323 amps"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/213541",
+  "stock_number": "213541",
+  "ims_order": 21,
+  "featured": false,
+  "title": "IPP# 213541 - Unused Motor Electrical 14.9 kW (20 HP) Carbon Steel For Sale",
+  "card_title": "Unused 14.9 kW (20 HP) Carbon Steel Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEzLzIxMzU0MS5qcGc/1",
+  "image_count": 19,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Magnetek/Louis Allis",
+   "Model": "Pacemaker",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "14.9 kW (20 HP)",
+   "Motor RPM": "1,475",
+   "Motor Frame Size": "284TC"
+  },
+  "card_attributes": {
+   "Motor Power": "20 HP",
+   "Motor RPM": "1,475"
+  },
+  "subheading": "",
+  "additional_info": "Inverter duty motor suitable for use with variable frequency drives Part # 6-966422-V1 BLO2 Type CEE5S Rated for HP; 5-20-20, RPM; 295-1180-1475, Amps; 25- 23.5 -23.5. UL listed Class I Groups C & D."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/210277",
+  "stock_number": "210277",
+  "ims_order": 22,
+  "featured": false,
+  "title": "Unused Carbon Steel Baldor Motor Electrical - IPP# 210277",
+  "card_title": "Unused Carbon Steel Baldor Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEwLzIxMDI3Ny5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Baldor",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "55.9 kW (75 HP)",
+   "Motor RPM": "3,450",
+   "Motor Frame Size": "184 T",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "75 HP",
+   "Motor RPM": "3,450"
+  },
+  "subheading": "",
+  "additional_info": "Spec # 36A 001X875H1"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216132",
+  "stock_number": "216132",
+  "ims_order": 23,
+  "featured": false,
+  "title": "Unused Carbon Steel Reliance Motor Electrical - IPP# 216132",
+  "card_title": "Unused Carbon Steel Reliance Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjEzMi5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "149 kW (200 HP)",
+   "Motor RPM": "885",
+   "Motor Frame Size": "X449T",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "200 HP",
+   "Motor RPM": "885"
+  },
+  "subheading": "",
+  "additional_info": "ID # OIMAN88412G001LC 248 amps rated for Class I group D."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216052",
+  "stock_number": "216052",
+  "ims_order": 24,
+  "featured": false,
+  "title": "Carbon Steel Reliance Motor Electrical - IPP# 216052",
+  "card_title": "Carbon Steel Reliance Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjA1Mi5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "186 kW (250 HP)",
+   "Motor RPM": "3,570",
+   "Motor Frame Size": "447 HPZ",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "250 HP",
+   "Motor RPM": "3,570"
+  },
+  "subheading": "",
+  "additional_info": "AC electric motor, vertical mount ID # OIMAN88894GOOIAD 271amp rated for explosion proof atmosphere."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/214127",
+  "stock_number": "214127",
+  "ims_order": 25,
+  "featured": false,
+  "title": "IPP# 214127 - Motor Electrical 13.5 kW (18.1 HP) For Sale",
+  "card_title": "13.5 kW (18.1 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE0LzIxNDEyNy5KUEc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Condition": "Used",
+   "Motor Power": "13.5 kW (18.1 HP)",
+   "Motor RPM": "1,460",
+   "Motor Hertz": "50",
+   "Motor Voltage": "380"
+  },
+  "card_attributes": {
+   "Motor Power": "13.5 kW",
+   "Motor RPM": "1,460"
+  },
+  "subheading": "",
+  "additional_info": "motor # 3024 105 27A ex proof (G3) weight 140 kg"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/213540",
+  "stock_number": "213540",
+  "ims_order": 26,
+  "featured": false,
+  "title": "IPP# 213540 - Unused Motor Electrical 3.73 kW (5 HP) Carbon Steel For Sale",
+  "card_title": "Unused 3.73 kW (5 HP) Carbon Steel Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEzLzIxMzU0MC5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 15,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Toshiba",
+   "Model": "BOO54FLF20M",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "3.73 kW (5 HP)",
+   "Motor RPM": "1,735",
+   "Motor Frame Size": "1S4T",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "575",
+   "Length": "0.405 m (1.33 ft)",
+   "Height": "254 mm (10 in)",
+   "Width": "0.354 m (1.16 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "5 HP",
+   "Motor RPM": "1,735"
+  },
+  "subheading": "",
+  "additional_info": "Premium Efficiency Type EQP III Dimensions are 16\" long x 14\" wide x 10\" high."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/222308",
+  "stock_number": "222308",
+  "ims_order": 27,
+  "featured": false,
+  "title": "IPP# 222308 - Unused Motor Electrical 149 kW (200 HP) Carbon Steel For Sale",
+  "card_title": "Unused 149 kW (200 HP) Carbon Steel Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjMwOC5KUEc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Model": "RGZESD",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "149 kW (200 HP)",
+   "Motor RPM": "3,573",
+   "Motor Frame Size": "447 TS",
+   "Motor Hertz": "60",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "200 HP",
+   "Motor RPM": "3,573"
+  },
+  "subheading": "",
+  "additional_info": "horizontal electric motor kW 148.2 AMPS 216 Class insul - F"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/211788",
+  "stock_number": "211788",
+  "ims_order": 28,
+  "featured": false,
+  "title": "IPP# 211788 - Motor Electrical 16 kW (21.5 HP) For Sale",
+  "card_title": "16 kW (21.5 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTc4OC5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Condition": "Used",
+   "Motor Power": "16 kW (21.5 HP)",
+   "Motor RPM": "2,920",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx e II T2/T3",
+   "Motor Voltage": "420"
+  },
+  "card_attributes": {
+   "Motor Power": "16 kW",
+   "Motor RPM": "2,920"
+  },
+  "subheading": "",
+  "additional_info": "380-420 V/16 kW/50 Hz/2920 rpm or 400-690 V/12,5 kW/ 50Hz/2945 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217865",
+  "stock_number": "217865",
+  "ims_order": 29,
+  "featured": false,
+  "title": "IPP# 217865 - Motor Electrical 5 kW (6.71 HP) For Sale",
+  "card_title": "5 kW (6.71 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg2NS5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Condition": "Used",
+   "Motor Power": "5 kW (6.71 HP)",
+   "Motor RPM": "1,430",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C G3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "5 kW",
+   "Motor RPM": "1,430"
+  },
+  "subheading": "",
+  "additional_info": "500 V/8.0 A/50 Hz/1430 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217864",
+  "stock_number": "217864",
+  "ims_order": 30,
+  "featured": false,
+  "title": "IPP# 217864 - Motor Electrical 3.3 kW (4.43 HP) For Sale",
+  "card_title": "3.3 kW (4.43 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg2NC5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Condition": "Used",
+   "Motor Power": "3.3 kW (4.43 HP)",
+   "Motor RPM": "2,875",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "3.3 kW",
+   "Motor RPM": "2,875"
+  },
+  "subheading": "",
+  "additional_info": "500 V/5.4 A/50 Hz/2875 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217863",
+  "stock_number": "217863",
+  "ims_order": 31,
+  "featured": false,
+  "title": "IPP# 217863 - Motor Electrical 22 kW (29.5 HP) For Sale",
+  "card_title": "22 kW (29.5 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg2My5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "PGH Elektromaschinenbauer RELMA - Zwickau",
+   "Condition": "Used",
+   "Motor Power": "22 kW (29.5 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Voltage": "380"
+  },
+  "card_attributes": {
+   "Motor Power": "22 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "380 V/42 A/50 Hz/1470 rpm,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217862",
+  "stock_number": "217862",
+  "ims_order": 32,
+  "featured": false,
+  "title": "IPP# 217862 - Motor Electrical 5.5 kW (7.38 HP) For Sale",
+  "card_title": "5.5 kW (7.38 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg2Mi5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Condition": "Used",
+   "Motor Power": "5.5 kW (7.38 HP)",
+   "Motor RPM": "2,905",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C G3",
+   "Motor Voltage": "660"
+  },
+  "card_attributes": {
+   "Motor Power": "5.5 kW",
+   "Motor RPM": "2,905"
+  },
+  "subheading": "",
+  "additional_info": "380-660 V/10.9-6.3 A/50 Hz/2905 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217860",
+  "stock_number": "217860",
+  "ims_order": 33,
+  "featured": false,
+  "title": "IPP# 217860 - Motor Electrical 11 kW (14.8 HP) For Sale",
+  "card_title": "11 kW (14.8 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg2MC5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "DUTCHI",
+   "Model": "160M-4",
+   "Condition": "Used",
+   "Motor Power": "11 kW (14.8 HP)",
+   "Motor RPM": "1,440",
+   "Motor Hertz": "50",
+   "Motor Voltage": "660"
+  },
+  "card_attributes": {
+   "Motor Power": "11 kW",
+   "Motor RPM": "1,440"
+  },
+  "subheading": "",
+  "additional_info": "380-660 V/50 Hz/1440 rpm ex proof"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217859",
+  "stock_number": "217859",
+  "ims_order": 34,
+  "featured": false,
+  "title": "IPP# 217859 - Motor Electrical 7.5 kW (10.1 HP) For Sale",
+  "card_title": "7.5 kW (10.1 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg1OS5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Condition": "Used",
+   "Motor Power": "7.5 kW (10.1 HP)",
+   "Motor RPM": "2,900",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C G3",
+   "Motor Voltage": "380"
+  },
+  "card_attributes": {
+   "Motor Power": "7.5 kW",
+   "Motor RPM": "2,900"
+  },
+  "subheading": "",
+  "additional_info": "380 V/14.8 A/50 Hz/2900 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217858",
+  "stock_number": "217858",
+  "ims_order": 35,
+  "featured": false,
+  "title": "IPP# 217858 - Motor Electrical 3.3 kW (4.43 HP) For Sale",
+  "card_title": "3.3 kW (4.43 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg1OC5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Condition": "Used",
+   "Motor Power": "3.3 kW (4.43 HP)",
+   "Motor RPM": "2,875",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "3.3 kW",
+   "Motor RPM": "2,875"
+  },
+  "subheading": "",
+  "additional_info": "500 V/5.4 A/50 Hz/2875 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217857",
+  "stock_number": "217857",
+  "ims_order": 36,
+  "featured": false,
+  "title": "IPP# 217857 - Motor Electrical 3.3 kW (4.43 HP) For Sale",
+  "card_title": "3.3 kW (4.43 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg1Ny5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Condition": "Used",
+   "Motor Power": "3.3 kW (4.43 HP)",
+   "Motor RPM": "2,875",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "3.3 kW",
+   "Motor RPM": "2,875"
+  },
+  "subheading": "",
+  "additional_info": "500 V/5.4 A/50 Hz/2875 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217856",
+  "stock_number": "217856",
+  "ims_order": 37,
+  "featured": false,
+  "title": "IPP# 217856 - Motor Electrical 6.8 kW (9.12 HP) For Sale",
+  "card_title": "6.8 kW (9.12 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE3LzIxNzg1Ni5qcGc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Loher",
+   "Model": "EMGV-132MB-04A",
+   "Condition": "Used",
+   "Motor Power": "6.8 kW (9.12 HP)",
+   "Motor RPM": "1,440",
+   "Motor Hertz": "50",
+   "Motor Serial": "EEx de II C T3",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "6.8 kW",
+   "Motor RPM": "1,440"
+  },
+  "subheading": "",
+  "additional_info": "10.4 A/50 Hz/1440 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216133",
+  "stock_number": "216133",
+  "ims_order": 38,
+  "featured": false,
+  "title": "Unused Carbon Steel Reliance Motor Electrical - IPP# 216133",
+  "card_title": "Unused Carbon Steel Reliance Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjEzMy5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "186 kW (250 HP)",
+   "Motor RPM": "3,570",
+   "Motor Frame Size": "X447HPZ",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "250 HP",
+   "Motor RPM": "3,570"
+  },
+  "subheading": "",
+  "additional_info": "ID # OIMAN78729G001CC 271 amps. rated for Class I group D."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/206704",
+  "stock_number": "206704",
+  "ims_order": 39,
+  "featured": false,
+  "title": "Louis Allis CEEM Motor Electrical - IPP# 206704",
+  "card_title": "Louis Allis CEEM Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA2LzIwNjcwNC5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Louis Allis",
+   "Model": "CEEM",
+   "Condition": "Used",
+   "Motor Power": "29.8 kW (40 HP)",
+   "Motor RPM": "1,750",
+   "Motor Frame Size": "444HD",
+   "Motor Hertz": "60",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "40 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "\"C\" mount AC Motor for Centrifuge 230/460 volts 104/52 amps 40 degree C continuous duty service Insulation Class F, UL listed hazardous locations Class 1 Group C operating temprature 140"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/207457",
+  "stock_number": "207457",
+  "ims_order": 40,
+  "featured": false,
+  "title": "Unused Motor Electrical - IPP# 207457",
+  "card_title": "Unused Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1Ny5qcGc/1",
+  "image_count": 10,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Unused",
+   "Motor Power": "74.6 kW (100 HP)"
+  },
+  "card_attributes": {
+   "Motor Power": "100 HP"
+  },
+  "subheading": "",
+  "additional_info": "electric motor for verticle mounting."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/207455",
+  "stock_number": "207455",
+  "ims_order": 41,
+  "featured": false,
+  "title": "Toshiba 14502VLG3JF Motor Electrical - IPP# 207455",
+  "card_title": "Toshiba 14502VLG3JF Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1NS5qcGc/1",
+  "image_count": 5,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Toshiba",
+   "Model": "14502VLG3JF",
+   "Condition": "Used",
+   "Motor Power": "336 kW (450 HP)",
+   "Motor Frame Size": "509OSS",
+   "Motor Voltage": "4,160"
+  },
+  "card_attributes": {
+   "Motor Power": "450 HP"
+  },
+  "subheading": "",
+  "additional_info": "Electric AC motor Type TIKK Volts- 2300/4160, amps-102/56."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/207454",
+  "stock_number": "207454",
+  "ims_order": 42,
+  "featured": false,
+  "title": "IPP# 207454 - Motor Electrical 186 kW (250 HP) For Sale",
+  "card_title": "186 kW (250 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1NC5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Teco-Westinghouse",
+   "Model": "4EHE-BP003",
+   "Condition": "Used",
+   "Motor Power": "186 kW (250 HP)",
+   "Motor RPM": "3,575",
+   "Motor Frame Size": "FR449TS",
+   "Motor Hertz": "50",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "250 HP",
+   "Motor RPM": "3,575"
+  },
+  "subheading": "",
+  "additional_info": "273 amps Electric AC motor 2 poles"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/207453",
+  "stock_number": "207453",
+  "ims_order": 43,
+  "featured": false,
+  "title": "Seimens-Allis RGS Motor Electrical - IPP# 207453",
+  "card_title": "Seimens-Allis RGS Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1My5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Seimens-Allis",
+   "Model": "RGS",
+   "Condition": "Used",
+   "Motor Power": "373 kW (500 HP)",
+   "Motor RPM": "1,785",
+   "Motor Frame Size": "Fr5011US",
+   "Motor Hertz": "60",
+   "Motor Voltage": "4,000"
+  },
+  "card_attributes": {
+   "Motor Power": "500 HP",
+   "Motor RPM": "1,785"
+  },
+  "subheading": "",
+  "additional_info": "Induction motor 90 amps"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/207451",
+  "stock_number": "207451",
+  "ims_order": 44,
+  "featured": false,
+  "title": "IPP# 207451 - Motor Electrical 74.6 kW (100 HP) For Sale",
+  "card_title": "74.6 kW (100 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzQ1MS5qcGc/1",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Model": "(TFS)",
+   "Condition": "Used",
+   "Motor Power": "74.6 kW (100 HP)",
+   "Motor RPM": "2,920",
+   "Motor Frame Size": "450 TC",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "100 HP",
+   "Motor RPM": "2,920"
+  },
+  "subheading": "",
+  "additional_info": "230/460 Volts"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/232776",
+  "stock_number": "232776",
+  "ims_order": 45,
+  "featured": false,
+  "title": "AO Smith Motor Electrical - IPP# 232776",
+  "card_title": "AO Smith Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMyLzIzMjc3Ni5KUEc/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "AO Smith",
+   "Condition": "Used",
+   "Motor Power": "37.3 kW (50 HP)",
+   "Motor RPM": "1,750",
+   "Motor Frame Size": "326T",
+   "Motor Hertz": "60",
+   "Motor Make": "Century Hydraulic elevator motor",
+   "Motor Voltage": "460",
+   "Length": "7.62 m (25 ft)",
+   "Height": "381 mm (15 in)",
+   "Width": "4.88 m (16 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "50 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "230/460 volt, 122/61 amp."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/232775",
+  "stock_number": "232775",
+  "ims_order": 46,
+  "featured": false,
+  "title": "Unused US Motors Motor Electrical - IPP# 232775",
+  "card_title": "Unused US Motors Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMyLzIzMjc3NS5KUEc/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 14,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "US Motors",
+   "Model": "H010T05T046R022M",
+   "Condition": "Unused",
+   "Motor Power": "44.7 kW (60 HP)",
+   "Motor RPM": "1,780",
+   "Motor Frame Size": "364TS",
+   "Motor Hertz": "60",
+   "Motor Make": "US Motor",
+   "Motor Voltage": "230,460",
+   "Length": "9.45 m (31 ft)",
+   "Height": "457 mm (18 in)",
+   "Width": "5.49 m (18 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "60 HP",
+   "Motor RPM": "1,780"
+  },
+  "subheading": "",
+  "additional_info": "electric motor ID # H010T05T046R022M. 230/460 volts,15/7.5 amps, 3-phase AC."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/232774",
+  "stock_number": "232774",
+  "ims_order": 47,
+  "featured": false,
+  "title": "Unused Reliance 03MN323323G011AC. Motor Electrical - IPP# 232774",
+  "card_title": "Unused Reliance 03MN323323G011AC. Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMyLzIzMjc3NC5KUEc/1",
+  "image_count": 10,
+  "status": 200,
+  "attribute_count": 15,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Model": "03MN323323G011AC.",
+   "Condition": "Unused",
+   "Material": "Cast Iron",
+   "Motor Power": "29.8 kW (40 HP)",
+   "Motor RPM": "1,775",
+   "Motor Frame Size": "324T",
+   "Motor Hertz": "60",
+   "Motor Make": "Reliance",
+   "Motor Voltage": "230,460",
+   "Length": "9.14 m (30 ft)",
+   "Height": "483 mm (19 in)",
+   "Width": "7.01 m (23 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "40 HP",
+   "Motor RPM": "1,775"
+  },
+  "subheading": "",
+  "additional_info": "Electric motor Dutymaster XE230/460 volts,95.4/47.7 amps 3 phase AC induction motor."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/216136",
+  "stock_number": "216136",
+  "ims_order": 48,
+  "featured": false,
+  "title": "Unused Carbon Steel General Electric Motor Electrical - IPP# 216136",
+  "card_title": "Unused Carbon Steel General Electric Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjEzNi5qcGc/1",
+  "image_count": 15,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "General Electric (GE)",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "261 kW (350 HP)",
+   "Motor RPM": "1,785",
+   "Motor Frame Size": "L5011TP24",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "350 HP",
+   "Motor RPM": "1,785"
+  },
+  "subheading": "",
+  "additional_info": "AC electric motor. Vertical mount. 381 amps rated for Class I group D Oil lubrication Upper chamber 16 quarts Lower chamber 2.5 quarts"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/211422",
+  "stock_number": "211422",
+  "ims_order": 49,
+  "featured": false,
+  "title": "IPP# 211422 - Unused Motor Electrical 3.73 kW (5 HP) For Sale",
+  "card_title": "Unused 3.73 kW (5 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjExLzIxMTQyMi5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Condition": "Unused",
+   "Motor Power": "3.73 kW (5 HP)",
+   "Motor RPM": "1,760",
+   "Motor Frame Size": "184T",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "5 HP",
+   "Motor RPM": "1,760"
+  },
+  "subheading": "",
+  "additional_info": "3/60/230/460V 18.9/9.5 amps."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/212869",
+  "stock_number": "212869",
+  "ims_order": 50,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 212869",
+  "card_title": "Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEyLzIxMjg2OV82LmpwZw/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Model": "RGS-148",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "638 kW (856 HP)",
+   "Motor RPM": "3,500",
+   "Motor Frame Size": "58807",
+   "Motor Hertz": "60",
+   "Motor Make": "Siemens",
+   "Motor Serial": "1-5114-53842--1-1",
+   "Motor Voltage": "2,300"
+  },
+  "card_attributes": {
+   "Motor Power": "856 HP",
+   "Motor RPM": "3,500"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/210246",
+  "stock_number": "210246",
+  "ims_order": 51,
+  "featured": false,
+  "title": "IPP# 210246 - Unused Motor Electrical 7.46 kW (10 HP) For Sale",
+  "card_title": "Unused 7.46 kW (10 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEwLzIxMDI0Ni5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Baldor",
+   "Condition": "Unused",
+   "Motor Power": "7.46 kW (10 HP)",
+   "Motor RPM": "3,500",
+   "Motor Frame Size": "215T",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "10 HP",
+   "Motor RPM": "3,500"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/210276",
+  "stock_number": "210276",
+  "ims_order": 52,
+  "featured": false,
+  "title": "Unused Carbon Steel Reliance P-25G7405 Motor Electrical - IPP# 210276",
+  "card_title": "Unused Carbon Steel Reliance P-25G7405 Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEwLzIxMDI3Ni5qcGc/1",
+  "image_count": 12,
+  "status": 200,
+  "attribute_count": 12,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Reliance",
+   "Model": "P-25G7405",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Motor Power": "14.9 kW (20 HP)",
+   "Motor RPM": "3,520",
+   "Motor Frame Size": "256T",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "20 HP",
+   "Motor RPM": "3,520"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/102119",
+  "stock_number": "102119",
+  "ims_order": 53,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 102119",
+  "card_title": "Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MTAyLzEwMjExOS5KUEc/1",
+  "image_count": 9,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "93.2 kW (125 HP)",
+   "Motor RPM": "1,770",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "125 HP",
+   "Motor RPM": "1,770"
+  },
+  "subheading": "",
+  "additional_info": "TEFC motor"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/106690",
+  "stock_number": "106690",
+  "ims_order": 54,
+  "featured": false,
+  "title": "IPP# 106690 - Motor Electrical 149 kW (200 HP) For Sale",
+  "card_title": "149 kW (200 HP) Motor Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MTA2LzEwNjY5MC5qcGc/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Baldor",
+   "Condition": "Used",
+   "Motor Power": "149 kW (200 HP)",
+   "Motor Make": "Baldor"
+  },
+  "card_attributes": {
+   "Motor Power": "200 HP"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/238378",
+  "stock_number": "238378",
+  "ims_order": 55,
+  "featured": false,
+  "title": "IPP# 238378 - Motor Electrical 3.73 kW (5 HP) For Sale",
+  "card_title": "3.73 kW (5 HP) Motor Electrical",
+  "image": "",
+  "image_count": 2,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Teco-Westinghouse",
+   "Model": "AEVAXF",
+   "Condition": "Used",
+   "Motor Power": "3.73 kW (5 HP)",
+   "Motor RPM": "1,750",
+   "Motor Hertz": "60",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "5 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "Explosion proof 13/6.5 amps 4 Poles NEMA \"B\""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/26242",
+  "stock_number": "26242",
+  "ims_order": 56,
+  "featured": false,
+  "title": "IPP# 26242 - Motor Electrical 186 kW (250 HP) For Sale",
+  "card_title": "186 kW (250 HP) Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "186 kW (250 HP)",
+   "Motor RPM": "1,180",
+   "Motor Frame Size": "584WU",
+   "Motor Hertz": "60",
+   "Motor Voltage": "2,300"
+  },
+  "card_attributes": {
+   "Motor Power": "250 HP",
+   "Motor RPM": "1,180"
+  },
+  "subheading": "",
+  "additional_info": "Electro Dynamic motor"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/29845",
+  "stock_number": "29845",
+  "ims_order": 57,
+  "featured": false,
+  "title": "IPP# 29845 - Motor Electrical 2.24 kW (3 HP) For Sale",
+  "card_title": "2.24 kW (3 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "EATON",
+   "Model": "AZ-100184",
+   "Condition": "Used",
+   "Motor Power": "2.24 kW (3 HP)",
+   "Motor RPM": "1,750",
+   "Motor Hertz": "60",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "3 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "Eaton variable speed motor Class B insulation 1.15 service factor air cooled clutch draws 10.4/5.2 amps."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/starter-and-switch-gear/78607",
+  "stock_number": "78607",
+  "ims_order": 58,
+  "featured": false,
+  "title": "IPP# 78607 - Starter And Switch Gear Electrical For Sale",
+  "card_title": "Starter And Switch Gear Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Starter And Switch Gear",
+   "Manufacturer": "Toshiba",
+   "Condition": "Used",
+   "Voltage": "460"
+  },
+  "card_attributes": {
+   "Voltage": "460"
+  },
+  "subheading": "",
+  "additional_info": "Transistorized 3.75 KW From 30 Hz to 120 Hz."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/96613",
+  "stock_number": "96613",
+  "ims_order": 59,
+  "featured": false,
+  "title": "IPP# 96613 - Unused Motor Electrical 18.6 kW (25 HP) For Sale",
+  "card_title": "Unused 18.6 kW (25 HP) Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 12,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Unused",
+   "Motor Power": "18.6 kW (25 HP)",
+   "Motor RPM": "3,535",
+   "Motor Frame Size": "284FP",
+   "Motor Hertz": "60",
+   "Motor Make": "XE Duty Master motor",
+   "Motor TEFC": "Yes",
+   "Motor Voltage": "460",
+   "Length": "1.07 m (3.5 ft)",
+   "Width": "0.381 m (1.25 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "25 HP",
+   "Motor RPM": "3,535"
+  },
+  "subheading": "",
+  "additional_info": "TEFC enclosure 29.1 amps w/6\" drop."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/229020",
+  "stock_number": "229020",
+  "ims_order": 60,
+  "featured": false,
+  "title": "IPP# 229020 - Motor Electrical 37 kW (49.6 HP) For Sale",
+  "card_title": "37 kW (49.6 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "VEM motors GmbH",
+   "Model": "DIN EN 60034-1",
+   "Condition": "Used",
+   "Motor Power": "37 kW (49.6 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "37 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "electrical motor IP 55 CE confirm."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/229019",
+  "stock_number": "229019",
+  "ims_order": 61,
+  "featured": false,
+  "title": "IPP# 229019 - Motor Electrical 15 kW (20.1 HP) For Sale",
+  "card_title": "15 kW (20.1 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "AEG",
+   "Model": "AM130LR4Q4",
+   "Condition": "Used",
+   "Motor Power": "15 kW (20.1 HP)",
+   "Motor RPM": "1,460",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "15 kW",
+   "Motor RPM": "1,460"
+  },
+  "subheading": "",
+  "additional_info": "electrical motor IP 55."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/229017",
+  "stock_number": "229017",
+  "ims_order": 62,
+  "featured": false,
+  "title": "IPP# 229017 - Motor Electrical 37 kW (49.6 HP) For Sale",
+  "card_title": "37 kW (49.6 HP) Motor Electrical",
+  "image": "",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "SEW-Eurodrive",
+   "Model": "DFV225S4/TF/C",
+   "Condition": "Used",
+   "Motor Power": "37 kW (49.6 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "37 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "electrical motor"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/229016",
+  "stock_number": "229016",
+  "ims_order": 63,
+  "featured": false,
+  "title": "IPP# 229016 - Motor Electrical 15 kW (20.1 HP) For Sale",
+  "card_title": "15 kW (20.1 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "VEM motors GmbH",
+   "Model": "DIN EN 60034-1",
+   "Condition": "Used",
+   "Motor Power": "15 kW (20.1 HP)",
+   "Motor RPM": "1,465",
+   "Motor Hertz": "50",
+   "Motor Voltage": "500"
+  },
+  "card_attributes": {
+   "Motor Power": "15 kW",
+   "Motor RPM": "1,465"
+  },
+  "subheading": "",
+  "additional_info": "electrical motor IP 55."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/220400",
+  "stock_number": "220400",
+  "ims_order": 64,
+  "featured": false,
+  "title": "IPP# 220400 - Unused Transformer Electrical For Sale",
+  "card_title": "Unused Transformer Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Rico-Werk Elserlo & Emmrich GmbH",
+   "Model": "ESO 50-55/140",
+   "Condition": "Unused",
+   "Amperage (amps)": "16",
+   "Voltage": "8,000",
+   "Mounting Details": "mounted on baseplate with 4 wheels",
+   "Temperature": "80 °C (176 °F)",
+   "Voltage Rating": "Medium Voltage",
+   "Hertz": "50"
+  },
+  "card_attributes": {
+   "Amperage (amps)": "16",
+   "Voltage": "8,000",
+   "Hertz": "50"
+  },
+  "subheading": "",
+  "additional_info": "primary voltage: 500V/16A/50Hz"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237494",
+  "stock_number": "237494",
+  "ims_order": 65,
+  "featured": false,
+  "title": "IPP# 237494 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Model": "Aperture #300-2125",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237031",
+  "stock_number": "237031",
+  "ims_order": 66,
+  "featured": false,
+  "title": "IPP# 237031 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Model": "Aperture #300-2125",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237030",
+  "stock_number": "237030",
+  "ims_order": 67,
+  "featured": false,
+  "title": "IPP# 237030 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Model": "Aperture #300-2125",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240378",
+  "stock_number": "240378",
+  "ims_order": 68,
+  "featured": false,
+  "title": "C184T17FK14C Motor Electrical - IPP# 240378",
+  "card_title": "C184T17FK14C Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 14,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Leeson",
+   "Model": "C184T17FK14C",
+   "Condition": "Used",
+   "Motor Power": "3.73 kW (5 HP)",
+   "Motor RPM": "1,760",
+   "Motor Frame Size": "184TC",
+   "Motor Hertz": "60",
+   "Motor Make": "Leeson",
+   "Motor Voltage": "230",
+   "Length": "4.57 m (15 ft)",
+   "Height": "229 mm (9 in)",
+   "Width": "3.05 m (10 ft)"
+  },
+  "card_attributes": {
+   "Motor Power": "5 HP",
+   "Motor RPM": "1,760"
+  },
+  "subheading": "",
+  "additional_info": "208/230 volts,60 hertz"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240377",
+  "stock_number": "240377",
+  "ims_order": 69,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 240377",
+  "card_title": "Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "11.2 kW (15 HP)",
+   "Motor RPM": "1,750",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "15 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "Class B 230/460 volts 38/19.5 amps"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240376",
+  "stock_number": "240376",
+  "ims_order": 70,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 240376",
+  "card_title": "Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "11.2 kW (15 HP)",
+   "Motor RPM": "1,750",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "15 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "class B 230/460 volts 38/19 amps"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237085",
+  "stock_number": "237085",
+  "ims_order": 71,
+  "featured": false,
+  "title": "IPP# 237085 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Safeline",
+   "Model": "Signature powerphase.",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal dector"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237021",
+  "stock_number": "237021",
+  "ims_order": 72,
+  "featured": false,
+  "title": "IPP# 237021 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Model": "Aperture #300-2125",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237020",
+  "stock_number": "237020",
+  "ims_order": 73,
+  "featured": false,
+  "title": "IPP# 237020 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 5,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Model": "Aperture #300-2125",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector, model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/misc/237008",
+  "stock_number": "237008",
+  "ims_order": 74,
+  "featured": false,
+  "title": "IPP# 237008 - Misc Electrical For Sale",
+  "card_title": "Misc Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Misc",
+   "Manufacturer": "Stearns",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Metal detector, model Aperture #300-2125"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/235721",
+  "stock_number": "235721",
+  "ims_order": 75,
+  "featured": false,
+  "title": "6-962937-40 Motor Electrical - IPP# 235721",
+  "card_title": "6-962937-40 Motor Electrical",
+  "image": "",
+  "image_count": 16,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Model": "6-962937-40",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Power": "2.24 kW (3 HP)",
+   "Motor RPM": "1,750",
+   "Motor Frame Size": "254TDZ",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {
+   "Motor Power": "3 HP",
+   "Motor RPM": "1,750"
+  },
+  "subheading": "",
+  "additional_info": "Pacemaker Motor Type CEE5B Volt 230/460 15rpm @ 1750 AMPS 39/19.5"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/235720",
+  "stock_number": "235720",
+  "ims_order": 76,
+  "featured": false,
+  "title": "Magnetek 6-372638-4 Motor Electrical - IPP# 235720",
+  "card_title": "Magnetek 6-372638-4 Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Magnetek",
+   "Model": "6-372638-4",
+   "Condition": "Used",
+   "Motor Power": "7.46 kW (10 HP)",
+   "Motor Frame Size": "254TDZ",
+   "Motor Hertz": "60"
+  },
+  "card_attributes": {
+   "Motor Power": "10 HP"
+  },
+  "subheading": "",
+  "additional_info": "5 Gear box Type CEE5S HP 1.66-10 HZ : 10-60 Service Factor 1.15, Amps 26/13"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/235718",
+  "stock_number": "235718",
+  "ims_order": 77,
+  "featured": false,
+  "title": "6-692937-41 BMOS Motor Electrical - IPP# 235718",
+  "card_title": "6-692937-41 BMOS Motor Electrical",
+  "image": "",
+  "image_count": 16,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Model": "6-692937-41 BMOS",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Motor Frame Size": "253TDZ",
+   "Motor Hertz": "60",
+   "Motor Voltage": "460"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "5 DTW , reactor motor Type: CEE5B Volts 230/460 FRT 2095 EXT BRG: 3095 SRVC Fact: 1-15 operation instructions 519 RPM 1750HP 15 MPS 39/19.5"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/236180",
+  "stock_number": "236180",
+  "ims_order": 78,
+  "featured": false,
+  "title": "Unused Electrical Motor ATB Nordenham - IPP# 236180",
+  "card_title": "Unused Electrical Motor ATB Nordenham",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ATB Nordenham",
+   "Condition": "Unused",
+   "Motor Power": "30 kW (40.2 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Make": "Atex",
+   "Motor Serial": "EX II2G Ex de IIC T4 Gb",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Motor Power": "30 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "CE0044 EX, flameproof PTB 08 ATEX 108 foot mounted converter operation 20-50 Hz 600-1500 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/236179",
+  "stock_number": "236179",
+  "ims_order": 79,
+  "featured": false,
+  "title": "IPP# 236179 - Unused Motor Electrical 30 kW (40.2 HP) For Sale",
+  "card_title": "Unused 30 kW (40.2 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ATB Nordenham",
+   "Condition": "Unused",
+   "Motor Power": "30 kW (40.2 HP)",
+   "Motor RPM": "1,470",
+   "Motor Hertz": "50",
+   "Motor Serial": "EX II2G Ex de IIC T4 Gb",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Motor Power": "30 kW",
+   "Motor RPM": "1,470"
+  },
+  "subheading": "",
+  "additional_info": "CE0044 EX, flameproof ATEX motor PTB 08 ATEX 108 foot mounted converter operation 20-50 Hz 600-1500 rpm"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/802317",
+  "stock_number": "802317",
+  "ims_order": 80,
+  "featured": false,
+  "title": "IPP# 802317 - Unused Motor Electrical 265 kW (355 HP) For Sale",
+  "card_title": "Unused 265 kW (355 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "GEC Alstom Ltd",
+   "Condition": "Unused",
+   "Motor Power": "265 kW (355 HP)",
+   "Motor RPM": "1,488",
+   "Motor Frame Size": "DC315F",
+   "Motor Hertz": "50",
+   "Motor Voltage": "6,600"
+  },
+  "card_attributes": {
+   "Motor Power": "265 kW",
+   "Motor RPM": "1,488"
+  },
+  "subheading": "",
+  "additional_info": "UNUSED/NEW HT induction electric motor Direction of rotation Clockwise looking from NDE Power factor 0.89 Insulation (according to IEC 85 standard) Class F No. Of Poles 4 Duty SI Continuous"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/802316",
+  "stock_number": "802316",
+  "ims_order": 81,
+  "featured": false,
+  "title": "IPP# 802316 - Unused Motor Electrical 265 kW (355 HP) For Sale",
+  "card_title": "Unused 265 kW (355 HP) Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "GEC Alstom Ltd",
+   "Condition": "Unused",
+   "Motor Power": "265 kW (355 HP)",
+   "Motor RPM": "1,488",
+   "Motor Frame Size": "DC315F",
+   "Motor Hertz": "50",
+   "Motor Voltage": "6,600"
+  },
+  "card_attributes": {
+   "Motor Power": "265 kW",
+   "Motor RPM": "1,488"
+  },
+  "subheading": "",
+  "additional_info": "UNUSED/NEW HT induction electric motor Direction of rotation Clockwise looking from NDE Power factor 0.89 Insulation (according to IEC 85 standard) Class F No. Of Poles 4 Duty SI Continuous,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/212793",
+  "stock_number": "212793",
+  "ims_order": 82,
+  "featured": false,
+  "title": "Unused ABB M3BP 315 SMA 4 Motor Electrical - IPP# 212793",
+  "card_title": "Unused ABB M3BP 315 SMA 4 Motor Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "ABB",
+   "Model": "M3BP 315 SMA 4",
+   "Condition": "Unused",
+   "Motor Power": "110 kW (148 HP)",
+   "Motor RPM": "1,786",
+   "Motor Hertz": "60",
+   "Motor Voltage": "660"
+  },
+  "card_attributes": {
+   "Motor Power": "110 kW",
+   "Motor RPM": "1,786"
+  },
+  "subheading": "",
+  "additional_info": "IP 55, 3~/50-60Hz/380-660V/1486-1786rpm,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/217919",
+  "stock_number": "217919",
+  "ims_order": 83,
+  "featured": false,
+  "title": "IPP# 217919 - Motor Electrical 75 kW (101 HP) For Sale",
+  "card_title": "75 kW (101 HP) Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Manufacturer": "Siemens",
+   "Model": "1LA4280B3280S",
+   "Condition": "Used",
+   "Motor Power": "75 kW (101 HP)",
+   "Motor RPM": "1,480",
+   "Motor Hertz": "50",
+   "Motor Voltage": "380"
+  },
+  "card_attributes": {
+   "Motor Power": "75 kW",
+   "Motor RPM": "1,480"
+  },
+  "subheading": "",
+  "additional_info": "3~/50Hz/220-380V/1480rpm IP 54, with a carbon steel pulley for maximum 5 belt."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/98939",
+  "stock_number": "98939",
+  "ims_order": 84,
+  "featured": false,
+  "title": "Unused Motor Electrical - IPP# 98939",
+  "card_title": "Unused Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 4,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Unused",
+   "Motor Power": "18.6 kW (25 HP)"
+  },
+  "card_attributes": {
+   "Motor Power": "25 HP"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240379",
+  "stock_number": "240379",
+  "ims_order": 85,
+  "featured": false,
+  "title": "Motor Electrical - IPP# 240379",
+  "card_title": "Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "14.9 kW (20 HP)",
+   "Motor RPM": "1,760",
+   "Motor Voltage": "575"
+  },
+  "card_attributes": {
+   "Motor Power": "20 HP",
+   "Motor RPM": "1,760"
+  },
+  "subheading": "",
+  "additional_info": "19.2 amps."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/240374",
+  "stock_number": "240374",
+  "ims_order": 86,
+  "featured": false,
+  "title": "IPP# 240374 - Motor Electrical 0.373 kW (0.5 HP) For Sale",
+  "card_title": "0.373 kW (0.5 HP) Motor Electrical",
+  "image": "",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Motor",
+   "Condition": "Used",
+   "Motor Power": "0.373 kW (0.5 HP)",
+   "Motor RPM": "1,725",
+   "Motor Voltage": "575"
+  },
+  "card_attributes": {
+   "Motor Power": "0.5 HP",
+   "Motor RPM": "1,725"
+  },
+  "subheading": "",
+  "additional_info": "88 amps"
+ }
+]

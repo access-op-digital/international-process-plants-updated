@@ -1,0 +1,98 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/216310",
+  "stock_number": "216310",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Delta Power Systems GSU Transformer Electrical - IPP# 216310",
+  "card_title": "Delta Power Systems GSU Transformer Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjMxMF84LmpwZw/1",
+  "image_count": 8,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Delta Power Systems",
+   "Model": "GSU",
+   "Condition": "Used",
+   "Amperage (amps)": "162",
+   "Voltage": "3,900",
+   "Electrical Phase": "3",
+   "Mounting Details": "Concrete Pad",
+   "Mounting Type": "Pads",
+   "Temperature": "65 °C (149 °F)",
+   "Transformer Type": "Wet",
+   "Voltage Rating": "High Voltage (75 kV)",
+   "Hertz": "60",
+   "Length": "29.3 m (96 ft)",
+   "Height": "2,134 mm (84 in)",
+   "Width": "16.5 m (54 ft)"
+  },
+  "card_attributes": {
+   "Amperage (amps)": "162",
+   "Voltage": "3,900",
+   "Electrical Phase": "3",
+   "Hertz": "60"
+  },
+  "subheading": "",
+  "additional_info": "2500-3900 KVA 60 Hz This has been sampled and is free of PCB's (AS) % impedance 5.45 at 65 degrees C HV=12470Y7200 amps 162, LV=480 delta amps 4200 Approximate weight in pounds 16,600"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/706848",
+  "stock_number": "706848",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Areva UTHA Transformer Electrical - IPP# 706848",
+  "card_title": "Areva UTHA Transformer Electrical",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjg0OF81LmpwZw/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Areva",
+   "Model": "UTHA",
+   "Condition": "Used",
+   "Electrical Phase": "3"
+  },
+  "card_attributes": {
+   "Electrical Phase": "3"
+  },
+  "subheading": "",
+  "additional_info": "2500 KVA 50 Hz isolation level 125-50/10, conforms to NF C 52 112-1 (06/94) coupling Dyn11, Primary tension 1=21000 volt, 2=20500 volt, 3=20000 volt, 4=19500 volt, 5=19000 volt, secondary tension 3=410 volt, primary current 72.2 Amps, secondary 3520 Amps, Ucc 6%, Aluminium windings, method of cooling ONAN,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/220400",
+  "stock_number": "220400",
+  "ims_order": 3,
+  "featured": false,
+  "title": "IPP# 220400 - Unused Transformer Electrical For Sale",
+  "card_title": "Unused Transformer Electrical",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Electrical",
+   "Subtype": "Transformer",
+   "Manufacturer": "Rico-Werk Elserlo & Emmrich GmbH",
+   "Model": "ESO 50-55/140",
+   "Condition": "Unused",
+   "Amperage (amps)": "16",
+   "Voltage": "8,000",
+   "Mounting Details": "mounted on baseplate with 4 wheels",
+   "Temperature": "80 °C (176 °F)",
+   "Voltage Rating": "Medium Voltage",
+   "Hertz": "50"
+  },
+  "card_attributes": {
+   "Amperage (amps)": "16",
+   "Voltage": "8,000",
+   "Hertz": "50"
+  },
+  "subheading": "",
+  "additional_info": "primary voltage: 500V/16A/50Hz"
+ }
+]

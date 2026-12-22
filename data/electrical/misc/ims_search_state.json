@@ -1,0 +1,19 @@
+{
+ "group_code": "EL",
+ "subgroup_code": "MS",
+ "attributes": [
+  {
+   "name": "Voltage",
+   "group": null,
+   "type": "Number",
+   "primary": true,
+   "filterable": true,
+   "unit_us": null,
+   "unit_metric": null
+  }
+ ],
+ "seo": {
+  "windowTitle": null,
+  "metaDescription": null
+ }
+}

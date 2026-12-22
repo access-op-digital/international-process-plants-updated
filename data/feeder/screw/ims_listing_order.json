@@ -1,0 +1,75 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/screw",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/screw",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used feeders for sale: precision material dosing for bulk solids, powders and granules",
+ "items_found": 8,
+ "items_this_category": 8,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "239462",
+   0,
+   1,
+   "Carbon Steel Screw Feeder"
+  ],
+  [
+   2,
+   "225305",
+   0,
+   1,
+   "Stainless Steel 304 Screw Feeder"
+  ],
+  [
+   3,
+   "242512",
+   0,
+   1,
+   "Stainless Steel 316 Highly Polished Ajax Equipment Bolton Ltd Triple Screw Feeder"
+  ],
+  [
+   4,
+   "214829",
+   0,
+   1,
+   "Stainless Steel 304 Schenck Tuf-Flex volumetric series 600 Screw Feeder"
+  ],
+  [
+   5,
+   "210320",
+   0,
+   1,
+   "Screw Feeder"
+  ],
+  [
+   6,
+   "242428",
+   0,
+   1,
+   "Stainless Steel 316L AJAX Engineering Ltd Screw Feeder with Hopper"
+  ],
+  [
+   7,
+   "706281",
+   0,
+   1,
+   "Stainless Steel 304 Screw Feeder"
+  ],
+  [
+   8,
+   "203089",
+   0,
+   1,
+   "Unused Stainless Steel 304 Acrison BDF 4 1-1/2 Screw Feeder"
+  ]
+ ]
+}

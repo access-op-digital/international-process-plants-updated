@@ -126,7 +126,15 @@
     { "source": "/equipment/glass-lined-parts/manway-cover", "destination": "/equipment/glass-lined-parts/manway-cover/INTERNAL-REVIEW-manway-cover.html" },
     { "source": "/equipment/glass-lined-parts/manway-cover/", "destination": "/equipment/glass-lined-parts/manway-cover/INTERNAL-REVIEW-manway-cover.html" },
     { "source": "/equipment/extruder", "destination": "/equipment/extruder/INTERNAL-REVIEW-extruder.html" },
-    { "source": "/equipment/extruder/", "destination": "/equipment/extruder/INTERNAL-REVIEW-extruder.html" }
+    { "source": "/equipment/extruder/", "destination": "/equipment/extruder/INTERNAL-REVIEW-extruder.html" },
+    { "source": "/equipment/feeder/rotary", "destination": "/equipment/feeder/rotary/INTERNAL-REVIEW-rotary.html" },
+    { "source": "/equipment/feeder/rotary/", "destination": "/equipment/feeder/rotary/INTERNAL-REVIEW-rotary.html" },
+    { "source": "/equipment/feeder/screw", "destination": "/equipment/feeder/screw/INTERNAL-REVIEW-screw.html" },
+    { "source": "/equipment/feeder/screw/", "destination": "/equipment/feeder/screw/INTERNAL-REVIEW-screw.html" },
+    { "source": "/equipment/electrical", "destination": "/equipment/electrical/INTERNAL-REVIEW-electrical.html" },
+    { "source": "/equipment/electrical/", "destination": "/equipment/electrical/INTERNAL-REVIEW-electrical.html" },
+    { "source": "/equipment/electrical/motor", "destination": "/equipment/electrical/motor/INTERNAL-REVIEW-motor.html" },
+    { "source": "/equipment/electrical/motor/", "destination": "/equipment/electrical/motor/INTERNAL-REVIEW-motor.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },

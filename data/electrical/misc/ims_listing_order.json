@@ -1,0 +1,131 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/misc",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/misc",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used electrical equipment for sale: control panels, MCCs and switchgear for industrial operations",
+ "items_found": 16,
+ "items_this_category": 16,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "235802",
+   0,
+   1,
+   "Unused Neomatrix Misc Electrical"
+  ],
+  [
+   2,
+   "211811",
+   0,
+   1,
+   "Misc Electrical"
+  ],
+  [
+   3,
+   "237081",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   4,
+   "237080",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   5,
+   "237078",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   6,
+   "237033",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   7,
+   "237023",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   8,
+   "237000",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   9,
+   "237495",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   10,
+   "237494",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   11,
+   "237031",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   12,
+   "237030",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   13,
+   "237085",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   14,
+   "237021",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   15,
+   "237020",
+   0,
+   0,
+   "Misc Electrical"
+  ],
+  [
+   16,
+   "237008",
+   0,
+   0,
+   "Misc Electrical"
+  ]
+ ]
+}
