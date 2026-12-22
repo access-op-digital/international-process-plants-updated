@@ -1,0 +1,132 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/242543",
+  "stock_number": "242543",
+  "ims_order": 1,
+  "featured": true,
+  "title": "Column Pfaudler Ion exchanger resin Hastelloy - C22 - IPP# 242543",
+  "card_title": "Column Pfaudler Ion exchanger resin Hastelloy - C22",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQyLzI0MjU0M18yLmpwZw/1",
+  "image_count": 25,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Column",
+   "Manufacturer": "Pfaudler",
+   "Model": "Ion exchanger resin",
+   "Condition": "Used",
+   "Material": "Hastelloy - C22",
+   "Diameter (1)": "700 mm (27.6 in)",
+   "Length (overall)": "2,020 mm (79.5 in)",
+   "Pressure": "6 bar (87 psi)",
+   "Temperature": "90 °C (194 °F)",
+   "Nozzle Schedule": "top: 1-100mm, straight side: 2-80mm, 1-40mm, 1-25mm, bottom: 1-50mm,"
+  },
+  "card_attributes": {
+   "Diameter (1)": "27.6 in",
+   "Length (overall)": "79.5 in",
+   "Pressure": "87 psi",
+   "Temperature": "194 °F"
+  },
+  "subheading": "",
+  "additional_info": "Ion Exchange resin column, distributor plate max differential pressure 2 bar, column has resin bed inside, design code: ASME VIII DIV 1 and essential safety requirements of PED/97/23/EC,CE0038"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/214149",
+  "stock_number": "214149",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Pfaudler Column - IPP# 214149",
+  "card_title": "Pfaudler Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE0LzIxNDE0OS5qcGc/1",
+  "image_count": 22,
+  "status": 200,
+  "attribute_count": 3,
+  "attributes": {
+   "Type": "Column",
+   "Manufacturer": "Pfaudler",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/83294",
+  "stock_number": "83294",
+  "ims_order": 3,
+  "featured": false,
+  "title": "Pfaudler Column - IPP# 83294",
+  "card_title": "Pfaudler Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/ODMvODMyOTQuanBn/1",
+  "image_count": 29,
+  "status": 200,
+  "attribute_count": 3,
+  "attributes": {
+   "Type": "Column",
+   "Manufacturer": "Pfaudler",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/216128",
+  "stock_number": "216128",
+  "ims_order": 4,
+  "featured": false,
+  "title": "Column - IPP# 216128",
+  "card_title": "Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE2LzIxNjEyOC5qcGc/1",
+  "image_count": 43,
+  "status": 200,
+  "attribute_count": 2,
+  "attributes": {
+   "Type": "Column",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/99296",
+  "stock_number": "99296",
+  "ims_order": 5,
+  "featured": false,
+  "title": "IPP# 99296 - Column For Sale",
+  "card_title": "Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/OTkvOTkyOTYuanBn/1",
+  "image_count": 26,
+  "status": 200,
+  "attribute_count": 3,
+  "attributes": {
+   "Type": "Column",
+   "Manufacturer": "Pfaudler",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/230411",
+  "stock_number": "230411",
+  "ims_order": 6,
+  "featured": false,
+  "title": "Column - IPP# 230411",
+  "card_title": "Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMwLzIzMDQxMS5KUEc/1",
+  "image_count": 41,
+  "status": 200,
+  "attribute_count": 2,
+  "attributes": {
+   "Type": "Column",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": ""
+ }
+]

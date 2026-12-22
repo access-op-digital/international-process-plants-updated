@@ -1,0 +1,82 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/column/miscellaneous",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/column/miscellaneous",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used columns for sale: distillation and separation towers for industrial processing",
+ "items_found": 9,
+ "items_this_category": 9,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "38798",
+   0,
+   1,
+   "Glasslined DeDietrich Miscellaneous Column"
+  ],
+  [
+   2,
+   "38797",
+   0,
+   1,
+   "991 mm (39 in) Glasslined Miscellaneous Column"
+  ],
+  [
+   3,
+   "45663",
+   0,
+   1,
+   "Glasslined Miscellaneous Column"
+  ],
+  [
+   4,
+   "212798",
+   0,
+   1,
+   "160 mm (6.3 in) Glasslined Miscellaneous Column"
+  ],
+  [
+   5,
+   "235950",
+   0,
+   1,
+   "Ceramic Flex Saddle Column Packing"
+  ],
+  [
+   6,
+   "32222",
+   0,
+   1,
+   "Glasslined DeDietrich Miscellaneous Glass Lined Parts Column Section"
+  ],
+  [
+   7,
+   "97063",
+   0,
+   1,
+   "Glasslined Miscellaneous Column"
+  ],
+  [
+   8,
+   "208653",
+   0,
+   1,
+   "762 mm (30 in) Glasslined Miscellaneous Column"
+  ],
+  [
+   9,
+   "238328",
+   0,
+   0,
+   "Glasslined Miscellaneous Column"
+  ]
+ ]
+}

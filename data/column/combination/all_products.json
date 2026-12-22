@@ -1,0 +1,323 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/212447",
+  "stock_number": "212447",
+  "ims_order": 1,
+  "featured": true,
+  "title": "Combination Column DeDietrich Glasslined - IPP# 212447",
+  "card_title": "Combination Column DeDietrich Glasslined",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEyLzIxMjQ0Ny5qcGc/1",
+  "image_count": 28,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "DeDietrich",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "900 mm (35.4 in)",
+   "Length (overall)": "10,000 mm (394 in)",
+   "Pressure": "1.5 bar (21.8 psi)",
+   "Temperature": "200 °C (392 °F)",
+   "Nozzle Schedule": "openings: heat 1: 2-DN 80, 1-250mm, heat 2: 2-DN 80, 1-DN 250, section 1: 1-DN 80, section 2: 1-DN 150,section 3: 1-DN 80,section 4: 1-DN 250,",
+   "Glass-lined": "Yes"
+  },
+  "card_attributes": {
+   "Diameter (1)": "900 mm",
+   "Length (overall)": "10,000 mm",
+   "Pressure": "1.5 bar",
+   "Temperature": "200 °C",
+   "Glass-lined": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "pressure -1/1.5 bar@ -25/+200 deg C"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/236011",
+  "stock_number": "236011",
+  "ims_order": 2,
+  "featured": true,
+  "title": "Combination Column Stainless Steel Austenitic Clad - IPP# 236011",
+  "card_title": "Combination Column Stainless Steel Austenitic Clad",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjM2LzIzNjAxMS5qcGc/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "Kuhni",
+   "Condition": "Used",
+   "Material": "Stainless Steel Austenitic",
+   "Clad": "Yes",
+   "Diameter (1)": "800 mm (31.5 in)",
+   "Pressure": "1.01 bar (14.7 psi)",
+   "Nozzle Schedule": "openings: each head with 1-100mm, shell: 1-250mm, 2-80mm",
+   "Support Details": "mounting ring"
+  },
+  "card_attributes": {
+   "Diameter (1)": "800 mm",
+   "Pressure": "14.7 psi"
+  },
+  "subheading": "",
+  "additional_info": "vertical column system fully insulated and clad system includes: (1) 40 square meter 316L (1.4404) stainless steel tube, head and shell vertical heat exchanger, CE0036, manufactured by Sulzer, type NK 40m2, max allowable pressure tube side -1/6 bar @ -10/200 degrees C (265 liter), shell -1/3 bar @ -10/200 degrees C (550 liter), (192) 25.4mm OD x 2.5m long 316L (1.4404) stainless steel tubes, multi-pass tube side, 638mm diameter 316L (1.4404) stainless steel shell, 3062mm overall length, (2) 316L (1.4404) stainless steel flat heads"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/81839",
+  "stock_number": "81839",
+  "ims_order": 3,
+  "featured": true,
+  "title": "QVF Combination Column - IPP# 81839",
+  "card_title": "QVF Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/ODEvODE4MzkuanBn/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 7,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "QVF",
+   "Condition": "Used",
+   "Diameter (1)": "600 mm (23.6 in)",
+   "Nozzle Schedule": "Top 600mm x 200mm reducer, bottom bonnet with 2-150mm, 1-100mm openings",
+   "Support Details": "mounted in a carbon steel frame"
+  },
+  "card_attributes": {
+   "Diameter (1)": "600 mm"
+  },
+  "subheading": "",
+  "additional_info": "Total 6 cubic feet (5 cubic meters) clear glass"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/222140",
+  "stock_number": "222140",
+  "ims_order": 4,
+  "featured": false,
+  "title": "Glasslined Combination Column - IPP# 222140",
+  "card_title": "Glasslined Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjE0MC5KUEc/1",
+  "image_count": 25,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Condition": "Re-glassed",
+   "Material": "Glasslined",
+   "Diameter (1)": "518 mm (20.4 in)",
+   "Glass-lined": "Yes"
+  },
+  "card_attributes": {
+   "Diameter (1)": "20.4 in",
+   "Glass-lined": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "One lot of three (3) Glass Lined column spacer rings. 20.375\" diameter x 13.375\" x 1\"."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/238357",
+  "stock_number": "238357",
+  "ims_order": 5,
+  "featured": false,
+  "title": "Glasslined DeDietrich Combination Column - IPP# 238357",
+  "card_title": "Glasslined DeDietrich Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjM4LzIzODM1Ny5qcGc/1",
+  "image_count": 28,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "DeDietrich",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "762 mm (30 in)"
+  },
+  "card_attributes": {
+   "Diameter (1)": "30 in"
+  },
+  "subheading": "",
+  "additional_info": "30\" column sections"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/102062",
+  "stock_number": "102062",
+  "ims_order": 6,
+  "featured": false,
+  "title": "Glasslined DeDietrich Combination Column - IPP# 102062",
+  "card_title": "Glasslined DeDietrich Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MTAyLzEwMjA2Mi5qcGc/1",
+  "image_count": 28,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "DeDietrich",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "457 mm (18 in)",
+   "Length (overall)": "3,009 mm (118 in)",
+   "Pressure": "6.89 bar (100 psi)",
+   "Vacuum": "Yes",
+   "Temperature": "204 °C (400 °F)",
+   "Nozzle Schedule": "Two 8\" inlets, eight 2\" inlets, one 2\" outlet.",
+   "Support Details": "Sections are clamped together with 16 clamps 7/8\"",
+   "Glass-lined": "Yes"
+  },
+  "card_attributes": {
+   "Diameter (1)": "18 in",
+   "Length (overall)": "118 in",
+   "Pressure": "100 psi",
+   "Vacuum": "Yes",
+   "Temperature": "400 °F",
+   "Glass-lined": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "vertical column Column has two straight sections and a top and bottom head. ."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/23637",
+  "stock_number": "23637",
+  "ims_order": 7,
+  "featured": false,
+  "title": "IPP# 23637 - Combination Column 914 mm (36 in) For Sale",
+  "card_title": "914 mm (36 in) Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMvMjM2MzcuanBn/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "Pfaudler",
+   "Condition": "Used",
+   "Diameter (1)": "914 mm (36 in)",
+   "Length (overall)": "2,311 mm (91 in)",
+   "Pressure": "8.27 bar (120 psi)",
+   "Vacuum": "Yes",
+   "Temperature": "316 °C (600 °F)",
+   "Nozzle Schedule": "Openings: top 1-4\" center; side 3-3\"; 1-3\" btm outlet.",
+   "Support Details": "All on 2' high skirt"
+  },
+  "card_attributes": {
+   "Diameter (1)": "36 in",
+   "Length (overall)": "91 in",
+   "Pressure": "120 psi",
+   "Vacuum": "Yes",
+   "Temperature": "600 °F"
+  },
+  "subheading": "",
+  "additional_info": "vertical section Column is clamped in center."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/233463",
+  "stock_number": "233463",
+  "ims_order": 8,
+  "featured": false,
+  "title": "Glasslined Combination Column - IPP# 233463",
+  "card_title": "Glasslined Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzQ2My5KUEc/1",
+  "image_count": 26,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "8,000 mm (315 in)",
+   "Length (overall)": "2,032 mm (80 in)"
+  },
+  "card_attributes": {
+   "Diameter (1)": "8,000 mm",
+   "Length (overall)": "80 in"
+  },
+  "subheading": "",
+  "additional_info": "jacketed column that can also be used as a condenser/heat exchanger Measures 80\" Overall length with a inside diameter of 8\" The jacket is 73.5\" long with connections that are 1\" ID flanged the jacket offers approximately 12.8 square foot of surface area."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/208598",
+  "stock_number": "208598",
+  "ims_order": 9,
+  "featured": false,
+  "title": "IPP# 208598 - Combination Column 762 mm (30 in) Glasslined For Sale",
+  "card_title": "762 mm (30 in) Glasslined Combination Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA4LzIwODU5OC5qcGc/1",
+  "image_count": 26,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Manufacturer": "Pfaudler",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "762 mm (30 in)",
+   "Length (overall)": "1,676 mm (66 in)",
+   "Pressure": "8.62 bar (125 psi)",
+   "Temperature": "232 °C (450 °F)"
+  },
+  "card_attributes": {
+   "Diameter (1)": "30 in",
+   "Length (overall)": "66 in",
+   "Pressure": "125 psi",
+   "Temperature": "450 °F"
+  },
+  "subheading": "",
+  "additional_info": "Glasstel 9115"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/233465",
+  "stock_number": "233465",
+  "ims_order": 10,
+  "featured": false,
+  "title": "Glasslined Jacketed Column - IPP# 233465",
+  "card_title": "Glasslined Jacketed Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzQ2NS5KUEc/1",
+  "image_count": 26,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "203 mm (8 in)",
+   "Length (overall)": "2,032 mm (80 in)"
+  },
+  "card_attributes": {
+   "Diameter (1)": "8 in",
+   "Length (overall)": "80 in"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/column/combination/233470",
+  "stock_number": "233470",
+  "ims_order": 11,
+  "featured": false,
+  "title": "Glasslined Jacketed Column - IPP# 233470",
+  "card_title": "Glasslined Jacketed Column",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzQ3MC5KUEc/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Column",
+   "Subtype": "Combination",
+   "Condition": "Used",
+   "Material": "Glasslined",
+   "Diameter (1)": "203 mm (8 in)",
+   "Length (overall)": "2,032 mm (80 in)"
+  },
+  "card_attributes": {
+   "Diameter (1)": "8 in",
+   "Length (overall)": "80 in"
+  },
+  "subheading": "",
+  "additional_info": ""
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/conveyor/belt/706644",
+  "stock_number": "706644",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Easikit Belt Conveyor - IPP# 706644",
+  "card_title": "Easikit Belt Conveyor",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjY0NC5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Conveyor",
+   "Subtype": "Belt",
+   "Manufacturer": "Easikit",
+   "Condition": "Used",
+   "Belt Material": "rubber",
+   "Power Transmission": "Belt",
+   "Incline": "Yes",
+   "Powered By": "Electric",
+   "Diameter--Width": "400 mm (15.7 in)",
+   "Length": "2.7 mm (0.106 in)",
+   "Orientation": "Inclined",
+   "Motor Make": "RAEL RL901 T4P (RL0017)",
+   "Motor Serial": "696320",
+   "Motor Power": "1.5 kW (2.01 HP)",
+   "Motor Speed": "1,400",
+   "Motor Voltage": "230/400",
+   "Motor Hertz": "50"
+  },
+  "card_attributes": {
+   "Belt Material": "rubber",
+   "Diameter--Width": "400 mm",
+   "Length": "2.7 mm",
+   "Orientation": "Inclined",
+   "Power Transmission": "Belt",
+   "Powered By": "Electric"
+  },
+  "subheading": "",
+  "additional_info": "400mm wide, portable inclined, motor via gearbox, built on /off switch, mounted on wheels"
+ }
+]

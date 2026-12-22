@@ -1,0 +1,26 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/conveyor/belt",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/conveyor/belt",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used conveyors for sale: bulk handling systems for fast, efficient material flow",
+ "items_found": 1,
+ "items_this_category": 1,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "706644",
+   0,
+   1,
+   "Easikit Belt Conveyor"
+  ]
+ ]
+}

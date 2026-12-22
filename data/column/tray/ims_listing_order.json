@@ -1,0 +1,187 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/column/tray",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/column/tray",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used columns for sale: distillation and separation towers for industrial processing",
+ "items_found": 24,
+ "items_this_category": 24,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "225352",
+   1,
+   1,
+   "Hastelloy - C276 Pfaudler Tray Column"
+  ],
+  [
+   2,
+   "236075",
+   1,
+   1,
+   "Stainless Steel 316 GIG Tray Column"
+  ],
+  [
+   3,
+   "222356",
+   1,
+   1,
+   "Stainless Steel Austenitic Theodore Winkels Gmbh Tray Column"
+  ],
+  [
+   4,
+   "225353",
+   0,
+   1,
+   "76.2 mm (3 in) Hastelloy - C276 Tray Column"
+  ],
+  [
+   5,
+   "225369",
+   0,
+   1,
+   "102 mm (4 in) Hastelloy - C276 Tray Column"
+  ],
+  [
+   6,
+   "225374",
+   0,
+   1,
+   "102 mm (4 in) Hastelloy - C276 Tray Column"
+  ],
+  [
+   7,
+   "235306",
+   0,
+   1,
+   "Unused Stainless Steel 304 Praj Industries Tray Column"
+  ],
+  [
+   8,
+   "206901",
+   0,
+   1,
+   "788 mm (31 in) Stainless Steel Other Tray Column"
+  ],
+  [
+   9,
+   "235303",
+   0,
+   1,
+   "Unused 3,988 mm (157 in) Stainless Steel 304 Tray Column"
+  ],
+  [
+   10,
+   "235302",
+   0,
+   1,
+   "Unused Stainless Steel 304 Praj Industries Tray Column"
+  ],
+  [
+   11,
+   "38456",
+   0,
+   1,
+   "660 mm (26 in) Glasslined Tray Column"
+  ],
+  [
+   12,
+   "246926",
+   0,
+   1,
+   "Stainless Steel 304 Allen Tank Company Tray Column"
+  ],
+  [
+   13,
+   "220098",
+   0,
+   1,
+   "762 mm (30 in) Stainless Steel 316 Tray Column"
+  ],
+  [
+   14,
+   "211601",
+   0,
+   1,
+   "610 mm (24 in) Graphite Tray Column"
+  ],
+  [
+   15,
+   "246753",
+   0,
+   1,
+   "Stainless Steel 316 Piersol-Pine Tray Column"
+  ],
+  [
+   16,
+   "235305",
+   0,
+   1,
+   "Unused 4,293 mm (169 in) Stainless Steel 304 Tray Column"
+  ],
+  [
+   17,
+   "236010",
+   0,
+   1,
+   "Stainless Steel Austenitic Clad Kuhni Tray Column"
+  ],
+  [
+   18,
+   "246752",
+   0,
+   1,
+   "Stainless Steel 316 Piersol-Pine Tray Column"
+  ],
+  [
+   19,
+   "225325",
+   0,
+   1,
+   "Stainless Steel 316 Pfaudler Tray Column"
+  ],
+  [
+   20,
+   "228312",
+   0,
+   1,
+   "1,000 mm (39.4 in) Stainless Steel Austenitic Tray Column"
+  ],
+  [
+   21,
+   "216160",
+   0,
+   1,
+   "Unused DMA Tray Column"
+  ],
+  [
+   22,
+   "112211",
+   0,
+   1,
+   "813 mm (32 in) Tray Column"
+  ],
+  [
+   23,
+   "207800",
+   0,
+   1,
+   "Stainless Steel 316 Wyatt Tray Column"
+  ],
+  [
+   24,
+   "222333",
+   0,
+   0,
+   "Stainless Steel Austenitic GIG Apparate und Anlagenbau Gmbh Tray Column"
+  ]
+ ]
+}

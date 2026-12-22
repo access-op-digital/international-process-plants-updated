@@ -156,7 +156,11 @@
     { "source": "/equipment/clarifier", "destination": "/equipment/clarifier/INTERNAL-REVIEW-clarifier.html" },
     { "source": "/equipment/clarifier/", "destination": "/equipment/clarifier/INTERNAL-REVIEW-clarifier.html" },
     { "source": "/equipment/classifier", "destination": "/equipment/classifier/INTERNAL-REVIEW-classifier.html" },
-    { "source": "/equipment/classifier/", "destination": "/equipment/classifier/INTERNAL-REVIEW-classifier.html" }
+    { "source": "/equipment/classifier/", "destination": "/equipment/classifier/INTERNAL-REVIEW-classifier.html" },
+    { "source": "/equipment/column", "destination": "/equipment/column/INTERNAL-REVIEW-column.html" },
+    { "source": "/equipment/column/", "destination": "/equipment/column/INTERNAL-REVIEW-column.html" },
+    { "source": "/equipment/conveyor/belt", "destination": "/equipment/conveyor/belt/INTERNAL-REVIEW-belt.html" },
+    { "source": "/equipment/conveyor/belt/", "destination": "/equipment/conveyor/belt/INTERNAL-REVIEW-belt.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
