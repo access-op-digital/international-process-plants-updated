@@ -1620,6 +1620,157 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="key-features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Components of a Nitrogen Generator</h2>
+            <p>International Process Plants sources complete nitrogen generator packages, so the component list helps a plant compare one skid with another. Air treatment ahead of the separator protects everything downstream.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Function</th>
+                    <th>Design Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Air Compressor</strong></td>
+                    <td class="highlight">Supplies the feed air</td>
+                    <td>Skid mounted or shared plant air</td>
+                </tr>
+                <tr>
+                    <td><strong>Dryer and Filters</strong></td>
+                    <td class="highlight">Remove water, oil and particles</td>
+                    <td>Refrigerated or desiccant dryer with coalescing filters</td>
+                </tr>
+                <tr>
+                    <td><strong>Carbon Bed</strong></td>
+                    <td class="highlight">Adsorbs the remaining oil vapor</td>
+                    <td>Activated carbon tower</td>
+                </tr>
+                <tr>
+                    <td><strong>Separator</strong></td>
+                    <td class="highlight">Splits nitrogen from oxygen</td>
+                    <td>PSA towers or hollow fiber membranes</td>
+                </tr>
+                <tr>
+                    <td><strong>Switching Valves</strong></td>
+                    <td class="highlight">Alternate the PSA towers between adsorption and release</td>
+                    <td>Pneumatic valve group</td>
+                </tr>
+                <tr>
+                    <td><strong>Nitrogen Receiver</strong></td>
+                    <td class="highlight">Smooths flow and pressure</td>
+                    <td>Buffer tank sized to the demand</td>
+                </tr>
+                <tr>
+                    <td><strong>Oxygen Analyzer</strong></td>
+                    <td class="highlight">Confirms purity and diverts off-spec gas</td>
+                    <td>Continuous analyzer with alarm</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="construction-materials">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nitrogen Generator Separation and Vessel Materials</h2>
+            <p>International Process Plants sources PSA and membrane nitrogen generators, and the separation media differs between them. Media ages with use and contamination, while a protected steel vessel lasts longer.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Generator Part</th>
+                    <th>Material Property</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Carbon Molecular Sieve</strong></td>
+                    <td class="highlight">PSA adsorbent</td>
+                    <td>Adsorbs oxygen faster than nitrogen under pressure</td>
+                </tr>
+                <tr>
+                    <td><strong>Hollow Fiber Polymer</strong></td>
+                    <td class="highlight">Membrane module</td>
+                    <td>Passes oxygen and water vapor faster than nitrogen</td>
+                </tr>
+                <tr>
+                    <td><strong>Activated Carbon</strong></td>
+                    <td class="highlight">Oil vapor filter</td>
+                    <td>Large surface area that captures hydrocarbons</td>
+                </tr>
+                <tr>
+                    <td><strong>Carbon Steel</strong></td>
+                    <td class="highlight">PSA towers and receivers</td>
+                    <td>Pressure strength for dry gas</td>
+                </tr>
+                <tr>
+                    <td><strong>Stainless Steel</strong></td>
+                    <td class="highlight">Piping and valves for high purity</td>
+                    <td>Corrosion resistance and clean internal surfaces</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="air">
+    <div class="container">
+        <div class="section-header">
+            <h2>Feed Air Contaminants and Nitrogen Generators</h2>
+            <p>International Process Plants asks buyers to state the nitrogen flow, purity and pressure with an inquiry. Feed air quality belongs in the same review, because contamination shortens the life of the media.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Contaminant</th>
+                    <th>Effect on the Generator</th>
+                    <th>Treatment Step</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Liquid Water</strong></td>
+                    <td class="highlight">Damages carbon molecular sieve and wets the membranes</td>
+                    <td>Water separator and dryer</td>
+                </tr>
+                <tr>
+                    <td><strong>Oil Aerosol</strong></td>
+                    <td class="highlight">Coats the sieve pores and membrane fibers</td>
+                    <td>Coalescing filter</td>
+                </tr>
+                <tr>
+                    <td><strong>Oil Vapor</strong></td>
+                    <td class="highlight">Passes through a coalescing filter and builds up in the media</td>
+                    <td>Activated carbon tower</td>
+                </tr>
+                <tr>
+                    <td><strong>Particles</strong></td>
+                    <td class="highlight">Plug filters, valves and fibers</td>
+                    <td>Particulate filter</td>
+                </tr>
+                <tr>
+                    <td><strong>High Air Temperature</strong></td>
+                    <td class="highlight">Lowers adsorption capacity and dryer performance</td>
+                    <td>Aftercooler</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== CODES AND STANDARDS ===== -->
 <section id="standards">
     <div class="container">
@@ -2207,7 +2358,7 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
       });
       var total = hits.length;
       if (countEl) {
-        countEl.textContent = total ? total + ' ' + noun : 'No ' + noun + ' match';  // exact count like the live reactors page (2026-12-21)
+        countEl.textContent = total ? total + ' ' + (total === 1 && section.getAttribute('data-noun-one') || noun) : 'No ' + noun + ' match';  // exact count like the live reactors page (2026-12-21)
       }
       if (emptyEl) { emptyEl.hidden = total !== 0; }
       grid.hidden = total === 0;
