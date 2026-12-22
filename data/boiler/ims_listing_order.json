@@ -1,0 +1,271 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used boilers for sale: steam and hot oil systems for thermal processing",
+ "items_found": 36,
+ "items_this_category": 36,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "218660",
+   1,
+   1,
+   "Hot Oil Boiler H.E.A.T SL550-360-WC-483"
+  ],
+  [
+   2,
+   "212959",
+   1,
+   1,
+   "Steam Boiler Burnham LN3L-150-50-G-BNM"
+  ],
+  [
+   3,
+   "247045",
+   1,
+   1,
+   "Unused Steam Boiler Bosch Firetube UL-S"
+  ],
+  [
+   4,
+   "212169",
+   1,
+   1,
+   "Steam Boiler Minister Oil Fired Beel Industrial Boilers Ltd."
+  ],
+  [
+   5,
+   "706522",
+   1,
+   1,
+   "Steam Boiler MCR Ansaldo Volund water tube boiler"
+  ],
+  [
+   6,
+   "207093",
+   1,
+   1,
+   "AO Smith DB/DW-720-1810 Steam Boiler"
+  ],
+  [
+   7,
+   "222584",
+   0,
+   1,
+   "Chromalox Hot Oil Boiler"
+  ],
+  [
+   8,
+   "222572",
+   0,
+   1,
+   "Fulton FT-0640N Hot Oil Boiler"
+  ],
+  [
+   9,
+   "245588",
+   0,
+   1,
+   "First Thermal Systems 200-4-2-HHC-PF-G-IRI-H4 3.24 mm/BTU Hot Oil Boiler"
+  ],
+  [
+   10,
+   "245587",
+   0,
+   1,
+   "Steam Boiler Cleaver Brooks CB200X-440-200ST"
+  ],
+  [
+   11,
+   "230730",
+   0,
+   1,
+   "Cleaver Brooks SMP-7 Deaerator for a Steam Boiler"
+  ],
+  [
+   12,
+   "706520",
+   0,
+   1,
+   "Carbon Steel Ansaldo Volund Steam Boiler"
+  ],
+  [
+   13,
+   "248282",
+   0,
+   1,
+   "Carbon Steel HKB Ketelbouw SHP-E25000-019 Steam Boiler"
+  ],
+  [
+   14,
+   "245533",
+   0,
+   1,
+   "UNUSED Carbon Steel Euroboilers TH/AR-V1500 Hot Oil Boiler"
+  ],
+  [
+   15,
+   "228337",
+   0,
+   1,
+   "Fulton 0080 Hot Oil Boiler"
+  ],
+  [
+   16,
+   "706521",
+   0,
+   1,
+   "Carbon Steel Ansaldo Volund Steam Boiler"
+  ],
+  [
+   17,
+   "234972",
+   0,
+   1,
+   "Carbon Steel Chromalox Hot Oil Boiler"
+  ],
+  [
+   18,
+   "230727",
+   0,
+   1,
+   "BFS Industies Duplex Vessel Assy Steam Boiler"
+  ],
+  [
+   19,
+   "706829",
+   0,
+   1,
+   "5,010 kg/h (11,045 lb/h) Steam Boiler"
+  ],
+  [
+   20,
+   "212960",
+   0,
+   1,
+   "Carbon Steel Burnham LN3L-150-50-G-BNM Steam Boiler"
+  ],
+  [
+   21,
+   "248078",
+   0,
+   1,
+   "Carbon Steel Babcock Wanson Steam Boiler"
+  ],
+  [
+   22,
+   "246931",
+   0,
+   1,
+   "Carbon Steel Trane CA-Max 9 Miscellaneous Boiler"
+  ],
+  [
+   23,
+   "222577",
+   0,
+   1,
+   "Chromalox Hot Oil Boiler"
+  ],
+  [
+   24,
+   "228336",
+   0,
+   1,
+   "QPC HO-125OX-24 Hot Oil Boiler"
+  ],
+  [
+   25,
+   "235918",
+   0,
+   1,
+   "Chromalox CHPES-036ASF10-483 Steam Boiler"
+  ],
+  [
+   26,
+   "216598",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   27,
+   "247056",
+   0,
+   1,
+   "Clayton EG-604-2 ST Steam Boiler"
+  ],
+  [
+   28,
+   "213039",
+   0,
+   1,
+   "Mokon HC 4B24-T4 Hot Oil Boiler"
+  ],
+  [
+   29,
+   "248859",
+   0,
+   1,
+   "Carbon Steel Cleaver Brooks CBL400.500.150 Steam Boiler"
+  ],
+  [
+   30,
+   "246804",
+   0,
+   1,
+   "Carbon Steel Cleaver Brooks CB666-700 Steam Boiler"
+  ],
+  [
+   31,
+   "245491",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   32,
+   "245490",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   33,
+   "248858",
+   0,
+   0,
+   "Carbon Steel York Steam Boiler"
+  ],
+  [
+   34,
+   "246802",
+   0,
+   0,
+   "Carbon Steel Cleaver Brooks CB200-730-150 Steam Boiler"
+  ],
+  [
+   35,
+   "248857",
+   0,
+   0,
+   "Carbon Steel York Steam Boiler"
+  ],
+  [
+   36,
+   "212170",
+   0,
+   1,
+   "Beel Industrial Boilers Ltd. Minister Steam Boiler"
+  ]
+ ]
+}

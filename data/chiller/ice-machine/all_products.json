@@ -1,0 +1,34 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/ice-machine/706011",
+  "stock_number": "706011",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Northstar Ice Machine Chiller - IPP# 706011",
+  "card_title": "Northstar Ice Machine Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjAxMS5qcGc/1",
+  "image_count": 6,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Ice Machine",
+   "Manufacturer": "FES",
+   "Condition": "Used",
+   "Capacity Design": "6,048 kcal/h (2 Ref. Ton)",
+   "Pressure": "10.3 bar (150 psi)",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "149 °C (300 °F)",
+   "Motor Power": "0.746 kW (1 HP)",
+   "Motor Speed(RPM)": "900"
+  },
+  "card_attributes": {
+   "Capacity Design": "2 Ref. Ton",
+   "Pressure": "150 psi",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "300 °F"
+  },
+  "subheading": "",
+  "additional_info": "2 ton/hr flaked ice making system, consisting of: (2) model 60, 1 ton/hr (each) flaked ice making machines, manufactured by Northstar, each with a refrigerant capacity of 0.25 cu.m, refrigerant R-717, chamber 74\" diameter x 72\" high, scraper type agitator, M.D.M.T -50 deg F @ -7.5 psi (1) 78.8 tons capacity single rotary screw Ammonia chiller compressor, manufactured by FES International, model 225-HE, serial # 2030179J, refrigerant R-717, power 185 kw, saturated suction pressure 3.6 psig @ -20 deg F, saturated discharge pressure 181.1 psig @ 95 deg F, driven by 185 kw, 3/50/415 volt, 2950 rpm drip proof motor, 2-oil filters, economiser, (1) oil separator, serial # 87516, N.B # 3439, working pressure 250 psig @ 200 deg F(max), 24\" diameter x 108 long, (1) c/steel horizontal liquid receiver, 480mm diameter x 1960mm straight side, dished heads, mounted on c/steel feet, (1) Evapco cooling tower condenser, model LSCA-110, serial # EUR-672 (1) de-oil tank (1) Sub-cooler heat exchanger, manufactured by Ketema Inc, type DXMB Ammonia cooler, size 807-0-8P-10, N.B # 1431, tube side M.A.W.P 300 psi @ 300 deg F, M.D.M.T -20 deg F @ 300 psi, shell side M.A.W.P 300 psi @ 300 deg F, M.D.M.T -20 deg F @ 300 psi. (1) approx 22.7-56.6 m3/hr chiller compressor, manufactured by Bitzer, serial # 900394, model 4P.3, 3/50/1450 rpm, belt driven by 11 kw, 3/50/415 volt, 1460 rpm motor"
+ }
+]

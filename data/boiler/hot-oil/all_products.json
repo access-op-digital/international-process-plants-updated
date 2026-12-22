@@ -1,0 +1,307 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/218660",
+  "stock_number": "218660",
+  "ims_order": 1,
+  "featured": true,
+  "title": "Hot Oil Boiler H.E.A.T SL550-360-WC-483 - IPP# 218660",
+  "card_title": "Hot Oil Boiler H.E.A.T SL550-360-WC-483",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjE4LzIxODY2MC5qcGc/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "H.E.A.T.",
+   "Model": "SL550-360-WC-483",
+   "Condition": "Used",
+   "Boiler Type": "Other",
+   "Temperature": "288 °C (550 °F)",
+   "Power": "360 kW (483 HP)",
+   "Pressure": "10.3 bar (150 psi)",
+   "Controls": "Yes"
+  },
+  "card_attributes": {
+   "Boiler Type": "Other",
+   "Temperature": "550 °F",
+   "Power": "360 kW",
+   "Pressure": "150 psi",
+   "Controls": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Electric hot oil heater Heat output: 1,229,194 BTU/hr Complete system with (2) vertical 180 KW electric heaters, 3/60/480 volt, Serial Number J600-1 & 2 circulating pumps"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/222584",
+  "stock_number": "222584",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Chromalox Hot Oil Boiler - IPP# 222584",
+  "card_title": "Chromalox Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjU4NC5KUEc/1",
+  "image_count": 25,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Chromalox",
+   "Condition": "Used",
+   "Power": "200 kW (268 HP)",
+   "Controls": "Yes"
+  },
+  "card_attributes": {
+   "Power": "200 kW",
+   "Controls": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Electric hot Oil Heater CAT Number COSW-6508-200SCRCAXX, 480 Volt, 3 Phase, 60 Cycle, 120 volt 606 Cycle controls. Electric heating elements, and control panel (4) zone heat with on/off Switch for each zone."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/222572",
+  "stock_number": "222572",
+  "ims_order": 3,
+  "featured": false,
+  "title": "Fulton FT-0640N Hot Oil Boiler - IPP# 222572",
+  "card_title": "Fulton FT-0640N Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjU3Mi5KUEc/1",
+  "image_count": 18,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Fulton",
+   "Model": "FT-0640N",
+   "Condition": "Used",
+   "Temperature": "343 °C (650 °F)",
+   "Power": "189 kW (253 HP)",
+   "Pressure": "6.89 bar (100 psi)",
+   "Controls": "Yes"
+  },
+  "card_attributes": {
+   "Temperature": "650 °F",
+   "Power": "189 kW",
+   "Pressure": "100 psi",
+   "Controls": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Fulton Electric Thermal Fluid Heater, Heater number 33931, 480 volt, 228 Amps, 60 cycle, 4-pass heater, Shell is 3/8\" diameter, Heads are 5/8\" diameter, HS 189 Square Foot. Includes a CS expansion tank. Expansion tank designed to mounted separate from the heater skid. Approx. dry weight is 2200 lbs plus expansion tank."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/245588",
+  "stock_number": "245588",
+  "ims_order": 4,
+  "featured": false,
+  "title": "First Thermal Systems 200-4-2-HHC-PF-G-IRI-H4 3.24 mm/BTU Hot Oil Boiler - IPP# 245588",
+  "card_title": "First Thermal Systems 200-4-2-HHC-PF-G-IRI-H4 3.24 mm/BTU Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ1LzI0NTU4OF82LmpwZw/1",
+  "image_count": 73,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "First Thermal Systems",
+   "Model": "200-4-2-HHC-PF-G-IRI-H4",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Boiler Type": "Firetube",
+   "Heat Output": "3.24 mm/BTU",
+   "Temperature": "343 °C (650 °F)",
+   "Power": "72.3 kW (97 HP)",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "First Thermal Systems"
+  },
+  "card_attributes": {
+   "Boiler Type": "Firetube",
+   "Heat Output": "3.24 mm/BTU",
+   "Temperature": "650 °F",
+   "Power": "97 HP",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "First Thermal Systems"
+  },
+  "subheading": "",
+  "additional_info": "Tank was removed prior so there is no expansion tank"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/245533",
+  "stock_number": "245533",
+  "ims_order": 5,
+  "featured": false,
+  "title": "UNUSED Carbon Steel Euroboilers TH/AR-V1500 Hot Oil Boiler - IPP# 245533",
+  "card_title": "UNUSED Carbon Steel Euroboilers TH/AR-V1500 Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ1LzI0NTUzM184LmpwZw/1",
+  "image_count": 73,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Euroboilers",
+   "Model": "TH/AR-V1500",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Boiler Type": "Hot Oil",
+   "Temperature": "350 °C (662 °F)",
+   "Power": "1,744 kW (2,339 HP)",
+   "Fuel Type": "Natural Gas",
+   "Pressure": "10 bar (145 psi)",
+   "Controls": "Yes",
+   "Burner Manufacturer": "Riello"
+  },
+  "card_attributes": {
+   "Boiler Type": "Hot Oil",
+   "Temperature": "350 °C",
+   "Power": "2,339 HP",
+   "Fuel Type": "Natural Gas",
+   "Pressure": "145 psi",
+   "Controls": "Yes",
+   "Burner Manufacturer": "Riello"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/228337",
+  "stock_number": "228337",
+  "ims_order": 6,
+  "featured": false,
+  "title": "Fulton 0080 Hot Oil Boiler - IPP# 228337",
+  "card_title": "Fulton 0080 Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjI4LzIyODMzN18xLmpwZw/1",
+  "image_count": 82,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Fulton",
+   "Model": "0080",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Heat Output": "25,444 BTU's/Hr.",
+   "Power": "7.46 kW (10 HP)",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "Fulton"
+  },
+  "card_attributes": {
+   "Heat Output": "25,444 BTU's/Hr.",
+   "Power": "10 HP",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "Fulton"
+  },
+  "subheading": "",
+  "additional_info": "Thermal fluid heater Burner motor 1.5 HP. EX proof controls"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/234972",
+  "stock_number": "234972",
+  "ims_order": 7,
+  "featured": false,
+  "title": "Carbon Steel Chromalox Hot Oil Boiler - IPP# 234972",
+  "card_title": "Carbon Steel Chromalox Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjM0LzIzNDk3Ml8yLmpwZw/1",
+  "image_count": 84,
+  "status": 200,
+  "attribute_count": 7,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Chromalox",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Power": "40 kW (53.6 HP)",
+   "Controls": "Yes"
+  },
+  "card_attributes": {
+   "Power": "40 kW",
+   "Controls": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Rated for 40 kW at 460 Volts, 3 phase, 60 Hz Part # 101-120863-018 60 GPM belt driven pump with 5 hp. motor 2\" connections, NEMA enclosure with controls."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/222577",
+  "stock_number": "222577",
+  "ims_order": 8,
+  "featured": false,
+  "title": "Chromalox Hot Oil Boiler - IPP# 222577",
+  "card_title": "Chromalox Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjIyLzIyMjU3Ny5KUEc/1",
+  "image_count": 25,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Chromalox",
+   "Condition": "Used",
+   "Power": "18 kW (24.1 HP)",
+   "Controls": "Yes"
+  },
+  "card_attributes": {
+   "Power": "18 kW",
+   "Controls": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Emerson Electric hot oil system with an 18 KW Immersion heater, Cat No. OTCS-550-180, P/N 141-123515-110, 3 Ph/60/480 volt, Skid mounted packaged system, enclosed in a sheet metal cabinet, with controls mounted on the cabinet."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/228336",
+  "stock_number": "228336",
+  "ims_order": 9,
+  "featured": false,
+  "title": "QPC HO-125OX-24 Hot Oil Boiler - IPP# 228336",
+  "card_title": "QPC HO-125OX-24 Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjI4LzIyODMzNi5qcGc/1",
+  "image_count": 3,
+  "status": 200,
+  "attribute_count": 7,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "QPC",
+   "Model": "HO-125OX-24",
+   "Condition": "Used",
+   "Boiler Type": "Hot Oil",
+   "Power": "24 kW (32.2 HP)"
+  },
+  "card_attributes": {
+   "Boiler Type": "Hot Oil",
+   "Power": "32.2 HP"
+  },
+  "subheading": "",
+  "additional_info": "With a 24 kW heating element driven by a 5 HP motor"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/hot-oil/213039",
+  "stock_number": "213039",
+  "ims_order": 10,
+  "featured": false,
+  "title": "Mokon HC 4B24-T4 Hot Oil Boiler - IPP# 213039",
+  "card_title": "Mokon HC 4B24-T4 Hot Oil Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjEzLzIxMzAzOS5KUEc/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Hot Oil",
+   "Manufacturer": "Mokon",
+   "Model": "HC 4B24-T4",
+   "Condition": "Used",
+   "Power": "48 kW (64.4 HP)"
+  },
+  "card_attributes": {
+   "Power": "48 kW"
+  },
+  "subheading": "",
+  "additional_info": "Hot Oil Heater, 2 zone, each zone is 24 KW 2 HP, 3/60/460V"
+ }
+]

@@ -1,0 +1,398 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/246471",
+  "stock_number": "246471",
+  "ims_order": 1,
+  "featured": true,
+  "title": "Unused Carbon Steel CaptiveAire Integrated HVAC Soluctions CASRTU3-1.300-18-20T Compressor Chiller - IPP# 246471",
+  "card_title": "Unused Carbon Steel CaptiveAire Integrated HVAC Soluctions CASRTU3-1.300-18-20T Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ2LzI0NjQ3MV8zLmpwZw/1",
+  "image_count": 30,
+  "status": 200,
+  "attribute_count": 20,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "CaptiveAire Integrated HVAC Soluctions",
+   "Model": "CASRTU3-1.300-18-20T",
+   "Condition": "Unused",
+   "Material": "Carbon Steel",
+   "Capacity Design": "60,479 kcal/h (20 Ref. Ton)",
+   "Pressure": "48.3 bar (700 psi)",
+   "Refrigerant Type": "R-410a",
+   "Temperature": "37.8 °C (100 °F)",
+   "Temperature Delta": "25",
+   "Compressor Type": "Hermetically sealed",
+   "Fan Details": "Supply Fan 5 HP 460 VAC",
+   "Support Details": "With Roof top Transition plate",
+   "Support Type": "Pads",
+   "Motor Hertz": "60",
+   "Motor Make": "CaptiveAir",
+   "Motor Power": "3.73 kW (5 HP)",
+   "Motor Speed(RPM)": "10,900",
+   "Motor Voltage": "4690"
+  },
+  "card_attributes": {
+   "Capacity Design": "20 Ref. Ton",
+   "Pressure": "700 psi",
+   "Refrigerant Type": "R-410a",
+   "Temperature": "100 °F",
+   "Temperature Delta": "25",
+   "Fan Details": "Supply Fan 5 HP 460 VAC"
+  },
+  "subheading": "",
+  "additional_info": "20 Ton , 3000 SCFM Roof top heat and ac system--12 SEER"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/242741",
+  "stock_number": "242741",
+  "ims_order": 2,
+  "featured": true,
+  "title": "York International 164.92 ton Chiller Packaged skid - IPP# 242741",
+  "card_title": "York International 164.92 ton Chiller Packaged skid",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQyLzI0Mjc0MV8xLmpwZw/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 17,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "York International Industrial refrigeration",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Capacity Design": "498,710 kcal/h (165 Ref. Ton)",
+   "Product Flow rate": "175 m3/h (771 GPM)",
+   "Pressure": "20.7 bar (300 psi)",
+   "Product Flow Rate": "175 m3/h (761 GPM)",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "-25 °C (-13 °F)",
+   "Compressor Type": "Rotary",
+   "Support Type": "Skid",
+   "Motor Hertz": "50",
+   "Motor Power": "315 kW (422 HP)",
+   "Motor Speed(RPM)": "2,970",
+   "Motor Voltage": "415"
+  },
+  "card_attributes": {
+   "Capacity Design": "165 Ref. Ton",
+   "Pressure": "300 psi",
+   "Product Flow Rate": "761 GPM",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "-13 °F"
+  },
+  "subheading": "",
+  "additional_info": "580 kw York chiller packaged skid, maximum working pressure high side 20.7 barg, low side 20.7 barg, HTM flow rate through each evaporator 175m3/hr, HTM outlet temperature from evaporators -25 degrees C, HTM temperature supply to evaporators -17.23 degrees C, refrigerant NH3 (R717), 650kg refrigerant charge, 2960 rpm compressor speed, system includes, (1) compressor, manufactured by Frick, type RWBII, size IV222, (1) 158.8 square meter carbon steel tube, head and shell horizontal evaporator, design pressure tube side 10 barg @ -28.9/93 degrees C, shell side 20.6 barg @ -28.9/93 degrees C, (298) 31.75mm diameter x 5486mm long carbon steel tubes, (1) 53 square meter carbon steel tube, head and shell horizontal condenser, design pressure tube side 10.3 barg @ -28/90 degrees C, shell 20.7 barg @ -28/90 degrees C, (120) 31.75mm diameter x 4572mm long carbon steel tubes, (1) oil system with oil circulation pump, oil separator, oil cooler, oil storage tank, (1) purge drum, (1) suction separator, (1) economiser, all mounted on a carbon steel skid"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/706049",
+  "stock_number": "706049",
+  "ims_order": 3,
+  "featured": true,
+  "title": "Carrier 30HR-161-6911LE Compressor Chiller - IPP# 706049",
+  "card_title": "Carrier 30HR-161-6911LE Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjA0OS5qcGc/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Carrier",
+   "Model": "30HR-161-6911LE",
+   "Condition": "Used",
+   "Pressure": "30 bar (435 psi)",
+   "Refrigerant Type": "R-22",
+   "Compressor Type": "Reciprocating",
+   "Controls": "Yes",
+   "Support Details": "mounted on carbon steel skid",
+   "Motor Hertz": "50",
+   "Motor Power": "180 kW (241 HP)",
+   "Motor Voltage": "400"
+  },
+  "card_attributes": {
+   "Pressure": "30 bar",
+   "Refrigerant Type": "R-22"
+  },
+  "subheading": "",
+  "additional_info": "duty available 700,000 BTU/hr (205 kw) contract # 40391 16 bar (low), rated 180KW, 3/50/400 volt, system includes (4) Refrigerant compressors, (2) 6.67 square meter condensers type 09RQ-022-054, shell and tube design, refrigerant volume 62 liter, water volume 28 liter, outside shell diameter 273mm, (1) 34.97 square meter cooler condenser type 10HA-160, shell and tube design, refrigerant volume 116.8 ltr, water volume 199 literr, (258) 2780mm long tubes, shell outside diameter 406.4mm, 4-refrigerant passes, (9) baffles, minimum water flow 9.9 ltr/sec,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/233261",
+  "stock_number": "233261",
+  "ims_order": 4,
+  "featured": false,
+  "title": "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X Compressor Chiller - IPP# 233261",
+  "card_title": "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzI2MS5KUEc/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Trane",
+   "Model": "RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Capacity Design": "604,790 kcal/h (200 Ref. Ton)",
+   "Refrigerant Type": "R-134a",
+   "Compressor Type": "Hermetically sealed"
+  },
+  "card_attributes": {
+   "Capacity Design": "200 Ref. Ton",
+   "Refrigerant Type": "R-134a"
+  },
+  "subheading": "",
+  "additional_info": "rotary chiller Optimus helical rotary Hermetically sealed motor Water cooled."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/233260",
+  "stock_number": "233260",
+  "ims_order": 5,
+  "featured": false,
+  "title": "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X. Compressor Chiller - IPP# 233260",
+  "card_title": "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X. Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMzLzIzMzI2MC5KUEc/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Trane",
+   "Model": "RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X.",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Capacity Design": "604,790 kcal/h (200 Ref. Ton)",
+   "Refrigerant Type": "R-134a",
+   "Compressor Type": "Hermetically sealed"
+  },
+  "card_attributes": {
+   "Capacity Design": "200 Ref. Ton",
+   "Refrigerant Type": "R-134a"
+  },
+  "subheading": "",
+  "additional_info": "rotary chiller Optimus helical rotary, Hermetically sealed motor, Water cooled."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/242740",
+  "stock_number": "242740",
+  "ims_order": 6,
+  "featured": false,
+  "title": "York International 164.92 ton Chiller Packaged skid - IPP# 242740",
+  "card_title": "York International 164.92 ton Chiller Packaged skid",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQyLzI0Mjc0MF8yLmpwZw/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 18,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "York International Industrial refrigeration",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Capacity Design": "498,710 kcal/h (165 Ref. Ton)",
+   "Product Flow rate": "175 m3/h (771 GPM)",
+   "Pressure": "20.7 bar (300 psi)",
+   "Product Flow Rate": "175 m3/h (761 GPM)",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "-25 °C (-13 °F)",
+   "Compressor Power": "580 kW (778 HP)",
+   "Compressor Type": "Rotary",
+   "Support Type": "Skid",
+   "Motor Hertz": "50",
+   "Motor Power": "315 kW (422 HP)",
+   "Motor Speed(RPM)": "2,970",
+   "Motor Voltage": "415"
+  },
+  "card_attributes": {
+   "Capacity Design": "165 Ref. Ton",
+   "Pressure": "300 psi",
+   "Product Flow Rate": "761 GPM",
+   "Refrigerant Type": "NH3 (Ammonia)",
+   "Temperature": "-13 °F"
+  },
+  "subheading": "",
+  "additional_info": "580 kw York chiller packaged skid, maximum working pressure high side 20.7 barg, low side 20.7 barg, HTM flow rate through each evaporator 175m3/hr, HTM outlet temperature from evaporators -25 degrees C, HTM temperature supply to evaporators -17.23 degrees C, refrigerant NH3 (R717), 650kg refrigerant charge, 2960 rpm compressor speed, system includes, (1) compressor, manufactured by Frick, type RWBII, size IV222, (1) 158.8 square meter carbon steel tube, head and shell horizontal evaporator, design pressure tube side 10 barg @ -28.9/93 degrees C, shell side 20.6 barg @ -28.9/93 degrees C, (298) 31.75mm diameter x 5486mm long carbon steel tubes, (1) 53 square meter carbon steel tube, head and shell horizontal condenser, design pressure tube side 10.3 barg @ -28/90 degrees C, shell 20.7 barg @ -28/90 degrees C, (120) 31.75mm diameter x 4572mm long carbon steel tubes, (1) oil system with oil circulation pump, oil separator, oil cooler, oil storage tank, (1) purge drum, (1) suction separator, (1) economiser, all mounted on a carbon steel skid"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/203636",
+  "stock_number": "203636",
+  "ims_order": 7,
+  "featured": false,
+  "title": "Carbon Steel York International RWBII-100E Compressor Chiller - IPP# 203636",
+  "card_title": "Carbon Steel York International RWBII-100E Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjAzLzIwMzYzNi5qcGc/1",
+  "image_count": 24,
+  "status": 200,
+  "attribute_count": 11,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "York International",
+   "Model": "RWBII-100E",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Capacity Design": "907,185 kcal/h (300 Ref. Ton)",
+   "Pressure": "24.1 bar (350 psi)",
+   "Refrigerant Type": "R-22",
+   "Motor Power": "261 kW (350 HP)",
+   "Motor Speed(RPM)": "4,500"
+  },
+  "card_attributes": {
+   "Capacity Design": "300 Ref. Ton",
+   "Pressure": "350 psi",
+   "Refrigerant Type": "R-22"
+  },
+  "subheading": "",
+  "additional_info": "300psig low side. Rated for 289 BHP."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/26266",
+  "stock_number": "26266",
+  "ims_order": 8,
+  "featured": false,
+  "title": "IPP# 26266 - Compressor Chiller For Sale",
+  "card_title": "Compressor Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjYvMjYyNjYuanBn/1",
+  "image_count": 1,
+  "status": 200,
+  "attribute_count": 3,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Condition": "Used"
+  },
+  "card_attributes": {},
+  "subheading": "",
+  "additional_info": "Refrigeration compressor turbine."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/238369",
+  "stock_number": "238369",
+  "ims_order": 9,
+  "featured": false,
+  "title": "York YGCH163S1086YA Compressor Chiller - IPP# 238369",
+  "card_title": "York YGCH163S1086YA Compressor Chiller",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 7,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "York",
+   "Model": "YGCH163S1086YA",
+   "Condition": "Used",
+   "Capacity Design": "907,185 kcal/h (300 Ref. Ton)",
+   "Refrigerant Type": "R-22"
+  },
+  "card_attributes": {
+   "Capacity Design": "300 Ref. Ton",
+   "Refrigerant Type": "R-22"
+  },
+  "subheading": "",
+  "additional_info": "rotary Screw Compressor, max speed 4500 rpm, Design pressure High 350 psig., low 300 psig.-rated 298 BHP."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/705722",
+  "stock_number": "705722",
+  "ims_order": 10,
+  "featured": false,
+  "title": "IPP# 705722 - Compressor Chiller 123,982 kcal/h (41 Ref. Ton) For Sale",
+  "card_title": "123,982 kcal/h (41 Ref. Ton) Compressor Chiller",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Bitzer",
+   "Condition": "Used",
+   "Capacity Design": "123,982 kcal/h (41 Ref. Ton)",
+   "Compressor Power": "193 kW (259 HP)"
+  },
+  "card_attributes": {
+   "Capacity Design": "41 Ref. Ton"
+  },
+  "subheading": "",
+  "additional_info": "492,000 kcal/hr associated shell and tube condenser, water 15 deg C in, 6 deg C out."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/705721",
+  "stock_number": "705721",
+  "ims_order": 11,
+  "featured": false,
+  "title": "IPP# 705721 - Compressor Chiller 123,982 kcal/h (41 Ref. Ton) For Sale",
+  "card_title": "123,982 kcal/h (41 Ref. Ton) Compressor Chiller",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Bitzer",
+   "Condition": "Used",
+   "Capacity Design": "123,982 kcal/h (41 Ref. Ton)",
+   "Compressor Power": "193 kW (259 HP)"
+  },
+  "card_attributes": {
+   "Capacity Design": "41 Ref. Ton"
+  },
+  "subheading": "",
+  "additional_info": "492,000 kcal/hr associated shell and tube condenser water 15 deg C in, 6 deg C out."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/705720",
+  "stock_number": "705720",
+  "ims_order": 12,
+  "featured": false,
+  "title": "IPP# 705720 - Compressor Chiller 123,982 kcal/h (41 Ref. Ton) For Sale",
+  "card_title": "123,982 kcal/h (41 Ref. Ton) Compressor Chiller",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Bitzer",
+   "Condition": "Used",
+   "Capacity Design": "123,982 kcal/h (41 Ref. Ton)",
+   "Compressor Power": "193 kW (259 HP)"
+  },
+  "card_attributes": {
+   "Capacity Design": "41 Ref. Ton"
+  },
+  "subheading": "",
+  "additional_info": "refrigerant screw compressor 492,000 kcal/hr, associated shell and tube condenser water 15 deg C in, 6 deg C out."
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/705719",
+  "stock_number": "705719",
+  "ims_order": 13,
+  "featured": false,
+  "title": "IPP# 705719 - Compressor Chiller 123,982 kcal/h (41 Ref. Ton) For Sale",
+  "card_title": "123,982 kcal/h (41 Ref. Ton) Compressor Chiller",
+  "image": "",
+  "image_count": 0,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Compressor",
+   "Manufacturer": "Alarko",
+   "Condition": "Used",
+   "Capacity Design": "123,982 kcal/h (41 Ref. Ton)",
+   "Temperature": "40 °C (104 °F)"
+  },
+  "card_attributes": {
+   "Capacity Design": "41 Ref. Ton",
+   "Temperature": "40 °C"
+  },
+  "subheading": "",
+  "additional_info": "refrigerant screw compressor, 492,000 kcal/hr with associated shell and tube condenser water 40 deg C in, 45 deg C out."
+ }
+]

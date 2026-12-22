@@ -1,0 +1,120 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/249627",
+  "stock_number": "249627",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Tower Chiller - IPP# 249627",
+  "card_title": "Tower Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ5LzI0OTYyN180LmpwZw/1",
+  "image_count": 19,
+  "status": 200,
+  "attribute_count": 8,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Tower",
+   "Manufacturer": "Marley",
+   "Model": "NC",
+   "Material": "Carbon Steel",
+   "Capacity Design": "1,511,975 kcal/h (500 Ref. Ton)",
+   "Cooling Water Flow Rate": "341 m3/h (1,500 GPM)",
+   "Number of Fans": "1"
+  },
+  "card_attributes": {
+   "Capacity Design": "500 Ref. Ton",
+   "Number of Fans": "1"
+  },
+  "subheading": "",
+  "additional_info": ""
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/232796",
+  "stock_number": "232796",
+  "ims_order": 2,
+  "featured": false,
+  "title": "New Baltimore Aircoil International S15E-1218-07KE Tower Chiller - IPP# 232796",
+  "card_title": "New Baltimore Aircoil International S15E-1218-07KE Tower Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMyLzIzMjc5Ni5qcGc/1",
+  "image_count": 11,
+  "status": 200,
+  "attribute_count": 14,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Tower",
+   "Manufacturer": "Baltimore Aircoil International",
+   "Model": "S15E-1218-07KE",
+   "Condition": "New",
+   "Fan Power": "3,024 kW (4,055 HP)",
+   "Number of Fans": "3",
+   "Height": "3,500 mm (138 in)",
+   "Length": "6,400 mm (252 in)",
+   "Width": "3,500 mm (138 in)",
+   "Motor Hertz": "50",
+   "Motor Power": "7.5 kW (10.1 HP)",
+   "Motor Speed(RPM)": "1,500",
+   "Motor Voltage": "690"
+  },
+  "card_attributes": {
+   "Fan Power": "3,024 kW",
+   "Height": "3,500 mm",
+   "Length": "6,400 mm",
+   "Width": "3,500 mm",
+   "Number of Fans": "3"
+  },
+  "subheading": "",
+  "additional_info": "144.5 liter/second cooling tower 35 to 30 degrees C @ 21 degrees C entering wet bulb"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/706525",
+  "stock_number": "706525",
+  "ims_order": 3,
+  "featured": false,
+  "title": "IPP# 706525 - Tower Chiller Galvanized For Sale",
+  "card_title": "Galvanized Tower Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/NzA2LzcwNjUyNS5qcGc/1",
+  "image_count": 19,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Tower",
+   "Manufacturer": "Marley",
+   "Model": "2-8912",
+   "Condition": "Used",
+   "Material": "Galvanized",
+   "Air Flow Rate": "140 m3/h (82.4 CFM)",
+   "Motor Hertz": "50",
+   "Motor Voltage": "415"
+  },
+  "card_attributes": {
+   "Air Flow Rate": "140 m3/h"
+  },
+  "subheading": "",
+  "additional_info": "2 cell galvanised cooling tower 38 degrees C inlet temperature, 23 degrees C outlet temperature, 18 degrees C wet bulb temperature 3 phase fan driven by 16/3.7 kw, 442/221 rpm motor, fan diameter is 84\", 20 degree trial pitch angle, (1) electrical heater in the bottom, manufactured by Heatrae Industrial ltd, type 1H/10, 9 kw , 415 volt, handrail around the top, ladder,"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/802175",
+  "stock_number": "802175",
+  "ims_order": 4,
+  "featured": false,
+  "title": "Marley Tower Chiller - IPP# 802175",
+  "card_title": "Marley Tower Chiller",
+  "image": "https://ims.internationalprocessplants.com/productimage/ODAyLzgwMjE3NS5qcGc/1",
+  "image_count": 19,
+  "status": 200,
+  "attribute_count": 6,
+  "attributes": {
+   "Type": "Chiller",
+   "Subtype": "Tower",
+   "Manufacturer": "Marley",
+   "Condition": "Used",
+   "Air Flow Rate": "725 m3/h (427 CFM)",
+   "Cooling Water Flow Rate": "299 m3/h (1,316 GPM)"
+  },
+  "card_attributes": {
+   "Air Flow Rate": "725 m3/h"
+  },
+  "subheading": "",
+  "additional_info": "NC-8241 galvanised steel cooling tower 45 kw, 3/50/415 volt gear reducer model 22.3 gear ratio: 3.79:1 inlet temp 28 to 40 deg C, recool temp 23 to 30 deg C wet bulb temp 18 to 25 deg C (2) electric heaters manufactured by Heatrae Industrial ltd, handrail around top, 2 x ladders, 3050mm diameter fan, manufactured by Brook Hansen, type 120-6-24L/22MT, serial # GH036299, driven by 45 kw, 3/50/380 volt, 1470 rpm motor, tower with 3 x Durco 185 m3/hr @ 23 deg C centrifugal pumps, type Chemstar, size 150x125-400/400, 50m head, 1500 rpm, S.G 1.00, driven by 45 kw, 3/50/415 volt, 1470 rpm Exn 11 T3 motor, mechanical seal."
+ }
+]

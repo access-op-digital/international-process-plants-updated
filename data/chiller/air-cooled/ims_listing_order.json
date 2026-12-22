@@ -1,0 +1,54 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/air-cooled",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/air-cooled",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 5,
+ "items_this_category": 5,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "95629",
+   0,
+   1,
+   "G & S Hermetique 06ER099140 Air Cooled Chiller"
+  ],
+  [
+   2,
+   "230663",
+   0,
+   1,
+   "York Y22AC04Q9KBSBE Air Cooled Chiller"
+  ],
+  [
+   3,
+   "246805",
+   0,
+   1,
+   "Carbon Steel York YLAA0101HE46 Air Cooled Chiller"
+  ],
+  [
+   4,
+   "706856",
+   0,
+   1,
+   "SCM Frigo SW002F Air Cooled Chiller"
+  ],
+  [
+   5,
+   "706855",
+   0,
+   1,
+   "SCM Frigo SW002F Air Cooled Chiller"
+  ]
+ ]
+}

@@ -1,0 +1,64 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/clarifier/207200",
+  "stock_number": "207200",
+  "ims_order": 1,
+  "featured": true,
+  "title": "Clarifier Parkson Lamella 75/55 - IPP# 207200",
+  "card_title": "Clarifier Parkson Lamella 75/55",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA3LzIwNzIwMC5qcGc/1",
+  "image_count": 45,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Clarifier",
+   "Manufacturer": "Parkson Lamella",
+   "Model": "75/55",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Co-current/ Counter-current": "Counter Current",
+   "Flow Rate": "5.68 m3/h (25 GPM)",
+   "Gravity": "Yes",
+   "Package Unit details": "Model 75/55 is a package unit with the following dimensions, H=9' x L=8' x W=4', this units compact design utilizes minimal space and is equivilent to a 8.5' conventional unit.",
+   "Surface area": "6.97 m² (75 ft²)"
+  },
+  "card_attributes": {
+   "Co-current/ Counter-current": "Counter Current",
+   "Flow Rate": "25 GPM",
+   "Surface area": "75 ft²"
+  },
+  "subheading": "",
+  "additional_info": "CS and plastic construction Series 55 Designed for ligth solids removal Lamella gravity settler uses counter courent flow principles to remove ligt solids faster than conventional settlers in about 1/10 the space"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/clarifier/204090",
+  "stock_number": "204090",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Carbon Steel Clarifier - IPP# 204090",
+  "card_title": "Carbon Steel Clarifier",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjA0LzIwNDA5MC5qcGc/1",
+  "image_count": 45,
+  "status": 200,
+  "attribute_count": 10,
+  "attributes": {
+   "Type": "Clarifier",
+   "Manufacturer": "Parkson Lamella",
+   "Model": "300/55",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Co-current/ Counter-current": "Counter Current",
+   "Flow Rate": "22.7 m3/h (100 GPM)",
+   "Gravity": "Yes",
+   "Package Unit details": "Model 300/55 is a package unit with the following dimensions, H=14' x L=11' x W=6', this units compact design utilizes minimal space and is equivilent to a 17' conventional unit.",
+   "Surface area": "27.9 m² (300 ft²)"
+  },
+  "card_attributes": {
+   "Co-current/ Counter-current": "Counter Current",
+   "Flow Rate": "100 GPM",
+   "Surface area": "300 ft²"
+  },
+  "subheading": "",
+  "additional_info": "Gravity Settler CS and plastic construction with CS flock tank Series 55 Designed for light solids removal Lamella gravity settler uses counter current flow principles to remove light solids faster than conventional settlers in about 1/10 the space"
+ }
+]

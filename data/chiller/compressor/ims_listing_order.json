@@ -1,0 +1,110 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/compressor",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/compressor",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 13,
+ "items_this_category": 13,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "246471",
+   1,
+   1,
+   "Unused Carbon Steel CaptiveAire Integrated HVAC Soluctions CASRTU3-1.300-18-20T Compressor Chiller"
+  ],
+  [
+   2,
+   "242741",
+   1,
+   1,
+   "York International 164.92 ton Chiller Packaged skid"
+  ],
+  [
+   3,
+   "706049",
+   1,
+   1,
+   "Carrier 30HR-161-6911LE Compressor Chiller"
+  ],
+  [
+   4,
+   "233261",
+   0,
+   1,
+   "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X Compressor Chiller"
+  ],
+  [
+   5,
+   "233260",
+   0,
+   1,
+   "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X. Compressor Chiller"
+  ],
+  [
+   6,
+   "242740",
+   0,
+   1,
+   "York International 164.92 ton Chiller Packaged skid"
+  ],
+  [
+   7,
+   "203636",
+   0,
+   1,
+   "Carbon Steel York International RWBII-100E Compressor Chiller"
+  ],
+  [
+   8,
+   "26266",
+   0,
+   1,
+   "Compressor Chiller"
+  ],
+  [
+   9,
+   "238369",
+   0,
+   0,
+   "York YGCH163S1086YA Compressor Chiller"
+  ],
+  [
+   10,
+   "705722",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   11,
+   "705721",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   12,
+   "705720",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   13,
+   "705719",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ]
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 40,
+ "items_this_category": 36,
+ "excluded_other_types": [
+  [
+   "249627",
+   "/inventory/equipment/detail/chiller/tower/249627"
+  ],
+  [
+   "232796",
+   "/inventory/equipment/detail/chiller/tower/232796"
+  ],
+  [
+   "706525",
+   "/inventory/equipment/detail/chiller/tower/706525"
+  ],
+  [
+   "802175",
+   "/inventory/equipment/detail/chiller/tower/802175"
+  ]
+ ],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "246471",
+   1,
+   1,
+   "Unused Carbon Steel CaptiveAire Integrated HVAC Soluctions CASRTU3-1.300-18-20T Compressor Chiller"
+  ],
+  [
+   2,
+   "242741",
+   1,
+   1,
+   "York International 164.92 ton Chiller Packaged skid"
+  ],
+  [
+   3,
+   "706049",
+   1,
+   1,
+   "Carrier 30HR-161-6911LE Compressor Chiller"
+  ],
+  [
+   4,
+   "249350",
+   0,
+   1,
+   "450 Ton Trane CenTraVac Water-Cooled Centrifugal Chiller"
+  ],
+  [
+   5,
+   "225212",
+   0,
+   1,
+   "Snyder General PEH-100 Water Cooled Chiller"
+  ],
+  [
+   6,
+   "249703",
+   0,
+   1,
+   "250 Ton Smardt SWA088-2HG8-44F Water Cooled Chiller"
+  ],
+  [
+   7,
+   "249299",
+   0,
+   1,
+   "250 Ton Smardt SWA088-2HG8-44F Water Cooled Chiller"
+  ],
+  [
+   8,
+   "249300",
+   0,
+   1,
+   "300 Ton York YTE1D3C3-CKG Water Cooled Chiller"
+  ],
+  [
+   9,
+   "212478",
+   0,
+   1,
+   "Water Cooled Chiller"
+  ],
+  [
+   10,
+   "212475",
+   0,
+   1,
+   "Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   11,
+   "212476",
+   0,
+   1,
+   "Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   12,
+   "207433",
+   0,
+   1,
+   "Low Temp Chiller"
+  ],
+  [
+   13,
+   "212477",
+   0,
+   1,
+   "APV LFEM 853Y-1 Water Cooled Chiller"
+  ],
+  [
+   14,
+   "216000",
+   0,
+   1,
+   "Trane RTHC1D1SFSOD1L3E11FVOUCO Low Temp Chiller"
+  ],
+  [
+   15,
+   "225211",
+   0,
+   1,
+   "McQuay WHS.325.3.ST Water Cooled Chiller"
+  ],
+  [
+   16,
+   "203125",
+   0,
+   1,
+   "Vilter VSS-601 (VVR-A-H-NEC-L1) Low Temp Chiller"
+  ],
+  [
+   17,
+   "233261",
+   0,
+   1,
+   "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X Compressor Chiller"
+  ],
+  [
+   18,
+   "233260",
+   0,
+   1,
+   "Carbon Steel Trane RTHD UC1E HX0U AE1A 3RAL FIAZ LALA VCQA EXAA BXA2 09DK UA6X. Compressor Chiller"
+  ],
+  [
+   19,
+   "706011",
+   0,
+   1,
+   "Northstar Ice Machine Chiller"
+  ],
+  [
+   20,
+   "216002",
+   0,
+   1,
+   "Trane RTHB255FLEOSLWPOOOUNC4LF2LFOOQUO Low Temp Chiller"
+  ],
+  [
+   21,
+   "242740",
+   0,
+   1,
+   "York International 164.92 ton Chiller Packaged skid"
+  ],
+  [
+   22,
+   "95629",
+   0,
+   1,
+   "G & S Hermetique 06ER099140 Air Cooled Chiller"
+  ],
+  [
+   23,
+   "203636",
+   0,
+   1,
+   "Carbon Steel York International RWBII-100E Compressor Chiller"
+  ],
+  [
+   24,
+   "216599",
+   0,
+   1,
+   "Unused Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   25,
+   "216001",
+   0,
+   1,
+   "Trane RTHB255 FLEOSLWPOOOUNC4LF2LFOOQUO Low Temp Chiller"
+  ],
+  [
+   26,
+   "230663",
+   0,
+   1,
+   "York Y22AC04Q9KBSBE Air Cooled Chiller"
+  ],
+  [
+   27,
+   "246805",
+   0,
+   1,
+   "Carbon Steel York YLAA0101HE46 Air Cooled Chiller"
+  ],
+  [
+   28,
+   "26266",
+   0,
+   1,
+   "Compressor Chiller"
+  ],
+  [
+   29,
+   "706856",
+   0,
+   1,
+   "SCM Frigo SW002F Air Cooled Chiller"
+  ],
+  [
+   30,
+   "706855",
+   0,
+   1,
+   "SCM Frigo SW002F Air Cooled Chiller"
+  ],
+  [
+   31,
+   "201633",
+   0,
+   1,
+   "Carbon Steel Edwards CE2AHP Water Cooled Chiller"
+  ],
+  [
+   32,
+   "238369",
+   0,
+   0,
+   "York YGCH163S1086YA Compressor Chiller"
+  ],
+  [
+   33,
+   "705722",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   34,
+   "705721",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   35,
+   "705720",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ],
+  [
+   36,
+   "705719",
+   0,
+   0,
+   "123,982 kcal/h (41 Ref. Ton) Compressor Chiller"
+  ]
+ ]
+}

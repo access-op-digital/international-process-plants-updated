@@ -1,0 +1,89 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/hot-oil",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/hot-oil",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used boilers for sale: steam and hot oil systems for thermal processing",
+ "items_found": 10,
+ "items_this_category": 10,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "218660",
+   1,
+   1,
+   "Hot Oil Boiler H.E.A.T SL550-360-WC-483"
+  ],
+  [
+   2,
+   "222584",
+   0,
+   1,
+   "Chromalox Hot Oil Boiler"
+  ],
+  [
+   3,
+   "222572",
+   0,
+   1,
+   "Fulton FT-0640N Hot Oil Boiler"
+  ],
+  [
+   4,
+   "245588",
+   0,
+   1,
+   "First Thermal Systems 200-4-2-HHC-PF-G-IRI-H4 3.24 mm/BTU Hot Oil Boiler"
+  ],
+  [
+   5,
+   "245533",
+   0,
+   1,
+   "UNUSED Carbon Steel Euroboilers TH/AR-V1500 Hot Oil Boiler"
+  ],
+  [
+   6,
+   "228337",
+   0,
+   1,
+   "Fulton 0080 Hot Oil Boiler"
+  ],
+  [
+   7,
+   "234972",
+   0,
+   1,
+   "Carbon Steel Chromalox Hot Oil Boiler"
+  ],
+  [
+   8,
+   "222577",
+   0,
+   1,
+   "Chromalox Hot Oil Boiler"
+  ],
+  [
+   9,
+   "228336",
+   0,
+   1,
+   "QPC HO-125OX-24 Hot Oil Boiler"
+  ],
+  [
+   10,
+   "213039",
+   0,
+   1,
+   "Mokon HC 4B24-T4 Hot Oil Boiler"
+  ]
+ ]
+}

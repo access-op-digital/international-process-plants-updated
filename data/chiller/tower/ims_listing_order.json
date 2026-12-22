@@ -1,0 +1,47 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/tower",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/tower",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 4,
+ "items_this_category": 4,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "249627",
+   0,
+   1,
+   "Tower Chiller"
+  ],
+  [
+   2,
+   "232796",
+   0,
+   1,
+   "New Baltimore Aircoil International S15E-1218-07KE Tower Chiller"
+  ],
+  [
+   3,
+   "706525",
+   0,
+   1,
+   "Galvanized Tower Chiller"
+  ],
+  [
+   4,
+   "802175",
+   0,
+   1,
+   "Marley Tower Chiller"
+  ]
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/steam",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/steam",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used boilers for sale: steam and hot oil systems for thermal processing",
+ "items_found": 24,
+ "items_this_category": 24,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "212959",
+   1,
+   1,
+   "Steam Boiler Burnham LN3L-150-50-G-BNM"
+  ],
+  [
+   2,
+   "247045",
+   1,
+   1,
+   "Unused Steam Boiler Bosch Firetube UL-S"
+  ],
+  [
+   3,
+   "212169",
+   1,
+   1,
+   "Steam Boiler Minister Oil Fired Beel Industrial Boilers Ltd."
+  ],
+  [
+   4,
+   "706522",
+   1,
+   1,
+   "Steam Boiler MCR Ansaldo Volund water tube boiler"
+  ],
+  [
+   5,
+   "207093",
+   1,
+   1,
+   "AO Smith DB/DW-720-1810 Steam Boiler"
+  ],
+  [
+   6,
+   "245587",
+   0,
+   1,
+   "Steam Boiler Cleaver Brooks CB200X-440-200ST"
+  ],
+  [
+   7,
+   "706520",
+   0,
+   1,
+   "Carbon Steel Ansaldo Volund Steam Boiler"
+  ],
+  [
+   8,
+   "248282",
+   0,
+   1,
+   "Carbon Steel HKB Ketelbouw SHP-E25000-019 Steam Boiler"
+  ],
+  [
+   9,
+   "706521",
+   0,
+   1,
+   "Carbon Steel Ansaldo Volund Steam Boiler"
+  ],
+  [
+   10,
+   "230727",
+   0,
+   1,
+   "BFS Industies Duplex Vessel Assy Steam Boiler"
+  ],
+  [
+   11,
+   "706829",
+   0,
+   1,
+   "5,010 kg/h (11,045 lb/h) Steam Boiler"
+  ],
+  [
+   12,
+   "212960",
+   0,
+   1,
+   "Carbon Steel Burnham LN3L-150-50-G-BNM Steam Boiler"
+  ],
+  [
+   13,
+   "248078",
+   0,
+   1,
+   "Carbon Steel Babcock Wanson Steam Boiler"
+  ],
+  [
+   14,
+   "235918",
+   0,
+   1,
+   "Chromalox CHPES-036ASF10-483 Steam Boiler"
+  ],
+  [
+   15,
+   "216598",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   16,
+   "247056",
+   0,
+   1,
+   "Clayton EG-604-2 ST Steam Boiler"
+  ],
+  [
+   17,
+   "248859",
+   0,
+   1,
+   "Carbon Steel Cleaver Brooks CBL400.500.150 Steam Boiler"
+  ],
+  [
+   18,
+   "246804",
+   0,
+   1,
+   "Carbon Steel Cleaver Brooks CB666-700 Steam Boiler"
+  ],
+  [
+   19,
+   "245491",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   20,
+   "245490",
+   0,
+   1,
+   "Steam Boiler"
+  ],
+  [
+   21,
+   "248858",
+   0,
+   0,
+   "Carbon Steel York Steam Boiler"
+  ],
+  [
+   22,
+   "246802",
+   0,
+   0,
+   "Carbon Steel Cleaver Brooks CB200-730-150 Steam Boiler"
+  ],
+  [
+   23,
+   "248857",
+   0,
+   0,
+   "Carbon Steel York Steam Boiler"
+  ],
+  [
+   24,
+   "212170",
+   0,
+   1,
+   "Beel Industrial Boilers Ltd. Minister Steam Boiler"
+  ]
+ ]
+}

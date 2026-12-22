@@ -1,0 +1,70 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/miscellaneous/230730",
+  "stock_number": "230730",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Cleaver Brooks SMP-7 Deaerator for a Steam Boiler - IPP# 230730",
+  "card_title": "Cleaver Brooks SMP-7 Deaerator for a Steam Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjMwLzIzMDczMC5KUEc/1",
+  "image_count": 11,
+  "status": 200,
+  "attribute_count": 9,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Miscellaneous",
+   "Manufacturer": "Cleaver Brooks",
+   "Model": "SMP-7",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Boiler Type": "Other",
+   "Power": "1,991 kW (2,670 HP)",
+   "Capacity (Design)": "3,175 kg/h (7,000 lb/h)"
+  },
+  "card_attributes": {
+   "Boiler Type": "Other",
+   "Power": "2,670 HP",
+   "Capacity (Design)": "7,000 lb/h"
+  },
+  "subheading": "",
+  "additional_info": "Spraymaster Dearator 14 GPM Total Boiler HP 203"
+ },
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/miscellaneous/246931",
+  "stock_number": "246931",
+  "ims_order": 2,
+  "featured": false,
+  "title": "Carbon Steel Trane CA-Max 9 Miscellaneous Boiler - IPP# 246931",
+  "card_title": "Carbon Steel Trane CA-Max 9 Miscellaneous Boiler",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ2LzI0NjkzMV8xLmpwZw/1",
+  "image_count": 11,
+  "status": 200,
+  "attribute_count": 13,
+  "attributes": {
+   "Type": "Boiler",
+   "Subtype": "Miscellaneous",
+   "Manufacturer": "Trane",
+   "Model": "CA-Max 9",
+   "Condition": "Used",
+   "Material": "Carbon Steel",
+   "Boiler Type": "Firetube",
+   "Temperature": "427 °C (800 °F)",
+   "Power": "2,286 kW (3,066 HP)",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "TRane",
+   "Capacity (Design)": "21,772 kg/h (48,000 lb/h)"
+  },
+  "card_attributes": {
+   "Boiler Type": "Firetube",
+   "Temperature": "800 °F",
+   "Power": "3,066 HP",
+   "Capacity (Design)": "48,000 lb/h",
+   "Fuel Type": "Natural Gas",
+   "Controls": "Yes",
+   "Burner Manufacturer": "TRane"
+  },
+  "subheading": "",
+  "additional_info": "8.7 mm/BTU -Heats air for the Formaldehyde Reaction---Fuel input 3,480 CFH."
+ }
+]

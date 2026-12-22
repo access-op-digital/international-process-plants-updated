@@ -1,0 +1,54 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/low-temp",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/low-temp",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 5,
+ "items_this_category": 5,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "207433",
+   0,
+   1,
+   "Low Temp Chiller"
+  ],
+  [
+   2,
+   "216000",
+   0,
+   1,
+   "Trane RTHC1D1SFSOD1L3E11FVOUCO Low Temp Chiller"
+  ],
+  [
+   3,
+   "203125",
+   0,
+   1,
+   "Vilter VSS-601 (VVR-A-H-NEC-L1) Low Temp Chiller"
+  ],
+  [
+   4,
+   "216002",
+   0,
+   1,
+   "Trane RTHB255FLEOSLWPOOOUNC4LF2LFOOQUO Low Temp Chiller"
+  ],
+  [
+   5,
+   "216001",
+   0,
+   1,
+   "Trane RTHB255 FLEOSLWPOOOUNC4LF2LFOOQUO Low Temp Chiller"
+  ]
+ ]
+}

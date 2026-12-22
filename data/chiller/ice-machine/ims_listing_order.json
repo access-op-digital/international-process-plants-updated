@@ -1,0 +1,26 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/ice-machine",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/ice-machine",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 1,
+ "items_this_category": 1,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "706011",
+   0,
+   1,
+   "Northstar Ice Machine Chiller"
+  ]
+ ]
+}

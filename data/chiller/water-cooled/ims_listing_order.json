@@ -1,0 +1,103 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/water-cooled",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/water-cooled",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used chillers for sale: industrial-grade cooling systems for process control",
+ "items_found": 12,
+ "items_this_category": 12,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "249350",
+   0,
+   1,
+   "450 Ton Trane CenTraVac Water-Cooled Centrifugal Chiller"
+  ],
+  [
+   2,
+   "225212",
+   0,
+   1,
+   "Snyder General PEH-100 Water Cooled Chiller"
+  ],
+  [
+   3,
+   "249703",
+   0,
+   1,
+   "250 Ton Smardt SWA088-2HG8-44F Water Cooled Chiller"
+  ],
+  [
+   4,
+   "249299",
+   0,
+   1,
+   "250 Ton Smardt SWA088-2HG8-44F Water Cooled Chiller"
+  ],
+  [
+   5,
+   "249300",
+   0,
+   1,
+   "300 Ton York YTE1D3C3-CKG Water Cooled Chiller"
+  ],
+  [
+   6,
+   "212478",
+   0,
+   1,
+   "Water Cooled Chiller"
+  ],
+  [
+   7,
+   "212475",
+   0,
+   1,
+   "Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   8,
+   "212476",
+   0,
+   1,
+   "Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   9,
+   "212477",
+   0,
+   1,
+   "APV LFEM 853Y-1 Water Cooled Chiller"
+  ],
+  [
+   10,
+   "225211",
+   0,
+   1,
+   "McQuay WHS.325.3.ST Water Cooled Chiller"
+  ],
+  [
+   11,
+   "216599",
+   0,
+   1,
+   "Unused Carbon Steel Water Cooled Chiller"
+  ],
+  [
+   12,
+   "201633",
+   0,
+   1,
+   "Carbon Steel Edwards CE2AHP Water Cooled Chiller"
+  ]
+ ]
+}
