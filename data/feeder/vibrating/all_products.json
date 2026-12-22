@@ -1,0 +1,45 @@
+[
+ {
+  "url": "https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/vibrating/246899",
+  "stock_number": "246899",
+  "ims_order": 1,
+  "featured": false,
+  "title": "Stainless Steel 316 Eriez Magnetics EMF 2-248 Vibrating Feeder - IPP# 246899",
+  "card_title": "Stainless Steel 316 Eriez Magnetics EMF 2-248 Vibrating Feeder",
+  "image": "https://ims.internationalprocessplants.com/productimage/MjQ2LzI0Njg5OV80LmpwZw/1",
+  "image_count": 4,
+  "status": 200,
+  "attribute_count": 18,
+  "attributes": {
+   "Type": "Feeder",
+   "Subtype": "Vibrating",
+   "Manufacturer": "Eriez Magnetics",
+   "Model": "EMF 2-248",
+   "Condition": "Used",
+   "Material": "Stainless Steel 316",
+   "Inlet Size": "203 mm (8 in)",
+   "Outlet Discharge Diameter": "254 mm (10 in)",
+   "Depth": "203 mm (8 in)",
+   "Motion Generator": "Yes",
+   "Length": "1,829 mm (72 in)",
+   "Orientation": "Horizontal",
+   "Width": "610 mm (24 in)",
+   "Motor Make": "Eriez",
+   "Motor Power": "1.49 kW (2 HP)",
+   "Motor Speed": "1,800",
+   "Motor Voltage": "460",
+   "Motor Hertz": "60"
+  },
+  "card_attributes": {
+   "Inlet Size": "8 in",
+   "Outlet Discharge Diameter": "10 in",
+   "Length": "72 in",
+   "Orientation": "Horizontal",
+   "Width": "24 in",
+   "Depth": "8 in",
+   "Motion Generator": "Yes"
+  },
+  "subheading": "",
+  "additional_info": "Feeder to Briquetter Style 4N960.2921"
+ }
+]

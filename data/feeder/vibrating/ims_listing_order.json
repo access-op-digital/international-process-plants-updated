@@ -1,0 +1,26 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/vibrating",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/vibrating",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used feeders for sale: precision material dosing for bulk solids, powders and granules",
+ "items_found": 1,
+ "items_this_category": 1,
+ "excluded_other_types": [],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "246899",
+   0,
+   1,
+   "Stainless Steel 316 Eriez Magnetics EMF 2-248 Vibrating Feeder"
+  ]
+ ]
+}

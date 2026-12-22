@@ -134,7 +134,9 @@
     { "source": "/equipment/electrical", "destination": "/equipment/electrical/INTERNAL-REVIEW-electrical.html" },
     { "source": "/equipment/electrical/", "destination": "/equipment/electrical/INTERNAL-REVIEW-electrical.html" },
     { "source": "/equipment/electrical/motor", "destination": "/equipment/electrical/motor/INTERNAL-REVIEW-motor.html" },
-    { "source": "/equipment/electrical/motor/", "destination": "/equipment/electrical/motor/INTERNAL-REVIEW-motor.html" }
+    { "source": "/equipment/electrical/motor/", "destination": "/equipment/electrical/motor/INTERNAL-REVIEW-motor.html" },
+    { "source": "/equipment/feeder/vibrating", "destination": "/equipment/feeder/vibrating/INTERNAL-REVIEW-vibrating.html" },
+    { "source": "/equipment/feeder/vibrating/", "destination": "/equipment/feeder/vibrating/INTERNAL-REVIEW-vibrating.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
