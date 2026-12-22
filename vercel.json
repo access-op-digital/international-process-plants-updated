@@ -138,7 +138,9 @@
     { "source": "/equipment/feeder/vibrating", "destination": "/equipment/feeder/vibrating/INTERNAL-REVIEW-vibrating.html" },
     { "source": "/equipment/feeder/vibrating/", "destination": "/equipment/feeder/vibrating/INTERNAL-REVIEW-vibrating.html" },
     { "source": "/equipment/electrical/starter-and-switch-gear", "destination": "/equipment/electrical/starter-and-switch-gear/INTERNAL-REVIEW-starter-and-switch-gear.html" },
-    { "source": "/equipment/electrical/starter-and-switch-gear/", "destination": "/equipment/electrical/starter-and-switch-gear/INTERNAL-REVIEW-starter-and-switch-gear.html" }
+    { "source": "/equipment/electrical/starter-and-switch-gear/", "destination": "/equipment/electrical/starter-and-switch-gear/INTERNAL-REVIEW-starter-and-switch-gear.html" },
+    { "source": "/equipment/blower", "destination": "/equipment/blower/INTERNAL-REVIEW-blower.html" },
+    { "source": "/equipment/blower/", "destination": "/equipment/blower/INTERNAL-REVIEW-blower.html" }
   ],
   "redirects": [
     { "source": "/buy-used", "destination": "https://internationalprocessplants.com/buy-used/", "permanent": false },
