@@ -1,0 +1,379 @@
+{
+ "source": "https://ims.internationalprocessplants.com/inventory/search/equipment/bin",
+ "final_url": "https://ims.internationalprocessplants.com/inventory/search/equipment/bin",
+ "captured": "2026-12-22",
+ "sort": "Featured (IMS default)",
+ "ims_h1": "Used bins for sale: bulk storage and handling solutions for powders and solids",
+ "items_found": 59,
+ "items_this_category": 41,
+ "excluded_other_types": [
+  [
+   "248709",
+   "/inventory/equipment/detail/tank/248709"
+  ],
+  [
+   "248708",
+   "/inventory/equipment/detail/tank/248708"
+  ],
+  [
+   "248787",
+   "/inventory/equipment/detail/tank/248787"
+  ],
+  [
+   "248688",
+   "/inventory/equipment/detail/tank/248688"
+  ],
+  [
+   "248677",
+   "/inventory/equipment/detail/tank/248677"
+  ],
+  [
+   "248701",
+   "/inventory/equipment/detail/tank/248701"
+  ],
+  [
+   "248687",
+   "/inventory/equipment/detail/tank/248687"
+  ],
+  [
+   "249086",
+   "/inventory/equipment/detail/tank/249086"
+  ],
+  [
+   "248733",
+   "/inventory/equipment/detail/tank/248733"
+  ],
+  [
+   "249079",
+   "/inventory/equipment/detail/tank/249079"
+  ],
+  [
+   "248739",
+   "/inventory/equipment/detail/tank/248739"
+  ],
+  [
+   "249061",
+   "/inventory/equipment/detail/tank/249061"
+  ],
+  [
+   "248762",
+   "/inventory/equipment/detail/tank/248762"
+  ],
+  [
+   "248698",
+   "/inventory/equipment/detail/tank/248698"
+  ],
+  [
+   "248699",
+   "/inventory/equipment/detail/tank/248699"
+  ],
+  [
+   "248684",
+   "/inventory/equipment/detail/tank/248684"
+  ],
+  [
+   "248612",
+   "/inventory/equipment/detail/tank/248612"
+  ],
+  [
+   "248678",
+   "/inventory/equipment/detail/tank/248678"
+  ]
+ ],
+ "columns": [
+  "ims_order",
+  "stock_number",
+  "featured",
+  "has_image",
+  "ims_card_title"
+ ],
+ "rows": [
+  [
+   1,
+   "225278",
+   1,
+   1,
+   "Vertical fork liftable product tote bin Stainless Steel 304"
+  ],
+  [
+   2,
+   "242804",
+   1,
+   1,
+   "Unused Stainless Steel 316L Highly polished DEC Hopper/Bin"
+  ],
+  [
+   3,
+   "246818",
+   0,
+   1,
+   "Carbon Steel Imperial Steel Tank Company 60 40 11-00 x 51-9 Bin"
+  ],
+  [
+   4,
+   "248288",
+   0,
+   1,
+   "Unused SS 304 Vertical Bin – 6.8 m³ (240 ft³) Capacity"
+  ],
+  [
+   5,
+   "246713",
+   0,
+   1,
+   "Stainless Steel 304 Bin"
+  ],
+  [
+   6,
+   "230356",
+   0,
+   1,
+   "Stainless Steel Other Bin"
+  ],
+  [
+   7,
+   "246744",
+   0,
+   1,
+   "Stainless Steel 304 Bin"
+  ],
+  [
+   8,
+   "225279",
+   0,
+   1,
+   "1 m3 (35.3 ft3) Stainless Steel 304 Bin"
+  ],
+  [
+   9,
+   "246783",
+   0,
+   1,
+   "Stainless Steel 316 Metalfab Bin"
+  ],
+  [
+   10,
+   "225308",
+   0,
+   1,
+   "0.011 m3 (0.39 ft3) Stainless Steel 304 Bin"
+  ],
+  [
+   11,
+   "706421",
+   0,
+   1,
+   "Stainless Steel 321 Bin"
+  ],
+  [
+   12,
+   "233225",
+   0,
+   1,
+   "Stainless Steel 316 Bin"
+  ],
+  [
+   13,
+   "233224",
+   0,
+   1,
+   "Stainless Steel 316 Bin"
+  ],
+  [
+   14,
+   "225307",
+   0,
+   1,
+   "0.402 m3 (14.2 ft3) Stainless Steel 304 Bin"
+  ],
+  [
+   15,
+   "219814",
+   0,
+   1,
+   "38 m3 (1,342 ft3) Stainless Steel Other Bin"
+  ],
+  [
+   16,
+   "219088",
+   0,
+   1,
+   "0.1 m3 (3.53 ft3) Stainless Steel 321 Bin"
+  ],
+  [
+   17,
+   "219087",
+   0,
+   1,
+   "0.1 m3 (3.53 ft3) Stainless Steel 321 Bin"
+  ],
+  [
+   18,
+   "246731",
+   0,
+   1,
+   "Stainless Steel 304 Metalfab Bin"
+  ],
+  [
+   19,
+   "233226",
+   0,
+   1,
+   "Stainless Steel 316 Bin"
+  ],
+  [
+   20,
+   "225310",
+   0,
+   1,
+   "0.00227 m3 (0.08 ft3) Stainless Steel 304 Bin"
+  ],
+  [
+   21,
+   "210620",
+   0,
+   1,
+   "11.2 m3 (396 ft3) Stainless Steel 316 Bin"
+  ],
+  [
+   22,
+   "246732",
+   0,
+   1,
+   "Stainless Steel 304 Metalfab Bin"
+  ],
+  [
+   23,
+   "706738",
+   0,
+   1,
+   "427 m3 (15,079 ft3) Stainless Steel 316 Bin"
+  ],
+  [
+   24,
+   "706735",
+   0,
+   1,
+   "Stainless Steel 316 Hopper Bin"
+  ],
+  [
+   25,
+   "225252",
+   0,
+   1,
+   "2 m3 (70.6 ft3) Carbon Steel Bin"
+  ],
+  [
+   26,
+   "225251",
+   0,
+   1,
+   "2 m3 (70.6 ft3) Carbon Steel Bin"
+  ],
+  [
+   27,
+   "246759",
+   0,
+   1,
+   "Stainless Steel 316 International Production Specialists Bin"
+  ],
+  [
+   28,
+   "246760",
+   0,
+   1,
+   "Stainless Steel 316 International Production Specialists Bin"
+  ],
+  [
+   29,
+   "247142",
+   0,
+   0,
+   "316 Stainless Steel Bin"
+  ],
+  [
+   30,
+   "74858",
+   0,
+   0,
+   "Stainless Steel 304 Bin"
+  ],
+  [
+   31,
+   "245811",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Stainless Steel 304 Bin"
+  ],
+  [
+   32,
+   "245810",
+   0,
+   0,
+   "304 m3 (10,736 ft3) Carbon Steel Bin"
+  ],
+  [
+   33,
+   "245809",
+   0,
+   0,
+   "304 m3 (10,736 ft3) Carbon Steel Bin"
+  ],
+  [
+   34,
+   "245808",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Carbon Steel Bin"
+  ],
+  [
+   35,
+   "245807",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Carbon Steel Bin"
+  ],
+  [
+   36,
+   "245806",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Carbon Steel Bin"
+  ],
+  [
+   37,
+   "245805",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Carbon Steel Bin"
+  ],
+  [
+   38,
+   "245802",
+   0,
+   0,
+   "117 m3 (4,132 ft3) Carbon Steel Bin"
+  ],
+  [
+   39,
+   "706280",
+   0,
+   0,
+   "Stainless Steel 304 Clad Bin"
+  ],
+  [
+   40,
+   "225309",
+   0,
+   1,
+   "Stainless Steel 304 K-Tron K-modular Bin"
+  ],
+  [
+   41,
+   "706736",
+   0,
+   1,
+   "Stainless Steel 316 Hopper Bin"
+  ]
+ ]
+}
