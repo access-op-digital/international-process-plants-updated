@@ -1376,6 +1376,14 @@
   #equipment-types .ty-text h3 { font-size: 24px; }
 }
 
+/* ===== H3 + paragraph blocks ===== */
+.prose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+.prose-item h3 { font-size: 22px; font-weight: 700; line-height: 1.3; color: #183947; margin: 0 0 8px; }
+.prose-item p { font-size: 16px; line-height: 1.7; color: #2f3e46; margin: 0; }
+.prose-item p + p { margin-top: 12px; }
+.prose-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 900px) { .prose-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } .prose-item h3 { font-size: 20px; } }
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1700,47 +1708,32 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
             <p>International Process Plants lists hammer mills with six main components: the rotor, the hammers or knives, the screen, the grinding chamber, the feed inlet and the drive. Rotor speed and screen opening together set the particle size.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rotor</strong></td>
-                    <td class="highlight">Carries the hammers at high tip speed</td>
-                    <td>Speeds from 720 rpm to 6,900 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Hammers or Knives</strong></td>
-                    <td class="highlight">Strike or cut the material</td>
-                    <td>Swing hammer, fixed hammer and knife rotors</td>
-                </tr>
-                <tr>
-                    <td><strong>Screen</strong></td>
-                    <td class="highlight">Holds material in the chamber until it passes the opening</td>
-                    <td>Openings of 0.25 mm (0.01 in) and 76.2 mm (3 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Grinding Chamber</strong></td>
-                    <td class="highlight">Contains the impact and supports the screen</td>
-                    <td>Inlets from 150 mm (5.91 in) to 1,346 mm (53 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Inlet</strong></td>
-                    <td class="highlight">Directs material into the rotor</td>
-                    <td>Horizontal and vertical mill layouts</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Turns the rotor by belt or direct coupling</td>
-                    <td>Motors from 4 kW (5.36 HP) to 180 kW (241 HP)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="prose-grid">
+            <div class="prose-item">
+                <h3>Rotor</h3>
+                <p>The rotor carries the hammers at high tip speed and delivers the impact energy that breaks the feed. Our listed mills turn their rotors at 720 rpm to 6,900 rpm.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Hammers or Knives</h3>
+                <p>Hammers strike the material, and knives cut it. We stock mills with swing hammers, fixed hammers and knife rotors.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Screen</h3>
+                <p>The screen controls the top particle size by holding material in the chamber until it passes the opening. Our listings record screen openings such as 0.25 mm (0.01 in), 12.7 mm (1/2 in) and 76.2 mm (3 in).</p>
+            </div>
+            <div class="prose-item">
+                <h3>Grinding Chamber</h3>
+                <p>The grinding chamber contains the impact and supports the screen around the rotor. We list chambers in both horizontal and vertical mill layouts.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Feed Inlet</h3>
+                <p>The feed inlet directs material into the path of the hammers. Inlets on our mills measure 150 mm (5.91 in) to 1,346 mm (53 in), and the American Pulverizer SRLB and the Schepens Gladiator add inlet magnets that capture tramp metal.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Drive</h3>
+                <p>The drive turns the rotor through a belt or a direct coupling. Motors on our listed mills supply 4 kW (5.36 HP) to 180 kW (241 HP).</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1749,45 +1742,31 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     <div class="container">
         <div class="section-header">
             <h2>What Materials Are <span>Hammer Mills</span> Made Of?</h2>
-            <p>International Process Plants carries hammer mills in carbon steel, stainless steel 304 and stainless steel 316. Contact parts wear, so the hammer surface and the chamber often use separate grades.</p>
+            <p>International Process Plants stocks hammer mills made of carbon steel, stainless steel 304 and stainless steel 316. The hammers often use a harder grade than the chamber, such as hardened alloy steel or a tungsten carbide facing.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Mill Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Chambers, bases and heavy rotors</td>
-                    <td>Strength and impact resistance for dry materials</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Chambers, hoppers and screens</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316</strong></td>
-                    <td class="highlight">Product contact parts</td>
-                    <td>Added resistance to chlorides and acids</td>
-                </tr>
-                <tr>
-                    <td><strong>Hardened Alloy Steel</strong></td>
-                    <td class="highlight">Hammers</td>
-                    <td>Impact strength with a hard edge</td>
-                </tr>
-                <tr>
-                    <td><strong>Tungsten Carbide Facing</strong></td>
-                    <td class="highlight">Hammer tips</td>
-                    <td>Wear resistance against abrasive material</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="prose-grid">
+            <div class="prose-item">
+                <h3>Carbon Steel</h3>
+                <p>Carbon steel provides strength and impact resistance for dry materials. Chambers, bases and heavy rotors use this grade, and our Williams and American Pulverizer mills are listed in it.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Stainless Steel 304</h3>
+                <p>Stainless steel 304 adds corrosion resistance and a cleanable surface to chambers, hoppers and screens. We list the Nederman MikroPul 3TH and the Fitzpatrick D in stainless steel 304.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Stainless Steel 316</h3>
+                <p>Stainless steel 316 strengthens product contact parts against chlorides and acids. The Fitzpatrick D6, the Kek Beta and the Frewitt Hammerwitt carry this grade in our inventory.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Hardened Alloy Steel</h3>
+                <p>Hardened alloy steel combines impact strength with a hard edge, the two properties a hammer needs to strike feed repeatedly.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Tungsten Carbide Facing</h3>
+                <p>Tungsten carbide facing protects hammer tips from abrasive material and extends the wear life of the striking edge.</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1795,51 +1774,36 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Which Material Properties Affect <span>Hammer Mill</span>ing?</h2>
+            <h2>Which Material Properties Affect Hammer Milling?</h2>
             <p>International Process Plants points to six material properties that affect hammer milling: brittleness, fiber content, abrasiveness, moisture, heat sensitivity and combustibility. A grinding test on the plant's own material confirms the screen and the speed.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material Property</th>
-                    <th>Behavior in the Mill</th>
-                    <th>Mill Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Brittle</strong></td>
-                    <td class="highlight">Shatters on impact into a wide size range</td>
-                    <td>Screen opening and rotor speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Fibrous</strong></td>
-                    <td class="highlight">Tears and bends before it breaks</td>
-                    <td>Sharp knives and a higher tip speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears hammers and screens</td>
-                    <td>Carbide faced hammers and lower speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Moist or Sticky</strong></td>
-                    <td class="highlight">Blinds the screen and coats the chamber</td>
-                    <td>Larger screen opening or air assist</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat Sensitive</strong></td>
-                    <td class="highlight">Softens or degrades in the warm chamber</td>
-                    <td>Air flow or cryogenic cooling</td>
-                </tr>
-                <tr>
-                    <td><strong>Combustible</strong></td>
-                    <td class="highlight">Forms a dust cloud that a spark can ignite</td>
-                    <td>Inlet magnet, inerting or explosion venting</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="prose-grid">
+            <div class="prose-item">
+                <h3>Brittleness</h3>
+                <p>Screen opening and rotor speed control the particle size of brittle material, which shatters on impact into a wide size range.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Fiber Content</h3>
+                <p>Sharp knives and a higher tip speed cut fibrous material, which bends and tears before it breaks.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Abrasiveness</h3>
+                <p>Carbide faced hammers and a lower rotor speed protect the hammers and the screen from abrasive feed.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Moisture</h3>
+                <p>A larger screen opening or an air assist keeps moist and sticky material moving through the screen and off the chamber walls.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Heat Sensitivity</h3>
+                <p>Air flow or cryogenic cooling protects heat sensitive material, which softens or degrades in a warm chamber.</p>
+            </div>
+            <div class="prose-item">
+                <h3>Combustibility</h3>
+                <p>Inlet magnets, inerting and explosion venting protect a mill that handles combustible dust. The magnet removes tramp metal that can spark inside the chamber.</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1848,55 +1812,31 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     <div class="container">
         <div class="section-header">
             <h2>Which Codes and Standards Apply to <span>Hammer Mills</span>?</h2>
-            <p>International Process Plants lists hammer mills governed by NFPA 660, NFPA 70 (NEC), OSHA 29 CFR 1910 and the EU ATEX directives. The end use, the local code official and the buyer's dust hazard analysis decide the final requirements, and the hazardous (classified) location status decides which electrical and protective rows apply to a given mill.</p>
+            <p>International Process Plants lists hammer mills governed by NFPA 660, NFPA 70 (NEC), OSHA 29 CFR 1910, the EU ATEX directives and 21 CFR 211. The end use, the local code official and the buyer's dust hazard analysis decide which requirements apply to a given mill.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Rule</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Size reduction of combustible material</strong></td>
-                    <td class="highlight">NFPA 660 (2025), Chapter 7: dust hazard analysis</td>
-                    <td>A documented dust hazard analysis covering existing as well as new processes, applied retroactively and revisited every 5 years (7.1.1.1, 7.1.1.2, 7.1.4)</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet magnets on the American Pulverizer SRLB and the Schepens Gladiator</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.4.10 and 9.6.11: size reduction and friction and impact sparks</td>
-                    <td>Foreign material kept out of, or removed from, the feed ahead of size reduction where it would create a fire or explosion hazard, and explosion protection where tramp material cannot be kept out (9.6.11.3)</td>
-                </tr>
-                <tr>
-                    <td><strong>ATEX 1D chamber and ATEX 2D body on the Frewitt Hammerwitt</strong></td>
-                    <td class="highlight">EU Directive 2014/34/EU (equipment) and Directive 1999/92/EC (workplaces); 29 CFR 1910.307 in the US</td>
-                    <td>In an Ex II 1D or 2D marking, D means dust: Zone 20 requires category 1, Zone 21 permits category 1 or 2. A used unit imported into the EU must meet 2014/34/EU, and a US Class II location calls for marking by class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>TEFC motors from 5.5 kW to 180 kW</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 500 and 502; 29 CFR 1910.307</td>
-                    <td>In a Class II (combustible dust) location, motors identified for the location, such as dust-ignitionproof, and marked for class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt-driven rotors</strong></td>
-                    <td class="highlight">29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on belts and pulleys within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotors at 720 rpm to 6,900 rpm</strong></td>
-                    <td class="highlight">29 CFR 1910.212(a)(1) and 29 CFR 1910.147</td>
-                    <td>Guarding against point-of-operation, ingoing nip-point and rotating-part hazards, and lockout of energy sources before servicing</td>
-                </tr>
-                <tr>
-                    <td><strong>Polished stainless steel 316 and Hastelloy C22 product contact</strong></td>
-                    <td class="highlight">21 CFR 211.65 and 211.67</td>
-                    <td>Drug-contact surfaces that are not reactive, additive or absorptive so as to alter drug quality, and written cleaning and maintenance procedures</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="prose-grid">
+            <div class="prose-item">
+                <h3>NFPA 660 (2025): Combustible Dust</h3>
+                <p>NFPA 660 protects size reduction of combustible material through a documented dust hazard analysis. Chapter 7 covers existing as well as new processes and sets a review every 5 years (7.1.1.1, 7.1.1.2, 7.1.4). Sections 9.4.10 and 9.6.11 keep foreign material out of the feed, or remove it, where it would create a fire or explosion hazard, and 9.6.11.3 adds explosion protection where tramp material cannot be kept out.</p>
+            </div>
+            <div class="prose-item">
+                <h3>NFPA 70 (NEC): Motors in Dust Locations</h3>
+                <p>NFPA 70 Articles 500 and 502 match the motor to the hazardous location. A Class II (combustible dust) location calls for a motor identified for that location, such as dust-ignitionproof, and marked for class, group and operating temperature. OSHA 29 CFR 1910.307 sets the workplace rule for the same locations.</p>
+            </div>
+            <div class="prose-item">
+                <h3>OSHA 29 CFR 1910: Guarding and Lockout</h3>
+                <p>OSHA 29 CFR 1910.212(a)(1) protects operators with guards against point-of-operation, ingoing nip-point and rotating-part hazards. Section 1910.219 adds guards on belts and pulleys within 7 ft (2.1 m) of the floor or working platform, and 1910.147 secures energy sources through lockout before servicing.</p>
+            </div>
+            <div class="prose-item">
+                <h3>ATEX Directives: Equipment and Workplaces</h3>
+                <p>EU Directive 2014/34/EU governs equipment for explosive atmospheres, and Directive 1999/92/EC covers the workplace. The letter D in an Ex II 1D or 2D marking means dust: Zone 20 requires category 1, and Zone 21 permits category 1 or 2. Our Frewitt Hammerwitt lists an ATEX 1D chamber and an ATEX 2D body. A used unit imported into the EU must meet 2014/34/EU.</p>
+            </div>
+            <div class="prose-item">
+                <h3>21 CFR 211: Drug Product Contact</h3>
+                <p>21 CFR 211.65 protects drug quality by requiring contact surfaces that are not reactive, additive or absorptive, and 211.67 requires written cleaning and maintenance procedures. Our Frewitt Hammerwitt is listed with a highly polished stainless steel 316 finish and a Hastelloy C22 feed hopper cone.</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1990,7 +1930,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Hammer Mill? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Hammer Mill?</h2>
         <p>Send International Process Plants the throughput, particle size and motor power requirements. Our team will match the specifications against hammer mills currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -2128,7 +2068,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     <div class="container">
         <div class="section-header">
             <h2>What Do Buyers Ask About <span>Used Hammer Mills</span>?</h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used hammer mills from International Process Plants.</p>
+            <p>Engineering and procurement teams ask International Process Plants about hammer mill price, particle size, condition, delivery and OEM models. Our answers cover each question below.</p>
         </div>
 
         <div class="faq-wrapper">
