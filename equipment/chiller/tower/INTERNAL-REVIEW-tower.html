@@ -1311,6 +1311,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1467,8 +1526,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1496,107 +1555,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Crossflow vs <span>Counterflow Cooling Towers</span></h2>
-            <p>International Process Plants lists Marley NC and Baltimore Aircoil S15E crossflow cooling towers, and the path of the air separates them from counterflow towers. Air moves horizontally across the falling water in a crossflow cooling tower, while air moves vertically upward against the falling water in a counterflow cooling tower.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Crossflow Cooling Tower</th>
-                    <th>Counterflow Cooling Tower</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air Path</strong></td>
-                    <td class="highlight">Horizontal, through the side of the fill</td>
-                    <td>Vertical, from below the fill to the fan</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Distribution</strong></td>
-                    <td class="highlight">Gravity flow from an open hot water basin through nozzles</td>
-                    <td>Pressurized header, branch pipes and spray nozzles</td>
-                </tr>
-                <tr>
-                    <td><strong>Pump Head</strong></td>
-                    <td class="highlight">Lower, since gravity spreads the water</td>
-                    <td>Higher, since the spray nozzles need pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Footprint and Height</strong></td>
-                    <td class="highlight">Wider base with fill beside the plenum</td>
-                    <td>Smaller base and a taller casing, with fill below the fan</td>
-                </tr>
-                <tr>
-                    <td><strong>Access</strong></td>
-                    <td class="highlight">Open plenum behind the fill and nozzles reached from the fan deck</td>
-                    <td>Spray system enclosed above the fill</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat Loads Served</strong></td>
-                    <td class="highlight">Condensers, compressors and process coolers, including <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/">used heat exchangers</a></td>
-                    <td>The same water-cooled loads on a tighter plot</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Cooling Towers</h2>
-            <p>International Process Plants lists Marley NC and Baltimore Aircoil S15E towers, both induced draft crossflow designs. Water circuit, air movement and air path are the three ways to divide the types of cooling towers.</p>
+            <h2>What Are the Types of <span>Cooling Towers</span>?</h2>
+            <p>The types of cooling towers are open circuit, closed loop, induced draft, forced draft, natural draft and hybrid towers. Water circuit, air movement and air path divide them, so one tower can belong to two groups. Our Marley NC and Baltimore Aircoil S15E towers are induced draft crossflow designs, and we source the other types to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cooling Tower Type</th>
-                    <th>Design</th>
-                    <th>Heat Transfer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Open Circuit Tower</strong></td>
-                    <td class="highlight">Process water falls through the fill in open air</td>
-                    <td>Part of the water evaporates and cools the rest</td>
-                </tr>
-                <tr>
-                    <td><strong>Closed Loop Cooling Tower</strong></td>
-                    <td class="highlight">Process fluid stays inside a coil</td>
-                    <td>Spray water and air cool the outside of the coil</td>
-                </tr>
-                <tr>
-                    <td><strong>Induced Draft Cooling Tower</strong></td>
-                    <td class="highlight">Fan at the air outlet pulls air through</td>
-                    <td>Moist air leaves at speed, which limits recirculation</td>
-                </tr>
-                <tr>
-                    <td><strong>Forced Draft Cooling Tower</strong></td>
-                    <td class="highlight">Fan at the air inlet pushes air in</td>
-                    <td>Fan and motor sit in the dry entering air</td>
-                </tr>
-                <tr>
-                    <td><strong>Natural Draft Tower</strong></td>
-                    <td class="highlight">Tall hyperbolic shell without fans</td>
-                    <td>Warm, light air rises and draws in cool air</td>
-                </tr>
-                <tr>
-                    <td><strong>Hybrid Cooling Tower</strong></td>
-                    <td class="highlight">Dry coil combined with wet fill</td>
-                    <td>Uses less water and shows less plume</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-open-circuit" aria-controls="type-open-circuit" aria-selected="true" class="active">Open Circuit Tower</button>
+            <button type="button" role="tab" id="tab-type-closed-loop" aria-controls="type-closed-loop" aria-selected="false" tabindex="-1">Closed Loop Cooling Tower</button>
+            <button type="button" role="tab" id="tab-type-induced-draft" aria-controls="type-induced-draft" aria-selected="false" tabindex="-1">Induced Draft Cooling Tower</button>
+            <button type="button" role="tab" id="tab-type-forced-draft" aria-controls="type-forced-draft" aria-selected="false" tabindex="-1">Forced Draft Cooling Tower</button>
+            <button type="button" role="tab" id="tab-type-natural-draft" aria-controls="type-natural-draft" aria-selected="false" tabindex="-1">Natural Draft Tower</button>
+            <button type="button" role="tab" id="tab-type-hybrid" aria-controls="type-hybrid" aria-selected="false" tabindex="-1">Hybrid Cooling Tower</button>
+        </div>
+        <div class="ty-panel active" id="type-open-circuit" role="tabpanel" aria-labelledby="tab-type-open-circuit">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/open-circuit.webp" alt="New Baltimore Aircoil S15E open circuit cooling tower with three fan stacks on a gray casing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Open Circuit Tower</h3>
+                <details class="ty-more">
+                    <summary>An open circuit tower drops the process water through the fill in open air. Part of the water evaporates and cools the rest. The Baltimore Aircoil S15E-1218-07KE in stock is an open tower listed as new.</summary>
+                    <div class="ty-rest">
+                        <p>The S15E-1218-07KE listing states:</p>
+                        <ul><li>Water flow of 520 m³/h (2,290 GPM)</li><li>Cooling from 35 °C (95 °F) to 30 °C (86 °F) at a 21 °C (70 °F) wet bulb</li><li>Heat rejection of 3,024 kW</li><li>Three fans and a 690 V, 50 Hz supply</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/232796" target="_blank" rel="noopener">View the Baltimore Aircoil S15E</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-closed-loop" role="tabpanel" aria-labelledby="tab-type-closed-loop">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/closed-loop.svg" alt="Cutaway drawing of a closed loop cooling tower with spray water falling over a process fluid coil" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Closed Loop Cooling Tower</h3>
+                <details class="ty-more">
+                    <summary>A closed loop cooling tower keeps the process fluid inside a coil. Spray water and moving air cool the outside of the coil, so the fluid never touches the atmosphere. We source closed loop towers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Closed loop tower inquiries begin with:</p>
+                        <ul><li>Process fluid and its flow rate</li><li>Fluid temperature into and out of the coil</li><li>Design wet bulb of the site</li><li>Coil material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-induced-draft" role="tabpanel" aria-labelledby="tab-type-induced-draft">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/induced-draft.webp" alt="Used Marley NC-8241 induced draft cooling tower with a handrail and caged ladder on the fan deck" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Induced Draft Cooling Tower</h3>
+                <details class="ty-more">
+                    <summary>An induced draft cooling tower pulls air through the fill with a fan at the air outlet. The moist air leaves at speed, which limits recirculation into the inlets. We stock Marley NC towers of this design.</summary>
+                    <div class="ty-rest">
+                        <p>Marley induced draft towers in stock:</p>
+                        <ul><li>NC-8241 in galvanized steel, 299 m³/h (1,316 GPM) with a 45 kW (60 HP) fan motor</li><li>NC Class in carbon steel, 500 tons at 1,500 GPM</li><li>2-8912 with two cells in galvanized steel, 38 °C (100 °F) to 23 °C (73 °F)</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/tower/802175" target="_blank" rel="noopener">View the Marley NC-8241</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-forced-draft" role="tabpanel" aria-labelledby="tab-type-forced-draft">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/forced-draft.svg" alt="Cutaway drawing of a forced draft cooling tower with a fan at the air inlet below the fill" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Forced Draft Cooling Tower</h3>
+                <details class="ty-more">
+                    <summary>A forced draft cooling tower pushes air in with a fan at the air inlet. The fan and motor sit in the dry entering air, away from the moist discharge. We source forced draft towers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The data behind a forced draft tower quote:</p>
+                        <ul><li>Water flow with hot and cold water temperatures</li><li>Design wet bulb temperature</li><li>Available footprint and height</li><li>Fan motor voltage and frequency</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-natural-draft" role="tabpanel" aria-labelledby="tab-type-natural-draft">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/natural-draft.svg" alt="Cutaway drawing of a natural draft tower with a hyperbolic shell above the fill and basin" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Natural Draft Tower</h3>
+                <details class="ty-more">
+                    <summary>A natural draft tower moves air without fans through a tall hyperbolic shell. Warm, light air rises inside the shell and draws cool air in at the base. We source natural draft tower equipment to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A natural draft tower request names:</p>
+                        <ul><li>Circulating water flow</li><li>Hot and cold water temperatures</li><li>Design air temperature and humidity</li><li>Fill type and water quality</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-hybrid" role="tabpanel" aria-labelledby="tab-type-hybrid">
+            <div class="ty-photo"><img src="/assets/types/chiller-tower/hybrid.svg" alt="Cutaway drawing of a hybrid cooling tower with dry coils above a wet fill section" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Hybrid Cooling Tower</h3>
+                <details class="ty-more">
+                    <summary>A hybrid cooling tower combines a dry coil with wet fill in one casing. The dry section carries part of the heat load, so the tower uses less water and shows less plume. We source hybrid towers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Hybrid tower sizing starts from:</p>
+                        <ul><li>Heat load and water flow</li><li>Water use or plume limit at the site</li><li>Design wet bulb and dry bulb temperatures</li><li>Preferred casing material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1604,56 +1661,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Cooling Tower</h2>
-            <p>International Process Plants reports the fans, flow and motor data of a cooling tower with its design temperatures. Water and air meet in the fill, and the other components support that contact.</p>
+            <h2>What Are the Components of an Industrial <span>Cooling Tower</span>?</h2>
+            <p>The components of an industrial cooling tower are the fill, fan and motor, water distribution, drift eliminators, cold water basin, circulation pumps and access equipment. Water and air meet in the fill, and every other component feeds, moves, collects or protects that contact.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fill</strong></td>
-                    <td class="highlight">Spreads the water into films or droplets</td>
-                    <td>Specified for the water quality</td>
-                </tr>
-                <tr>
-                    <td><strong>Fan and Motor</strong></td>
-                    <td class="highlight">Draw or push air through the tower</td>
-                    <td>Fans of 2,134 mm (84 in) and 3,050 mm (120 in) diameter</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Distribution</strong></td>
-                    <td class="highlight">Spreads hot water evenly over the fill</td>
-                    <td>Flows such as 299 m³/h (1,316 GPM) and 520 m³/h (2,290 GPM)</td>
-                </tr>
-                <tr>
-                    <td><strong>Drift Eliminators</strong></td>
-                    <td class="highlight">Catch droplets in the leaving air</td>
-                    <td>Specified for the drift limit</td>
-                </tr>
-                <tr>
-                    <td><strong>Cold Water Basin</strong></td>
-                    <td class="highlight">Collects the cooled water for the pumps</td>
-                    <td>Basins with electric heaters</td>
-                </tr>
-                <tr>
-                    <td><strong>Circulation Pumps</strong></td>
-                    <td class="highlight">Return the water to the process</td>
-                    <td>Three Durco centrifugal pumps on one unit</td>
-                </tr>
-                <tr>
-                    <td><strong>Access Equipment</strong></td>
-                    <td class="highlight">Reaches the fan deck safely</td>
-                    <td>Handrails and ladders</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Cooling Tower?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Fill</h3>
+                    <p>The fill spreads the hot water into films or droplets. The larger wetted area exposes more water to the air and speeds the evaporation that cools it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Fan and Motor</h3>
+                    <p>The fan and motor draw or push air through the tower. Our Marley towers carry fans of 2,134 mm (84 in) and 3,050 mm (120 in) in diameter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Water Distribution</h3>
+                    <p>The water distribution system spreads hot water evenly over the fill. Listed flows include 299 m³/h (1,316 GPM) and 520 m³/h (2,290 GPM).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Drift Eliminators</h3>
+                    <p>Drift eliminators catch the droplets in the leaving air and return them to the tower. The basin therefore loses less water and treatment chemical.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Cold Water Basin</h3>
+                    <p>The cold water basin collects the cooled water ahead of the pumps. Electric heaters protect the basins of the Marley 2-8912 and NC-8241 in cold weather.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Circulation Pumps</h3>
+                    <p>Circulation pumps return the cooled water to the process. Three Durco centrifugal pumps, rated 185 m³/h (815 GPM) each, belong to the Marley NC-8241.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Access Equipment</h3>
+                    <p>Access equipment brings workers safely to the fan deck. A handrail and ladder access are listed on both galvanized Marley towers.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1661,46 +1714,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Cooling Tower Materials of Construction</h2>
-            <p>International Process Plants lists cooling towers in galvanized steel and carbon steel. Constant wetting and evaporation concentrate the salts in the water, so water chemistry decides how long a casing lasts.</p>
+            <h2>What Are <span>Cooling Tower</span> Materials of Construction?</h2>
+            <p>Cooling tower materials of construction are galvanized steel, stainless steel, fiberglass, PVC and concrete. Constant wetting and evaporation concentrate the salts in the water, so water chemistry decides how long a casing lasts. Our listed towers come in galvanized steel and carbon steel.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Tower Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Galvanized Steel</strong></td>
-                    <td class="highlight">Casing, basin and structure</td>
-                    <td>Zinc coating that protects the steel in balanced water</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Basins, fasteners and casings</td>
-                    <td>Resistance to corrosion in aggressive water</td>
-                </tr>
-                <tr>
-                    <td><strong>Fiberglass</strong></td>
-                    <td class="highlight">Casings, fan stacks and structure</td>
-                    <td>Low weight and corrosion resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>PVC</strong></td>
-                    <td class="highlight">Fill and drift eliminators</td>
-                    <td>Light sheets with an upper temperature limit</td>
-                </tr>
-                <tr>
-                    <td><strong>Concrete</strong></td>
-                    <td class="highlight">Large field-erected structures and basins</td>
-                    <td>Long life and high mass</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are Cooling Tower Materials of Construction?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Galvanized Steel</h3>
+                    <p>Galvanized steel protects the casing, basin and structure with a zinc coating. The coating lasts in balanced water, and our Marley NC-8241 uses it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion where the circulating water is aggressive. Basins, fasteners and casings are the parts built from it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Fiberglass</h3>
+                    <p>Fiberglass combines low weight with corrosion resistance. Tower makers mold casings, fan stacks and structural members from the material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>PVC</h3>
+                    <p>PVC forms the light sheets of the fill and the drift eliminators. Its upper temperature limit caps the hot water temperature at the inlet.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-building"></i></div>
+                    <h3>Concrete</h3>
+                    <p>Concrete provides long life and high mass in large field-erected towers. Structures and basins are cast from it at the site.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1708,36 +1757,32 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="fill">
     <div class="container">
         <div class="section-header">
-            <h2>Cooling Tower Fill Types</h2>
-            <p>International Process Plants matches towers by flow and temperature range, and the plant's water quality points to the fill type. Clean water allows closely spaced fill, while solids need open passages.</p>
+            <h2>What Are the <span>Cooling Tower</span> Fill Types?</h2>
+            <p>The cooling tower fill types are film fill, splash fill and low-clog film fill. Film and splash fill differ in how they expose the water to the air, as thin sheets or as droplets. Clean water allows closely spaced sheets, while solids and scale need open passages.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Fill Type</th>
-                    <th>How It Works</th>
-                    <th>Water Quality</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Film Fill</strong></td>
-                    <td class="highlight">Spreads water in thin sheets over corrugated plastic</td>
-                    <td>Clean, treated water; solids and scale plug the channels</td>
-                </tr>
-                <tr>
-                    <td><strong>Splash Fill</strong></td>
-                    <td class="highlight">Breaks water into droplets on slats or bars</td>
-                    <td>Tolerates suspended solids and scale</td>
-                </tr>
-                <tr>
-                    <td><strong>Low-Clog Film Fill</strong></td>
-                    <td class="highlight">Widens the channels between sheets</td>
-                    <td>Moderate solids, with less cooling per volume than standard film</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Cooling Tower Fill Types?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Film Fill</h3>
+                    <p>Film fill spreads water in thin sheets over corrugated plastic. Clean, treated water keeps the narrow channels open, because solids and scale plug them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Splash Fill</h3>
+                    <p>Splash fill breaks the falling water into droplets on slats or bars. The open layout tolerates suspended solids and scale in the circulating water.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Low-Clog Film Fill</h3>
+                    <p>Low-clog film fill widens the channels between the sheets. Moderate solids pass through, and the fill cools less water per volume than standard film.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1745,46 +1790,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Cooling Towers</h2>
-            <p>International Process Plants matches the thermal duty, fill, water circuit and access equipment on each cooling tower with its governing code or standard, and the plant confirms the final requirements with its engineer and local authority. CTI covers thermal performance, NFPA covers fire protection, ASHRAE covers Legionella risk, and EPA and OSHA rules cover water treatment chemicals and worker access.</p>
+            <h2>Which Codes and Standards Cover <span>Cooling Towers</span>?</h2>
+            <p>The codes and standards that cover cooling towers are CTI STD-201 for thermal performance, NFPA 214 for fire protection, ANSI/ASHRAE 188 for Legionella risk, 40 CFR Part 63 Subpart Q for water treatment chemicals, and OSHA 29 CFR 1910.23 and 1910.28 for worker access. The plant confirms the final requirements with its engineer and local authority.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Water flow with inlet, outlet and wet bulb temperatures</strong></td>
-                    <td class="highlight">CTI STD-201: thermal performance certification of evaporative heat rejection equipment</td>
-                    <td>A check of the listed duty against the manufacturer's certified or published ratings</td>
-                </tr>
-                <tr>
-                    <td><strong>Fill and casing materials</strong></td>
-                    <td class="highlight">NFPA 214: Standard on Water-Cooling Towers</td>
-                    <td>Fire protection where the tower or its fill is combustible</td>
-                </tr>
-                <tr>
-                    <td><strong>Open recirculating water and cold water basin</strong></td>
-                    <td class="highlight">ANSI/ASHRAE Standard 188: Legionellosis risk management for building water systems</td>
-                    <td>A water management program for a building that has a cooling tower</td>
-                </tr>
-                <tr>
-                    <td><strong>Industrial process cooling service</strong></td>
-                    <td class="highlight">40 CFR Part 63 Subpart Q: EPA rule for industrial process cooling towers</td>
-                    <td>No chromium-based water treatment chemicals in an affected tower, under Section 63.402</td>
-                </tr>
-                <tr>
-                    <td><strong>Handrails and ladders on the Marley 2-8912 and NC-8241</strong></td>
-                    <td class="highlight">29 CFR 1910.23 and 1910.28: OSHA rules for ladders and fall protection</td>
-                    <td>Sound ladders, and fall protection at unprotected edges 4 feet (1.2 m) or more above a lower level</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Cooling Towers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>CTI STD-201: Thermal Performance</h3>
+                    <p>CTI STD-201 certifies the thermal performance of evaporative heat rejection equipment. Water flow with inlet, outlet and wet bulb temperatures forms the listed duty, and the plant checks it against the manufacturer's certified or published ratings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 214: Fire Protection</h3>
+                    <p>NFPA 214, the Standard on Water-Cooling Towers, sets fire protection where the tower or its fill is combustible. Fill and casing materials decide whether it affects an installation.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>ANSI/ASHRAE 188: Legionella Risk</h3>
+                    <p>ANSI/ASHRAE Standard 188 establishes Legionellosis risk management for building water systems. A building that has a cooling tower needs a water management program, since the tower recirculates open water through its cold water basin.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>40 CFR Part 63 Subpart Q: Treatment Chemicals</h3>
+                    <p>40 CFR Part 63 Subpart Q is the EPA rule for industrial process cooling towers. Section 63.402 bars chromium-based water treatment chemicals in an affected tower.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.23 and 1910.28: Ladders and Falls</h3>
+                    <p>29 CFR 1910.23 and 1910.28 are the OSHA rules for ladders and fall protection. They require sound ladders, and protection at unprotected edges 4 feet (1.2 m) or more above a lower level, which concerns the handrails and ladders on the Marley 2-8912 and NC-8241.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1792,8 +1833,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Cooling Towers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver cooling towers ready for production. Utility engineers compare six points: a smaller cooling water budget, towers ready to ship, Marley and Baltimore Aircoil makes, listed thermal duties, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Cooling Towers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used cooling towers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1841,8 +1882,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Cooling Tower</span> Works</h2>
-            <p>Buying a used cooling tower from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Cooling Tower</span> Work?</h2>
+            <p>Purchasing a used cooling tower works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1877,7 +1918,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Cooling Tower? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Cooling Tower?</h2>
         <p>Send International Process Plants the water flow, inlet and outlet temperatures and design wet bulb requirements. Our team will match the specifications against cooling towers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1887,8 +1928,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Cooling Towers</span></h2>
-            <p>International Process Plants supplies used cooling towers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Cooling Towers</span>?</h2>
+            <p>The industries that buy used cooling towers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1906,12 +1947,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Crossflow and Counterflow <span>Cooling Towers</span>?</h2>
+            <p>The difference between crossflow and counterflow cooling towers is the path of the air. Air moves horizontally across the falling water in a crossflow tower and vertically upward against it in a counterflow tower. The crossflow vs counterflow choice sets the pump head, the footprint and the access to the nozzles.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Crossflow Cooling Tower</th>
+                    <th>Counterflow Cooling Tower</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Air Path</strong></td>
+                    <td class="highlight">Horizontal, through the side of the fill</td>
+                    <td>Vertical, from below the fill to the fan</td>
+                </tr>
+                <tr>
+                    <td><strong>Water Distribution</strong></td>
+                    <td class="highlight">Gravity flow from an open hot water basin through nozzles</td>
+                    <td>Pressurized header, branch pipes and spray nozzles</td>
+                </tr>
+                <tr>
+                    <td><strong>Pump Head</strong></td>
+                    <td class="highlight">Lower, since gravity spreads the water</td>
+                    <td>Higher, since the spray nozzles need pressure</td>
+                </tr>
+                <tr>
+                    <td><strong>Footprint and Height</strong></td>
+                    <td class="highlight">Wider base with fill beside the plenum</td>
+                    <td>Smaller base and a taller casing, with fill below the fan</td>
+                </tr>
+                <tr>
+                    <td><strong>Access</strong></td>
+                    <td class="highlight">Open plenum behind the fill and nozzles reached from the fan deck</td>
+                    <td>Spray system enclosed above the fill</td>
+                </tr>
+                <tr>
+                    <td><strong>Heat Loads Served</strong></td>
+                    <td class="highlight">Condensers, compressors and process coolers, including <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/">used heat exchangers</a></td>
+                    <td>The same water-cooled loads on a tighter plot</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Cooling Towers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used cooling tower with a new OEM build below on cost, delivery, water flow, construction and condition record.</p>
+            <h2>How Do <span>Used Cooling Towers</span> Compare with New Ones?</h2>
+            <p>Used cooling towers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the water flow, construction and condition record already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1967,8 +2060,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Cooling Towers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used cooling towers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Cooling Towers</span>?</h2>
+            <p>Buyers ask about used cooling towers in stock, cost, condition, delivery, inspection, tonnage, range and approach. The answers below cover our Marley NC Class, NC-8241 and 2-8912 towers and the Baltimore Aircoil S15E.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2047,7 +2140,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Cooling Tower?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the water flow, inlet and outlet temperatures and design wet bulb, and our team will respond with pricing and matching cooling towers.</p>
+        <p>Send us the water flow, inlet and outlet temperatures and design wet bulb, and our team will respond with pricing and matching cooling towers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/chiller/tower" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Cooling Tower Inventory</a>
@@ -2400,6 +2493,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

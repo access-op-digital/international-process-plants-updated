@@ -1329,6 +1329,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1487,8 +1546,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1516,107 +1575,136 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Reverse Osmosis vs <span>Ultrafiltration Systems</span></h2>
-            <p>International Process Plants stocks a Permionics skid that runs ultrafiltration and reverse osmosis in series, and the two membrane classes separate suspended particles and dissolved salts from the same feed. Ultrafiltration membranes retain suspended solids, colloids, bacteria and large molecules at low pressure, while reverse osmosis membranes reject dissolved salts and small molecules at a pressure high enough to overcome the osmotic pressure of the feed. Water treatment trains place ultrafiltration ahead of reverse osmosis, so the RO membranes receive feed free of particles that would foul them, and a UF RO system such as the Permionics skid joins both stages on one frame. Nanofiltration vs reverse osmosis follows the same split at a finer scale, since nanofiltration membranes pass a share of the monovalent salts that reverse osmosis rejects.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Ultrafiltration (UF)</th>
-                    <th>Reverse Osmosis (RO)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Separation</strong></td>
-                    <td class="highlight">Sieves particles by size through a porous membrane</td>
-                    <td>Rejects dissolved ions through a dense membrane layer</td>
-                </tr>
-                <tr>
-                    <td><strong>Removes</strong></td>
-                    <td class="highlight">Suspended solids, colloids, bacteria and large molecules</td>
-                    <td>Dissolved salts, small organic molecules and the solids UF removes</td>
-                </tr>
-                <tr>
-                    <td><strong>Dissolved Solids in Permeate</strong></td>
-                    <td class="highlight">Pass through with the water</td>
-                    <td>Stay in the concentrate stream</td>
-                </tr>
-                <tr>
-                    <td><strong>Operating Pressure</strong></td>
-                    <td class="highlight">10 kg/cm² (142 psi) on the Permionics UF stage</td>
-                    <td>40 bar (580 psi) maximum on the Permionics RO stage</td>
-                </tr>
-                <tr>
-                    <td><strong>Design Flows on the Permionics Skid</strong></td>
-                    <td class="highlight">6.0 m³/h feed, 4.5 m³/h permeate, 1.5 m³/h reject</td>
-                    <td>1.5 m³/h feed, 0.9 m³/h permeate, 0.6 m³/h reject</td>
-                </tr>
-                <tr>
-                    <td><strong>Position in a Train</strong></td>
-                    <td class="highlight">Pretreatment ahead of RO, after microfiltration or cartridge filters</td>
-                    <td>Final dissolved-solids removal stage</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Reverse Osmosis Systems</h2>
-            <p>International Process Plants lists skid-mounted reverse osmosis systems from Protecno, Evoqua and Veolia. Feed salinity and membrane staging define the types of industrial reverse osmosis systems.</p>
+            <h2>What Are the Types of Industrial <span>Reverse Osmosis Systems</span>?</h2>
+            <p>The types of industrial reverse osmosis systems are skid-mounted, UF and RO, tap water, brackish water, seawater, nanofiltration, two-pass and containerized systems. Feed salinity and membrane staging define each one. We stock skid-mounted RO units and a combined UF and RO system, and we source the other types to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>RO System Type</th>
-                    <th>Feed or Layout</th>
-                    <th>Operating Trait</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Tap Water RO System</strong></td>
-                    <td class="highlight">Municipal supply with low dissolved solids</td>
-                    <td>Runs at the lowest pressure of the RO types</td>
-                </tr>
-                <tr>
-                    <td><strong>Brackish Water RO System</strong></td>
-                    <td class="highlight">Well or surface water with higher salinity</td>
-                    <td>Needs more pressure to overcome osmotic pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Seawater RO System</strong></td>
-                    <td class="highlight">Seawater feed through high-rejection membranes</td>
-                    <td>Runs at the highest pressure with corrosion resistant piping</td>
-                </tr>
-                <tr>
-                    <td><strong>Nanofiltration System</strong></td>
-                    <td class="highlight">Looser membrane than RO, with other membrane units among our <a href="https://internationalprocessplants.com/process-equipment/filter/">used filters</a></td>
-                    <td>Removes hardness and passes part of the salt</td>
-                </tr>
-                <tr>
-                    <td><strong>Two-Pass RO System</strong></td>
-                    <td class="highlight">Permeate from one membrane set feeds the next</td>
-                    <td>Lowers dissolved solids beyond a single pass</td>
-                </tr>
-                <tr>
-                    <td><strong>Containerized RO System</strong></td>
-                    <td class="highlight">Complete train built into a shipping container</td>
-                    <td>Moves as one unit and connects at the site</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-skid-mounted" aria-controls="type-skid-mounted" aria-selected="true" class="active">Skid-Mounted RO System</button>
+            <button type="button" role="tab" id="tab-type-uf-ro" aria-controls="type-uf-ro" aria-selected="false" tabindex="-1">UF and RO System</button>
+            <button type="button" role="tab" id="tab-type-tap-water" aria-controls="type-tap-water" aria-selected="false" tabindex="-1">Tap Water RO System</button>
+            <button type="button" role="tab" id="tab-type-brackish-water" aria-controls="type-brackish-water" aria-selected="false" tabindex="-1">Brackish Water RO System</button>
+            <button type="button" role="tab" id="tab-type-seawater" aria-controls="type-seawater" aria-selected="false" tabindex="-1">Seawater RO System</button>
+            <button type="button" role="tab" id="tab-type-nanofiltration" aria-controls="type-nanofiltration" aria-selected="false" tabindex="-1">Nanofiltration System</button>
+            <button type="button" role="tab" id="tab-type-two-pass" aria-controls="type-two-pass" aria-selected="false" tabindex="-1">Two-Pass RO System</button>
+            <button type="button" role="tab" id="tab-type-containerized" aria-controls="type-containerized" aria-selected="false" tabindex="-1">Containerized RO System</button>
+        </div>
+        <div class="ty-panel active" id="type-skid-mounted" role="tabpanel" aria-labelledby="tab-type-skid-mounted">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/skid-mounted.webp" alt="Used Veolia Orion 2000 plus reverse osmosis system in stainless steel 316L on a skid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Skid-Mounted RO System</h3>
+                <details class="ty-more">
+                    <summary>A skid-mounted RO system carries its pumps, membrane vessels and controls on one steel frame. The frame ships as a single piece and connects to feed, permeate and concentrate lines on site. We stock skids from Veolia, Protecno and Membrane Systems.</summary>
+                    <div class="ty-rest">
+                        <p>Skid-mounted RO units in stock include:</p>
+                        <ul><li>Veolia Orion 2000 plus in stainless steel 316L, rated 2,000 kg/h</li><li>Protecno ROM 12 with a permeate output of 21,000 L/h (92.5 GPM)</li><li>Membrane Systems 413 with 6 membranes and 2,271 L/h (10 GPM)</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/filter/ro-and-ultra-ro/242759" target="_blank" rel="noopener">View the Veolia Orion 2000 Plus</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-uf-ro" role="tabpanel" aria-labelledby="tab-type-uf-ro">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/uf-ro.webp" alt="Used Permionics microfiltration, ultrafiltration and reverse osmosis system in stainless steel 316 on wheels" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>UF and RO System</h3>
+                <details class="ty-more">
+                    <summary>A UF and RO system places an ultrafiltration membrane ahead of the reverse osmosis membrane. The ultrafiltration stage stops suspended solids and large molecules, so the RO stage rejects salts from a cleaner feed. We stock a Permionics unit that also includes a microfiltration stage.</summary>
+                    <div class="ty-rest">
+                        <p>The Permionics listing states:</p>
+                        <ul><li>Stainless steel 316 product contact surfaces</li><li>One UF membrane and one RO membrane</li><li>Skid on dolly wheels</li><li>Pumps and controls included</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/filter/ro-and-ultra-ro/238450" target="_blank" rel="noopener">View the Permionics System</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-tap-water" role="tabpanel" aria-labelledby="tab-type-tap-water">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/tap-water.svg" alt="Diagram of a tap water RO system with a softener, carbon filter, pump and one membrane vessel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Tap Water RO System</h3>
+                <details class="ty-more">
+                    <summary>A tap water RO system treats a municipal supply that is low in dissolved solids. The feed has a low osmotic pressure, so the system runs at the lowest pressure of the RO types. We source tap water RO systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A tap water RO enquiry includes:</p>
+                        <ul><li>Permeate flow and daily running hours</li><li>City water analysis with chlorine and hardness</li><li>Target permeate conductivity</li><li>Voltage and frequency at the site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-brackish-water" role="tabpanel" aria-labelledby="tab-type-brackish-water">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/brackish-water.svg" alt="Diagram of a brackish water RO system with a well, media filter, high-pressure pump and two membrane stages" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Brackish Water RO System</h3>
+                <details class="ty-more">
+                    <summary>A brackish water RO system draws on well or surface water with higher salinity. The feed needs more pressure to overcome its osmotic pressure, and a second membrane stage recovers more water from the concentrate. We source brackish water RO systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Our sourcing team works from:</p>
+                        <ul><li>Total dissolved solids of the well or surface water</li><li>Iron, manganese and silica levels</li><li>Permeate flow and target recovery</li><li>Concentrate discharge route</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-seawater" role="tabpanel" aria-labelledby="tab-type-seawater">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/seawater.svg" alt="Diagram of a seawater RO system with a sea intake, pretreatment, high-pressure pump and brine return" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Seawater RO System</h3>
+                <details class="ty-more">
+                    <summary>A seawater RO system pushes seawater through high-rejection membranes. The salt content demands the highest pressure of the RO types, and the piping is built from corrosion resistant materials. We source seawater RO systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Seawater RO selection starts with:</p>
+                        <ul><li>Seawater salinity and temperature range</li><li>Daily permeate volume</li><li>Intake and brine outfall arrangement</li><li>Alloy for the high-pressure piping</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-nanofiltration" role="tabpanel" aria-labelledby="tab-type-nanofiltration">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/nanofiltration.svg" alt="Diagram of a nanofiltration membrane that holds back hardness ions and passes part of the dissolved salt" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Nanofiltration System</h3>
+                <details class="ty-more">
+                    <summary>A nanofiltration system uses a looser membrane than reverse osmosis. The membrane removes hardness ions and passes part of the dissolved salt with the water, while the rest leaves in the concentrate. We source nanofiltration systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>To match a nanofiltration system, send:</p>
+                        <ul><li>Hardness and salt content of the feed</li><li>Hardness limit in the permeate</li><li>Feed flow and temperature</li><li>Cleaning method and chemicals</li></ul>
+                        <p>Other membrane units appear among our <a href="https://internationalprocessplants.com/process-equipment/filter/">used filters</a>.</p>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-two-pass" role="tabpanel" aria-labelledby="tab-type-two-pass">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/two-pass.svg" alt="Diagram of a two-pass RO system in which permeate from one vessel feeds a second vessel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Two-Pass RO System</h3>
+                <details class="ty-more">
+                    <summary>A two-pass RO system sends the permeate from one membrane set into the next. The second pass lowers dissolved solids beyond the level a single pass reaches. We source two-pass RO systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Two-pass requirements to share:</p>
+                        <ul><li>Final permeate conductivity or resistivity</li><li>Permeate flow after the second pass</li><li>Product contact material</li><li>Sanitizing method</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-containerized" role="tabpanel" aria-labelledby="tab-type-containerized">
+            <div class="ty-photo"><img src="/assets/types/filter-reverse-osmosis/containerized.svg" alt="Cutaway drawing of a containerized RO system with a pretreatment tank, pump, membranes and control panel in a shipping container" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Containerized RO System</h3>
+                <details class="ty-more">
+                    <summary>A containerized RO system builds the complete treatment train into a shipping container. Pretreatment, pump, membranes and controls move as one unit and connect to feed, power and drain at the site. We source containerized RO systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a containerized unit, the request lists:</p>
+                        <ul><li>Container length and site access</li><li>Feed source and permeate flow</li><li>Power supply at the site</li><li>Lowest and highest ambient temperature</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1624,56 +1712,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Reverse Osmosis System Components</h2>
-            <p>International Process Plants lists the pumps, membranes and pretreatment fitted to a reverse osmosis skid. The system components work in sequence, from the feed water inlet to the permeate outlet.</p>
+            <h2>What Are the Components of a <span>Reverse Osmosis System</span>?</h2>
+            <p>The components of a reverse osmosis system are the pretreatment, high-pressure pump, pressure vessels, membrane elements, permeate and concentrate lines, controls and cleaning connections. Water moves through them in sequence, from the feed inlet to the permeate outlet.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Pretreatment</strong></td>
-                    <td class="highlight">Removes hardness, chlorine and suspended solids</td>
-                    <td>Softeners, UV and stainless steel 316L cartridge filters</td>
-                </tr>
-                <tr>
-                    <td><strong>High-Pressure Pump</strong></td>
-                    <td class="highlight">Raises the feed above its osmotic pressure</td>
-                    <td>Grundfos CRNE3, CRN10 and CRN32 pumps</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure Vessels</strong></td>
-                    <td class="highlight">Hold the membranes at the feed pressure</td>
-                    <td>Codeline chambers, and vessels rated 40 bar (580 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Membrane Elements</strong></td>
-                    <td class="highlight">Pass water and hold back dissolved salts</td>
-                    <td>Skids with 4, 6, 8 and 16 membranes or cells</td>
-                </tr>
-                <tr>
-                    <td><strong>Permeate and Concentrate Lines</strong></td>
-                    <td class="highlight">Carry away the purified water and the reject</td>
-                    <td>76.36% recovery on the Protecno skid</td>
-                </tr>
-                <tr>
-                    <td><strong>Controls</strong></td>
-                    <td class="highlight">Monitor pressure, flow and conductivity</td>
-                    <td>PLC controls and control panels</td>
-                </tr>
-                <tr>
-                    <td><strong>Cleaning Connections</strong></td>
-                    <td class="highlight">Circulate cleaning solution through the membranes</td>
-                    <td>Skid designed for clean-in-place</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Reverse Osmosis System?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Pretreatment</h3>
+                    <p>Pretreatment removes hardness, chlorine and suspended solids before the membranes. Softeners, a UV filter and stainless steel 316L cartridge filters are fitted to skids in our stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>High-Pressure Pump</h3>
+                    <p>The high-pressure pump raises the feed above its osmotic pressure. Grundfos CRNE3, CRN10 and CRN32 pumps appear on the Veolia and Protecno skids.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Pressure Vessels</h3>
+                    <p>The pressure vessels hold the membranes at the feed pressure. The Membrane Systems 413 carries six Codeline chambers, and the Veolia Orion 2000 plus has vessels rated 40 bar (580 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Membrane Elements</h3>
+                    <p>The membrane elements pass water and hold back dissolved salts. Our listings show skids with 4, 6, 8 and 16 membranes or cells.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Permeate and Concentrate Lines</h3>
+                    <p>The permeate and concentrate lines carry away the purified water and the reject. Recovery on the Protecno skid is recorded at 76.36%.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Controls</h3>
+                    <p>The controls monitor pressure, flow and conductivity. The Permionics skid runs on electronic PLC controls, and the Protecno skid includes control panels.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Cleaning Connections</h3>
+                    <p>The cleaning connections circulate cleaning solution through the membranes. The Permionics skid is designed for clean-in-place and sanitizing steam.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1681,46 +1765,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Reverse Osmosis Membrane and Skid Materials</h2>
-            <p>International Process Plants carries reverse osmosis skids with stainless steel 316 and 316L wetted parts. The membrane polymer sets the chlorine and pH limits, and the skid metal sets the corrosion limit.</p>
+            <h2>What Materials Are Reverse Osmosis Membranes and Skids Made Of?</h2>
+            <p>Reverse osmosis membranes are made of polyamide thin-film composite or cellulose acetate, and skids are made of stainless steel 316L, fiberglass and carbon steel. The membrane polymer sets the chlorine and pH limits, while the skid metal sets the corrosion limit.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>System Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polyamide Thin-Film Composite</strong></td>
-                    <td class="highlight">Membrane</td>
-                    <td>High salt rejection and a wide pH range, with low chlorine tolerance</td>
-                </tr>
-                <tr>
-                    <td><strong>Cellulose Acetate</strong></td>
-                    <td class="highlight">Membrane</td>
-                    <td>Tolerates low chlorine levels within a narrow pH range</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316L</strong></td>
-                    <td class="highlight">Pressure vessels, pumps and piping</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Fiberglass</strong></td>
-                    <td class="highlight">Pressure vessels</td>
-                    <td>Corrosion resistance at low weight</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Skid frames</td>
-                    <td>Strength, with a coating in wet areas</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Reverse Osmosis Membranes and Skids Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyamide Thin-Film Composite</h3>
+                    <p>Polyamide thin-film composite membranes combine high salt rejection with a wide pH range. Their low chlorine tolerance calls for dechlorinated feed water.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Cellulose Acetate</h3>
+                    <p>Cellulose acetate membranes tolerate low chlorine levels. The polymer works within a narrow pH range, so pH control protects it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316L</h3>
+                    <p>Stainless steel 316L resists corrosion and presents a cleanable surface in pressure vessels, pumps and piping. The Veolia Orion 2000 plus uses 316L reverse osmosis cells.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Fiberglass</h3>
+                    <p>Fiberglass combines corrosion resistance with low weight in pressure vessels. The Protecno skid also includes a 1,000 L fiberglass tank.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies the strength of the skid frame and takes a coating in wet areas. The Protecno ROM 12 and the Membrane Systems 413 name carbon steel as their main material.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1728,46 +1808,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Reverse Osmosis Feed Water Requirements</h2>
-            <p>International Process Plants lists the design flow and pressure of a skid, and a feed water analysis from the plant confirms the pretreatment. Common limits for polyamide membranes guide the comparison.</p>
+            <h2>What Feed Water Does a <span>Reverse Osmosis System</span> Require?</h2>
+            <p>The feed water that a reverse osmosis system requires has a silt density index of 5 or lower, free chlorine below 0.1 mg/L for polyamide membranes, and controlled hardness, silica, iron and manganese. A feed water analysis from the plant confirms the pretreatment a skid needs.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Feed Water Property</th>
-                    <th>Common Limit or Target</th>
-                    <th>Effect on the Membrane</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Silt Density Index</strong></td>
-                    <td class="highlight">5 or lower</td>
-                    <td>Fine solids plug the feed channels</td>
-                </tr>
-                <tr>
-                    <td><strong>Free Chlorine</strong></td>
-                    <td class="highlight">Below 0.1 mg/L</td>
-                    <td>Oxidizes the polyamide layer</td>
-                </tr>
-                <tr>
-                    <td><strong>Hardness and Silica</strong></td>
-                    <td class="highlight">Set by the recovery rate</td>
-                    <td>Scale forms on the concentrate side</td>
-                </tr>
-                <tr>
-                    <td><strong>Temperature</strong></td>
-                    <td class="highlight">Set by the membrane maker</td>
-                    <td>Warm water raises flow and salt passage</td>
-                </tr>
-                <tr>
-                    <td><strong>Iron and Manganese</strong></td>
-                    <td class="highlight">Low levels after filtration</td>
-                    <td>Deposits foul the membrane surface</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Feed Water Does a Reverse Osmosis System Require?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Silt Density Index</h3>
+                    <p>Silt density index measures the fine solids in the feed, with a common limit of 5 or lower. Solids above that level plug the feed channels of the membrane element.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Free Chlorine</h3>
+                    <p>Free chlorine oxidizes the polyamide layer of the membrane. The common limit is below 0.1 mg/L, so pretreatment removes chlorine ahead of the skid.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Hardness and Silica</h3>
+                    <p>Hardness and silica form scale on the concentrate side of the membrane. The recovery rate sets the level each system tolerates.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Temperature</h3>
+                    <p>Temperature changes both permeate flow and salt passage, and warm water raises the two together. The membrane maker states the operating limit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-magnet"></i></div>
+                    <h3>Iron and Manganese</h3>
+                    <p>Iron and manganese leave deposits that foul the membrane surface. Filtration ahead of the skid holds both metals at low levels.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1775,56 +1851,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Reverse Osmosis Systems</h2>
-            <p>International Process Plants maps each reverse osmosis attribute below to the code or standard written for it, and the plant's purchase specification, feed water and jurisdiction set the final requirements. A rating on a listing records the design limit of a component, while the plant's own commissioning data proves the permeate it produces.</p>
+            <h2>Which Codes and Standards Apply to Industrial <span>Reverse Osmosis Systems</span>?</h2>
+            <p>The codes and standards for industrial reverse osmosis systems are ASME Section VIII, the Pressure Equipment Directive, ASTM D4516, ASME B31.3, ATEX with IEC 60079, NFPA 70 and OSHA 29 CFR 1910.147. A listed rating records the design limit of a component, and the plant's commissioning data proves the permeate it produces.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Receivers rated 3 barg and 3.5 barg plus full vacuum, cartridge filter housings rated 13 bar (189 psi)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, or the Pressure Equipment Directive 2014/68/EU in Europe</td>
-                    <td>Design, fabrication, inspection and nameplate marking of each vessel for its stated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>CE marking on the Protec Ariswi Pro 8-300 RO cells rated 20.6 bar (300 psig)</strong></td>
-                    <td class="highlight">Pressure Equipment Directive 2014/68/EU</td>
-                    <td>Conformity assessment and CE marking of pressure equipment above 0.5 bar (7.3 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed pressure, feed temperature, flow factor and 76.36% recovery on the Protecno ROM 12</strong></td>
-                    <td class="highlight">ASTM D4516: standardizing reverse osmosis performance data</td>
-                    <td>Permeate flow and salt passage normalized to reference conditions, so logged data compares against the design point</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed and permeate piping at up to 41.4 bar (600 psi)</strong></td>
-                    <td class="highlight">ASME B31.3: process piping</td>
-                    <td>High-pressure feed, permeate and concentrate piping designed and pressure tested for the stated conditions</td>
-                </tr>
-                <tr>
-                    <td><strong>15 kW EEx de IIB T4 motor on skid 242517</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU and IEC 60079</td>
-                    <td>Installation only in a hazardous area whose zone, gas group and temperature class the motor marking covers</td>
-                </tr>
-                <tr>
-                    <td><strong>400 V and 460 V pump motors and control panels</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 409 and 430, or IEC 60204-1</td>
-                    <td>Industrial control panel ratings, motor circuits and disconnecting means</td>
-                </tr>
-                <tr>
-                    <td><strong>High-pressure pumps and stored pressure in membrane vessels</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147</td>
-                    <td>Lockout of electrical energy and release of stored pressure before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Reverse Osmosis Systems?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII and PED: Vessels and Housings</h3>
+                    <p>ASME Section VIII, Division 1, or the Pressure Equipment Directive 2014/68/EU in Europe, governs design, fabrication, inspection and nameplate marking. Listed ratings include receivers at 3 barg and 3.5 barg plus full vacuum, and cartridge filter housings at 13 bar (189 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Directive 2014/68/EU: CE Marking</h3>
+                    <p>Directive 2014/68/EU requires conformity assessment and CE marking for pressure equipment above 0.5 bar (7.3 psi). The Protec Ariswi Pro 8-300 RO cells on the Protecno skid carry a CE mark and a 20.6 bar (300 psig) rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    <h3>ASTM D4516: Performance Data</h3>
+                    <p>ASTM D4516 normalizes permeate flow and salt passage to reference conditions, so logged data compares with the design point. The Protecno ROM 12 listing records feed pressure, feed temperature, flow factor and 76.36% recovery.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ASME B31.3: Process Piping</h3>
+                    <p>ASME B31.3 covers design and pressure testing of the feed, permeate and concentrate piping. The Membrane Systems 413 skid lists a rating of 41.4 bar (600 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>ATEX 2014/34/EU and IEC 60079: Hazardous Areas</h3>
+                    <p>ATEX 2014/34/EU and IEC 60079 limit a motor to the zone, gas group and temperature class on its marking. Skid 242517 carries a 15 kW motor marked EEx de IIB T4.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 and IEC 60204-1: Motors and Panels</h3>
+                    <p>NFPA 70 Articles 409 and 430, or IEC 60204-1, cover control panel ratings, motor circuits and disconnecting means. Pump motors and panels in our listings run on 400 V and 460 V supplies.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout Before Servicing</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of electrical energy and release of stored pressure before servicing. High-pressure pumps and membrane vessels hold both kinds of energy.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1832,8 +1904,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Reverse Osmosis Systems</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver reverse osmosis systems ready for production. For a plant sourcing an RO skid, that scale delivers six outcomes: lower capital outlay, skids ready to ship, makers named on each listing that states one, published permeate and pressure data, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Reverse Osmosis Systems</span> from International Process Plants?</h2>
+            <p>The reasons to buy used reverse osmosis systems from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1881,8 +1953,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Reverse Osmosis System</span> Works</h2>
-            <p>Buying a used reverse osmosis system from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Reverse Osmosis System</span> Work?</h2>
+            <p>Purchasing a used reverse osmosis system works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1917,7 +1989,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Reverse Osmosis System? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Reverse Osmosis System?</h2>
         <p>Send International Process Plants the permeate flow, feed water analysis and operating pressure requirements. Our team will match the specifications against reverse osmosis systems currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1927,8 +1999,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Reverse Osmosis Systems</span></h2>
-            <p>International Process Plants supplies used reverse osmosis systems to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Reverse Osmosis Systems</span>?</h2>
+            <p>The industries that buy used reverse osmosis systems are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1946,12 +2018,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Reverse Osmosis and Ultrafiltration Systems?</h2>
+            <p>The difference between reverse osmosis and ultrafiltration systems is what the membrane holds back. An ultrafiltration membrane retains suspended solids, colloids, bacteria and large molecules at low pressure, while a reverse osmosis membrane also rejects dissolved salts at higher pressure. A UF RO system, such as our Permionics skid, runs both in series. Nanofiltration vs reverse osmosis is a finer split, since nanofiltration passes part of the salt.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Ultrafiltration (UF)</th>
+                    <th>Reverse Osmosis (RO)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Separation</strong></td>
+                    <td class="highlight">Sieves particles by size through a porous membrane</td>
+                    <td>Rejects dissolved ions through a dense membrane layer</td>
+                </tr>
+                <tr>
+                    <td><strong>Removes</strong></td>
+                    <td class="highlight">Suspended solids, colloids, bacteria and large molecules</td>
+                    <td>Dissolved salts, small organic molecules and the solids UF removes</td>
+                </tr>
+                <tr>
+                    <td><strong>Dissolved Solids in Permeate</strong></td>
+                    <td class="highlight">Pass through with the water</td>
+                    <td>Stay in the concentrate stream</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating Pressure</strong></td>
+                    <td class="highlight">10 kg/cm² (142 psi) on the Permionics UF stage</td>
+                    <td>40 bar (580 psi) maximum on the Permionics RO stage</td>
+                </tr>
+                <tr>
+                    <td><strong>Design Flows on the Permionics Skid</strong></td>
+                    <td class="highlight">6.0 m³/h feed, 4.5 m³/h permeate, 1.5 m³/h reject</td>
+                    <td>1.5 m³/h feed, 0.9 m³/h permeate, 0.6 m³/h reject</td>
+                </tr>
+                <tr>
+                    <td><strong>Position in a Train</strong></td>
+                    <td class="highlight">Pretreatment ahead of RO, after microfiltration or cartridge filters</td>
+                    <td>Final dissolved-solids removal stage</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Reverse Osmosis Systems vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used reverse osmosis system with a new OEM build below on cost, delivery, permeate output, pressure rating and membrane stages.</p>
+            <h2>How Do <span>Used Reverse Osmosis Systems</span> Compare with New Ones?</h2>
+            <p>Used reverse osmosis systems cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the permeate output, pressure rating and membrane stages already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2007,8 +2131,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Reverse Osmosis Systems</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used reverse osmosis systems from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Reverse Osmosis Systems</span>?</h2>
+            <p>Buyers ask about used reverse osmosis systems in stock, cost, condition, delivery, recovery rate and applicable codes. The answers below cite the listed Protecno ROM 12, Permionics, Evoqua and Veolia units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2071,7 +2195,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Reverse Osmosis System?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the permeate flow, feed water analysis and operating pressure, and our team will respond with pricing and matching reverse osmosis systems.</p>
+        <p>Send us the permeate flow, feed water analysis and operating pressure, and our team will respond with pricing and matching reverse osmosis systems. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/filter/ro-and-ultra-ro" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Reverse Osmosis System Inventory</a>
@@ -2424,6 +2548,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

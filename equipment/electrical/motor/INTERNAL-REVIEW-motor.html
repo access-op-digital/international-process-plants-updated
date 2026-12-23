@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1565,8 +1624,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1594,107 +1653,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>TEFC vs <span>Explosion Proof Motors</span></h2>
-            <p>International Process Plants stocks TEFC motors and explosion proof motors, and the two terms describe the seal and the housing in turn: TEFC (totally enclosed fan cooled) names how a motor is sealed and cooled, while explosion proof names a housing built to contain an internal ignition. One motor can carry both, as the TEFC, explosion proof Teco-Westinghouse AEVAXF does, but a TEFC enclosure alone is not a hazardous location rating.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>TEFC Motor</th>
-                    <th>Explosion Proof Motor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>What the Term Means</strong></td>
-                    <td class="highlight">Totally enclosed fan cooled: a sealed frame with an external fan on the shaft</td>
-                    <td>A housing that withstands an ignition inside the motor and keeps it from reaching the surrounding atmosphere</td>
-                </tr>
-                <tr>
-                    <td><strong>Cooling</strong></td>
-                    <td class="highlight">The fan blows air over the outside of the frame, with no free exchange of air between inside and outside</td>
-                    <td>Commonly also totally enclosed, with surface temperature held to a limit</td>
-                </tr>
-                <tr>
-                    <td><strong>Protects Against</strong></td>
-                    <td class="highlight">Dust, debris and splashing water at the windings</td>
-                    <td>Ignition of the gases or vapors named in its class and group</td>
-                </tr>
-                <tr>
-                    <td><strong>Nameplate Marking</strong></td>
-                    <td class="highlight">TEFC, or an IP code such as IP 55</td>
-                    <td>Class and group (Class I, Group D) or an Ex marking (Ex de IIC T4 Gb)</td>
-                </tr>
-                <tr>
-                    <td><strong>Surface Temperature</strong></td>
-                    <td class="highlight">Follows the insulation class and load</td>
-                    <td>Limited by a temperature class, such as T3 at 200 °C (392 °F) or T4 at 135 °C (275 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Location</strong></td>
-                    <td class="highlight">Unclassified areas, unless a hazardous location marking is also listed</td>
-                    <td>Classified areas that match the marked class, division or zone</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Electric Motors</h2>
-            <p>International Process Plants lists TEFC and explosion proof motors, two enclosure types built around the same electrical designs. Current supply and rotor construction divide industrial electric motors into the types below.</p>
+            <h2>What Types of Industrial <span>Electric Motors</span> Do We Offer?</h2>
+            <p>The types of industrial electric motors we offer from stock are three-phase AC induction motors in horizontal and vertical mounts. We source wound rotor, synchronous, DC, single-phase and servo motors to specification. Current supply and rotor construction divide the types, while enclosures such as TEFC and explosion proof apply across them.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Motor Type</th>
-                    <th>Rotor and Supply</th>
-                    <th>Speed Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Squirrel Cage Induction Motor</strong></td>
-                    <td class="highlight">Bars shorted by end rings, on three-phase AC</td>
-                    <td>Runs slightly below synchronous speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Wound Rotor Motor</strong></td>
-                    <td class="highlight">Rotor windings brought out through slip rings</td>
-                    <td>External resistance limits starting current and adjusts torque</td>
-                </tr>
-                <tr>
-                    <td><strong>Synchronous Motor</strong></td>
-                    <td class="highlight">Excited or permanent magnet rotor on AC</td>
-                    <td>Holds exact synchronous speed at any load within its rating</td>
-                </tr>
-                <tr>
-                    <td><strong>DC Motor</strong></td>
-                    <td class="highlight">Wound armature fed through a commutator</td>
-                    <td>Speed follows armature voltage and field current</td>
-                </tr>
-                <tr>
-                    <td><strong>Single-Phase Motor</strong></td>
-                    <td class="highlight">Cage rotor with a starting winding or capacitor</td>
-                    <td>Starts and runs from a single-phase supply</td>
-                </tr>
-                <tr>
-                    <td><strong>Servo Motor</strong></td>
-                    <td class="highlight">Permanent magnet rotor with position feedback</td>
-                    <td>Follows a commanded speed and position</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-squirrel-cage" aria-controls="type-squirrel-cage" aria-selected="true" class="active">Three-Phase Induction Motor</button>
+            <button type="button" role="tab" id="tab-type-wound-rotor" aria-controls="type-wound-rotor" aria-selected="false" tabindex="-1">Wound Rotor Motor</button>
+            <button type="button" role="tab" id="tab-type-synchronous" aria-controls="type-synchronous" aria-selected="false" tabindex="-1">Synchronous Motor</button>
+            <button type="button" role="tab" id="tab-type-dc" aria-controls="type-dc" aria-selected="false" tabindex="-1">DC Motor</button>
+            <button type="button" role="tab" id="tab-type-single-phase" aria-controls="type-single-phase" aria-selected="false" tabindex="-1">Single-Phase Motor</button>
+            <button type="button" role="tab" id="tab-type-servo" aria-controls="type-servo" aria-selected="false" tabindex="-1">Servo Motor</button>
+        </div>
+        <div class="ty-panel active" id="type-squirrel-cage" role="tabpanel" aria-labelledby="tab-type-squirrel-cage">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/squirrel-cage.webp" alt="Unused Reliance Dutymaster XE three-phase AC induction motor with a ribbed green cast iron frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Three-Phase Induction Motor</h3>
+                <details class="ty-more">
+                    <summary>A three-phase induction motor runs on AC supply, and the squirrel cage version carries rotor bars shorted by end rings. The stator field induces current in the bars, so the rotor turns slightly below synchronous speed. No brushes or rings connect to the rotor.</summary>
+                    <div class="ty-rest">
+                        <p>Induction motors named in our records:</p>
+                        <ul><li>Reliance Dutymaster XE, 29.8 kW (40 HP) at 1,775 rpm, frame 324T</li><li>Westinghouse Lifeline &quot;D&quot; HSDP, 671 kW (900 HP) at 2,300 V</li><li>Siemens-Allis RGS, 373 kW (500 HP) at 4,000 V</li><li>Unused GEC Alstom pair, 265 kW (355 HP) at 6,600 V, 50 Hz</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/motor/232774" target="_blank" rel="noopener">View the Reliance Dutymaster XE</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-wound-rotor" role="tabpanel" aria-labelledby="tab-type-wound-rotor">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/wound-rotor.svg" alt="Cutaway drawing of a wound rotor motor with slip rings and brushes wired to an external resistance" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Wound Rotor Motor</h3>
+                <details class="ty-more">
+                    <summary>A wound rotor motor brings its rotor windings out through slip rings to an external resistance. Changing that resistance limits the starting current and adjusts the torque while the motor accelerates. We source wound rotor motors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Data for a wound rotor replacement:</p>
+                        <ul><li>Power, speed and stator voltage</li><li>Rotor voltage and rotor current</li><li>Starting torque of the load</li><li>Frame size and shaft height</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-synchronous" role="tabpanel" aria-labelledby="tab-type-synchronous">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/synchronous.svg" alt="Diagram of a synchronous motor with a four-pole excited rotor inside a slotted stator" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Synchronous Motor</h3>
+                <details class="ty-more">
+                    <summary>A synchronous motor locks an excited or permanent magnet rotor to the rotating field of its AC supply. The shaft holds exact synchronous speed at any load within the rating. We source synchronous motors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Nameplate values that identify a synchronous motor:</p>
+                        <ul><li>Power in kW or HP</li><li>Number of poles and synchronous speed</li><li>Supply voltage and frequency</li><li>Excitation method and field voltage</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-dc" role="tabpanel" aria-labelledby="tab-type-dc">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/dc.svg" alt="Cutaway drawing of a DC motor with field poles, a wound armature, a commutator and brushes" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>DC Motor</h3>
+                <details class="ty-more">
+                    <summary>A DC motor feeds a wound armature through a commutator and brushes, and the commutator reverses the armature current as the shaft turns. Speed follows the armature voltage and the field current. We source DC motors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a DC motor, send us:</p>
+                        <ul><li>Armature voltage and current</li><li>Field voltage and winding type</li><li>Base speed and top speed</li><li>Enclosure and ventilation</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-phase" role="tabpanel" aria-labelledby="tab-type-single-phase">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/single-phase.svg" alt="Diagram of a single-phase motor with a main winding, a starting winding, a capacitor and a cage rotor" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single-Phase Motor</h3>
+                <details class="ty-more">
+                    <summary>A single-phase motor pairs a cage rotor with a main winding and a starting winding or capacitor. The second winding shifts the current enough to start rotation from a single-phase supply. We source single-phase motors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A single-phase request lists:</p>
+                        <ul><li>Horsepower and rpm</li><li>Supply voltage and frequency</li><li>Starting method</li><li>Mounting and shaft size</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-servo" role="tabpanel" aria-labelledby="tab-type-servo">
+            <div class="ty-photo"><img src="/assets/types/electrical-motor/servo.svg" alt="Cutaway drawing of a servo motor with a permanent magnet rotor, a position encoder and a servo drive" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Servo Motor</h3>
+                <details class="ty-more">
+                    <summary>A servo motor combines a permanent magnet rotor with position feedback. An encoder reports the shaft angle to the drive, and the drive corrects the current until the shaft follows the commanded speed and position. We source servo motors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Matching a servo motor takes:</p>
+                        <ul><li>Continuous and peak torque</li><li>Rated speed and drive voltage</li><li>Encoder or resolver type</li><li>Flange and shaft dimensions</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1702,51 +1759,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Electric Motor</h2>
-            <p>International Process Plants documents the frame size, enclosure and mounting of an industrial motor with its nameplate power. Six components turn electrical supply into shaft power.</p>
+            <h2>What Are the Parts of an Industrial <span>Electric Motor</span>?</h2>
+            <p>The parts of an industrial electric motor are the stator, rotor, shaft and bearings, frame, cooling fan and terminal box. The stator and rotor turn electrical supply into torque, and the remaining parts support, cool and connect them. Frame size, enclosure and mounting appear on our listings beside the nameplate power.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stator</strong></td>
-                    <td class="highlight">Holds the windings that create the rotating magnetic field</td>
-                    <td>Windings from 230 V to 6,600 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotor</strong></td>
-                    <td class="highlight">Follows the magnetic field and turns the shaft</td>
-                    <td>2 pole and 4 pole induction motors</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft and Bearings</strong></td>
-                    <td class="highlight">Carry the load and hold the rotor on center</td>
-                    <td>Oil lubricated bearings on a 434 A motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Frame</strong></td>
-                    <td class="highlight">Supports the stator and fixes the mounting dimensions</td>
-                    <td>Sizes such as 449TS, 254TDZ and 284TC</td>
-                </tr>
-                <tr>
-                    <td><strong>Cooling Fan</strong></td>
-                    <td class="highlight">Moves air over the frame</td>
-                    <td>TEFC motors</td>
-                </tr>
-                <tr>
-                    <td><strong>Terminal Box</strong></td>
-                    <td class="highlight">Protects the supply connections</td>
-                    <td>EEx e increased safety designs</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Parts of an Industrial Electric Motor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Stator</h3>
+                    <p>The stator holds the windings that create the rotating magnetic field. Winding voltages in stock span 230 V to 6,600 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Rotor</h3>
+                    <p>The rotor follows the magnetic field and turns the shaft. Our 2 pole and 4 pole induction motors differ in the speed of that field.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Shaft and Bearings</h3>
+                    <p>The shaft carries the load, and the bearings hold the rotor on center. A 298 kW (400 HP) vertical General Electric motor runs on oil lubricated bearings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>Frame</h3>
+                    <p>The frame supports the stator and fixes the mounting dimensions. Sizes on file include 449TS, 254TDZ and 284TC.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Cooling Fan</h3>
+                    <p>The cooling fan moves air over the outside of the frame. Fifteen listed motors are marked TEFC, the enclosure that relies on this fan.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Terminal Box</h3>
+                    <p>The terminal box protects the supply connections. Two motors from Loher and Siemens carry the EEx e increased safety marking.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1754,41 +1807,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="insulation">
     <div class="container">
         <div class="section-header">
-            <h2>Motor Insulation Classes and Temperature Limits</h2>
-            <p>International Process Plants records the insulation class where the nameplate shows it, such as Class F on 2 pole and 4 pole induction motors. The class sets the highest temperature the winding insulation withstands.</p>
+            <h2>What Are the Motor Insulation Classes and Their Temperature Limits?</h2>
+            <p>The motor insulation classes and their temperature limits are Class A at 105 °C (221 °F), Class B at 130 °C (266 °F), Class F at 155 °C (311 °F) and Class H at 180 °C (356 °F). The class sets the highest temperature the winding insulation withstands, and our listings record it where the nameplate shows it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Insulation Class</th>
-                    <th>Temperature Limit</th>
-                    <th>Meaning for the Motor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Class A</strong></td>
-                    <td class="highlight">105 °C (221 °F)</td>
-                    <td>Older and small motors with a low temperature margin</td>
-                </tr>
-                <tr>
-                    <td><strong>Class B</strong></td>
-                    <td class="highlight">130 °C (266 °F)</td>
-                    <td>The common design temperature rise for industrial motors</td>
-                </tr>
-                <tr>
-                    <td><strong>Class F</strong></td>
-                    <td class="highlight">155 °C (311 °F)</td>
-                    <td>A thermal margin when the motor runs at a Class B rise</td>
-                </tr>
-                <tr>
-                    <td><strong>Class H</strong></td>
-                    <td class="highlight">180 °C (356 °F)</td>
-                    <td>High ambient temperature and heavy duty cycles</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Motor Insulation Classes and Their Temperature Limits?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-empty"></i></div>
+                    <h3>Class A</h3>
+                    <p>Class A insulation withstands 105 °C (221 °F). Older and small motors use it, and the temperature margin is low.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-quarter"></i></div>
+                    <h3>Class B</h3>
+                    <p>Class B insulation withstands 130 °C (266 °F). Industrial motors are commonly designed around a Class B temperature rise.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Class F</h3>
+                    <p>Class F insulation withstands 155 °C (311 °F) and leaves a thermal margin when the motor runs at a Class B rise. The Westinghouse Lifeline "D" and the GEC Alstom pair are listed with it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>Class H</h3>
+                    <p>Class H insulation withstands 180 °C (356 °F), which covers high ambient temperature and heavy duty cycles.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1796,46 +1845,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Electric Motor Construction Materials</h2>
-            <p>International Process Plants lists motors with carbon steel and cast iron frames. The frame material affects weight and rigidity, while the winding and core materials affect efficiency.</p>
+            <h2>What Materials Are <span>Electric Motors</span> Built From?</h2>
+            <p>Electric motors are built from cast iron, carbon steel, aluminum, copper and silicon steel laminations. Frame material affects weight and rigidity, while winding and core materials affect efficiency. Listed frames are carbon steel or cast iron.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Motor Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cast Iron</strong></td>
-                    <td class="highlight">Frames and end shields</td>
-                    <td>Rigidity, vibration damping and corrosion resistance in heavy duty</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Rolled frames and baseplates</td>
-                    <td>Strength at a lower weight than cast iron</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Small motor frames and rotor bars</td>
-                    <td>Low weight and fast heat transfer</td>
-                </tr>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Stator windings</td>
-                    <td>High conductivity and low resistive losses</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicon Steel Laminations</strong></td>
-                    <td class="highlight">Stator and rotor cores</td>
-                    <td>Low eddy current losses</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Electric Motors Built From?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Cast Iron</h3>
+                    <p>Cast iron frames and end shields add rigidity, damp vibration and resist corrosion in heavy duty. The Reliance Dutymaster XE in stock has a cast iron frame.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel provides strength at a lower weight than cast iron. Rolled frames and baseplates use it, such as the base under a Loher EMGV-160MB-04A.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum combines low weight with fast heat transfer. Small motor frames and rotor bars use this metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper conducts current with low resistive losses, so stator windings are wound from it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bars"></i></div>
+                    <h3>Silicon Steel Laminations</h3>
+                    <p>Silicon steel laminations form the stator and rotor cores, where thin stacked sheets keep eddy current losses low.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1843,51 +1888,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Electric Motors</h2>
-            <p>International Process Plants matches the ratings listed on these electric motors to the standards that define them, and the plant's electrical inspector and area classification decide what applies on site. Duty, frame, enclosure, voltage and hazardous location markings each answer to a separate document.</p>
+            <h2>Which Codes and Standards Apply to <span>Electric Motors</span>?</h2>
+            <p>The codes and standards that apply to electric motors are IEC 60034-1, IEC 60034-5, NEMA MG 1, NFPA 70 Articles 430 and 501, OSHA 29 CFR 1910.307 and the ATEX Directive. Duty, frame, enclosure, voltage and hazardous location markings each answer to a separate document. The electrical inspector and the area classification decide what applies on site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rated output, speed and duty, such as S1 continuous duty on the 265 kW (355 HP) GEC Alstom pair</strong></td>
-                    <td class="highlight">IEC 60034-1: rotating electrical machines, rating and performance</td>
-                    <td>How rated output, voltage, frequency and duty type are defined on the nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Frame sizes such as 449TS, 324T and 184TC</strong></td>
-                    <td class="highlight">NEMA MG 1: motors and generators</td>
-                    <td>Frame dimensions, with the frame assigned from horsepower, speed and enclosure at 60 Hz</td>
-                </tr>
-                <tr>
-                    <td><strong>IP 54 on a SEW-Eurodrive motor, IP 55 on the VEM, AEG and ABB motors</strong></td>
-                    <td class="highlight">IEC 60034-5: degrees of protection (IP code) for rotating machines</td>
-                    <td>Both are dust protected; the second digit marks splashing water (4) or water jets (5)</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor circuits from 230 V to 6,600 V</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 430: motors, motor circuits and controllers</td>
-                    <td>Conductors at 125% of full-load current for a single motor, overload and short-circuit protection, and Part XI for circuits over 1,000 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Class I, Group C and D ratings on the General Electric, Reliance and Louis Allis motors</strong></td>
-                    <td class="highlight">NFPA 70 Article 501 and OSHA 29 CFR 1910.307: hazardous (classified) locations</td>
-                    <td>Equipment approved for the class and the specific gas or vapor, and marked with class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Ex de IIC T4 Gb on the ATB Nordenham pair and EEx markings on the Loher and Siemens motors</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU, with IEC 60079-1 (flameproof "d") and IEC 60079-7 (increased safety "e")</td>
-                    <td>Type of protection, gas group and temperature class for explosive atmospheres</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Electric Motors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>IEC 60034-1: Rating and Duty</h3>
+                    <p>IEC 60034-1 defines how rated output, voltage, frequency and duty type appear on a motor nameplate. The unused GEC Alstom pair, rated 265 kW (355 HP), is marked S1 for continuous duty.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>NEMA MG 1: Frame Dimensions</h3>
+                    <p>NEMA MG 1 fixes frame dimensions and assigns the frame from horsepower, speed and enclosure at 60 Hz. Frame codes such as 449TS, 324T and 184TC on our listings follow this system.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>IEC 60034-5: Enclosure Protection</h3>
+                    <p>IEC 60034-5 defines the IP code for rotating machines. IP 54 on a SEW-Eurodrive motor and IP 55 on VEM, AEG and ABB motors both mean dust protected, and the second digit marks splashing water (4) or water jets (5).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NFPA 70 Article 430: Motor Circuits</h3>
+                    <p>NFPA 70 Article 430 governs the circuit that feeds a motor. Conductors carry 125% of full-load current for a single motor, overload and short-circuit protection is required, and Part XI covers circuits over 1,000 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 70 Article 501 and OSHA 29 CFR 1910.307: Class I Areas</h3>
+                    <p>NFPA 70 Article 501 and OSHA 29 CFR 1910.307 require equipment approved for the class and the specific gas or vapor, marked with class, group and operating temperature. General Electric, Reliance and Louis Allis motors in stock state Class I, Group C or D.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ATEX Directive 2014/34/EU: Explosive Atmospheres</h3>
+                    <p>ATEX Directive 2014/34/EU works with IEC 60079-1 for flameproof "d" and IEC 60079-7 for increased safety "e" construction. The ATB Nordenham pair is marked Ex de IIC T4 Gb, a code that states protection type, gas group and temperature class.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1895,8 +1936,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Electric Motors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver electric motors ready for production. Motor buyers secure named makes from Loher to Westinghouse, 50 Hz and 60 Hz builds side by side, and hazardous location markings quoted as each listing states them.</p>
+            <h2>Why Buy <span>Used Electric Motors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used electric motors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1944,8 +1985,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Electric Motor</span> Works</h2>
-            <p>Buying a used electric motor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Electric Motor</span> Work?</h2>
+            <p>Purchasing a used electric motor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1980,7 +2021,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need an Electric Motor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Electric Motor?</h2>
         <p>Send International Process Plants the horsepower, rpm, voltage and frame size requirements. Our team will match the specifications against electric motors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1990,8 +2031,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Electric Motors</span></h2>
-            <p>International Process Plants supplies used electric motors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Electric Motors</span>?</h2>
+            <p>The industries that buy used electric motors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -2009,12 +2050,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a TEFC Motor and an Explosion Proof Motor?</h2>
+            <p>The difference between a TEFC motor and an explosion proof motor is what the term describes. TEFC, totally enclosed fan cooled, names how a motor is sealed and cooled, while explosion proof names a housing that contains an internal ignition. One motor can carry both, as the Teco-Westinghouse AEVAXF does, but TEFC alone is not a hazardous location rating.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>TEFC Motor</th>
+                    <th>Explosion Proof Motor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>What the Term Means</strong></td>
+                    <td class="highlight">Totally enclosed fan cooled: a sealed frame with an external fan on the shaft</td>
+                    <td>A housing that withstands an ignition inside the motor and keeps it from reaching the surrounding atmosphere</td>
+                </tr>
+                <tr>
+                    <td><strong>Cooling</strong></td>
+                    <td class="highlight">The fan blows air over the outside of the frame, with no free exchange of air between inside and outside</td>
+                    <td>Commonly also totally enclosed, with surface temperature held to a limit</td>
+                </tr>
+                <tr>
+                    <td><strong>Protects Against</strong></td>
+                    <td class="highlight">Dust, debris and splashing water at the windings</td>
+                    <td>Ignition of the gases or vapors named in its class and group</td>
+                </tr>
+                <tr>
+                    <td><strong>Nameplate Marking</strong></td>
+                    <td class="highlight">TEFC, or an IP code such as IP 55</td>
+                    <td>Class and group (Class I, Group D) or an Ex marking (Ex de IIC T4 Gb)</td>
+                </tr>
+                <tr>
+                    <td><strong>Surface Temperature</strong></td>
+                    <td class="highlight">Follows the insulation class and load</td>
+                    <td>Limited by a temperature class, such as T3 at 200 °C (392 °F) or T4 at 135 °C (275 °F)</td>
+                </tr>
+                <tr>
+                    <td><strong>Location</strong></td>
+                    <td class="highlight">Unclassified areas, unless a hazardous location marking is also listed</td>
+                    <td>Classified areas that match the marked class, division or zone</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Electric Motors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used electric motor with a new OEM build below on cost, delivery, motor power, voltage and frequency, and enclosures.</p>
+            <h2>How Do <span>Used Electric Motors</span> Compare with New Ones?</h2>
+            <p>Used electric motors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the motor power, voltage and frequency and enclosures already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2070,8 +2163,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Electric Motors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used electric motors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Electric Motors</span>?</h2>
+            <p>Buyers ask about used electric motor stock, savings, condition, delivery, speed, NEMA and IEC frames, explosion proof ratings and medium voltage units. The answers below quote nameplate data from Loher, Siemens, Reliance, General Electric, Westinghouse and Toshiba motors.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2142,7 +2235,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Electric Motor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the horsepower, rpm, voltage and frame size, and our team will respond with pricing and matching electric motors.</p>
+        <p>Send us the horsepower, rpm, voltage and frame size, and our team will respond with pricing and matching electric motors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/motor" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Electric Motor Inventory</a>
@@ -2495,6 +2588,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

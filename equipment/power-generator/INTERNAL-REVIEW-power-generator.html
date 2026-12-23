@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1521,8 +1580,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1550,107 +1609,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Diesel vs <span>Natural Gas Generator Sets</span></h2>
-            <p>International Process Plants stocks diesel and natural gas engine generator sets, and the fuel decides how each engine ignites its charge, where it stores its supply and which emissions rules cover it. Diesel engines compress air until the heat ignites injected diesel fuel, while natural gas engines draw a gas and air mixture that a spark plug ignites. Diesel power therefore depends on fuel tanks on site, and an industrial natural gas generator depends on a utility pipeline that feeds it without on-site storage.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Diesel Generator Set</th>
-                    <th>Natural Gas Generator Set</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Ignition</strong></td>
-                    <td class="highlight">Compression ignition of injected diesel fuel</td>
-                    <td>Spark ignition of a gas and air mixture, as on the V-16 Caterpillar G3516</td>
-                </tr>
-                <tr>
-                    <td><strong>Fuel Supply</strong></td>
-                    <td class="highlight">Stored on site in a day tank or base tank, such as the 1,000 liter (264 gal) bunded tank on the Kirsch D250-41WE</td>
-                    <td>Piped from a utility gas line, with no on-site fuel tank</td>
-                </tr>
-                <tr>
-                    <td><strong>US Emissions Rule for New Stationary Engines</strong></td>
-                    <td class="highlight">40 CFR Part 60 Subpart IIII (compression ignition)</td>
-                    <td>40 CFR Part 60 Subpart JJJJ (spark ignition)</td>
-                </tr>
-                <tr>
-                    <td><strong>Engine Speed in Stock</strong></td>
-                    <td class="highlight">1,500 rpm on the Kirsch, AEG, Dorman and Petbow 50 Hz sets and 1,800 rpm on the Caterpillar SR4 (60 Hz)</td>
-                    <td>1,000 rpm on the Waukesha 16VAT27GL (50 Hz) and 1,200 rpm on the Caterpillar G3516 (60 Hz)</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat Recovery in Stock</strong></td>
-                    <td class="highlight">Radiator or air cooling, no heat recovery package listed</td>
-                    <td>A Waukesha combined heat and power package with a Cochran waste heat recovery boiler, a vessel related to the <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a> we list</td>
-                </tr>
-                <tr>
-                    <td><strong>Ratings in Our Inventory</strong></td>
-                    <td class="highlight">40 kW (Kohler 40REOZJB) to 1 MW (Stewart &amp; Stevenson 12V149)</td>
-                    <td>800 kW (Caterpillar G3516) to 3,360.8 kW per set (Waukesha 16VAT27GL)</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Generators</h2>
-            <p>International Process Plants lists diesel and natural gas generator sets, including a Waukesha combined heat and power package. Fuel and heat recovery separate the main types of industrial generators.</p>
+            <h2>What Are the Main Types of <span>Industrial Generators</span>?</h2>
+            <p>The main types of industrial generators are diesel, natural gas, propane, bi-fuel, portable, and combined heat and power sets. Fuel separates four of them, the trailer defines the portable type, and heat recovery defines the last. We stock diesel, natural gas and portable sets plus one combined heat and power package.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Generator Type</th>
-                    <th>Fuel and Engine</th>
-                    <th>Operating Trait</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Diesel Generator</strong></td>
-                    <td class="highlight">Diesel fuel ignited by compression</td>
-                    <td>Stores its fuel on site and accepts load quickly</td>
-                </tr>
-                <tr>
-                    <td><strong>Natural Gas Generator</strong></td>
-                    <td class="highlight">Pipeline gas ignited by a spark</td>
-                    <td>Runs without a fuel tank while gas supply lasts</td>
-                </tr>
-                <tr>
-                    <td><strong>Propane Generator</strong></td>
-                    <td class="highlight">LPG vapor or liquid in a spark ignited engine</td>
-                    <td>Uses stored fuel that does not degrade with age</td>
-                </tr>
-                <tr>
-                    <td><strong>Bi-Fuel Generator</strong></td>
-                    <td class="highlight">Diesel engine with natural gas added to the intake air</td>
-                    <td>Extends the running time of the diesel stored on site</td>
-                </tr>
-                <tr>
-                    <td><strong>Portable Generator</strong></td>
-                    <td class="highlight">Diesel or gas set on wheels or a road trailer</td>
-                    <td>Moves between sites and connects through cables</td>
-                </tr>
-                <tr>
-                    <td><strong>Combined Heat and Power Set</strong></td>
-                    <td class="highlight">Gas engine with exhaust and jacket water heat recovery</td>
-                    <td>Produces electricity plus steam or hot water</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-diesel" aria-controls="type-diesel" aria-selected="true" class="active">Diesel Generator</button>
+            <button type="button" role="tab" id="tab-type-natural-gas" aria-controls="type-natural-gas" aria-selected="false" tabindex="-1">Natural Gas Generator</button>
+            <button type="button" role="tab" id="tab-type-propane" aria-controls="type-propane" aria-selected="false" tabindex="-1">Propane Generator</button>
+            <button type="button" role="tab" id="tab-type-bi-fuel" aria-controls="type-bi-fuel" aria-selected="false" tabindex="-1">Bi-Fuel Generator</button>
+            <button type="button" role="tab" id="tab-type-portable" aria-controls="type-portable" aria-selected="false" tabindex="-1">Portable Generator</button>
+            <button type="button" role="tab" id="tab-type-combined-heat-and-power" aria-controls="type-combined-heat-and-power" aria-selected="false" tabindex="-1">Combined Heat and Power Set</button>
+        </div>
+        <div class="ty-panel active" id="type-diesel" role="tabpanel" aria-labelledby="tab-type-diesel">
+            <div class="ty-photo"><img src="/assets/types/power-generator/diesel.webp" alt="Used Kirsch D250-41WE diesel generator set with alternator, engine and radiator on a steel skid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Diesel Generator</h3>
+                <details class="ty-more">
+                    <summary>A diesel generator compresses air until its heat ignites the injected fuel. The set stores that fuel on site and accepts load quickly. We stock diesel sets from Caterpillar, Kohler, Kirsch, AEG, Stewart &amp; Stevenson and other makers, from 40 kW to 1 MW.</summary>
+                    <div class="ty-rest">
+                        <p>Diesel sets in our inventory include:</p>
+                        <ul><li>Kirsch D250-41WE with an Iveco Aifo engine, rated 200 kW at 400 V, 50 Hz</li><li>Stewart &amp; Stevenson 12V149, rated 965 kW continuous at 480 V, 60 Hz</li><li>MQ Power TD720GE with 62 running hours, rated 150 kW standby</li><li>AEG DKBH404/04 with a Deutz engine, rated 550 kVA</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="drive" data-v="diesel">View Diesel Generators in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-natural-gas" role="tabpanel" aria-labelledby="tab-type-natural-gas">
+            <div class="ty-photo"><img src="/assets/types/power-generator/natural-gas.webp" alt="Used Waukesha 16VAT27GL natural gas generator with a red engine and gray alternator on one base" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Natural Gas Generator</h3>
+                <details class="ty-more">
+                    <summary>A natural gas generator draws a mixture of gas and air and ignites it with a spark. The pipeline feeds the engine, so the set runs without a fuel tank while gas supply lasts. We stock Waukesha and Caterpillar gas engine sets.</summary>
+                    <div class="ty-rest">
+                        <p>Gas engine sets on the listing:</p>
+                        <ul><li>Waukesha 16VAT27GL, rated 3,360.8 kW at 11,000 V, 50 Hz</li><li>Caterpillar G3516, rated 800 kW at 480 V, 60 Hz</li><li>Engine speeds of 1,000 rpm and 1,200 rpm</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="drive" data-v="gas">View Natural Gas Generators</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-propane" role="tabpanel" aria-labelledby="tab-type-propane">
+            <div class="ty-photo"><img src="/assets/types/power-generator/propane.svg" alt="Diagram of a propane generator with an LPG tank, regulator, spark ignited engine and alternator" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Propane Generator</h3>
+                <details class="ty-more">
+                    <summary>A propane generator burns LPG vapor or liquid in a spark ignited engine. A pressure tank holds the fuel, a regulator lowers its pressure ahead of the engine, and the stored propane does not degrade with age. We source propane generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A propane inquiry sets out:</p>
+                        <ul><li>kW rating and duty</li><li>Voltage, phase and frequency</li><li>Vapor or liquid fuel withdrawal</li><li>Tank size on site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-bi-fuel" role="tabpanel" aria-labelledby="tab-type-bi-fuel">
+            <div class="ty-photo"><img src="/assets/types/power-generator/bi-fuel.svg" alt="Diagram of a bi-fuel generator with natural gas mixed into the intake air of a diesel engine" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Bi-Fuel Generator</h3>
+                <details class="ty-more">
+                    <summary>A bi-fuel generator is a diesel engine that takes natural gas into its intake air. The injected diesel ignites the mixture, and the gas share extends the running time of the diesel stored on site. We source bi-fuel generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>We match a bi-fuel set against:</p>
+                        <ul><li>Required kW and load profile</li><li>Gas pressure and gas quality at the site</li><li>Diesel tank volume and target running time</li><li>Emissions limits for the location</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-portable" role="tabpanel" aria-labelledby="tab-type-portable">
+            <div class="ty-photo"><img src="/assets/types/power-generator/portable.webp" alt="Used Caterpillar XQ200 portable diesel generator in a white enclosure on a two-axle trailer" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Portable Generator</h3>
+                <details class="ty-more">
+                    <summary>A portable generator is a diesel or gas set on wheels or a road trailer. It moves between sites and connects to the load through cables. The Caterpillar XQ200 in our inventory is a trailer mounted diesel set.</summary>
+                    <div class="ty-rest">
+                        <p>The Caterpillar XQ200 listing records:</p>
+                        <ul><li>Rating of 200 kW at 480 V, 60 Hz, 3-phase</li><li>11,207 running hours, with service completed at that reading</li><li>Fuel tank, controls and battery charger on board</li><li>Dimensions of 6,096 x 2,134 x 2,565 mm (240 x 84 x 101 in)</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/power-generator/246815" target="_blank" rel="noopener">View the Caterpillar XQ200</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-combined-heat-and-power" role="tabpanel" aria-labelledby="tab-type-combined-heat-and-power">
+            <div class="ty-photo"><img src="/assets/types/power-generator/combined-heat-and-power.svg" alt="Diagram of a combined heat and power set with an exhaust boiler and a jacket water heat exchanger" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Combined Heat and Power Set</h3>
+                <details class="ty-more">
+                    <summary>A combined heat and power set produces electricity plus steam or hot water. Exhaust gas raises steam in a boiler, and the engine jacket water can heat a second circuit. Our Waukesha package recovers exhaust heat from two gas engine sets.</summary>
+                    <div class="ty-rest">
+                        <p>The Waukesha package contains:</p>
+                        <ul><li>Two 16VAT27GL sets, rated 3,360.8 kW each</li><li>Cochran single pass waste heat recovery boiler, rated 5,000 kg/h</li><li>Economizer by Flametec</li><li>Lubricating oil, cooling water and control systems</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/power-generator/706826" target="_blank" rel="noopener">View the Waukesha CHP Package</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1658,61 +1715,57 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Generator Set</h2>
-            <p>International Process Plants describes the engine, output and control package on its generator listings. Eight systems work together to deliver steady power.</p>
+            <h2>What Are the Components of an Industrial <span>Generator Set</span>?</h2>
+            <p>The components of an industrial generator set are the engine or turbine, alternator, voltage regulator, fuel system, cooling system, exhaust system, battery with charger, and control panel with transfer switch. These eight systems work together to deliver steady power, and a common skid usually carries them.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Engine or Turbine</strong></td>
-                    <td class="highlight">Supplies the shaft power</td>
-                    <td>Caterpillar G3516, Cummins and Volvo Penta engines, and steam turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Alternator</strong></td>
-                    <td class="highlight">Converts shaft power into single-phase or 3-phase electricity</td>
-                    <td>3-phase outputs from 240 V to 11,000 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Voltage Regulator</strong></td>
-                    <td class="highlight">Holds the output voltage as the load changes</td>
-                    <td>Specified with the alternator</td>
-                </tr>
-                <tr>
-                    <td><strong>Fuel System</strong></td>
-                    <td class="highlight">Stores and delivers fuel to the engine</td>
-                    <td>1,000 liter (264 gallon) tank on one diesel set</td>
-                </tr>
-                <tr>
-                    <td><strong>Cooling System</strong></td>
-                    <td class="highlight">Removes engine heat through a radiator or heat exchanger</td>
-                    <td>Specified for the ambient temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust System</strong></td>
-                    <td class="highlight">Carries hot gas away and reduces noise</td>
-                    <td>Specified with the enclosure</td>
-                </tr>
-                <tr>
-                    <td><strong>Battery and Charger</strong></td>
-                    <td class="highlight">Start the engine and hold the battery at full charge</td>
-                    <td>Emergency sets with battery chargers</td>
-                </tr>
-                <tr>
-                    <td><strong>Control Panel and Transfer Switch</strong></td>
-                    <td class="highlight">Start the set and move the load between utility and generator</td>
-                    <td>Sets with automatic transfer switches</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Generator Set?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Engine or Turbine</h3>
+                    <p>The engine or turbine supplies the shaft power. Our listings name Caterpillar G3516, Cummins and Volvo Penta engines, along with steam turbines.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Alternator</h3>
+                    <p>The alternator converts shaft power into single-phase or 3-phase electricity. Stocked sets deliver 3-phase outputs from 240 V to 11,000 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Voltage Regulator</h3>
+                    <p>The voltage regulator holds the output voltage steady as the load changes. It adjusts the excitation current of the alternator, and the Kirsch D250-41WE listing records an RS129 regulator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gas-pump"></i></div>
+                    <h3>Fuel System</h3>
+                    <p>The fuel system stores fuel and delivers it to the engine. One diesel set carries a 1,000 liter (264 gal) tank.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Cooling System</h3>
+                    <p>The cooling system removes engine heat through a radiator or heat exchanger. Water cooled sets include the Kirsch and Alsthom units, and the AEG set is air cooled.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Exhaust System</h3>
+                    <p>The exhaust system carries hot gas away and reduces noise through a silencer. A muffler comes with the Stewart &amp; Stevenson set.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-car-battery"></i></div>
+                    <h3>Battery and Charger</h3>
+                    <p>The battery starts the engine, and the charger holds it at full charge. Emergency sets from Caterpillar, Kohler and MQ Power include battery chargers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Control Panel and Transfer Switch</h3>
+                    <p>The control panel starts the set, and the transfer switch moves the load between utility and generator. Both Kohler sets and one Caterpillar XQ200 include an automatic transfer switch.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1720,46 +1773,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Generator Construction Materials</h2>
-            <p>International Process Plants notes carbon steel construction on the generator sets that state a material. Weather, weight and electrical losses drive the material of each part.</p>
+            <h2>What Materials Are Used to Build a Generator?</h2>
+            <p>The materials used to build a generator are carbon steel, aluminum, cast iron, copper and silicon steel laminations. Weather and weight drive the choice for the skid and enclosure, while electrical losses drive the choice inside the alternator. Our listings that state a material name carbon steel.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Generator Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Skid base, fuel tank and standard enclosure</td>
-                    <td>Strength and weldability, with a painted surface against corrosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Weather and sound enclosures</td>
-                    <td>Low weight and corrosion resistance near salt air</td>
-                </tr>
-                <tr>
-                    <td><strong>Cast Iron</strong></td>
-                    <td class="highlight">Engine block</td>
-                    <td>Rigidity, wear resistance and vibration damping</td>
-                </tr>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Alternator windings</td>
-                    <td>High electrical conductivity</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicon Steel Laminations</strong></td>
-                    <td class="highlight">Stator and rotor cores</td>
-                    <td>Low magnetic losses</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Used to Build a Generator?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel forms the skid base, fuel tank and standard enclosure. It offers strength and weldability, and a painted surface protects it from corrosion.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum keeps weather and sound enclosures light. The metal also resists corrosion near salt air, so coastal sites are a reason to ask for it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Cast Iron</h3>
+                    <p>Cast iron lends rigidity and wear resistance to the engine block. Its structure also damps vibration from the pistons.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper carries the current in the alternator windings. High electrical conductivity limits the heat those windings produce under load.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-magnet"></i></div>
+                    <h3>Silicon Steel Laminations</h3>
+                    <p>Silicon steel laminations build up the stator and rotor cores. Thin stacked sheets hold magnetic losses low as the field rotates.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1767,41 +1816,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="mounting">
     <div class="container">
         <div class="section-header">
-            <h2>Generator Enclosure and Mounting Types</h2>
-            <p>International Process Plants captures the mounting and enclosure of a generator, because both affect the site work. A bare skid needs a building, while an enclosed set stands outdoors.</p>
+            <h2>What Generator Enclosure and Mounting Types Are Available?</h2>
+            <p>The generator enclosure and mounting types available are open skid, weather enclosure, sound attenuated enclosure and trailer mounted. The choice affects the site work: a bare skid needs a building around it, while an enclosed set stands outdoors on its own base.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Configuration</th>
-                    <th>Design</th>
-                    <th>Listed Units</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Open Skid</strong></td>
-                    <td class="highlight">Engine and alternator on a common base without a cover</td>
-                    <td>Skid mounted sets</td>
-                </tr>
-                <tr>
-                    <td><strong>Weather Enclosure</strong></td>
-                    <td class="highlight">A cover that sheds rain, dust and debris</td>
-                    <td>Sets with an enclosure</td>
-                </tr>
-                <tr>
-                    <td><strong>Sound Attenuated Enclosure</strong></td>
-                    <td class="highlight">Acoustic lining, air baffles and an internal silencer</td>
-                    <td>Set with sound attenuation</td>
-                </tr>
-                <tr>
-                    <td><strong>Trailer Mounted</strong></td>
-                    <td class="highlight">Set, tank and controls on a road trailer</td>
-                    <td>Trailer mounted generator</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Generator Enclosure and Mounting Types Are Available?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Open Skid</h3>
+                    <p>An open skid carries the engine and alternator on a common base without a cover. The Kirsch, Dorman and Renault sets are skid mounted units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cloud-rain"></i></div>
+                    <h3>Weather Enclosure</h3>
+                    <p>A weather enclosure sheds rain, dust and debris from the set. The Caterpillar SR4 comes with a sound and weather enclosure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-volume-down"></i></div>
+                    <h3>Sound Attenuated Enclosure</h3>
+                    <p>A sound attenuated enclosure lowers noise through acoustic lining, air baffles and an internal silencer. Listed examples are the MQ Power TD720GE, the Petbow TE-100R2 and the Kohler 40REOZJB.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-truck"></i></div>
+                    <h3>Trailer Mounted</h3>
+                    <p>A trailer mounted set places the generator, tank and controls on a road trailer. Our 200 kW Caterpillar XQ200 stands on this kind of base.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1809,51 +1854,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Generators</h2>
-            <p>International Process Plants maps every attribute listed on these generator sets to the code or standard that governs it, and the authority having jurisdiction, the purchase specification and the plant's own hazard analysis set the final requirements. Emergency standby sets, high voltage outputs and transfer switches each answer to a different rule.</p>
+            <h2>Which Codes and Standards Apply to <span>Industrial Generators</span>?</h2>
+            <p>The industrial generator codes and standards that apply are NFPA 110, ISO 8528-1, NFPA 37, NEC Articles 445, 700, 701 and 702, UL 1008, and the US EPA engine rules. Emergency sets, high voltage outputs and transfer switches each answer to a different rule, and the authority having jurisdiction sets the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Emergency standby sets such as the Kohler 150R0XJ71, the MQ Power TD720GE and the Caterpillar XQ200</strong></td>
-                    <td class="highlight">NFPA 110: Standard for Emergency and Standby Power Systems</td>
-                    <td>A Level 1 or Level 2 classification, a type rating for the seconds allowed to restore power, a fuel supply class, and routine load testing</td>
-                </tr>
-                <tr>
-                    <td><strong>Standby, prime and continuous kW and kVA ratings, such as 207.79 kW prime and 285.71 kVA standby on the Dale MF/276/DCE</strong></td>
-                    <td class="highlight">ISO 8528-1: reciprocating internal combustion engine driven AC generating sets, application, ratings and performance</td>
-                    <td>Rating definitions (emergency standby, prime, continuous and limited-time running power) that tie each kW figure to its load profile and annual run time</td>
-                </tr>
-                <tr>
-                    <td><strong>Diesel fuel tanks and engine exhaust, such as the bunded day tank on the Kirsch D250-41WE</strong></td>
-                    <td class="highlight">NFPA 37: Standard for the Installation and Use of Stationary Combustion Engines and Gas Turbines</td>
-                    <td>Engine location, fuel tank capacity and piping, and exhaust routing and clearances</td>
-                </tr>
-                <tr>
-                    <td><strong>Generator outputs from 240 V to 11,000 V</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 445: generators</td>
-                    <td>Conductors sized to at least 115% of the nameplate current, overcurrent protection and a disconnecting means</td>
-                </tr>
-                <tr>
-                    <td><strong>Transfer switches on the Kohler 150R0XJ71, the Kohler 40REOZJB and a Caterpillar XQ200</strong></td>
-                    <td class="highlight">NEC Articles 700, 701 and 702, and UL 1008: transfer switch equipment</td>
-                    <td>A listed transfer switch rated for the available fault current, wired to the emergency, legally required or optional standby class of the load</td>
-                </tr>
-                <tr>
-                    <td><strong>Diesel and natural gas engines on stationary sets</strong></td>
-                    <td class="highlight">US EPA 40 CFR Part 60 Subparts IIII and JJJJ, and 40 CFR Part 63 Subpart ZZZZ</td>
-                    <td>Emission limits, hour limits for emergency engines, and maintenance records set by engine model year and use</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Generators?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>NFPA 110: Emergency and Standby Power</h3>
+                    <p>NFPA 110 covers emergency and standby power systems. It assigns a Level 1 or Level 2 classification, a type rating for the seconds allowed to restore power and a fuel supply class, and it requires routine load testing. Standby sets such as the Kohler 150R0XJ71, MQ Power TD720GE and Caterpillar XQ200 fall under it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ISO 8528-1: Generator Set Ratings</h3>
+                    <p>ISO 8528-1 defines the emergency standby, prime, continuous and limited-time running ratings. Each kW figure is tied to a load profile and an annual run time. The Dale MF/276/DCE lists two of them: 207.79 kW prime and 285.71 kVA standby.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 37: Engine Installation</h3>
+                    <p>NFPA 37 covers the installation and use of stationary combustion engines and gas turbines. Engine location, fuel tank capacity, piping and exhaust clearances come from this standard, including those for the bunded tank on the Kirsch D250-41WE.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NEC Article 445: Generator Wiring</h3>
+                    <p>NFPA 70 (NEC) Article 445 covers generators from 240 V to 11,000 V in our listings. Conductors are sized to at least 115% of the nameplate current, and the circuit needs overcurrent protection and a disconnecting means.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>NEC Articles 700 to 702 and UL 1008: Transfer Switches</h3>
+                    <p>NEC Articles 700, 701 and 702 class the load as emergency, legally required or optional standby, and UL 1008 lists the transfer switch equipment. The switch needs a rating for the available fault current. Transfer switches come with the two Kohler sets and one Caterpillar XQ200.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-smog"></i></div>
+                    <h3>US EPA 40 CFR Parts 60 and 63: Engine Emissions</h3>
+                    <p>US EPA 40 CFR Part 60 Subpart IIII covers stationary diesel engines, and Subpart JJJJ covers spark ignition engines. Part 63 Subpart ZZZZ applies to stationary engines as well. Engine model year and use set the emission limits, the hour limits for emergency engines and the maintenance records.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1861,8 +1902,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Industrial Generators</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial generators ready for production. For generator buyers, that base delivers named engine and alternator makes, published kW and kVA ratings, and complete sets assembled with their controls.</p>
+            <h2>Why Buy <span>Used Industrial Generators</span> from International Process Plants?</h2>
+            <p>The reasons to buy used industrial generators from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1910,8 +1951,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Generator Set</span> Works</h2>
-            <p>Buying a used generator set from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Generator Set</span> Work?</h2>
+            <p>Purchasing a used generator set works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1946,7 +1987,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Generator Set? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Generator Set?</h2>
         <p>Send International Process Plants the kW rating, voltage, frequency and fuel type requirements. Our team will match the specifications against industrial generators currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1956,8 +1997,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Industrial Generators</span></h2>
-            <p>International Process Plants supplies used industrial generators to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Industrial Generators</span>?</h2>
+            <p>The industries that buy used industrial generators are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1975,12 +2016,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Diesel and Natural Gas Generator Sets?</h2>
+            <p>The difference between diesel and natural gas generator sets is the fuel, which decides ignition, storage and emissions rules. Diesel engines ignite injected fuel by compression and draw it from tanks on site. An industrial natural gas generator ignites its charge with a spark plug and draws on a utility pipeline, so diesel power depends on refills and gas power on the line.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Diesel Generator Set</th>
+                    <th>Natural Gas Generator Set</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Ignition</strong></td>
+                    <td class="highlight">Compression ignition of injected diesel fuel</td>
+                    <td>Spark ignition of a gas and air mixture, as on the V-16 Caterpillar G3516</td>
+                </tr>
+                <tr>
+                    <td><strong>Fuel Supply</strong></td>
+                    <td class="highlight">Stored on site in a day tank or base tank, such as the 1,000 liter (264 gal) bunded tank on the Kirsch D250-41WE</td>
+                    <td>Piped from a utility gas line, with no on-site fuel tank</td>
+                </tr>
+                <tr>
+                    <td><strong>US Emissions Rule for New Stationary Engines</strong></td>
+                    <td class="highlight">40 CFR Part 60 Subpart IIII (compression ignition)</td>
+                    <td>40 CFR Part 60 Subpart JJJJ (spark ignition)</td>
+                </tr>
+                <tr>
+                    <td><strong>Engine Speed in Stock</strong></td>
+                    <td class="highlight">1,500 rpm on the Kirsch, AEG, Dorman and Petbow 50 Hz sets and 1,800 rpm on the Caterpillar SR4 (60 Hz)</td>
+                    <td>1,000 rpm on the Waukesha 16VAT27GL (50 Hz) and 1,200 rpm on the Caterpillar G3516 (60 Hz)</td>
+                </tr>
+                <tr>
+                    <td><strong>Heat Recovery in Stock</strong></td>
+                    <td class="highlight">Radiator or air cooling, no heat recovery package listed</td>
+                    <td>A Waukesha combined heat and power package with a Cochran waste heat recovery boiler, a vessel related to the <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a> we list</td>
+                </tr>
+                <tr>
+                    <td><strong>Ratings in Our Inventory</strong></td>
+                    <td class="highlight">40 kW (Kohler 40REOZJB) to 1 MW (Stewart &amp; Stevenson 12V149)</td>
+                    <td>800 kW (Caterpillar G3516) to 3,360.8 kW per set (Waukesha 16VAT27GL)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Industrial Generators vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used generator set with a new OEM build below on cost, delivery, power ratings, prime movers and electrical output.</p>
+            <h2>How Do <span>Used Industrial Generators</span> Compare with New Ones?</h2>
+            <p>Used industrial generators cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the power ratings, prime movers and electrical output already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2036,8 +2129,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Industrial Generators</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used industrial generators from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Industrial Generators</span>?</h2>
+            <p>Buyers ask about used industrial generators in stock, their savings, condition and delivery, and the meaning of the kW, kVA, standby and prime ratings on a nameplate. Separate answers cover Caterpillar sets, voltages, EPA Tier ratings and codes.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2108,7 +2201,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Generator Set?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the kW rating, voltage, frequency and fuel type, and our team will respond with pricing and matching industrial generators.</p>
+        <p>Send us the kW rating, voltage, frequency and fuel type, and our team will respond with pricing and matching industrial generators. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/power-generator" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Power Generator Inventory</a>
@@ -2461,6 +2554,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1533,8 +1592,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1562,103 +1621,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Rotary Screw vs Reciprocating vs <span>Centrifugal Compressors</span></h2>
-            <p>International Process Plants stocks rotary screw, reciprocating and centrifugal compressors, and the three differ in how they raise pressure: a screw compressor squeezes gas between turning rotors, a reciprocating compressor squeezes it with a piston, and a centrifugal compressor accelerates it with an impeller.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Rotary Screw</th>
-                    <th>Reciprocating</th>
-                    <th>Centrifugal</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Compression Method</strong></td>
-                    <td class="highlight">Positive displacement between two rotors and a casing</td>
-                    <td>A piston in a cylinder, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/reciprocating/">used reciprocating compressors</a></td><td>An impeller and a diffuser, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/centrifugal/">used centrifugal compressors</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Discharge Flow</strong></td>
-                    <td class="highlight">Continuous, with little pulsation</td>
-                    <td>Pulsating, one stroke at a time</td><td>Continuous</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Duty</strong></td>
-                    <td class="highlight">Continuous plant air at steady pressure</td>
-                    <td>Intermittent demand and high pressure</td><td>Large, steady gas volumes</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil in the Compression Chamber</strong></td>
-                    <td class="highlight">Oil injected or oil free</td>
-                    <td>Lubricated or non-lubricated cylinders</td><td>No oil in the gas path; the bearings are lubricated</td>
-                </tr>
-                <tr>
-                    <td><strong>Installation</strong></td>
-                    <td class="highlight">Packaged in a cabinet on resilient mounts</td>
-                    <td>Foundation sized for reciprocating forces</td><td>Base with a driver, a coupling and often a gear</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Rotary Compressors</h2>
-            <p>International Process Plants stocks rotary screw compressors from Atlas Copco, Ingersoll Rand and Aerzen. Screw, vane, scroll, lobe and liquid ring designs form the rotary compressor family, and each traps gas between moving surfaces.</p>
+            <h2>What Types of <span>Rotary Compressors</span> Do We Offer?</h2>
+            <p>The types of rotary compressors we offer from stock are oil injected screw, oil free screw and rotary vane machines. We source scroll, rotary lobe and liquid ring compressors to specification. Every design in the family traps gas between moving surfaces, and the shape of those surfaces sets each type apart.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Rotary Compressor Type</th>
-                    <th>Compression Element</th>
-                    <th>Operating Trait</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Oil Injected Screw Compressor</strong></td>
-                    <td class="highlight">Two meshing helical rotors sealed by oil</td>
-                    <td>Oil seals, lubricates and cools, then a separator removes it</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Free Screw Compressor</strong></td>
-                    <td class="highlight">Rotors kept apart by timing gears</td>
-                    <td>No oil enters the compression chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Vane Compressor</strong></td>
-                    <td class="highlight">Slotted rotor with sliding vanes in an offset casing</td>
-                    <td>Pockets shrink as the vanes slide inward</td>
-                </tr>
-                <tr>
-                    <td><strong>Scroll Compressor</strong></td>
-                    <td class="highlight">One fixed spiral and one orbiting spiral</td>
-                    <td>Gas pockets move toward the center with few moving parts</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Lobe Compressor</strong></td>
-                    <td class="highlight">Two lobed rotors that carry gas around the casing</td>
-                    <td>Pressure rises at the discharge port and not inside the rotors</td>
-                </tr>
-                <tr>
-                    <td><strong>Liquid Ring Compressor</strong></td>
-                    <td class="highlight">Bladed rotor turning inside a ring of liquid</td>
-                    <td>The liquid seals the gas and absorbs the heat of compression</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-oil-injected-screw" aria-controls="type-oil-injected-screw" aria-selected="true" class="active">Oil Injected Screw Compressor</button>
+            <button type="button" role="tab" id="tab-type-oil-free-screw" aria-controls="type-oil-free-screw" aria-selected="false" tabindex="-1">Oil Free Screw Compressor</button>
+            <button type="button" role="tab" id="tab-type-rotary-vane" aria-controls="type-rotary-vane" aria-selected="false" tabindex="-1">Rotary Vane Compressor</button>
+            <button type="button" role="tab" id="tab-type-scroll" aria-controls="type-scroll" aria-selected="false" tabindex="-1">Scroll Compressor</button>
+            <button type="button" role="tab" id="tab-type-rotary-lobe" aria-controls="type-rotary-lobe" aria-selected="false" tabindex="-1">Rotary Lobe Compressor</button>
+            <button type="button" role="tab" id="tab-type-liquid-ring" aria-controls="type-liquid-ring" aria-selected="false" tabindex="-1">Liquid Ring Compressor</button>
+        </div>
+        <div class="ty-panel active" id="type-oil-injected-screw" role="tabpanel" aria-labelledby="tab-type-oil-injected-screw">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/oil-injected-screw.webp" alt="Used HPC Plusair AS 36 oil injected rotary screw compressor in a yellow cabinet with a control panel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Oil Injected Screw Compressor</h3>
+                <details class="ty-more">
+                    <summary>An oil injected screw compressor turns two meshing helical rotors while oil enters the chamber. That oil seals the gaps, lubricates the rotors and absorbs heat, and a separator then removes it from the air. Oil injected machines form the largest group in our stock.</summary>
+                    <div class="ty-rest">
+                        <p>Oil injected machines on the list include:</p>
+                        <ul><li>Atlas Copco GA 250W, rated 1,471 CFM at 9.75 bar (141 psi)</li><li>Ingersoll Rand SSR-HPE250-2S, two stage, rated 1,157 CFM</li><li>HPC Plusair AS 36 with an 875 liter receiver and air dryer</li><li>Sullair LS-10 nitrogen compressor, rated 180 CFM</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="lube" data-v="oil">View Oil Injected Compressors in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-oil-free-screw" role="tabpanel" aria-labelledby="tab-type-oil-free-screw">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/oil-free-screw.webp" alt="Used Atlas Copco ZR 315 VSD oil free rotary screw compressor in a gray acoustic cabinet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Oil Free Screw Compressor</h3>
+                <details class="ty-more">
+                    <summary>An oil free screw compressor keeps its two rotors apart with timing gears, so the rotors never touch and the chamber stays free of oil. Coated rotor surfaces do the sealing. We stock oil free machines from Atlas Copco and Aerzen.</summary>
+                    <div class="ty-rest">
+                        <p>Oil free screw compressors available now:</p>
+                        <ul><li>Atlas Copco ZR 315 VSD, rated 1,254 CFM at 10.4 bar (151 psi)</li><li>Atlas Copco ZR90 VSD, rated 538 CFM with an MD200 VSD dryer</li><li>Atlas Copco ZE 230-2.5, a low pressure unit at 2.5 bar (36.3 psi)</li><li>Aerzen VM 337, a twin shaft design rated 1,615 CFM</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="lube" data-v="free">View Oil Free Compressors in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-vane" role="tabpanel" aria-labelledby="tab-type-rotary-vane">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/rotary-vane.webp" alt="Used Gardner Denver Hydrovane HV45 rotary vane compressor in a blue soundproof cabinet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Vane Compressor</h3>
+                <details class="ty-more">
+                    <summary>A rotary vane compressor spins a slotted rotor inside an offset casing. Vanes slide out to the wall and back again, and the pocket between two vanes shrinks on its way to the outlet. We stock Gardner Denver Hydrovane units.</summary>
+                    <div class="ty-rest">
+                        <p>Hydrovane ratings on file:</p>
+                        <ul><li>HV45 at 267 CFM and 9 bar (131 psi)</li><li>HV45RS with regulated speed at 11 bar (160 psi)</li><li>45 kW (60.3 HP) motors for 400 V, 50 Hz</li><li>Soundproof cabinets</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ctype" data-v="vane">View Rotary Vane Compressors in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-scroll" role="tabpanel" aria-labelledby="tab-type-scroll">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/scroll.svg" alt="Diagram of a scroll compressor with a fixed spiral, an orbiting spiral and a discharge port at the center" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Scroll Compressor</h3>
+                <details class="ty-more">
+                    <summary>A scroll compressor nests one orbiting spiral inside one fixed spiral. Gas enters at the outer edge, and crescent pockets carry it toward the center as they shrink. The design works with few moving parts, and we source scroll compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a scroll compressor, buyers specify:</p>
+                        <ul><li>Air or gas to be compressed</li><li>Flow in CFM or m³/h</li><li>Working pressure</li><li>Oil free or lubricated design</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-lobe" role="tabpanel" aria-labelledby="tab-type-rotary-lobe">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/rotary-lobe.svg" alt="Cutaway drawing of a rotary lobe compressor with two lobed rotors moving gas around the casing from inlet to outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Lobe Compressor</h3>
+                <details class="ty-more">
+                    <summary>A rotary lobe compressor carries gas around the casing wall with two lobed rotors. The rotors move gas without squeezing it, so the pressure rises at the discharge port and not inside the machine. We source rotary lobe compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A lobe compressor quote starts from:</p>
+                        <ul><li>Inlet flow and inlet temperature</li><li>Pressure rise across the machine</li><li>Gas and dust content</li><li>Direct or belt drive</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-liquid-ring" role="tabpanel" aria-labelledby="tab-type-liquid-ring">
+            <div class="ty-photo"><img src="/assets/types/compressor-rotary/liquid-ring.svg" alt="Cutaway drawing of a liquid ring compressor with an off-center bladed rotor inside a ring of liquid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Liquid Ring Compressor</h3>
+                <details class="ty-more">
+                    <summary>A liquid ring compressor spins a bladed rotor inside a ring of liquid. The rotor turns off center, so the cells between its blades open and close against the liquid surface, which seals the gas and absorbs heat. We source liquid ring compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The key data for a liquid ring machine:</p>
+                        <ul><li>Gas composition and flow</li><li>Suction and discharge pressure</li><li>Seal liquid and its temperature</li><li>Material in contact with the liquid</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1666,56 +1727,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Rotary Screw Compressor</h2>
-            <p>International Process Plants lists the air end, cooler, dryer and controls packaged with a rotary compressor. A complete package connects to power, air and drain lines with little added equipment.</p>
+            <h2>What Are the Components of a Rotary Screw Compressor?</h2>
+            <p>The components of a rotary screw compressor are the air end, drive motor, oil separator, aftercooler, air dryer, air receiver and controller. A complete package holds them in one cabinet and connects to power, air and drain lines with little added equipment.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air End</strong></td>
-                    <td class="highlight">Traps and compresses the gas between two meshing rotors</td>
-                    <td>Single stage and two stage designs</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive Motor</strong></td>
-                    <td class="highlight">Turns the rotors directly, by gears or by belts</td>
-                    <td>Fixed speed and variable speed drives</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Separator</strong></td>
-                    <td class="highlight">Removes injected oil from the compressed air</td>
-                    <td>Oil injected packages</td>
-                </tr>
-                <tr>
-                    <td><strong>Aftercooler</strong></td>
-                    <td class="highlight">Cools the discharge air and condenses its moisture</td>
-                    <td>Air cooled and water cooled packages</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Dryer</strong></td>
-                    <td class="highlight">Lowers the dew point of the compressed air</td>
-                    <td>Integrated dryers such as the MD200 VSD</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Receiver</strong></td>
-                    <td class="highlight">Stores compressed air and steadies the pressure</td>
-                    <td>915 liter (242 gallon) and 454 liter (120 gallon) receivers</td>
-                </tr>
-                <tr>
-                    <td><strong>Controller</strong></td>
-                    <td class="highlight">Matches output to demand and monitors temperature</td>
-                    <td>Intellisys and other microprocessor controls</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Rotary Screw Compressor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Air End</h3>
+                    <p>The air end traps and compresses gas between two meshing rotors. Single stage designs from CompAir BroomWade and two stage designs from Ingersoll Rand appear in the inventory.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Drive Motor</h3>
+                    <p>The drive motor turns the rotors directly, by gears or by belts. Fixed speed and variable speed drives are both available from stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Oil Separator</h3>
+                    <p>The oil separator removes injected oil from the compressed air before it leaves the package. Oil free machines run without one.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Aftercooler</h3>
+                    <p>The aftercooler lowers the temperature of the discharge air and condenses its moisture. Packages reject that heat to air or to cooling water.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Air Dryer</h3>
+                    <p>The air dryer lowers the dew point of the compressed air. Atlas Copco ZR75 VSD and ZR90 VSD machines come with an MD200 VSD dryer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Air Receiver</h3>
+                    <p>The air receiver stores compressed air and steadies the pressure. Listed vessels hold 915 liters (242 gallons) with an HPC Plusair AS 35 and 454 liters (120 gallons) with a Quincy unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Controller</h3>
+                    <p>The controller matches output to demand and monitors temperature. Ingersoll Rand packages carry Intellisys controls, and the Sullair LS-10-30 has a microprocessor panel.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1723,46 +1780,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Rotary Compressor Materials of Construction</h2>
-            <p>International Process Plants states the lubrication type on rotary compressor listings, since it also drives the rotor material. Oil free rotors need a coating that oil injected rotors do without.</p>
+            <h2>What Are <span>Rotary Compressors</span> Made Of?</h2>
+            <p>Rotary compressors are made of carbon or alloy steel rotors inside a cast iron casing, with cast iron, composite or carbon vanes and aluminum or copper coolers. Lubrication type drives the rotor material, because oil free rotors need a coating that oil injected rotors do without.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Material</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rotors</strong></td>
-                    <td class="highlight">Machined carbon or alloy steel</td>
-                    <td>Strength and accurate profiles at small clearances</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Free Rotors</strong></td>
-                    <td class="highlight">Steel with a PTFE-based or similar coating</td>
-                    <td>Corrosion protection and sealing without oil in the chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Compressor Casing</strong></td>
-                    <td class="highlight">Cast iron</td>
-                    <td>Rigidity and dimensional stability under pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Sliding Vanes</strong></td>
-                    <td class="highlight">Cast iron, composite or carbon</td>
-                    <td>Low friction against the cylinder wall</td>
-                </tr>
-                <tr>
-                    <td><strong>Coolers</strong></td>
-                    <td class="highlight">Aluminum fins or copper tubes</td>
-                    <td>High thermal conductivity</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are Rotary Compressors Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Rotors</h3>
+                    <p>Machined carbon or alloy steel holds the accurate profile that rotors need at small clearances, and it carries the load of compression.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Oil Free Rotors</h3>
+                    <p>Steel with a PTFE-based or similar coating protects oil free rotors from corrosion and seals them without oil in the chamber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Compressor Casing</h3>
+                    <p>Cast iron keeps the casing rigid and dimensionally stable under pressure, so the rotor clearances stay constant.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines-vertical"></i></div>
+                    <h3>Sliding Vanes</h3>
+                    <p>Cast iron, composite and carbon vanes slide with low friction against the cylinder wall of a rotary vane compressor.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Coolers</h3>
+                    <p>Aluminum fins and copper tubes conduct heat out of the oil and the compressed air at a high rate.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1770,51 +1823,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="configurations">
     <div class="container">
         <div class="section-header">
-            <h2>Rotary Compressor Lubrication, Cooling and Drive</h2>
-            <p>International Process Plants separates rotary compressors by lubrication, cooling and drive type. Each choice affects air purity, plant utilities and power use.</p>
+            <h2>How Are <span>Rotary Compressors</span> Lubricated, Cooled and Driven?</h2>
+            <p>Rotary compressors are lubricated with injected oil or run oil free, cooled by air or water, and driven at fixed or variable speed. Lubrication decides the purity of the compressed air, cooling decides the plant utilities, and the drive decides power use at part load.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Configuration</th>
-                    <th>How It Works</th>
-                    <th>Effect on the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Oil Injected</strong></td>
-                    <td class="highlight">Oil seals, cools and lubricates the rotors</td>
-                    <td>Needs a separator and filters to remove the oil</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Free</strong></td>
-                    <td class="highlight">Timing gears hold the rotors apart without oil</td>
-                    <td>Keeps oil out of the compression chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Cooled</strong></td>
-                    <td class="highlight">Fans reject the heat to the room or a duct</td>
-                    <td>Needs ventilation, with no cooling water</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Cooled</strong></td>
-                    <td class="highlight">A heat exchanger rejects the heat to plant water</td>
-                    <td>Needs a cooling water supply and return</td>
-                </tr>
-                <tr>
-                    <td><strong>Variable Speed</strong></td>
-                    <td class="highlight">An inverter changes motor speed with demand</td>
-                    <td>Reduces power use at part load</td>
-                </tr>
-                <tr>
-                    <td><strong>Fixed Speed</strong></td>
-                    <td class="highlight">The motor runs at one speed and loads or unloads</td>
-                    <td>Suits a steady base load</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="How Are Rotary Compressors Lubricated, Cooled and Driven?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Oil Injected</h3>
+                    <p>Oil injected compressors seal, cool and lubricate the rotors with oil. The package needs a separator and filters to take that oil out again.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint-slash"></i></div>
+                    <h3>Oil Free</h3>
+                    <p>Oil free compressors hold the rotors apart with timing gears. No oil enters the compression chamber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Air Cooled</h3>
+                    <p>Air cooled compressors reject heat to the room or a duct with fans. The installation needs ventilation and no cooling water.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Water Cooled</h3>
+                    <p>Water cooled compressors pass heat to plant water through a heat exchanger. A cooling water supply and return must reach the package.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Variable Speed</h3>
+                    <p>Variable speed compressors change motor speed with demand through an inverter, which reduces power use at part load. The Nirvana N110 and ZR 315 VSD work this way.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-equals"></i></div>
+                    <h3>Fixed Speed</h3>
+                    <p>Fixed speed compressors run the motor at one speed and load or unload to follow demand. A steady base load keeps such a machine loaded, as with the SSR ML110.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1822,46 +1871,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Rotary Compressors</h2>
-            <p>International Process Plants lists packaged air compressors, a nitrogen compressor and packages with air receivers, and separate documents cover the capacity test, the air quality and the receiver of such a system. The plant engineer confirms which of them apply on site.</p>
+            <h2>Which Codes and Standards Are Relevant to <span>Rotary Compressors</span>?</h2>
+            <p>The codes and standards relevant to rotary compressors are ISO 1217, ISO 8573-1, OSHA 29 CFR 1910.169, ASME Section VIII and API Standard 619. They address the capacity test, the air quality, the receiver and process gas machines in turn. The plant engineer confirms which of them apply on site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Flow rate and motor power, such as 1,157 CFM and 250 HP on the Ingersoll Rand SSR-HPE250-2S</strong></td>
-                    <td class="highlight">ISO 1217: displacement compressors, acceptance tests</td>
-                    <td>Test methods for volume flow and power requirement of displacement compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil free compression, dryers and filters, such as the MD200 VSD dryer beside an Atlas Copco ZR75 VSD</strong></td>
-                    <td class="highlight">ISO 8573-1: compressed air, contaminants and purity classes</td>
-                    <td>Purity classes for particles, water and oil in the compressed air; the class belongs to the whole air system, not to the compressor alone</td>
-                </tr>
-                <tr>
-                    <td><strong>Air receivers, such as the 915 liter vessel with an HPC Plusair AS 35</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.169: air receivers</td>
-                    <td>Accessible drains, a pressure gage and spring-loaded safety valves on every air receiver</td>
-                </tr>
-                <tr>
-                    <td><strong>Receiver vessels and their design pressure, such as 11 barg on the HPC Plusair receivers</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII</td>
-                    <td>Construction of pressure vessels; 29 CFR 1910.169 refers to it for air receivers in the United States</td>
-                </tr>
-                <tr>
-                    <td><strong>Process gas service, such as the Sullair LS-10 nitrogen compressor</strong></td>
-                    <td class="highlight">API Standard 619: rotary-type positive displacement compressors</td>
-                    <td>Special purpose rotary compressors for petroleum, petrochemical and gas industry services; no listing on this page states API 619</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Are Relevant to Rotary Compressors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>ISO 1217: Capacity and Power Tests</h3>
+                    <p>ISO 1217 describes acceptance tests for the volume flow and power requirement of displacement compressors. The Ingersoll Rand SSR-HPE250-2S lists 1,157 CFM and 250 HP, the two kinds of value such a test measures.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>ISO 8573-1: Compressed Air Purity</h3>
+                    <p>ISO 8573-1 sorts particles, water and oil in compressed air into purity classes. The class belongs to the whole air system, not to the compressor alone, so the dryer counts too, such as the MD200 VSD beside an Atlas Copco ZR75 VSD.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.169: Air Receivers</h3>
+                    <p>OSHA 29 CFR 1910.169 requires accessible drains, a pressure gage and spring-loaded safety valves on every air receiver. The 915 liter vessel listed with an HPC Plusair AS 35 is a receiver of this kind.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ASME Section VIII: Receiver Construction</h3>
+                    <p>ASME Section VIII sets the construction rules for pressure vessels, and 29 CFR 1910.169 refers to it for air receivers in the United States. HPC Plusair receivers in stock have a design pressure of 11 barg.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>API Standard 619: Process Gas Service</h3>
+                    <p>API Standard 619 covers special purpose rotary-type positive displacement compressors in petroleum, petrochemical and gas industry services. The Sullair LS-10 nitrogen compressor handles a process gas, and no listing on this page states API 619.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1869,8 +1914,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Rotary Screw Compressors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver rotary screw compressors ready for production. Compressor buyers secure oil free, oil injected and rotary vane designs in one inventory, with every machine labelled by its real type.</p>
+            <h2>Why Buy Used Rotary Screw Compressors from <span>International Process Plants</span>?</h2>
+            <p>The reasons to buy used rotary screw compressors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1918,8 +1963,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Rotary Screw Compressor</span> Works</h2>
-            <p>Buying a used rotary screw compressor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a Used Rotary Screw Compressor Work?</h2>
+            <p>Purchasing a used rotary screw compressor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1954,7 +1999,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Rotary Screw Compressor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Rotary Compressor?</h2>
         <p>Send International Process Plants the gas, flow rate, discharge pressure and voltage requirements. Our team will match the specifications against rotary screw compressors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1964,8 +2009,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Rotary Screw Compressors</span></h2>
-            <p>International Process Plants supplies used rotary screw compressors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy Used Rotary Screw Compressors?</h2>
+            <p>The industries that buy used rotary screw compressors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1983,12 +2028,60 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Do Rotary Screw, Reciprocating and Centrifugal Compressors Differ?</h2>
+            <p>Rotary screw, reciprocating and centrifugal compressors differ in how they raise pressure. A rotary screw compressor squeezes gas between turning rotors, a reciprocating compressor squeezes it with a piston, and a centrifugal compressor accelerates it with an impeller. Discharge flow, oil contact and the foundation differ as a result.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Rotary Screw</th>
+                    <th>Reciprocating</th>
+                    <th>Centrifugal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Compression Method</strong></td>
+                    <td class="highlight">Positive displacement between two rotors and a casing</td>
+                    <td>A piston in a cylinder, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/reciprocating/">used reciprocating compressors</a></td><td>An impeller and a diffuser, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/centrifugal/">used centrifugal compressors</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Discharge Flow</strong></td>
+                    <td class="highlight">Continuous, with little pulsation</td>
+                    <td>Pulsating, one stroke at a time</td><td>Continuous</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Duty</strong></td>
+                    <td class="highlight">Continuous plant air at steady pressure</td>
+                    <td>Intermittent demand and high pressure</td><td>Large, steady gas volumes</td>
+                </tr>
+                <tr>
+                    <td><strong>Oil in the Compression Chamber</strong></td>
+                    <td class="highlight">Oil injected or oil free</td>
+                    <td>Lubricated or non-lubricated cylinders</td><td>No oil in the gas path; the bearings are lubricated</td>
+                </tr>
+                <tr>
+                    <td><strong>Installation</strong></td>
+                    <td class="highlight">Packaged in a cabinet on resilient mounts</td>
+                    <td>Foundation sized for reciprocating forces</td><td>Base with a driver, a coupling and often a gear</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Rotary Screw Compressors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used rotary screw compressor with a new OEM build below on cost, delivery, flow rate, compressor types and power.</p>
+            <h2>How Do Used Rotary Screw Compressors Compare with New Ones?</h2>
+            <p>Used rotary screw compressors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the flow rate, compressor types and power already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2044,8 +2137,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Rotary Screw Compressors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used rotary screw compressors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About Used Rotary Screw Compressors?</h2>
+            <p>Buyers ask about used rotary screw compressor stock, savings, condition, delivery, oil free air, variable speed drives, dryers and sizing. Atlas Copco, Ingersoll Rand, Aerzen, Sullair and HPC Plusair listings supply the figures in the answers below.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2120,7 +2213,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Rotary Screw Compressor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the gas, flow rate, discharge pressure and voltage, and our team will respond with pricing and matching rotary screw compressors.</p>
+        <p>Send us the gas, flow rate, discharge pressure and voltage, and our team will respond with pricing and matching rotary screw compressors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/compressor/rotary" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Compressor Inventory</a>
@@ -2473,6 +2566,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

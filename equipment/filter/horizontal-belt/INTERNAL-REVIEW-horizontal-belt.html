@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1508,8 +1567,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1537,97 +1596,75 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Horizontal Vacuum Belt Filters vs <span>Belt Filter Presses</span></h2>
-            <p>International Process Plants stocks both belt designs, and the force that removes the liquid separates them: a horizontal vacuum belt filter draws filtrate through a filter cloth with vacuum, while a belt filter press squeezes conditioned sludge between two tensioned belts over a series of rollers. Both filtration processes run continuously and discharge the cake over a blade, so the choice turns on whether the process forms a washed cake from a slurry or a pressed cake from a sludge.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Horizontal Vacuum Belt Filter</th>
-                    <th>Belt Filter Press</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Driving Force</strong></td>
-                    <td class="highlight">Vacuum drawn under the drainage belt or vacuum pan</td>
-                    <td>Belt tension and roller pressure on the sludge</td>
-                </tr>
-                <tr>
-                    <td><strong>Belts</strong></td>
-                    <td class="highlight">A filter cloth carried on a rubber drainage belt, as on the Eimco Shriver 824</td>
-                    <td>Two filter belts that sandwich the sludge</td>
-                </tr>
-                <tr>
-                    <td><strong>Process Zones</strong></td>
-                    <td class="highlight">Cake formation, cake washing and drying along the belt</td>
-                    <td>Gravity drainage zone, wedge zone and pressure zone of S-wrap rolls</td>
-                </tr>
-                <tr>
-                    <td><strong>Cake Washing</strong></td>
-                    <td class="highlight">Wash liquid on the formed cake, such as 3,500 L/h of wash water on the Pannevis RT-2880</td>
-                    <td>No cake wash; high-pressure wash headers clean the belts, as on the Komline Sanderson GRS1/1</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum and Ancillaries Listed</strong></td>
-                    <td class="highlight">Vacuum pump skid and separator vessels on the Pannevis RT-2880, Busch Huckepak vacuum pumps on the enclosed 316 filter</td>
-                    <td>A system that adds lime, plus a discharge conveyor, on the Roediger Ecopress</td>
-                </tr>
-                <tr>
-                    <td><strong>Filtration Area in Stock</strong></td>
-                    <td class="highlight">2.04 m² (22 ft²) on the Doulton B020 to 17.8 m² (192 ft²) on the Eimco Shriver 824</td>
-                    <td>0.929 m² (10 ft²) on the Komline Sanderson GRS1/1 to 22.5 m² (242 ft²) on the Roediger Ecopress</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Horizontal Vacuum Belt Filters</h2>
-            <p>International Process Plants lists horizontal vacuum belt filters from Eimco Shriver, Pannevis and Doulton. The vacuum box and belt movement define the main types.</p>
+            <h2>What Are the Types of Horizontal Vacuum Belt Filters?</h2>
+            <p>The types of horizontal vacuum belt filters are rubber belt, reciprocating tray, indexing and enclosed filters. The vacuum box and the belt movement define each type. We stock rubber belt filters from Eimco Shriver and an enclosed filter in stainless steel 316, and we source the other two designs to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Belt Filter Type</th>
-                    <th>Vacuum and Belt Design</th>
-                    <th>Operating Cycle</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rubber Belt Filter</strong></td>
-                    <td class="highlight">Grooved rubber belt carries the cloth over a fixed vacuum box</td>
-                    <td>Belt, cloth and vacuum all run continuously</td>
-                </tr>
-                <tr>
-                    <td><strong>Reciprocating Tray Filter</strong></td>
-                    <td class="highlight">Vacuum trays travel under the cloth, then return</td>
-                    <td>Cloth moves continuously while the trays cycle</td>
-                </tr>
-                <tr>
-                    <td><strong>Indexing Belt Filter</strong></td>
-                    <td class="highlight">Cloth advances in steps over fixed trays</td>
-                    <td>Vacuum releases during each step</td>
-                </tr>
-                <tr>
-                    <td><strong>Enclosed Belt Filter</strong></td>
-                    <td class="highlight">Housing around the full belt length</td>
-                    <td>Contains vapor and keeps outside air from the cake</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-rubber-belt" aria-controls="type-rubber-belt" aria-selected="true" class="active">Rubber Belt Filter</button>
+            <button type="button" role="tab" id="tab-type-reciprocating-tray" aria-controls="type-reciprocating-tray" aria-selected="false" tabindex="-1">Reciprocating Tray Filter</button>
+            <button type="button" role="tab" id="tab-type-indexing" aria-controls="type-indexing" aria-selected="false" tabindex="-1">Indexing Belt Filter</button>
+            <button type="button" role="tab" id="tab-type-enclosed" aria-controls="type-enclosed" aria-selected="false" tabindex="-1">Enclosed Belt Filter</button>
+        </div>
+        <div class="ty-panel active" id="type-rubber-belt" role="tabpanel" aria-labelledby="tab-type-rubber-belt">
+            <div class="ty-photo"><img src="/assets/types/filter-horizontal-belt/rubber-belt.svg" alt="Cutaway drawing of a rubber belt filter with the cloth riding on a rubber drainage belt over a fixed vacuum box" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rubber Belt Filter</h3>
+                <details class="ty-more">
+                    <summary>A rubber belt filter carries the cloth on a grooved rubber belt that slides over a fixed vacuum box. Belt, cloth and vacuum all run without a pause, so the cake forms, washes and dries in one pass. We stock the Eimco Shriver 824 with rubber drainage belts.</summary>
+                    <div class="ty-rest">
+                        <p>Each Eimco Shriver 824 offers:</p>
+                        <ul><li>17.8 m² (192 ft²) of filtration area</li><li>4 zone design with a pan wash</li><li>Two rubber drainage belts with knife blade discharge</li><li>Belt frame 2,438 mm (96 in) wide by 7,315 mm (288 in) long</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="mfr" data-v="eimco-shriver">View Eimco Shriver Belt Filters</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-reciprocating-tray" role="tabpanel" aria-labelledby="tab-type-reciprocating-tray">
+            <div class="ty-photo"><img src="/assets/types/filter-horizontal-belt/reciprocating-tray.svg" alt="Cutaway drawing of a reciprocating tray belt filter with vacuum trays that travel under the cloth and return" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Reciprocating Tray Filter</h3>
+                <details class="ty-more">
+                    <summary>A reciprocating tray filter keeps the cloth moving while the vacuum trays cycle beneath it. The trays travel forward with the cloth under vacuum, release at the end of the stroke and slide back to the start. We source reciprocating tray filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that start a search for a reciprocating tray filter:</p>
+                        <ul><li>Slurry feed rate and solids loading</li><li>Filtration area and belt width</li><li>Number of wash zones</li><li>Cloth and tray material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-indexing" role="tabpanel" aria-labelledby="tab-type-indexing">
+            <div class="ty-photo"><img src="/assets/types/filter-horizontal-belt/indexing.svg" alt="Cutaway drawing of an indexing belt filter with fixed vacuum trays and a cloth that advances in steps" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Indexing Belt Filter</h3>
+                <details class="ty-more">
+                    <summary>An indexing belt filter holds its vacuum trays still and moves the cloth forward in steps. The vacuum releases during each step so the cloth slides freely, then returns once the cloth stops. We source indexing belt filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An indexing belt filter request states:</p>
+                        <ul><li>Cake thickness and drying time</li><li>Wash liquid and wash ratio</li><li>Vacuum duty and electrical supply</li><li>Floor space for the belt frame</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-enclosed" role="tabpanel" aria-labelledby="tab-type-enclosed">
+            <div class="ty-photo"><img src="/assets/types/filter-horizontal-belt/enclosed.webp" alt="Used enclosed horizontal vacuum belt filter in stainless steel 316 with a full-length housing and a discharge hopper" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Enclosed Belt Filter</h3>
+                <details class="ty-more">
+                    <summary>An enclosed belt filter surrounds the full belt length with a housing. The housing contains vapor from the slurry and keeps outside air away from the cake. We stock a fully enclosed filter in stainless steel 316 with a clam shell closure whose top half lifts off for cleaning.</summary>
+                    <div class="ty-rest">
+                        <p>The enclosed 316 filter listing covers:</p>
+                        <ul><li>4.46 m² (48 ft²) of filtration area</li><li>Length of 3,658 mm (144 in) and width of 1,219 mm (48 in)</li><li>Busch Huckepak vacuum pumps with 30 kW motors</li><li>Discharge by vibratory conveyor</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/filter/horizontal-belt/204574" target="_blank" rel="noopener">View the Enclosed 316 Belt Filter</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1635,56 +1672,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Horizontal Vacuum Belt Filter</h2>
-            <p>International Process Plants itemizes the vacuum pan, belt drive, wash system and pumps listed with a belt filter. Each component serves one zone along the length of the belt.</p>
+            <h2>What Are the Components of a Horizontal Vacuum Belt Filter?</h2>
+            <p>The components of a horizontal vacuum belt filter are the filter cloth, the carrier belt or moving tray, the vacuum pan, the wash system, the tracking and tensioning gear, the cake discharge, and the vacuum pump with its separators. Each one serves a zone along the length of the belt.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Filter Cloth</strong></td>
-                    <td class="highlight">Holds the cake as it travels along the machine</td>
-                    <td>Cloth specified by the plant</td>
-                </tr>
-                <tr>
-                    <td><strong>Carrier Belt or Moving Tray</strong></td>
-                    <td class="highlight">Supports the cloth and drains the filtrate</td>
-                    <td>Specified by the filter design</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum Pan</strong></td>
-                    <td class="highlight">Draws filtrate from each zone</td>
-                    <td>Stainless steel 304 pan with a 4 zone design</td>
-                </tr>
-                <tr>
-                    <td><strong>Wash System</strong></td>
-                    <td class="highlight">Sprays the cake and cleans the returning cloth</td>
-                    <td>Units with automatic belt washing</td>
-                </tr>
-                <tr>
-                    <td><strong>Tracking and Tensioning</strong></td>
-                    <td class="highlight">Hold the cloth straight and tight</td>
-                    <td>Pneumatic tracking and automatic tensioning</td>
-                </tr>
-                <tr>
-                    <td><strong>Cake Discharge</strong></td>
-                    <td class="highlight">Releases the cake at the end roll</td>
-                    <td>Doctor blades and a vibratory conveyor</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum Pump and Separators</strong></td>
-                    <td class="highlight">Create the vacuum and split filtrate from air</td>
-                    <td>Sulzer Burckhardt and Busch vacuum pumps</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Horizontal Vacuum Belt Filter?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-scroll"></i></div>
+                    <h3>Filter Cloth</h3>
+                    <p>The filter cloth holds the cake as it travels along the machine. The plant specifies the weave, and the Eimco Shriver 824 listings record the belt mesh as chosen by the customer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Carrier Belt or Moving Tray</h3>
+                    <p>The carrier belt or moving tray supports the cloth and drains the filtrate beneath it. Each Eimco Shriver 824 runs two rubber drainage belts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Vacuum Pan</h3>
+                    <p>The vacuum pan draws filtrate out of each zone of the cake. The Eimco Shriver 824 lists a stainless steel 304 pan with a 4 zone design.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shower"></i></div>
+                    <h3>Wash System</h3>
+                    <p>The wash system sprays the cake and cleans the cloth on its return run. Automatic belt washing appears on the Eimco Shriver and Roediger listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Tracking and Tensioning</h3>
+                    <p>Tracking and tensioning hold the cloth straight and tight. The Doulton B020 lists pneumatic tracking, and the Roediger Ecopress lists automatic tracking and tensioning.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-down"></i></div>
+                    <h3>Cake Discharge</h3>
+                    <p>The cake discharge releases the solids at the end roll. Listed arrangements include adjustable doctor blades and a vibratory conveyor.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Vacuum Pump and Separators</h3>
+                    <p>The vacuum pump creates the suction, and the separators split the filtrate from the air. Our listings name Sulzer Burckhardt and Busch vacuum pumps.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1692,46 +1725,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Vacuum Belt Filter Frame, Cloth and Belt Materials</h2>
-            <p>International Process Plants offers belt filters with stainless steel frames in grades 316 and 304, plus a carbon steel frame. The cloth and carrier belt limit temperature and chemistry before the metal frame does.</p>
+            <h2>What Materials Are Vacuum Belt Filter Frames, Cloths and Belts Made Of?</h2>
+            <p>Vacuum belt filter frames are made of stainless steel 316, stainless steel 304 or carbon steel, cloths are made of polypropylene or polyester, and carrier belts are made of rubber. The cloth and the carrier belt reach their temperature and chemical limits before the metal frame does.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Filter Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 316 and 304</strong></td>
-                    <td class="highlight">Frames, pans and hoods</td>
-                    <td>Corrosion resistance under constant wetting</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Frames and supports</td>
-                    <td>Strength with a coating against corrosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Filter cloth</td>
-                    <td>Acid and alkali resistance with clean cake release</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyester</strong></td>
-                    <td class="highlight">Filter cloth</td>
-                    <td>Dimensional stability and acid resistance at higher temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Rubber</strong></td>
-                    <td class="highlight">Carrier belt and receiver lining</td>
-                    <td>Flexibility, abrasion resistance and a vacuum seal</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Vacuum Belt Filter Frames, Cloths and Belts Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316 and 304</h3>
+                    <p>Stainless steel 316 and 304 resist corrosion under constant wetting. Frames, pans and hoods on our listed belt filters use these grades.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies frame strength and relies on a coating against corrosion. The Roediger Ecopress in our stock has a carbon steel frame.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene cloth resists acids and alkalis and releases the cake cleanly. The slurry pH and temperature confirm the choice.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Polyester</h3>
+                    <p>Polyester cloth holds its dimensions and resists acids at higher temperature. The cloth choice follows the slurry temperature as well as its acidity.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Rubber</h3>
+                    <p>Rubber combines flexibility, abrasion resistance and a vacuum seal in the carrier belt. The material also lines the receiver on the Miller belt filter.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1739,41 +1768,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="slurry">
     <div class="container">
         <div class="section-header">
-            <h2>Slurry Properties in Horizontal Belt Filtration</h2>
-            <p>International Process Plants records filtration area and vacuum equipment, and a leaf test on the plant's slurry confirms the filtration rate. Four properties decide how fast a cake forms and dries.</p>
+            <h2>Which Slurry Properties Affect Horizontal Belt Filtration?</h2>
+            <p>The slurry properties that affect horizontal belt filtration are settling speed, fines content, soluble product in the cake, and liquid temperature or volatility. These four decide how fast a cake forms and dries, and a leaf test on the plant's slurry confirms the filtration rate.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Slurry Property</th>
-                    <th>Behavior on the Belt</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fast Settling Coarse Solids</strong></td>
-                    <td class="highlight">Form a permeable cake quickly from the top</td>
-                    <td>Short cake formation zone and high belt speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Slow Filtering Fines</strong></td>
-                    <td class="highlight">Drain slowly and can crack the cake</td>
-                    <td>Larger filtration area or flocculant dosing</td>
-                </tr>
-                <tr>
-                    <td><strong>Soluble Product in the Cake</strong></td>
-                    <td class="highlight">Stays in the pores until wash liquid displaces it</td>
-                    <td>Several wash zones with separate filtrate</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot or Volatile Liquid</strong></td>
-                    <td class="highlight">Flashes under vacuum</td>
-                    <td>Enclosed hood and a condenser</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Slurry Properties Affect Horizontal Belt Filtration?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-down"></i></div>
+                    <h3>Fast Settling Coarse Solids</h3>
+                    <p>Fast settling coarse solids form a permeable cake quickly from the top. A short cake formation zone and a high belt speed match that behavior.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hourglass-half"></i></div>
+                    <h3>Slow Filtering Fines</h3>
+                    <p>Slow filtering fines hold liquid longer and can crack the cake as it dries. A larger filtration area or flocculant dosing restores the drainage rate.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Soluble Product in the Cake</h3>
+                    <p>Soluble product stays in the cake pores until wash liquid displaces it. Wash zones in sequence, each with its own filtrate outlet, recover the product.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Hot or Volatile Liquid</h3>
+                    <p>Hot or volatile liquid flashes when the vacuum lowers its boiling point. An enclosed hood and a condenser capture the vapor.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1781,51 +1806,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Horizontal Belt Filters</h2>
-            <p>International Process Plants maps every motor, drive and control attribute on these belt filters and belt presses to its governing rule, and the buyer's electrical inspector and safety program decide how each rule applies on site. The motor, drive and control details on each listing decide which electrical and guarding rules apply.</p>
+            <h2>Which Codes and Standards Cover <span>Horizontal Belt Filters</span>?</h2>
+            <p>The codes and standards that cover horizontal belt filters are NFPA 70, IEC 60034-1, UL 508A and three OSHA rules, 29 CFR 1910.219, 1910.212 and 1910.147. The motor, drive and control details on each listing decide which ones apply, and the buyer's electrical inspector confirms them on site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Drive motors such as the Reliance 5.59 kW (7.5 HP) TEFC motor at 60 Hz, 230/460 V on the Eimco Shriver 824</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means sized from the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Motors rated 50 Hz, 500 V on the Pannevis RT-2880 and the Miller filter</strong></td>
-                    <td class="highlight">IEC 60034-1: rotating electrical machines, rating and performance</td>
-                    <td>A plant supply that matches the rated voltage and frequency on the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Control panel noted as required on the Komline Sanderson GRS1/1</strong></td>
-                    <td class="highlight">NFPA 70 Article 409 and UL 508A: industrial control panels</td>
-                    <td>A control panel built and marked with its short-circuit current rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Gear and belt drives such as the SM Cyclo horizontal gearbox and right-angle drives</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on gears, sprockets, pulleys, belts and shafting within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>S-wrap rolls and belt rollers on the Komline Sanderson GRS1/1</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.212(a)(1): general machine guarding</td>
-                    <td>Guarding that protects operators from in-running nip points and rotating parts</td>
-                </tr>
-                <tr>
-                    <td><strong>Pneumatic belt tensioning and tracking on the Komline Sanderson GRS1/1 and Doulton B020</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147: control of hazardous energy</td>
-                    <td>Lockout of electrical and pneumatic energy, with stored air pressure released, before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Horizontal Belt Filters?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70, Article 430: Drive Motors</h3>
+                    <p>Article 430 of NFPA 70, the National Electrical Code, sizes the branch-circuit conductors, overload protection and disconnecting means from the motor nameplate. The Eimco Shriver 824 carries a Reliance 5.59 kW (7.5 HP) TEFC motor at 60 Hz, 230/460 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>IEC 60034-1: 50 Hz Motors</h3>
+                    <p>IEC 60034-1 defines rating and performance for rotating electrical machines, and the plant supply has to match the rated voltage and frequency. The Pannevis RT-2880 and Miller filters list motors at 50 Hz, 500 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>NFPA 70, Article 409 and UL 508A: Control Panels</h3>
+                    <p>Article 409 and UL 508A cover industrial control panels, including the short-circuit current rating marked on the panel. The Komline Sanderson GRS1/1 listing notes that a control panel is required.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>OSHA 29 CFR 1910.219: Gear and Belt Drives</h3>
+                    <p>OSHA 29 CFR 1910.219 requires guards on gears, sprockets, pulleys, belts and shafting within 7 ft (2.1 m) of the floor or working platform. The rule covers the SM Cyclo gearbox drive and the right-angle drives in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.212: Belt Rollers</h3>
+                    <p>OSHA 29 CFR 1910.212(a)(1) requires guarding that protects operators from in-running nip points and rotating parts. The S-wrap rolls and belt rollers on the Komline Sanderson GRS1/1 create those nip points.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout Before Servicing</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of electrical and pneumatic energy, with stored air pressure released, before servicing. Pneumatic belt tensioning and tracking bring the Komline Sanderson GRS1/1 and Doulton B020 under this rule.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1833,8 +1854,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Horizontal Belt Filters</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver horizontal belt filters and belt filter presses ready for production. A plant adding continuous belt filtration capacity gains lower capital cost, filters ready to ship, Eimco Shriver, Pannevis and Komline Sanderson makes, filtration areas from 0.929 m² (10 ft²) to 22.5 m² (242 ft²), offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Horizontal Belt Filters</span> from International Process Plants?</h2>
+            <p>The reasons to buy used horizontal belt filters from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1883,8 +1904,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Horizontal Belt Filter</span> Works</h2>
-            <p>Buying a used horizontal belt filter from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Horizontal Belt Filter</span> Work?</h2>
+            <p>Purchasing a used horizontal belt filter works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1919,7 +1940,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Horizontal Belt Filter? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Horizontal Belt Filter?</h2>
         <p>Send International Process Plants the feed rate, filtration area and vacuum duty requirements. Our team will match the specifications against horizontal belt filters currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1929,8 +1950,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Horizontal Belt Filters</span></h2>
-            <p>International Process Plants supplies used horizontal belt filters to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Horizontal Belt Filters</span>?</h2>
+            <p>The industries that buy used horizontal belt filters are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1948,12 +1969,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Horizontal Vacuum Belt Filter and a Belt Filter Press?</h2>
+            <p>The difference between a horizontal vacuum belt filter and a belt filter press is the force that removes the liquid. A horizontal vacuum belt filter draws filtrate through a cloth with vacuum and washes the cake, while a belt filter press squeezes conditioned sludge between two tensioned belts. Both run continuously and discharge the cake over a blade.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Horizontal Vacuum Belt Filter</th>
+                    <th>Belt Filter Press</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Driving Force</strong></td>
+                    <td class="highlight">Vacuum drawn under the drainage belt or vacuum pan</td>
+                    <td>Belt tension and roller pressure on the sludge</td>
+                </tr>
+                <tr>
+                    <td><strong>Belts</strong></td>
+                    <td class="highlight">A filter cloth carried on a rubber drainage belt, as on the Eimco Shriver 824</td>
+                    <td>Two filter belts that sandwich the sludge</td>
+                </tr>
+                <tr>
+                    <td><strong>Process Zones</strong></td>
+                    <td class="highlight">Cake formation, cake washing and drying along the belt</td>
+                    <td>Gravity drainage zone, wedge zone and pressure zone of S-wrap rolls</td>
+                </tr>
+                <tr>
+                    <td><strong>Cake Washing</strong></td>
+                    <td class="highlight">Wash liquid on the formed cake, such as 3,500 L/h of wash water on the Pannevis RT-2880</td>
+                    <td>No cake wash; high-pressure wash headers clean the belts, as on the Komline Sanderson GRS1/1</td>
+                </tr>
+                <tr>
+                    <td><strong>Vacuum and Ancillaries Listed</strong></td>
+                    <td class="highlight">Vacuum pump skid and separator vessels on the Pannevis RT-2880, Busch Huckepak vacuum pumps on the enclosed 316 filter</td>
+                    <td>A system that adds lime, plus a discharge conveyor, on the Roediger Ecopress</td>
+                </tr>
+                <tr>
+                    <td><strong>Filtration Area in Stock</strong></td>
+                    <td class="highlight">2.04 m² (22 ft²) on the Doulton B020 to 17.8 m² (192 ft²) on the Eimco Shriver 824</td>
+                    <td>0.929 m² (10 ft²) on the Komline Sanderson GRS1/1 to 22.5 m² (242 ft²) on the Roediger Ecopress</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Horizontal Belt Filters vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used horizontal belt filter with a new OEM build below on cost, delivery, designs, filtration area and belt frame.</p>
+            <h2>How Do <span>Used Horizontal Belt Filters</span> Compare with New Ones?</h2>
+            <p>Used horizontal belt filters cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the designs, filtration area and belt frame already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2009,8 +2082,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Horizontal Belt Filters</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used horizontal belt filters from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Horizontal Belt Filters</span>?</h2>
+            <p>Buyers ask about used horizontal belt filters in stock, savings, condition, delivery, cake washing, vacuum systems and applicable codes. The answers below cite the listed Eimco Shriver, Pannevis, Miller and Komline Sanderson units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2077,7 +2150,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Horizontal Belt Filter?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the feed rate, filtration area and vacuum duty, and our team will respond with pricing and matching horizontal belt filters.</p>
+        <p>Send us the feed rate, filtration area and vacuum duty, and our team will respond with pricing and matching horizontal belt filters. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/filter/horizontal-belt" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Horizontal Belt Filter Inventory</a>
@@ -2430,6 +2503,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

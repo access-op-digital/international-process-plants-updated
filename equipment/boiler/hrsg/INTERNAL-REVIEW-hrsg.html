@@ -1277,6 +1277,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1410,8 +1469,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <!-- ===== SOURCING (no units listed on IMS) ===== -->
 <section class="rf-wrap" id="sourcing" style="padding: 48px 0;">
 <div class="container">
-<div class="section-header"><h2>Heat Recovery Steam Generators Sourced <span>to Specification</span></h2></div>
-<section class="rf"><div class="empty-state"><p>International Process Plants sources used heat recovery steam generators to specification and lists each HRSG once it enters inventory. Our team searches used power and process equipment worldwide by exhaust gas flow, steam pressure, steam capacity and firing type, then presents each candidate HRSG with its data sheet and photographs. A plant can match a used HRSG for sale, a modular HRSG or a waste heat boiler to its gas turbine or process exhaust through a sourcing request, and our process equipment pages show the machines available now.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/hrsg" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search HRSG Inventory</a></div></div></section>
+<div class="section-header"><h2>How Do We Source <span>Heat Recovery Steam Generators</span> to Specification?</h2></div>
+<section class="rf"><div class="empty-state"><p>We source heat recovery steam generators to specification by exhaust gas flow, steam pressure, steam capacity and firing type. Our team searches used power and process equipment worldwide and presents each candidate with its data sheet and photographs. International Process Plants lists an HRSG, a modular HRSG or a waste heat boiler once the unit enters inventory.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/hrsg" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search HRSG Inventory</a></div></div></section>
 </div>
 </section>
 
@@ -1429,8 +1488,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1458,118 +1517,135 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>HRSG vs Waste Heat Boiler vs <span>Fired Steam Boiler</span></h2>
-            <p>International Process Plants sources all three steam generator types to specification, and the difference between an HRSG and a boiler of either other type is the heat source. An HRSG is a heat recovery boiler built around gas turbine exhaust, a waste heat recovery boiler cools furnace, kiln or reactor gas, and a fired steam boiler burns its own fuel in a furnace.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>HRSG</th>
-                    <th>Waste Heat Boiler</th>
-                    <th>Fired Steam Boiler</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Heat Source</strong></td>
-                    <td class="highlight">Exhaust gas from a gas turbine</td>
-                    <td>Hot gas from a furnace, kiln, incinerator or reactor</td><td>Fuel burned in the boiler furnace, as in our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Burner</strong></td>
-                    <td class="highlight">Optional duct burner in the exhaust stream</td>
-                    <td>Usually unfired</td><td>Main burner supplies all of the heat</td>
-                </tr>
-                <tr>
-                    <td><strong>Main Heat Transfer</strong></td>
-                    <td class="highlight">Convection across finned tubes</td>
-                    <td>Convection through bare tubes, fire tubes or widely spaced fins</td><td>Radiation in the furnace, then convection</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Condition</strong></td>
-                    <td class="highlight">High flow of clean exhaust with free oxygen</td>
-                    <td>Variable flow that can carry dust or corrosive compounds</td><td>Flue gas set by the fuel and burner</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Output Control</strong></td>
-                    <td class="highlight">Follows the turbine load, with duct firing for extra steam</td>
-                    <td>Follows the upstream process</td><td>Follows the fuel firing rate</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Use</strong></td>
-                    <td class="highlight">Combined cycle power plants and cogeneration</td>
-                    <td>Refineries, chemical plants, metals and incineration</td><td>Process steam, heating and standalone power</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of HRSG</h2>
-            <p>International Process Plants sources heat recovery steam generators by gas flow, pressure levels and firing. These three choices, with circulation and assembly, define the types of HRSG.</p>
+            <h2>What Are the Types of HRSG?</h2>
+            <p>The types of HRSG are horizontal, vertical, single pressure, multiple pressure, unfired, supplementary fired, once-through (OTSG) and modular. Gas flow direction, pressure levels, firing, circulation and assembly define them, and one unit can combine several of these traits.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>HRSG Type</th>
-                    <th>Design</th>
-                    <th>Steam Production</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Horizontal HRSG</strong></td>
-                    <td class="highlight">Exhaust gas crosses vertical tubes</td>
-                    <td>Natural circulation moves the water</td>
-                </tr>
-                <tr>
-                    <td><strong>Vertical HRSG</strong></td>
-                    <td class="highlight">Exhaust gas rises past horizontal tubes</td>
-                    <td>Pumps often assist the circulation</td>
-                </tr>
-                <tr>
-                    <td><strong>Single Pressure HRSG</strong></td>
-                    <td class="highlight">One steam drum</td>
-                    <td>Produces steam at one pressure level</td>
-                </tr>
-                <tr>
-                    <td><strong>Multiple Pressure HRSG</strong></td>
-                    <td class="highlight">Separate drums for two or three levels</td>
-                    <td>Recovers more heat from the same exhaust</td>
-                </tr>
-                <tr>
-                    <td><strong>Unfired Steam Generator</strong></td>
-                    <td class="highlight">No burner in the duct</td>
-                    <td>Steam output follows the turbine exhaust</td>
-                </tr>
-                <tr>
-                    <td><strong>Supplementary Fired HRSG</strong></td>
-                    <td class="highlight">Duct burner ahead of the tubes</td>
-                    <td>Raises steam output above the exhaust heat alone</td>
-                </tr>
-                <tr>
-                    <td><strong>OTSG</strong></td>
-                    <td class="highlight">Continuous tube path without a steam drum, the once-through design</td>
-                    <td>Water turns to superheated steam in one pass</td>
-                </tr>
-                <tr>
-                    <td><strong>Modular HRSG</strong></td>
-                    <td class="highlight">Tube modules joined at the site</td>
-                    <td>Ships in sections, while a packaged unit ships assembled</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-horizontal" aria-controls="type-horizontal" aria-selected="true" class="active">Horizontal HRSG</button>
+            <button type="button" role="tab" id="tab-type-vertical" aria-controls="type-vertical" aria-selected="false" tabindex="-1">Vertical HRSG</button>
+            <button type="button" role="tab" id="tab-type-single-pressure" aria-controls="type-single-pressure" aria-selected="false" tabindex="-1">Single Pressure HRSG</button>
+            <button type="button" role="tab" id="tab-type-multiple-pressure" aria-controls="type-multiple-pressure" aria-selected="false" tabindex="-1">Multiple Pressure HRSG</button>
+            <button type="button" role="tab" id="tab-type-unfired" aria-controls="type-unfired" aria-selected="false" tabindex="-1">Unfired Steam Generator</button>
+            <button type="button" role="tab" id="tab-type-supplementary-fired" aria-controls="type-supplementary-fired" aria-selected="false" tabindex="-1">Supplementary Fired HRSG</button>
+            <button type="button" role="tab" id="tab-type-otsg" aria-controls="type-otsg" aria-selected="false" tabindex="-1">OTSG</button>
+            <button type="button" role="tab" id="tab-type-modular" aria-controls="type-modular" aria-selected="false" tabindex="-1">Modular HRSG</button>
+        </div>
+        <div class="ty-panel active" id="type-horizontal" role="tabpanel" aria-labelledby="tab-type-horizontal">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/horizontal.svg" alt="Cutaway drawing of a horizontal HRSG with exhaust gas crossing vertical tubes under a steam drum" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Horizontal HRSG</h3>
+                <details class="ty-more">
+                    <summary>A horizontal HRSG sends exhaust gas sideways across vertical tubes. Steam and water rise in the heated tubes while denser water descends through the downcomer, so natural circulation moves the flow. We source horizontal HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Site data for a horizontal unit:</p>
+                        <ul><li>Exhaust gas flow and temperature</li><li>Steam pressure and capacity</li><li>Plot length available behind the turbine</li><li>Height and position of the stack</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-vertical" role="tabpanel" aria-labelledby="tab-type-vertical">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/vertical.svg" alt="Cutaway drawing of a vertical HRSG with exhaust gas rising past horizontal tubes, a steam drum and a circulation pump" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vertical HRSG</h3>
+                <details class="ty-more">
+                    <summary>A vertical HRSG turns the exhaust gas upward past horizontal tubes. Pumps often assist the circulation, and the tall casing occupies a smaller floor area. We source vertical HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A vertical layout is searched by:</p>
+                        <ul><li>Gas flow from the turbine or process</li><li>Floor area and structural height limits</li><li>Natural or pumped circulation</li><li>Crane reach at the site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-pressure" role="tabpanel" aria-labelledby="tab-type-single-pressure">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/single-pressure.svg" alt="Cutaway drawing of a single pressure HRSG with a superheater, an evaporator, an economizer and one steam drum" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Pressure HRSG</h3>
+                <details class="ty-more">
+                    <summary>A single pressure HRSG produces steam at one pressure level from one steam drum. Exhaust gas passes the superheater, then the evaporator, then the economizer. We source single pressure HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Steam data that narrows the search:</p>
+                        <ul><li>Pressure and temperature at the steam header</li><li>Steam rate at full turbine load</li><li>Feedwater temperature at the deaerator outlet</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-multiple-pressure" role="tabpanel" aria-labelledby="tab-type-multiple-pressure">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/multiple-pressure.svg" alt="Cutaway drawing of a multiple pressure HRSG with separate high pressure and low pressure drums and tubes" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multiple Pressure HRSG</h3>
+                <details class="ty-more">
+                    <summary>A multiple pressure HRSG carries separate drums for two or three pressure levels. The low pressure tubes recover heat from gas that the high pressure tubes have already cooled. We source dual and triple pressure HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Each pressure level needs these values:</p>
+                        <ul><li>Number of levels, dual or triple</li><li>Steam pressure and flow at each level</li><li>Reheater requirement</li><li>Steam turbine admission conditions</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-unfired" role="tabpanel" aria-labelledby="tab-type-unfired">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/unfired.svg" alt="Cutaway drawing of an unfired steam generator with an open inlet duct ahead of the evaporator tubes" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Unfired Steam Generator</h3>
+                <details class="ty-more">
+                    <summary>An unfired steam generator holds no burner in its duct. The exhaust supplies all of the heat, so steam output follows the turbine load. We source unfired heat recovery steam generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Turbine details behind an unfired request:</p>
+                        <ul><li>Gas turbine model</li><li>Exhaust flow and temperature across the load range</li><li>Lowest steam rate the plant accepts</li><li>Allowable back pressure on the turbine</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-supplementary-fired" role="tabpanel" aria-labelledby="tab-type-supplementary-fired">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/supplementary-fired.svg" alt="Cutaway drawing of a supplementary fired HRSG with a duct burner and flames ahead of the evaporator tubes" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Supplementary Fired HRSG</h3>
+                <details class="ty-more">
+                    <summary>A supplementary fired HRSG places a duct burner ahead of the tubes. The burner uses the oxygen left in the turbine exhaust and raises steam output above the exhaust heat alone. We source supplementary fired HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Firing data to include:</p>
+                        <ul><li>Duct burner fuel and supply pressure</li><li>Steam rate with and without firing</li><li>Oxygen content of the exhaust gas</li><li>Emission limits at the site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-otsg" role="tabpanel" aria-labelledby="tab-type-otsg">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/otsg.svg" alt="Cutaway drawing of a once-through steam generator with one continuous tube from feedwater inlet to superheated steam outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>OTSG</h3>
+                <details class="ty-more">
+                    <summary>An OTSG, or once-through steam generator, runs one continuous tube path without a steam drum. Feedwater enters at the cool end, boils along the way and leaves as superheated steam in one pass. We source OTSG units to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Once-through units depend on:</p>
+                        <ul><li>Feedwater purity</li><li>Superheated steam temperature</li><li>Tube alloy and dry running requirement</li><li>Start and load change pattern</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-modular" role="tabpanel" aria-labelledby="tab-type-modular">
+            <div class="ty-photo"><img src="/assets/types/boiler-hrsg/modular.svg" alt="Diagram of a modular HRSG with an inlet duct, three tube modules and a stack section joined at the site" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Modular HRSG</h3>
+                <details class="ty-more">
+                    <summary>A modular HRSG ships as tube modules, ducts and a stack section that crews join at the site. A packaged unit ships already assembled. We source modular and packaged HRSGs to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Transport and assembly details matter here:</p>
+                        <ul><li>Largest module size the route allows</li><li>Lifting capacity at the site</li><li>Modular or packaged delivery</li><li>Foundation and duct connection drawings</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1577,56 +1653,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>HRSG Components: Economizer, Evaporator and Superheater</h2>
-            <p>International Process Plants sources heat recovery steam generators by gas flow, steam pressure and steam rate. The main HRSG components sit in the gas path in order of temperature, with the superheater at the hot end.</p>
+            <h2>What Are the Components of an HRSG?</h2>
+            <p>The components of an HRSG are the inlet duct, superheater, evaporator, steam drum, economizer, duct burner and stack. These parts follow the gas path in order of temperature, with the superheater at the hot end and the economizer at the cool end.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Position</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inlet Duct</strong></td>
-                    <td class="highlight">Spreads the turbine exhaust evenly over the tubes</td>
-                    <td>Ahead of the hot tubes</td>
-                </tr>
-                <tr>
-                    <td><strong>Superheater</strong></td>
-                    <td class="highlight">Heats saturated steam above its boiling point</td>
-                    <td>Hottest gas zone</td>
-                </tr>
-                <tr>
-                    <td><strong>Evaporator</strong></td>
-                    <td class="highlight">Boils the water into steam</td>
-                    <td>Middle gas zone</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Drum</strong></td>
-                    <td class="highlight">Separates steam from water</td>
-                    <td>Above or beside the evaporator</td>
-                </tr>
-                <tr>
-                    <td><strong>Economizer</strong></td>
-                    <td class="highlight">Preheats the feedwater with the remaining heat</td>
-                    <td>Cooler gas zone</td>
-                </tr>
-                <tr>
-                    <td><strong>Duct Burner</strong></td>
-                    <td class="highlight">Adds heat to raise steam output</td>
-                    <td>Inlet duct or between tube sections</td>
-                </tr>
-                <tr>
-                    <td><strong>Stack</strong></td>
-                    <td class="highlight">Releases the cooled exhaust gas</td>
-                    <td>Cold end</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an HRSG?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Inlet Duct</h3>
+                    <p>The inlet duct spreads the turbine exhaust evenly over the tubes. It widens from the turbine outlet to the full face of the hot tube section.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>Superheater</h3>
+                    <p>The superheater heats saturated steam above its boiling point. It occupies the hottest gas zone in the casing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Evaporator</h3>
+                    <p>The evaporator boils the water into steam. Its tubes fill the middle gas zone, between the superheater and the economizer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Steam Drum</h3>
+                    <p>The steam drum separates steam from water. It is mounted above or beside the evaporator and returns the water to the tubes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Economizer</h3>
+                    <p>The economizer preheats the feedwater with the heat that remains in the gas. This tube section works in the cooler gas zone.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-burn"></i></div>
+                    <h3>Duct Burner</h3>
+                    <p>The duct burner adds heat to raise steam output. Makers install it in the inlet duct or between tube sections.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Stack</h3>
+                    <p>The stack releases the cooled exhaust gas at the cold end. Any stack limits at the site belong in the sourcing request.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1634,46 +1706,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>HRSG Tube and Fin Materials</h2>
-            <p>International Process Plants sources HRSGs by design conditions, and those conditions decide the tube and fin grades. Each tube section has its own metal temperature, so one unit combines several steel grades.</p>
+            <h2>What Materials Are HRSG Tubes and Fins Made Of?</h2>
+            <p>HRSG tubes and fins are made of carbon steel, chromium-molybdenum steel and stainless steel, and ceramic fiber insulates the casing. Each tube section has its own metal temperature, so one unit combines several steel grades.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>HRSG Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Economizer and low pressure evaporator tubes</td>
-                    <td>Strength and heat transfer at moderate temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Chromium-Molybdenum Steel</strong></td>
-                    <td class="highlight">Superheater, reheater and high pressure tubes</td>
-                    <td>Creep strength at raised temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Fins and tubes in the hottest zone</td>
-                    <td>Oxidation resistance in hot exhaust gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel Fins</strong></td>
-                    <td class="highlight">Cooler tube sections</td>
-                    <td>High thermal conductivity</td>
-                </tr>
-                <tr>
-                    <td><strong>Ceramic Fiber</strong></td>
-                    <td class="highlight">Casing insulation</td>
-                    <td>Low weight with heat resistance behind a steel liner</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are HRSG Tubes and Fins Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel transfers heat and holds its strength at moderate temperature. Economizer tubes and low pressure evaporator tubes use it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Chromium-Molybdenum Steel</h3>
+                    <p>Chromium-molybdenum steel keeps its creep strength at raised temperature. Superheater, reheater and high pressure tubes depend on this alloy group.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists oxidation in hot exhaust gas. Fins and tubes in the hottest zone carry this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Carbon Steel Fins</h3>
+                    <p>Carbon steel fins conduct heat well and extend the tube surface. The cooler tube sections use them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Ceramic Fiber</h3>
+                    <p>Ceramic fiber insulates the casing at low weight. A steel liner covers the fiber and shields it from the gas stream.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1681,51 +1749,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="conditions">
     <div class="container">
         <div class="section-header">
-            <h2>Operating Conditions That Define an HRSG</h2>
-            <p>International Process Plants uses the gas and steam conditions from a buyer to source an HRSG. These six values describe the heat available and the steam the plant needs.</p>
+            <h2>What Operating Conditions Define an HRSG?</h2>
+            <p>The operating conditions that define an HRSG are exhaust gas flow, exhaust gas temperature, steam pressure, steam temperature, feedwater temperature and allowable gas pressure drop. These six values describe the heat available and the steam the plant needs, and our team searches with them.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Condition</th>
-                    <th>What It Controls</th>
-                    <th>Where the Value Comes From</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Exhaust Gas Flow</strong></td>
-                    <td class="highlight">Heat available and duct size</td>
-                    <td>Gas turbine or process heat balance</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust Gas Temperature</strong></td>
-                    <td class="highlight">Tube materials and maximum steam temperature</td>
-                    <td>Gas turbine or process heat balance</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Pressure</strong></td>
-                    <td class="highlight">Drum thickness and evaporator temperature</td>
-                    <td>Plant steam header or steam turbine</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Temperature</strong></td>
-                    <td class="highlight">Superheater surface and alloy</td>
-                    <td>Plant steam header or steam turbine</td>
-                </tr>
-                <tr>
-                    <td><strong>Feedwater Temperature</strong></td>
-                    <td class="highlight">Economizer duty and cold end corrosion</td>
-                    <td>Deaerator outlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Allowable Gas Pressure Drop</strong></td>
-                    <td class="highlight">Tube spacing and turbine output</td>
-                    <td>Gas turbine maker</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Operating Conditions Define an HRSG?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Exhaust Gas Flow</h3>
+                    <p>Exhaust gas flow sets the heat available and the duct size. The gas turbine or process heat balance states this value.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>Exhaust Gas Temperature</h3>
+                    <p>Exhaust gas temperature controls the tube materials and the maximum steam temperature. It comes from the same heat balance as the gas flow.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Steam Pressure</h3>
+                    <p>Steam pressure determines the drum thickness and the evaporator temperature. The plant steam header or the steam turbine fixes the level.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Steam Temperature</h3>
+                    <p>Steam temperature drives the superheater surface and alloy. The value follows the needs of the steam header or turbine.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Feedwater Temperature</h3>
+                    <p>Feedwater temperature affects the economizer duty and corrosion at the cold end. The deaerator outlet supplies the figure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Allowable Gas Pressure Drop</h3>
+                    <p>Allowable gas pressure drop limits the tube spacing and influences turbine output. The gas turbine maker states how much back pressure the machine accepts.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1733,51 +1797,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Heat Recovery Steam Generators</h2>
-            <p>International Process Plants pairs each HRSG system with the code that governs it, and the plant, its purchase specification and the local boiler jurisdiction set the final requirements for an installation. The heat recovery steam generator design brings together pressure parts, steam piping, duct burners and turbine exhaust, and each one falls under a separate document.</p>
+            <h2>Which Codes and Standards Cover <span>Heat Recovery Steam Generators</span>?</h2>
+            <p>The codes and standards that cover heat recovery steam generators are ASME BPVC Section I, ASME B31.1, ASME PTC 4.4, NFPA 85, API Standard 534 and 40 CFR Part 60. Pressure parts, steam piping, duct burners and turbine exhaust each fall under a separate document, and the local boiler jurisdiction sets the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>HRSG System or Topic</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Boiler pressure parts</strong></td>
-                    <td class="highlight">ASME BPVC Section I</td>
-                    <td>Rules for construction of power boilers, with Part PHRSG for heat recovery steam generators</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam and feedwater piping</strong></td>
-                    <td class="highlight">ASME B31.1</td>
-                    <td>Power piping, including boiler external piping for power boilers above 15 psig steam</td>
-                </tr>
-                <tr>
-                    <td><strong>Thermal performance</strong></td>
-                    <td class="highlight">ASME PTC 4.4</td>
-                    <td>Performance test code for gas turbine heat recovery steam generators</td>
-                </tr>
-                <tr>
-                    <td><strong>Combustion and purge hazards</strong></td>
-                    <td class="highlight">NFPA 85</td>
-                    <td>Fired and unfired HRSGs and other combustion turbine exhaust systems, in Chapter 8</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil and gas service</strong></td>
-                    <td class="highlight">API Standard 534</td>
-                    <td>Design, materials, fabrication, inspection, testing and erection of HRSGs downstream of combustion turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Air emissions in the United States</strong></td>
-                    <td class="highlight">40 CFR Part 60 Subparts KKKK and KKKKa</td>
-                    <td>Stationary combustion turbines, including emissions from the associated HRSG and duct burners</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Heat Recovery Steam Generators?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME BPVC Section I: Pressure Parts</h3>
+                    <p>ASME BPVC Section I contains the rules for construction of power boilers. Part PHRSG addresses heat recovery steam generators and their boiler pressure parts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ASME B31.1: Steam Piping</h3>
+                    <p>ASME B31.1 governs power piping for steam and feedwater. It includes boiler external piping for power boilers above 15 psig steam.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    <h3>ASME PTC 4.4: Thermal Performance</h3>
+                    <p>ASME PTC 4.4 is the performance test code for gas turbine heat recovery steam generators. It defines how a test measures thermal performance.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire-extinguisher"></i></div>
+                    <h3>NFPA 85: Combustion and Purge</h3>
+                    <p>NFPA 85 addresses combustion and purge hazards. Chapter 8 covers fired and unfired HRSGs and other combustion turbine exhaust systems.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>API Standard 534: Oil and Gas Service</h3>
+                    <p>API Standard 534 covers the design, materials, fabrication, inspection, testing and erection of HRSGs downstream of combustion turbines in oil and gas service.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-smog"></i></div>
+                    <h3>40 CFR Part 60: Air Emissions</h3>
+                    <p>40 CFR Part 60 Subparts KKKK and KKKKa regulate stationary combustion turbines in the United States. The limits include emissions from the associated HRSG and duct burners.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1785,8 +1845,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Heat Recovery Steam Generators</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to source used heat recovery steam generators to specification. Steam plant teams use that reach to match an existing HRSG to a turbine exhaust duct, feedwater supply and steam header, with the condition documented before purchase.</p>
+            <h2>Why Buy <span>Used Heat Recovery Steam Generators</span> from International Process Plants?</h2>
+            <p>The reasons to buy used heat recovery steam generators from International Process Plants are up to 50% of capital saved, a shorter lead time, a search across all makers, matching to the steam specification, local offices and documented condition. Our sourcing team draws on 46 years in process equipment and offices in 15 countries.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1834,8 +1894,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Heat Recovery Steam Generator</span> Works</h2>
-            <p>Buying a used heat recovery steam generator from International Process Plants follows five steps, from the exhaust gas and steam data to delivery at the plant.</p>
+            <h2>How Does Purchasing a <span>Used Heat Recovery Steam Generator</span> Work?</h2>
+            <p>Purchasing a used heat recovery steam generator works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1870,7 +1930,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Heat Recovery Steam Generator? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Heat Recovery Steam Generator?</h2>
         <p>Send International Process Plants the exhaust gas flow, steam pressure and steam capacity requirements. We search used equipment sources worldwide for a matching HRSG and return a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1880,8 +1940,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Heat Recovery Steam Generators</span></h2>
-            <p>International Process Plants sources used heat recovery steam generators for manufacturers in 10 process industries, and the same sourcing team serves chemical, refining, food and petrochemical sites worldwide.</p>
+            <h2>Which Industries Buy <span>Used Heat Recovery Steam Generators</span>?</h2>
+            <p>The industries that buy used heat recovery steam generators are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1899,12 +1959,65 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between an HRSG, a Waste Heat Boiler and a Fired Steam Boiler?</h2>
+            <p>The difference between an HRSG, a waste heat boiler and a fired steam boiler is the heat source. An HRSG recovers heat from gas turbine exhaust, a waste heat recovery boiler cools furnace, kiln or reactor gas, and a fired steam boiler burns its own fuel in a furnace. We source all three to specification.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>HRSG</th>
+                    <th>Waste Heat Boiler</th>
+                    <th>Fired Steam Boiler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Heat Source</strong></td>
+                    <td class="highlight">Exhaust gas from a gas turbine</td>
+                    <td>Hot gas from a furnace, kiln, incinerator or reactor</td><td>Fuel burned in the boiler furnace, as in our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Burner</strong></td>
+                    <td class="highlight">Optional duct burner in the exhaust stream</td>
+                    <td>Usually unfired</td><td>Main burner supplies all of the heat</td>
+                </tr>
+                <tr>
+                    <td><strong>Main Heat Transfer</strong></td>
+                    <td class="highlight">Convection across finned tubes</td>
+                    <td>Convection through bare tubes, fire tubes or widely spaced fins</td><td>Radiation in the furnace, then convection</td>
+                </tr>
+                <tr>
+                    <td><strong>Gas Condition</strong></td>
+                    <td class="highlight">High flow of clean exhaust with free oxygen</td>
+                    <td>Variable flow that can carry dust or corrosive compounds</td><td>Flue gas set by the fuel and burner</td>
+                </tr>
+                <tr>
+                    <td><strong>Steam Output Control</strong></td>
+                    <td class="highlight">Follows the turbine load, with duct firing for extra steam</td>
+                    <td>Follows the upstream process</td><td>Follows the fuel firing rate</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Use</strong></td>
+                    <td class="highlight">Combined cycle power plants and cogeneration</td>
+                    <td>Refineries, chemical plants, metals and incineration</td><td>Process steam, heating and standalone power</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Heat Recovery Steam Generators vs <span>Buying New</span></h2>
-            <p>Buying a used heat recovery steam generator from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The table compares a sourced used HRSG with new HRSG fabrication on cost, delivery and thermal design.</p>
+            <h2>How Do <span>Used Heat Recovery Steam Generators</span> Compare with New Ones?</h2>
+            <p>Used heat recovery steam generators cost up to 50% less than new ones and save up to 90% of lead time. A sourced HRSG arrives with its original gas and steam conditions on record, while a new HRSG is fabricated for one turbine and steam cycle.</p>
         </div>
 
         <table class="comparison-table">
@@ -1950,8 +2063,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Heat Recovery Steam Generators</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used heat recovery steam generators from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Heat Recovery Steam Generators</span>?</h2>
+            <p>Buyers ask about used heat recovery steam generators by availability, cost, delivery, working principle, pressure levels, duct firing and pinch point. The answers below also list the gas and steam data that start an HRSG search.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2026,7 +2139,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Heat Recovery Steam Generator?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the heat recovery steam generator requirements, and our sourcing team will respond with candidate units and pricing.</p>
+        <p>Send us the heat recovery steam generator requirements, and our sourcing team will respond with candidate units and pricing. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/boiler/hrsg" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search HRSG Inventory</a>
@@ -2379,6 +2492,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1305,6 +1305,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1460,8 +1519,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1489,112 +1548,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Liquid-Filled vs <span>Dry-Type Transformers</span></h2>
-            <p>International Process Plants lists two liquid-filled power transformers, and the insulating medium separates them from dry-type transformers. A liquid-filled transformer immerses its core and coils in a fluid that insulates the windings and carries heat to the radiators, while a dry-type transformer insulates the coils with resin or varnish and cools them with air.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Liquid-Filled Transformer</th>
-                    <th>Dry-Type Transformer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Insulation</strong></td>
-                    <td class="highlight">Mineral oil or a less-flammable fluid around the core and coils</td>
-                    <td>Cast resin or varnish on the coils</td>
-                </tr>
-                <tr>
-                    <td><strong>Cooling</strong></td>
-                    <td class="highlight">Fluid circulates through radiators, as in ONAN (oil natural, air natural)</td>
-                    <td>Air moves over the coils by convection or fans</td>
-                </tr>
-                <tr>
-                    <td><strong>Location</strong></td>
-                    <td class="highlight">Outdoors on a pad or in a substation; indoors, NEC 450.26 calls for a vault apart from its listed exceptions</td>
-                    <td>Mainly indoors, close to the load</td>
-                </tr>
-                <tr>
-                    <td><strong>Voltage and Capacity</strong></td>
-                    <td class="highlight">Distribution ratings up to the largest power transformers</td>
-                    <td>Mostly low and medium voltage distribution ratings</td>
-                </tr>
-                <tr>
-                    <td><strong>Condition Checks</strong></td>
-                    <td class="highlight">Fluid samples, tank and gasket leaks, radiator surfaces</td>
-                    <td>Dust on the coils, ventilation openings, insulation surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Loads Fed</strong></td>
-                    <td class="highlight">Whole plants or production buildings, including the motors on <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
-                    <td>Single floors, panels and process areas</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Transformers</h2>
-            <p>International Process Plants holds three-phase, liquid-filled power transformers from Delta Power Systems and Areva. Voltage change, network role and winding layout divide the types of electrical transformers.</p>
+            <h2>What Are the Types of Industrial <span>Transformers</span>?</h2>
+            <p>The types of industrial transformers are power, distribution, step-up, step-down, isolation, autotransformer and pad-mounted designs. Voltage change, network role and winding layout divide these types of electrical transformers, so one unit can belong to two groups. Our stock holds three-phase, liquid-filled units from Delta Power Systems and Areva.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Transformer Type</th>
-                    <th>Design</th>
-                    <th>Role in the Network</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Power Transformer</strong></td>
-                    <td class="highlight">High rating for transmission and generation voltages</td>
-                    <td>Moves bulk power between voltage levels</td>
-                </tr>
-                <tr>
-                    <td><strong>Distribution Transformer</strong></td>
-                    <td class="highlight">Lower rating with a secondary at the user voltage</td>
-                    <td>Supplies buildings and process loads</td>
-                </tr>
-                <tr>
-                    <td><strong>Step-Up Transformer</strong></td>
-                    <td class="highlight">More turns on the secondary winding</td>
-                    <td>Raises generator voltage for transmission</td>
-                </tr>
-                <tr>
-                    <td><strong>Step-Down Transformer</strong></td>
-                    <td class="highlight">Fewer turns on the secondary winding</td>
-                    <td>Lowers supply voltage for plant equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>Isolation Transformer</strong></td>
-                    <td class="highlight">Separate windings, often at equal voltage</td>
-                    <td>Keeps the load circuit apart from the supply</td>
-                </tr>
-                <tr>
-                    <td><strong>Autotransformer</strong></td>
-                    <td class="highlight">One tapped winding shared by both circuits</td>
-                    <td>Makes small voltage changes with less copper</td>
-                </tr>
-                <tr>
-                    <td><strong>Pad-Mounted Transformer</strong></td>
-                    <td class="highlight">Locked steel cabinet on a concrete pad</td>
-                    <td>Connects to underground cable</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-power" aria-controls="type-power" aria-selected="true" class="active">Power Transformer</button>
+            <button type="button" role="tab" id="tab-type-distribution" aria-controls="type-distribution" aria-selected="false" tabindex="-1">Distribution Transformer</button>
+            <button type="button" role="tab" id="tab-type-step-up" aria-controls="type-step-up" aria-selected="false" tabindex="-1">Step-Up Transformer</button>
+            <button type="button" role="tab" id="tab-type-step-down" aria-controls="type-step-down" aria-selected="false" tabindex="-1">Step-Down Transformer</button>
+            <button type="button" role="tab" id="tab-type-isolation" aria-controls="type-isolation" aria-selected="false" tabindex="-1">Isolation Transformer</button>
+            <button type="button" role="tab" id="tab-type-autotransformer" aria-controls="type-autotransformer" aria-selected="false" tabindex="-1">Autotransformer</button>
+            <button type="button" role="tab" id="tab-type-pad-mounted" aria-controls="type-pad-mounted" aria-selected="false" tabindex="-1">Pad-Mounted Transformer</button>
+        </div>
+        <div class="ty-panel active" id="type-power" role="tabpanel" aria-labelledby="tab-type-power">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/power.svg" alt="Cutaway drawing of a power transformer with core and coils in an oil tank, bushings, radiators and a conservator" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Power Transformer</h3>
+                <details class="ty-more">
+                    <summary>A power transformer moves bulk power between voltage levels at transmission and generation voltages. The high rating calls for a large oil tank, tall bushings, banks of radiators and a conservator that absorbs the expansion of the oil. We source power transformers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A power transformer request states:</p>
+                        <ul><li>kVA rating and cooling class</li><li>Primary and secondary voltage</li><li>Percent impedance and connection symbol</li><li>Frequency and tap range</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-distribution" role="tabpanel" aria-labelledby="tab-type-distribution">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/distribution.svg" alt="Cutaway drawing of a distribution transformer with supply bushings on the lid and low voltage terminals on the side" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Distribution Transformer</h3>
+                <details class="ty-more">
+                    <summary>A distribution transformer supplies buildings and process loads at the voltage they use. Its rating is lower than that of a power transformer. The Areva UTHA in our inventory cites NF C 52-112-1, a standard for distribution transformers, and its secondary delivers 410 V.</summary>
+                    <div class="ty-rest">
+                        <p>The Areva UTHA listing records:</p>
+                        <ul><li>Rating of 2,500 kVA at 50 Hz</li><li>Dyn11 connection</li><li>Secondary current of 3,520 A</li><li>Insulation level 125-50/10</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/706848" target="_blank" rel="noopener">View the Areva UTHA</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-step-up" role="tabpanel" aria-labelledby="tab-type-step-up">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/step-up.webp" alt="Used Delta Power Systems GSU transformer with bushings on the front panel and radiators on both sides" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Step-Up Transformer</h3>
+                <details class="ty-more">
+                    <summary>A step-up transformer has more turns on the secondary winding, so it raises generator voltage for transmission. GSU stands for generator step-up, and it is the model name of the Delta Power Systems unit we stock, which pairs a 480 V winding with a 12,470Y/7,200 V winding.</summary>
+                    <div class="ty-rest">
+                        <p>Data on the Delta Power Systems GSU:</p>
+                        <ul><li>Rated 2,500 to 3,900 kVA at 60 Hz</li><li>Impedance of 5.45% at 65 °C (149 °F)</li><li>Liquid filled, sampled free of PCBs</li><li>Weight of 7,530 kg (16,600 lb)</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/216310" target="_blank" rel="noopener">View the Delta Power Systems GSU</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-step-down" role="tabpanel" aria-labelledby="tab-type-step-down">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/step-down.webp" alt="Used Areva UTHA step-down transformer with cooling fins and three bushings on top" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Step-Down Transformer</h3>
+                <details class="ty-more">
+                    <summary>A step-down transformer has fewer turns on the secondary winding and lowers the supply voltage for plant equipment. We stock the Areva UTHA, which takes a supply between 19,000 V and 21,000 V down to 410 V through aluminum windings.</summary>
+                    <div class="ty-rest">
+                        <p>Voltage and current of the Areva UTHA:</p>
+                        <ul><li>Primary taps at 21,000, 20,500, 20,000, 19,500 and 19,000 V</li><li>Primary current of 72.2 A</li><li>Short-circuit voltage (Ucc) of 6%</li><li>ONAN cooling</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/transformer/706848" target="_blank" rel="noopener">View the Step-Down Unit</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-isolation" role="tabpanel" aria-labelledby="tab-type-isolation">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/isolation.svg" alt="Diagram of an isolation transformer with separate primary and secondary windings and a grounded shield" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Isolation Transformer</h3>
+                <details class="ty-more">
+                    <summary>An isolation transformer keeps the load circuit apart from the supply. Its two windings share a magnetic core and no wire, often at equal voltage, and a grounded shield between them can divert electrical noise. We source isolation transformers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>To find an isolation transformer, our team needs:</p>
+                        <ul><li>Load in kVA and phase</li><li>Input and output voltage</li><li>Shielded or unshielded windings</li><li>Enclosure and mounting</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-autotransformer" role="tabpanel" aria-labelledby="tab-type-autotransformer">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/autotransformer.svg" alt="Diagram of an autotransformer with one tapped winding shared by the input and output circuits" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Autotransformer</h3>
+                <details class="ty-more">
+                    <summary>An autotransformer uses one tapped winding for both circuits. The output leaves from the tap, the lower turns serve both sides, and the shared turns save copper on small voltage changes. We source autotransformers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The ratio decides the fit, so the inquiry includes:</p>
+                        <ul><li>Input voltage and required output voltage</li><li>Load current or kVA</li><li>Fixed or variable tap</li><li>Duty, such as motor starting or continuous supply</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-pad-mounted" role="tabpanel" aria-labelledby="tab-type-pad-mounted">
+            <div class="ty-photo"><img src="/assets/types/electrical-transformer/pad-mounted.svg" alt="Cutaway drawing of a pad-mounted transformer in a locked cabinet with underground supply and load cables" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Pad-Mounted Transformer</h3>
+                <details class="ty-more">
+                    <summary>A pad-mounted transformer stands on a concrete pad inside a locked steel cabinet. Underground cables enter and leave from below, so no live part is exposed above ground. We source pad-mounted transformers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Site data behind a pad-mounted quote:</p>
+                        <ul><li>Pad dimensions and cable entry</li><li>kVA rating and winding voltages</li><li>Loop or radial feed</li><li>Fluid type</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1602,51 +1669,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Transformer</h2>
-            <p>International Process Plants shows the kVA rating, voltages and cooling class of a transformer from its listing data. Core and windings carry out the voltage change, and the tank and accessories protect them.</p>
+            <h2>What Are the Components of an Industrial <span>Transformer</span>?</h2>
+            <p>The components of an industrial transformer are the core, windings, insulating fluid, tank, radiators, tap changer, bushings and terminals. The core and windings carry out the voltage change. The tank and its accessories hold the fluid, reject the heat and connect the unit to the network.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Core</strong></td>
-                    <td class="highlight">Carries the magnetic field between the windings</td>
-                    <td>Specified with the kVA rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Windings</strong></td>
-                    <td class="highlight">Set the primary and secondary voltage by turns ratio</td>
-                    <td>12,470Y/7,200 V to 480 V, and 20,000 V to 410 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Insulation and Fluid</strong></td>
-                    <td class="highlight">Separate the conductors and carry heat away</td>
-                    <td>Liquid filled units, one sampled free of PCBs</td>
-                </tr>
-                <tr>
-                    <td><strong>Tank and Radiators</strong></td>
-                    <td class="highlight">Hold the fluid and reject heat to the air</td>
-                    <td>ONAN cooling on a 2,500 kVA unit</td>
-                </tr>
-                <tr>
-                    <td><strong>Tap Changer</strong></td>
-                    <td class="highlight">Adjusts the turns ratio to the supply voltage</td>
-                    <td>Taps from 19,000 V to 21,000 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Bushings and Terminals</strong></td>
-                    <td class="highlight">Bring the conductors out of the tank</td>
-                    <td>Dyn11 connection</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Transformer?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-magnet"></i></div>
+                    <h3>Core</h3>
+                    <p>The core carries the magnetic field from the primary winding to the secondary winding. Laminated steel forms the closed path for that field.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Windings</h3>
+                    <p>The windings set the primary and secondary voltage through their turns ratio. Listed pairs are 12,470Y/7,200 V to 480 V and 20,000 V to 410 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Insulation and Fluid</h3>
+                    <p>The insulation and fluid separate the conductors and carry heat away from them. The Delta Power Systems GSU is liquid filled and was sampled free of PCBs.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Tank and Radiators</h3>
+                    <p>The tank holds the fluid, and the radiators reject its heat to the air. The 2,500 kVA Areva unit relies on natural ONAN cooling.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Tap Changer</h3>
+                    <p>The tap changer adjusts the turns ratio to the supply voltage. Five taps on the Areva UTHA span 19,000 V to 21,000 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Bushings and Terminals</h3>
+                    <p>The bushings and terminals bring the conductors out of the tank through insulated openings. The connection symbol, Dyn11 on the Areva unit, tells how the windings join behind them.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1654,46 +1717,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Transformer Winding Materials: Copper vs Aluminum</h2>
-            <p>International Process Plants names the winding material where the nameplate states it, such as aluminum on the Areva UTHA transformer. Both metals perform to the same rating when the conductor is sized for it.</p>
+            <h2>What Is the Difference Between Copper and Aluminum as <span>Transformer</span> Winding Materials?</h2>
+            <p>The difference between copper and aluminum as transformer winding materials is conductivity: aluminum reaches 61% of copper, so its conductor is larger for the same current. Both metals perform to the same rating when the conductor is sized for it. The Areva UTHA listing names aluminum windings.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Property</th>
-                    <th>Copper Windings</th>
-                    <th>Aluminum Windings</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Conductivity</strong></td>
-                    <td class="highlight">The reference value for conductors</td>
-                    <td>61% of copper, so the conductor is larger</td>
-                </tr>
-                <tr>
-                    <td><strong>Size</strong></td>
-                    <td class="highlight">Compact windings and tank</td>
-                    <td>Larger windings for the same rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Weight</strong></td>
-                    <td class="highlight">Heavier for the same current</td>
-                    <td>Lighter for the same current</td>
-                </tr>
-                <tr>
-                    <td><strong>Mechanical Strength</strong></td>
-                    <td class="highlight">Higher strength under short-circuit force</td>
-                    <td>Lower strength, managed by winding design</td>
-                </tr>
-                <tr>
-                    <td><strong>Connections</strong></td>
-                    <td class="highlight">Low oxidation at bolted joints</td>
-                    <td>Oxide film calls for treated or plated joints</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Is the Difference Between Copper and Aluminum as Transformer Winding Materials?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Conductivity</h3>
+                    <p>Conductivity favors copper, the reference metal for conductors. Aluminum reaches 61% of that value, so its conductor needs a larger cross section.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler"></i></div>
+                    <h3>Size</h3>
+                    <p>Size stays compact with copper windings, and so does the tank around them. Aluminum windings take more room for the same rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Weight</h3>
+                    <p>Weight is lower with aluminum at the same current. Copper windings add mass, a point to check against the crane and the pad.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Mechanical Strength</h3>
+                    <p>Mechanical strength is higher in copper, which resists the force of a short circuit. Aluminum has lower strength, and the winding design compensates for it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Connections</h3>
+                    <p>Connections in copper oxidize little at the bolted joints. Aluminum grows an oxide film, so its joints are treated or plated.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1701,46 +1760,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="cooling">
     <div class="container">
         <div class="section-header">
-            <h2>Transformer Cooling Classes: ONAN, ONAF, OFAF and AN</h2>
-            <p>International Process Plants publishes the cooling class with the kVA rating where the record includes both. The letters name the internal fluid, its circulation, the external medium and its circulation.</p>
+            <h2>What Do the <span>Transformer</span> Cooling Classes ONAN, ONAF, OFAF and AN Mean?</h2>
+            <p>The transformer cooling classes ONAN, ONAF, OFAF and AN mean the cooling medium and the way it moves. The opening letters describe the medium around the windings and its circulation, and the closing letters describe the external medium and its circulation. Dry-type units use the short codes AN and AF.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cooling Class</th>
-                    <th>Internal Cooling</th>
-                    <th>External Cooling</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>ONAN</strong></td>
-                    <td class="highlight">Oil circulates by natural convection</td>
-                    <td>Air moves by natural convection</td>
-                </tr>
-                <tr>
-                    <td><strong>ONAF</strong></td>
-                    <td class="highlight">Oil circulates by natural convection</td>
-                    <td>Fans force air over the radiators for a higher rating</td>
-                </tr>
-                <tr>
-                    <td><strong>OFAF</strong></td>
-                    <td class="highlight">Pumps force the oil through the coolers</td>
-                    <td>Fans force the air</td>
-                </tr>
-                <tr>
-                    <td><strong>AN</strong></td>
-                    <td class="highlight">Air surrounds a dry-type winding</td>
-                    <td>Air moves by natural convection</td>
-                </tr>
-                <tr>
-                    <td><strong>AF</strong></td>
-                    <td class="highlight">Air surrounds a dry-type winding</td>
-                    <td>Fans raise the rating of the dry-type unit</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Do the Transformer Cooling Classes ONAN, ONAF, OFAF and AN Mean?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>ONAN</h3>
+                    <p>ONAN cooling moves oil and air by natural convection alone. No pump or fan runs, and our 2,500 kVA Areva UTHA uses this class.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>ONAF</h3>
+                    <p>ONAF cooling adds fans that force air over the radiators. The oil still circulates by natural convection, and the forced air supports a higher rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>OFAF</h3>
+                    <p>OFAF cooling drives both media. Pumps force the oil through the coolers while fans force the air across them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>AN</h3>
+                    <p>AN cooling surrounds a dry-type winding with air that moves by natural convection. The coils pass their heat straight to the room or enclosure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>AF</h3>
+                    <p>AF cooling blows air over a dry-type winding with fans. The extra airflow raises the rating of the same unit.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1748,51 +1803,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Transformers</h2>
-            <p>International Process Plants matches the kVA rating, frequency, connection and fluid record on each transformer listing to the code or standard that covers it, and the plant's electrical engineer confirms the installation with the authority having jurisdiction. NFPA 70 covers the installation, IEEE and IEC standards cover the transformer itself, and EPA rules cover PCBs in the fluid.</p>
+            <h2>Which Codes and Standards Apply to <span>Transformers</span>?</h2>
+            <p>The transformer codes and standards that apply are NFPA 70 Article 450, IEEE C57.12.00, IEC 60076-1, NF C 52-112-1 and 40 CFR Part 761. NFPA 70 covers the installation, IEEE and IEC cover the transformer itself, and the EPA rules cover PCBs in the fluid. The plant's electrical engineer confirms the installation with the authority having jurisdiction.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>High-voltage and low-voltage windings on the Delta Power Systems GSU</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 450: transformers and transformer vaults</td>
-                    <td>Overcurrent protection sized to the transformer under Section 450.3</td>
-                </tr>
-                <tr>
-                    <td><strong>Liquid-filled tank on a concrete pad</strong></td>
-                    <td class="highlight">NFPA 70 Sections 450.26 and 450.27: oil-insulated transformers indoors and outdoors</td>
-                    <td>A vault for indoor oil-insulated units apart from the listed exceptions, and safeguards that keep a fire outdoors from spreading to buildings</td>
-                </tr>
-                <tr>
-                    <td><strong>60 Hz liquid-filled design with a 12,470Y/7,200 V winding</strong></td>
-                    <td class="highlight">IEEE C57.12.00: general requirements for liquid-immersed distribution, power and regulating transformers</td>
-                    <td>Comparison of the nameplate ratings with the plant's system voltage and load</td>
-                </tr>
-                <tr>
-                    <td><strong>50 Hz, 2,500 kVA rating and Dyn11 connection on the Areva UTHA</strong></td>
-                    <td class="highlight">IEC 60076-1: power transformers, general</td>
-                    <td>A rating plate, tap position and connection symbol that match the plant network</td>
-                </tr>
-                <tr>
-                    <td><strong>NF C 52-112-1 (June 1994), named in the Areva UTHA listing</strong></td>
-                    <td class="highlight">AFNOR standard for three-phase oil-immersed distribution transformers, 50 Hz, 50 to 2,500 kVA, since cancelled</td>
-                    <td>A check of the rating plate against the standards the plant follows today</td>
-                </tr>
-                <tr>
-                    <td><strong>Fluid sampled free of PCBs on the Delta Power Systems GSU</strong></td>
-                    <td class="highlight">40 CFR Part 761: EPA rules for polychlorinated biphenyls (PCBs)</td>
-                    <td>A fluid test record on file, since Section 761.3 defines a non-PCB transformer as one with less than 50 ppm PCB</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Transformers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 Article 450: Transformer Installation</h3>
+                    <p>NFPA 70, the National Electrical Code, covers transformers and transformer vaults in Article 450. Section 450.3 sizes the overcurrent protection to the transformer, which applies to the high-voltage and low-voltage windings of the Delta Power Systems GSU.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 70 Sections 450.26 and 450.27: Oil-Insulated Units</h3>
+                    <p>NFPA 70 Sections 450.26 and 450.27 address oil-insulated transformers indoors and outdoors. An indoor unit calls for a vault apart from the listed exceptions, and an outdoor unit on a pad needs safeguards that keep a fire from spreading to buildings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>IEEE C57.12.00: Liquid-Immersed Transformers</h3>
+                    <p>IEEE C57.12.00 states the general requirements for liquid-immersed distribution, power and regulating transformers. A 60 Hz unit with a 12,470Y/7,200 V winding has its nameplate ratings compared with the plant's system voltage and load.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-globe"></i></div>
+                    <h3>IEC 60076-1: Power Transformers, General</h3>
+                    <p>IEC 60076-1 covers power transformers in general, including the 50 Hz, 2,500 kVA Areva UTHA. The rating plate, tap position and Dyn11 connection symbol have to match the plant network.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>NF C 52-112-1: French Distribution Standard</h3>
+                    <p>NF C 52-112-1 (June 1994) is an AFNOR standard for three-phase oil-immersed distribution transformers, 50 Hz, from 50 to 2,500 kVA. The Areva UTHA listing names it. AFNOR has since cancelled the standard, so the rating plate is checked against the standards the plant follows now.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>40 CFR Part 761: PCBs in the Fluid</h3>
+                    <p>40 CFR Part 761 contains the EPA rules for polychlorinated biphenyls (PCBs). Section 761.3 defines a non-PCB transformer as one with less than 50 ppm PCB, and a fluid test record documents it. The Delta Power Systems GSU was sampled free of PCBs.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1800,8 +1851,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Transformers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver transformers ready for production. Plant electrical teams compare six points: a smaller power distribution budget, transformers ready to ship, Delta Power Systems and Areva makes, 50 Hz and 60 Hz ratings, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Transformers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used transformers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1849,8 +1900,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Transformer</span> Works</h2>
-            <p>Buying a used transformer from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Transformer</span> Work?</h2>
+            <p>Purchasing a used transformer works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1885,7 +1936,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Transformer? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Transformer?</h2>
         <p>Send International Process Plants the kVA rating, primary and secondary voltage and frequency requirements. Our team will match the specifications against transformers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1895,8 +1946,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Transformers</span></h2>
-            <p>International Process Plants supplies used transformers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Transformers</span>?</h2>
+            <p>The industries that buy used transformers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1914,12 +1965,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Liquid-Filled and Dry-Type <span>Transformers</span>?</h2>
+            <p>The difference between liquid-filled and dry-type transformers is the insulating medium. A liquid-filled transformer immerses its core and coils in a fluid that insulates the windings and carries heat to the radiators. A dry-type transformer insulates the coils with resin or varnish and cools them with air. Our Delta Power Systems and Areva units are liquid filled.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Liquid-Filled Transformer</th>
+                    <th>Dry-Type Transformer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Insulation</strong></td>
+                    <td class="highlight">Mineral oil or a less-flammable fluid around the core and coils</td>
+                    <td>Cast resin or varnish on the coils</td>
+                </tr>
+                <tr>
+                    <td><strong>Cooling</strong></td>
+                    <td class="highlight">Fluid circulates through radiators, as in ONAN (oil natural, air natural)</td>
+                    <td>Air moves over the coils by convection or fans</td>
+                </tr>
+                <tr>
+                    <td><strong>Location</strong></td>
+                    <td class="highlight">Outdoors on a pad or in a substation; indoors, NEC 450.26 calls for a vault apart from its listed exceptions</td>
+                    <td>Mainly indoors, close to the load</td>
+                </tr>
+                <tr>
+                    <td><strong>Voltage and Capacity</strong></td>
+                    <td class="highlight">Distribution ratings up to the largest power transformers</td>
+                    <td>Mostly low and medium voltage distribution ratings</td>
+                </tr>
+                <tr>
+                    <td><strong>Condition Checks</strong></td>
+                    <td class="highlight">Fluid samples, tank and gasket leaks, radiator surfaces</td>
+                    <td>Dust on the coils, ventilation openings, insulation surfaces</td>
+                </tr>
+                <tr>
+                    <td><strong>Loads Fed</strong></td>
+                    <td class="highlight">Whole plants or production buildings, including the motors on <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
+                    <td>Single floors, panels and process areas</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Transformers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used transformer with a new OEM build below on cost, delivery, kVA rating, winding voltages and frequency.</p>
+            <h2>How Do <span>Used Transformers</span> Compare with New Ones?</h2>
+            <p>Used transformers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the kVA rating, winding voltages and frequency already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1975,8 +2078,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Transformers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used transformers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Transformers</span>?</h2>
+            <p>Buyers ask about used transformers on seven subjects: stock, savings, condition, delivery, operating principle, frequency and ratings. The Delta Power Systems GSU and the Areva UTHA each have an answer with their full listed data.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2051,7 +2154,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Transformer?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the kVA rating, primary and secondary voltage and frequency, and our team will respond with pricing and matching transformers.</p>
+        <p>Send us the kVA rating, primary and secondary voltage and frequency, and our team will respond with pricing and matching transformers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/transformer" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Transformer Inventory</a>
@@ -2404,6 +2507,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1466,7 +1525,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
         <div class="hero-grid">
             <h1>Used Jet Mills and Air Classifying Mills <span>for Sale</span></h1>
             <div class="hero-content">
-                <details class="hero-more"><summary>Buying good used jet mills and air classifying mills from International Process Plants sharpens fine powder grinding, built-in air classification, and pneumatic product conveying while paring issues like custom nozzle-system build times and new micronizing-line capital budgets. <span class="open-icon" aria-label="Read more">&#9654;</span></summary><span class="hero-more-rest"> Plant engineers compare Hosokawa Alpine fluidized bed jet mills and an Aljet Roto-Jet system here alongside Mikro and Nederman MikroPul air classifying mills. Drives run from 3.73 kW (5 HP) to 90 kW (121 HP) in stainless steel and carbon steel. Buying used saves up to 50% of capital and 90% of lead time versus buying new, and International Process Plants has supplied process equipment worldwide since 1980. Jet mill attributes in stock carry their governing NFPA 660, OSHA and ATEX references, and jet mills pair with air classifier mills for plants weighing fluid energy against rotor impact.<br><br>A jet mill grinds with compressed air: nozzles fire the feed into itself, particles break on collision, and a classifier wheel returns the coarse fraction until it reaches the target size. An air classifying mill swaps the nozzles for a high-speed hammer rotor and keeps the internal classifier, so one machine grinds, classifies and conveys.<br><br>Every jet mill listing states the drive, rotor speed, throughput, particle size where IMS records it, and the condition grade. New custom fabricated stainless steel equipment is available through our Gale Process Solutions (GPS) subsidiary with 12 to 16 week average delivery. <span class="close-icon" role="button" tabindex="0" aria-label="Show less" onclick="this.closest('details').removeAttribute('open')">&#9650;</span></span></details>
+                <details class="hero-more"><summary>Buying good used jet mills and air classifying mills from International Process Plants sharpens fine powder grinding, built-in air classification, and pneumatic product conveying while paring issues like custom nozzle-system build times and new micronizing-line capital budgets. <span class="open-icon" aria-label="Read more">&#9654;</span></summary><span class="hero-more-rest"> Plant engineers compare Hosokawa Alpine fluidized bed jet mills and an Aljet Roto-Jet system here alongside Mikro and Nederman MikroPul air classifying mills. Drives run from 3.73 kW (5 HP) to 90 kW (121 HP) in stainless steel and carbon steel. Buying used saves up to 50% of capital and 90% of lead time versus buying new, and International Process Plants has supplied process equipment worldwide since 1980. Jet mill attributes in stock carry their governing NFPA 660, OSHA and ATEX references, and jet mills pair with air classifier mills for plants weighing fluid energy against rotor impact.<br><br>A jet mill grinds with compressed air: nozzles fire the feed into itself, particles break on collision, and a classifier wheel returns the coarse fraction until it reaches the target size. An air classifying mill swaps the nozzles for a high-speed hammer rotor and keeps the internal classifier, so one machine grinds, classifies and conveys.<br><br>Every jet mill listing states the drive, rotor speed, throughput, particle size where the listing records it, and the condition grade. New custom fabricated stainless steel equipment is available through our Gale Process Solutions (GPS) subsidiary with 12 to 16 week average delivery. <span class="close-icon" role="button" tabindex="0" aria-label="Show less" onclick="this.closest('details').removeAttribute('open')">&#9650;</span></span></details>
 
                 <div class="hero-cta-group">
                     <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
@@ -1523,8 +1582,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1552,92 +1611,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Fluidized Bed Jet Mills vs <span>Air Classifying Mills</span></h2>
-            <p>International Process Plants lists both fine grinding designs, and the energy source separates the two. A jet mill grinds with no mechanical moving parts in the grinding zone, while an air classifying mill drives a high-speed rotor and handles continuous feed through one housing.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Fluidized Bed Jet Mill</th>
-                    <th>Air Classifying Mill</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Grinding Energy</strong></td>
-                    <td class="highlight">Compressed air through opposed nozzles</td>
-                    <td>A motor-driven rotor with hammers</td>
-                </tr>
-                <tr>
-                    <td><strong>Breakage</strong></td>
-                    <td class="highlight">Particle-on-particle collision in the fluidized bed</td>
-                    <td>Hammer impact against the feed and the liner</td>
-                </tr>
-                <tr>
-                    <td><strong>Size Control</strong></td>
-                    <td class="highlight">Classifier wheel above the grinding zone</td>
-                    <td>Internal classifier or separating wheel</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Data in Stock</strong></td>
-                    <td class="highlight">1,250 L grinding bin and 6 barg grinding air on the 800 AFG-1; 0.5 to 45 µm on the Aljet</td>
-                    <td>Up to 2,000 kg/h and D90 down to 20 µm on the Mikro 8MA</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Jet Mills</h2>
-            <p>International Process Plants lists fluidized bed and Aljet jet mills beside its air classifying mills. Chamber shape and nozzle layout define the types of jet mills, which all grind with high-velocity gas.</p>
+            <h2>What Are the Types of Jet Mills?</h2>
+            <p>The types of jet mills are spiral, fluidized bed, opposed, target and loop jet mills. Chamber shape and nozzle layout separate them, and all five grind with high-velocity gas. The jet mills in stock are Hosokawa Alpine 800 AFG-1 fluidized bed mills and an Aljet Roto-Jet system. We source the other types to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Jet Mill Type</th>
-                    <th>Grinding Chamber</th>
-                    <th>Size Reduction and Classification</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Spiral Jet Mill</strong></td>
-                    <td class="highlight">Flat, round chamber with angled nozzles, also called a pancake mill</td>
-                    <td>Fine particles leave at the center while coarse ones stay at the rim</td>
-                </tr>
-                <tr>
-                    <td><strong>Fluidized Bed Jet Mill</strong></td>
-                    <td class="highlight">Opposed nozzles below a classifier wheel</td>
-                    <td>Particles collide in the bed, and the wheel speed sets the top size</td>
-                </tr>
-                <tr>
-                    <td><strong>Opposed Jet Mill</strong></td>
-                    <td class="highlight">Two gas streams aimed at each other</td>
-                    <td>Feed particles collide head-on</td>
-                </tr>
-                <tr>
-                    <td><strong>Target Jet Mill</strong></td>
-                    <td class="highlight">One gas stream aimed at a hard plate</td>
-                    <td>Particles break against the target</td>
-                </tr>
-                <tr>
-                    <td><strong>Loop Jet Mill</strong></td>
-                    <td class="highlight">Upright oval tube with nozzles at the base</td>
-                    <td>Particles circulate until they are fine enough to exit the inner bend</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-fluidized-bed" aria-controls="type-fluidized-bed" aria-selected="true" class="active">Fluidized Bed Jet Mill</button>
+            <button type="button" role="tab" id="tab-type-opposed" aria-controls="type-opposed" aria-selected="false" tabindex="-1">Opposed Jet Mill</button>
+            <button type="button" role="tab" id="tab-type-spiral" aria-controls="type-spiral" aria-selected="false" tabindex="-1">Spiral Jet Mill</button>
+            <button type="button" role="tab" id="tab-type-target" aria-controls="type-target" aria-selected="false" tabindex="-1">Target Jet Mill</button>
+            <button type="button" role="tab" id="tab-type-loop" aria-controls="type-loop" aria-selected="false" tabindex="-1">Loop Jet Mill</button>
+        </div>
+        <div class="ty-panel active" id="type-fluidized-bed" role="tabpanel" aria-labelledby="tab-type-fluidized-bed">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-jet/fluidized-bed.webp" alt="Used Hosokawa Alpine 800 AFG-1 fluidized bed opposed jet mill in carbon steel with red classifier drive motors" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Fluidized Bed Jet Mill</h3>
+                <details class="ty-more">
+                    <summary>A fluidized bed jet mill aims opposed nozzles into a bed of powder below a classifier wheel. Particles collide in the bed, and the wheel speed sets the top size. We list Hosokawa Alpine 800 AFG-1 mills of this type.</summary>
+                    <div class="ty-rest">
+                        <p>Each Hosokawa Alpine 800 AFG-1 record states:</p>
+                        <ul><li>Grinding bin volume of 1,250 L (330 gallon)</li><li>Grinding air at 6 bar (87 psi) gauge and 5 nozzles</li><li>Three-wheel classifier with a maximum speed of 4,000 rpm</li><li>Air flow of 5,200 m3/h (3,061 CFM)</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/jet/225220" target="_blank" rel="noopener">View the Alpine 800 AFG-1</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-opposed" role="tabpanel" aria-labelledby="tab-type-opposed">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-jet/opposed.webp" alt="Used Aljet Roto-Jet 30 RJ jet mill system in stainless steel 304 with opposing grinding nozzles inside a support frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Opposed Jet Mill</h3>
+                <details class="ty-more">
+                    <summary>An opposed jet mill aims gas streams at each other, and the feed particles collide head-on. The Aljet Roto-Jet 30 RJ system in stock grinds with opposing nozzles and sorts the powder in an integral dynamic classifier.</summary>
+                    <div class="ty-rest">
+                        <p>The Aljet Roto-Jet 30 RJ system includes:</p>
+                        <ul><li>Mill with stainless steel 304 product contact and 4 opposing nozzles</li><li>Rated output of 181 to 544 kg/h (400 to 1,200 lb/h)</li><li>Design particle size from 0.5 to 45 µm</li><li>Acrison screw feeder, exhaust fan and dust collector</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/jet/218292" target="_blank" rel="noopener">View the Aljet Roto-Jet 30 RJ</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-spiral" role="tabpanel" aria-labelledby="tab-type-spiral">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-jet/spiral.svg" alt="Diagram of a spiral jet mill seen from above with angled nozzles around a flat, round chamber" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Spiral Jet Mill</h3>
+                <details class="ty-more">
+                    <summary>A spiral jet mill, also called a pancake mill, spins powder in a flat, round chamber with angled nozzles. Fine particles leave at the center while coarse ones stay at the rim. We source spiral jet mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A spiral jet mill search begins with:</p>
+                        <ul><li>Feed material and hardness</li><li>Target D90 or top size</li><li>Compressed gas flow and pressure on site</li><li>Chamber lining</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-target" role="tabpanel" aria-labelledby="tab-type-target">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-jet/target.svg" alt="Cutaway drawing of a target jet mill with one nozzle firing feed against a hard plate" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Target Jet Mill</h3>
+                <details class="ty-more">
+                    <summary>A target jet mill fires one gas stream with entrained feed at a hard plate. The particles break against the target, and coarse material returns for another pass. We source target jet mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Our team asks for these target mill details:</p>
+                        <ul><li>Abrasiveness of the feed</li><li>Target plate material</li><li>Hourly output</li><li>Grinding gas: air, nitrogen or steam</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-loop" role="tabpanel" aria-labelledby="tab-type-loop">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-jet/loop.svg" alt="Cutaway drawing of a loop jet mill with an upright oval tube, nozzles at the base and a fines outlet on the inner wall" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Loop Jet Mill</h3>
+                <details class="ty-more">
+                    <summary>A loop jet mill circulates powder through an upright oval tube with nozzles at the base. Particles travel the loop until they are fine enough to exit at the inner bend. We source loop jet mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a loop jet mill quote, buyers state:</p>
+                        <ul><li>Tube size or throughput</li><li>Headroom for the upright tube</li><li>Feed particle size</li><li>Contact material and cleaning needs</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1645,51 +1702,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Jet Mill and Air Classifying Mill</h2>
-            <p>International Process Plants separates fluidized bed jet mills from air classifying mills on the page, because the two grind by different energy sources. Both designs share a classifier that decides the final particle size.</p>
+            <h2>What Are the Components of a <span>Jet Mill</span> and an Air Classifying Mill?</h2>
+            <p>The components of a jet mill are the grinding chamber, nozzles, classifier wheel, feeder and product collection, and an air classifying mill replaces the nozzles with an impact rotor. The two designs grind by separate energy sources. Some Mikro-type mill records do not state a classifier, so our team confirms it with the quote.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Grinding Chamber</strong></td>
-                    <td class="highlight">Holds the material while particles collide</td>
-                    <td>1,250 L (330 gallon) grinding bin on the 800 AFG-1</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzles</strong></td>
-                    <td class="highlight">Expand compressed gas into high speed jets</td>
-                    <td>Opposed jet mills with grinding air at 6 bar (87 psi) gauge</td>
-                </tr>
-                <tr>
-                    <td><strong>Impact Rotor</strong></td>
-                    <td class="highlight">Strikes the particles in an air classifying mill</td>
-                    <td>Belt driven rotors at 3,500 rpm to 8,000 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Classifier Wheel</strong></td>
-                    <td class="highlight">Passes fine particles and returns coarse ones to the grind</td>
-                    <td>Particle size of D90 down to 20 µm</td>
-                </tr>
-                <tr>
-                    <td><strong>Feeder</strong></td>
-                    <td class="highlight">Meters material at a constant rate</td>
-                    <td>Single screw feeders and gravity hoppers</td>
-                </tr>
-                <tr>
-                    <td><strong>Product Collection</strong></td>
-                    <td class="highlight">Separates the powder from the gas</td>
-                    <td>Specified as a cyclone or filter</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Jet Mill and an Air Classifying Mill?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Grinding Chamber</h3>
+                    <p>The grinding chamber holds the material while the particles collide. Each Hosokawa Alpine 800 AFG-1 in our listings has a 1,250 L (330 gallon) grinding bin.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Nozzles</h3>
+                    <p>The nozzles expand compressed gas into high speed jets. The 800 AFG-1 record lists grinding air at 6 bar (87 psi) gauge and 5 nozzles, and the Aljet Roto-Jet grinds with 4 opposing nozzles.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Impact Rotor</h3>
+                    <p>The impact rotor strikes the particles in an air classifying mill. Listed Mikro 6MA rotors run at 6,000 rpm, and Mikro 8MA rotors run at 4,000 to 8,000 rpm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Classifier Wheel</h3>
+                    <p>The classifier wheel passes fine particles and returns coarse ones to the grind. The three-wheel classifier on the 800 AFG-1 turns at up to 4,000 rpm, and the Aljet classifier turns at up to 3,500 rpm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-right"></i></div>
+                    <h3>Feeder</h3>
+                    <p>The feeder meters material into the mill at a constant rate. An Acrison screw feeder supplies the Aljet mill, and the Nederman MikroPul 5MA units have single screw feeders.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-box-open"></i></div>
+                    <h3>Product Collection</h3>
+                    <p>The product collection stage separates the powder from the gas in a cyclone or filter. The Aljet system includes a 432 ft² (40 m²) dust collector, and one Mikro 6MA comes with a stainless steel 304 baghouse.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1697,46 +1750,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Jet Mill Materials of Construction</h2>
-            <p>International Process Plants offers jet and air classifying mills with stainless steel and carbon steel construction. The chamber lining protects product purity when a hard material grinds against the wall.</p>
+            <h2>Which Materials of Construction Do Jet Mills Use?</h2>
+            <p>The materials of construction that jet mills use are stainless steel 304 and 316, carbon steel, alumina ceramic, tungsten carbide and polyurethane. The chamber lining protects product purity when hard powder grinds against the wall. Some listed Mikro-type air classifying mills record Ni-Resist. Our team confirms the lining and nozzle material of a unit on request.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Mill Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 304 and 316</strong></td>
-                    <td class="highlight">Grinding chamber, classifier housing and ducts</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Housings, bases and feed hoppers</td>
-                    <td>Strength for materials that tolerate iron contact</td>
-                </tr>
-                <tr>
-                    <td><strong>Alumina Ceramic</strong></td>
-                    <td class="highlight">Chamber lining</td>
-                    <td>High hardness with metal free contact</td>
-                </tr>
-                <tr>
-                    <td><strong>Tungsten Carbide</strong></td>
-                    <td class="highlight">Nozzles and lining</td>
-                    <td>Wear resistance against hard, abrasive powder</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyurethane</strong></td>
-                    <td class="highlight">Chamber lining</td>
-                    <td>A resilient, metal free surface for soft materials</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Materials of Construction Do Jet Mills Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304 and 316</h3>
+                    <p>Stainless steel 304 and 316 supply corrosion resistance and cleanable surfaces in the grinding chamber, classifier housing and ducts. The Aljet system has stainless steel 304 product contact.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel adds strength to housings, bases and feed hoppers where the product tolerates iron contact. Our Hosokawa Alpine 800 AFG-1 jet mills are carbon steel units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Alumina Ceramic</h3>
+                    <p>Alumina ceramic lines the grinding chamber with a surface of high hardness. The lining keeps product contact free of metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Tungsten Carbide</h3>
+                    <p>Tungsten carbide resists wear from hard, abrasive powder. Nozzles and linings use this material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyurethane</h3>
+                    <p>Polyurethane forms a resilient, metal free chamber lining. Soft materials meet no metal at the wall.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1744,46 +1793,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Materials Ground in Jet Mills by Mohs Hardness</h2>
-            <p>International Process Plants publishes throughput and particle size data for jet and classifying mills where the source includes it. Mohs hardness predicts wear, while brittleness predicts how well the particles break on collision.</p>
+            <h2>Which Materials Can Jet Mills Grind by Mohs Hardness?</h2>
+            <p>The materials that jet mills can grind by Mohs hardness run from soft talc and graphite to hard quartz, zirconia and silicon carbide. Hardness predicts wear on the nozzles and lining, while brittleness predicts how well the particles break on collision. Elastic and fibrous solids resist the process.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Hardness Group</th>
-                    <th>Example Materials</th>
-                    <th>Behavior in the Mill</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Soft (Mohs 1 to 2)</strong></td>
-                    <td class="highlight">Talc, graphite and gypsum</td>
-                    <td>Low wear; soft particles can smear or coat the wall</td>
-                </tr>
-                <tr>
-                    <td><strong>Medium (Mohs 3 to 6)</strong></td>
-                    <td class="highlight">Calcium carbonate, barite and titanium dioxide</td>
-                    <td>Brittle fracture with moderate wear</td>
-                </tr>
-                <tr>
-                    <td><strong>Hard (Mohs 7 to 10)</strong></td>
-                    <td class="highlight">Quartz, zirconia, alumina and silicon carbide</td>
-                    <td>High wear on nozzles and classifier, so linings matter</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat Sensitive</strong></td>
-                    <td class="highlight">Waxes and active pharmaceutical ingredients</td>
-                    <td>Expanding gas offsets the heat of grinding</td>
-                </tr>
-                <tr>
-                    <td><strong>Elastic or Fibrous</strong></td>
-                    <td class="highlight">Rubber and plant fiber</td>
-                    <td>Absorb the impact and resist fracture</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Materials Can Jet Mills Grind by Mohs Hardness?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather"></i></div>
+                    <h3>Soft Materials, Mohs 1 to 2</h3>
+                    <p>Soft materials such as talc, graphite and gypsum cause low wear. Their particles can smear or coat the chamber wall.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Medium Materials, Mohs 3 to 6</h3>
+                    <p>Medium materials such as calcium carbonate, barite and titanium dioxide break by brittle fracture. Wear on the mill stays moderate.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Hard Materials, Mohs 7 to 10</h3>
+                    <p>Hard materials such as quartz, zirconia, alumina and silicon carbide wear the nozzles and classifier. A hard lining protects the chamber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Heat Sensitive Materials</h3>
+                    <p>Heat sensitive materials such as waxes and active pharmaceutical ingredients gain protection from the expanding gas. Its cooling effect offsets the heat of grinding.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+                    <h3>Elastic or Fibrous Materials</h3>
+                    <p>Elastic or fibrous materials such as rubber and plant fiber absorb the impact. Both groups resist fracture when the particles collide.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1791,61 +1836,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Jet Mills and Air Classifying Mills</h2>
-            <p>International Process Plants links each listed attribute on these mills to its governing code; final requirements come from the buyer's dust hazard analysis, the end use and the authority having jurisdiction. A jet mill room classified as a hazardous location, or holding an explosive dust atmosphere, triggers the electrical and protective rows of the table.</p>
+            <h2>Which Codes and Standards Relate to <span>Jet Mills and Air Classifying Mills</span>?</h2>
+            <p>The codes and standards that relate to jet mills and air classifying mills are NFPA 660, NFPA 68, NFPA 69, the National Electrical Code, OSHA 29 CFR 1910.219 and 1910.1000, USP &lt;429&gt; and &lt;786&gt;, and 21 CFR 211.65 and 211.67. This list is a starting point for engineering review, not a certification of a listed unit.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Rule</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fine grinding of combustible powder</strong></td>
-                    <td class="highlight">NFPA 660 (2025), Chapter 7: dust hazard analysis</td>
-                    <td>Chapter 7 applies retroactively: every process, existing or new, needs a dust hazard analysis, reviewed at 5-year intervals (7.1.1.1, 7.1.1.2, 7.1.4)</td>
-                </tr>
-                <tr>
-                    <td><strong>1,250 L grinding bin rated 80 mbar on the 800 AFG-1</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.2.1 and 9.8.2.2, with NFPA 68 or NFPA 69</td>
-                    <td>Explosion protection for equipment over 8 ft³ (0.2 m³) where an explosion hazard exists: deflagration venting under NFPA 68, or inerting, containment or suppression under NFPA 69</td>
-                </tr>
-                <tr>
-                    <td><strong>Classifier and baghouse ducts</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.3.1, with NFPA 69</td>
-                    <td>Isolation of connected ducts under NFPA 69 so a deflagration does not travel between pieces of equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>Explosion-proof feeder motors on the Nederman MikroPul 5MA</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 500 and 502; 29 CFR 1910.307</td>
-                    <td>In a Class II (combustible dust) location, motors identified for the location, such as dust-ignitionproof, and marked for class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt-driven Mikro 5MA and 6MA rotors</strong></td>
-                    <td class="highlight">29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on belts and pulleys within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Particle size data (D90 down to 20 µm, 0.5 to 45 µm)</strong></td>
-                    <td class="highlight">USP General Chapters &lt;429&gt; and &lt;786&gt;</td>
-                    <td>Particle size measured by light diffraction (&lt;429&gt;) or estimated by analytical sieving (&lt;786&gt;) for pharmaceutical materials</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless steel product contact on the Mikro 8MA and the Aljet</strong></td>
-                    <td class="highlight">21 CFR 211.65 and 211.67</td>
-                    <td>Drug-contact surfaces that are not reactive, additive or absorptive so as to alter drug quality, and written cleaning and maintenance procedures</td>
-                </tr>
-                <tr>
-                    <td><strong>Fine dust in the work area</strong></td>
-                    <td class="highlight">29 CFR 1910.1000, Table Z-1</td>
-                    <td>Exposure limits of 15 mg/m³ total dust and 5 mg/m³ respirable fraction for particulates not otherwise regulated</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Relate to Jet Mills and Air Classifying Mills?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NFPA 660, Chapter 7: Dust Hazard Analysis</h3>
+                    <p>NFPA 660 (2025), Chapter 7 asks for a dust hazard analysis of every process that grinds combustible powder. Its paragraphs 7.1.1.1 and 7.1.1.2 reach existing processes retroactively, and 7.1.4 sets a review at 5-year intervals.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>NFPA 68 and NFPA 69: Explosion Protection and Duct Isolation</h3>
+                    <p>NFPA 68 governs deflagration venting, and NFPA 69 governs inerting, containment, suppression and duct isolation. NFPA 660 (9.8.2.1, 9.8.2.2 and 9.8.3.1) calls for them on equipment over 8 ft³ (0.2 m³) with an explosion hazard. The 1,250 L grinding bin on the 800 AFG-1 exceeds that volume and lists an 80 mbar permissible operating pressure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NEC Articles 500 and 502: Classified Locations</h3>
+                    <p>NEC Articles 500 and 502, with 29 CFR 1910.307, require motors identified and marked for a Class II combustible dust location by class, group and operating temperature. The feeder motors on the Nederman MikroPul 5MA air classifying mills are listed as explosion-proof.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>29 CFR 1910.219: Belt and Pulley Guards</h3>
+                    <p>OSHA 29 CFR 1910.219 calls for guards on belts and pulleys at a height of 7 ft (2.1 m) or less from the floor or platform. The Nederman MikroPul 5MA mills in stock have belt-driven rotors.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler"></i></div>
+                    <h3>USP &lt;429&gt; and &lt;786&gt;: Particle Size Measurement</h3>
+                    <p>USP General Chapter &lt;429&gt; covers particle size by light diffraction, and &lt;786&gt; covers estimation by analytical sieving for pharmaceutical materials. Listed size data include 0.5 to 45 µm on the Aljet jet mill and D90 down to 20 µm on the Mikro 8MA air classifying mill.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>21 CFR 211.65 and 211.67: Drug Contact Surfaces</h3>
+                    <p>21 CFR 211.65 prohibits reactive, additive or absorptive contact surfaces that alter drug quality, and 211.67 requires written cleaning and maintenance procedures. The Aljet jet mill and the Mikro 8MA air classifying mills list stainless steel product contact.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.1000, Table Z-1: Workplace Dust Limits</h3>
+                    <p>OSHA 29 CFR 1910.1000, Table Z-1 limits exposure to particulates not otherwise regulated. The limits are 15 mg/m³ for total dust and 5 mg/m³ for the respirable fraction.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1853,8 +1889,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Jet Mills and Air Classifying Mills</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver jet mills and air classifying mills ready for production.</p>
+            <h2>Why Buy <span>Used Jet Mills and Air Classifying Mills</span> from International Process Plants?</h2>
+            <p>The reasons to buy used jet mills and air classifying mills from International Process Plants are used-equipment pricing, listed stock, a choice of OEMs, a wide range of specifications, offices in 15 countries and recorded unit data for review. Each purchase draws on over 46 years in process equipment and a team of nearly 150 colleagues.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1903,8 +1939,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Jet Mill</span> Works</h2>
-            <p>Buying a used jet mill from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Jet Mill</span> Work?</h2>
+            <p>Purchasing a used jet mill works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1939,7 +1975,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Jet Mill? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Jet Mill?</h2>
         <p>Send International Process Plants the throughput, particle size and motor power requirements. Our team will match the specifications against jet mills and air classifying mills currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1949,8 +1985,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Jet Mills and Air Classifying Mills</span></h2>
-            <p>International Process Plants supplies used jet mills and air classifying mills to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Jet Mills and Air Classifying Mills</span>?</h2>
+            <p>The industries that buy used jet mills and air classifying mills are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1968,12 +2004,54 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Fluidized Bed <span>Jet Mill</span> and an Air Classifying Mill?</h2>
+            <p>The difference between a fluidized bed jet mill and an air classifying mill is the grinding energy. A fluidized bed jet mill fires compressed gas through opposed nozzles, so particles break against each other with no moving parts in the grinding zone. An air classifying mill breaks the feed with hammers on a motor-driven rotor.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Fluidized Bed Jet Mill</th>
+                    <th>Air Classifying Mill</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Grinding Energy</strong></td>
+                    <td class="highlight">Compressed air through opposed nozzles</td>
+                    <td>A motor-driven rotor with hammers</td>
+                </tr>
+                <tr>
+                    <td><strong>Breakage</strong></td>
+                    <td class="highlight">Particle-on-particle collision in the fluidized bed</td>
+                    <td>Hammer impact against the feed and the liner</td>
+                </tr>
+                <tr>
+                    <td><strong>Size Control</strong></td>
+                    <td class="highlight">Classifier wheel above the grinding zone</td>
+                    <td>Internal classifier or separating wheel</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Data in Stock</strong></td>
+                    <td class="highlight">1,250 L grinding bin and 6 barg grinding air on the 800 AFG-1; 0.5 to 45 µm on the Aljet</td>
+                    <td>Up to 2,000 kg/h and D90 down to 20 µm on the Mikro 8MA</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Jet Mills and Air Classifying Mills vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used jet mill with a new OEM build below on cost, delivery, drives, mill designs and materials.</p>
+            <h2>How Do <span>Used Jet Mills and Air Classifying Mills</span> Compare with New Ones?</h2>
+            <p>Used jet mills and air classifying mills compare with new ones as existing machines against made-to-order builds. A used mill has a recorded specification, and its condition, freight and installation add to the quoted price. A new mill follows the buyer's specification and the manufacturer's build schedule.</p>
         </div>
 
         <table class="comparison-table">
@@ -2029,8 +2107,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Jet Mills and Air Classifying Mills</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used jet mills and air classifying mills from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Jet Mills and Air Classifying Mills</span>?</h2>
+            <p>Buyers ask about used jet mill inventory, savings, condition, delivery, operating principle, particle size and combustible powder codes. The answers below cover the listed Hosokawa Alpine and Aljet jet mills and the Mikro and Nederman MikroPul air classifying mills.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2097,7 +2175,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Jet Mill?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the throughput, particle size and motor power, and our team will respond with pricing and matching jet mills and air classifying mills.</p>
+        <p>Send us the throughput, particle size and motor power, and our team will respond with pricing and matching jet mills and air classifying mills. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/pulverizer/jet" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Jet Mill Inventory</a>
@@ -2450,6 +2528,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

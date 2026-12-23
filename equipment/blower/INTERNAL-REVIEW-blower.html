@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1579,8 +1638,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1608,12 +1667,419 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== TYPES (tabs) ===== -->
+<section id="equipment-types">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Types of Industrial <span>Blowers</span> Do We Offer?</h2>
+            <p>The types of industrial blowers we offer are multistage centrifugal, rotary lobe, high-speed turbo, single stage centrifugal, rotary screw and regenerative blowers. Centrifugal designs add pressure by impeller speed, positive displacement designs move a fixed volume with each turn, and regenerative designs recirculate the air through their blades.</p>
+        </div>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-multistage-centrifugal" aria-controls="type-multistage-centrifugal" aria-selected="true" class="active">Multistage Centrifugal Blower</button>
+            <button type="button" role="tab" id="tab-type-rotary-lobe" aria-controls="type-rotary-lobe" aria-selected="false" tabindex="-1">Rotary Lobe Blower</button>
+            <button type="button" role="tab" id="tab-type-turbo" aria-controls="type-turbo" aria-selected="false" tabindex="-1">High-Speed Turbo Blower</button>
+            <button type="button" role="tab" id="tab-type-single-stage-centrifugal" aria-controls="type-single-stage-centrifugal" aria-selected="false" tabindex="-1">Single Stage Centrifugal Blower</button>
+            <button type="button" role="tab" id="tab-type-rotary-screw" aria-controls="type-rotary-screw" aria-selected="false" tabindex="-1">Rotary Screw Blower</button>
+            <button type="button" role="tab" id="tab-type-regenerative" aria-controls="type-regenerative" aria-selected="false" tabindex="-1">Regenerative Blower</button>
+        </div>
+        <div class="ty-panel active" id="type-multistage-centrifugal" role="tabpanel" aria-labelledby="tab-type-multistage-centrifugal">
+            <div class="ty-photo"><img src="/assets/types/blower/multistage-centrifugal.webp" alt="Used Lone Star multistage centrifugal blower with a blue segmented casing and a coupling guard" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multistage Centrifugal Blower</h3>
+                <details class="ty-more">
+                    <summary>A multistage centrifugal blower lines up two or more impellers on one shaft. Each stage adds pressure to the same air stream before it passes to the next inside a segmented casing. Lone Star and Lamson units are in stock.</summary>
+                    <div class="ty-rest">
+                        <p>Multistage units we list:</p>
+                        <ul><li>Lone Star, 19,822 m³/h (11,667 CFM) at 0.496 bar (7.19 psi)</li><li>373 kW (500 HP) motor, direct coupled at 3,585 rpm, on the Lone Star</li><li>Lamson 604-1-3-AD in cast steel with four stages</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/blower/246936" target="_blank" rel="noopener">View the Lone Star Blower</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-lobe" role="tabpanel" aria-labelledby="tab-type-rotary-lobe">
+            <div class="ty-photo"><img src="/assets/types/blower/rotary-lobe.webp" alt="Unused Flo-Tronics FTB-RGS 1418 JV rotary lobe blower system with two black silencers on a steel skid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Lobe Blower</h3>
+                <details class="ty-more">
+                    <summary>A rotary lobe blower, known as a Roots blower or PD blower, turns two lobed rotors against each other without contact. Every turn moves a fixed volume of air even as the system pressure changes. Unused Flo-Tronics and Robuschi lobe blowers are available.</summary>
+                    <div class="ty-rest">
+                        <p>Lobe blowers and their ratings:</p>
+                        <ul><li>Flo-Tronics FTB-RGS 1418 JV with a Roots blower at 516 rpm</li><li>Robuschi RBS 65/F with three lobe rotors, 1,072 m³/h (631 CFM)</li><li>Chicago Conveyor skid with a Roots 616 RCS, 2,039 m³/h (1,200 CFM)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="btype" data-v="rot">View Rotary Blowers in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-turbo" role="tabpanel" aria-labelledby="tab-type-turbo">
+            <div class="ty-photo"><img src="/assets/types/blower/turbo.svg" alt="Cutaway drawing of a high-speed turbo blower with a motor, a speed increasing gear and one small impeller" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>High-Speed Turbo Blower</h3>
+                <details class="ty-more">
+                    <summary>A high-speed turbo blower reaches its pressure with one compact stage. A direct drive or a gear spins the impeller far above normal motor speed. Our geared example is the Kühnle, Kopp &amp; Kausch SL5a, a radial blower behind a Voith speed increaser.</summary>
+                    <div class="ty-rest">
+                        <p>The SL5a is listed with:</p>
+                        <ul><li>Blower speed of 11,350 rpm from a 1,485 rpm motor</li><li>Flow of 27,888 m³/h (16,414 CFM)</li><li>Pressure of 0.73 bar (10.6 psi)</li><li>Voith speed increaser</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/blower/103634" target="_blank" rel="noopener">View the SL5a Radial Blower</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-stage-centrifugal" role="tabpanel" aria-labelledby="tab-type-single-stage-centrifugal">
+            <div class="ty-photo"><img src="/assets/types/blower/single-stage-centrifugal.svg" alt="Cutaway drawing of a single stage centrifugal blower with one impeller inside a volute casing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Stage Centrifugal Blower</h3>
+                <details class="ty-more">
+                    <summary>A single stage centrifugal blower throws air outward from one impeller into a widening volute casing. The flow falls as the system pressure rises, so the operating point follows a curve. The Allis-Chalmers D12LR on our list is recorded as single stage.</summary>
+                    <div class="ty-rest">
+                        <p>Record of the Allis-Chalmers D12LR:</p>
+                        <ul><li>Flow of 10,194 m³/h (6,000 CFM)</li><li>Pressure of 0.414 bar (6 psi)</li><li>Operating speed of 3,600 rpm</li><li>149 kW (200 HP) motor</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/blower/1821" target="_blank" rel="noopener">View the Allis-Chalmers D12LR</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-screw" role="tabpanel" aria-labelledby="tab-type-rotary-screw">
+            <div class="ty-photo"><img src="/assets/types/blower/rotary-screw.svg" alt="Cutaway drawing of a rotary screw blower with two helical rotors between an inlet and a discharge port" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Screw Blower</h3>
+                <details class="ty-more">
+                    <summary>A rotary screw blower meshes two helical rotors that carry air along the casing. The space between the threads shrinks on the way, so the air is compressed inside the machine before discharge. We source rotary screw blowers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A rotary screw blower quote needs:</p>
+                        <ul><li>Air flow at inlet conditions</li><li>Pressure rise in bar or psi</li><li>Speed control and supply voltage</li><li>Noise limit at the installation</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-regenerative" role="tabpanel" aria-labelledby="tab-type-regenerative">
+            <div class="ty-photo"><img src="/assets/types/blower/regenerative.svg" alt="Cutaway drawing of a regenerative blower with a bladed impeller, a side channel and a stripper between the ports" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Regenerative Blower</h3>
+                <details class="ty-more">
+                    <summary>A regenerative blower spins a bladed impeller beside a side channel. Air recirculates between the blades and the channel on its way around the casing, which raises the pressure at small flows. We source regenerative blowers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a regenerative blower:</p>
+                        <ul><li>Pressure or vacuum service</li><li>Flow and pressure at the operating point</li><li>Single-phase or three-phase supply</li><li>Filter and silencer needs</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="key-features">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Are the Components of an Industrial <span>Blower</span>?</h2>
+            <p>The components of an industrial blower are the housing, impeller or rotors, shaft and bearings, drive, inlet filter and silencer. Bare blowers and complete packages both appear in our inventory, so the component list shows what a plant still has to add before startup.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Blower?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Housing</h3>
+                    <p>The housing collects the air and converts its speed into pressure. Carbon steel, stainless steel and fiberglass housings are on the list.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Impeller or Rotors</h3>
+                    <p>The impeller moves air by centrifugal force, and rotors move it by trapped volume. Titanium impellers and three lobe rotors are two of the listed forms.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Shaft and Bearings</h3>
+                    <p>The shaft and bearings carry the rotating element at its rated speed. That speed runs from 516 rpm on a Flo-Tronics system to 11,350 rpm on a Kühnle, Kopp &amp; Kausch SL5a.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive transfers motor power by belt or direct coupling. Two large radial blowers add a Voith speed increaser between motor and impeller.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Inlet Filter</h3>
+                    <p>The inlet filter keeps dust out of the blower. An unused Robuschi RBS 65/F package comes with inlet and exhaust filters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-volume-mute"></i></div>
+                    <h3>Silencer</h3>
+                    <p>The silencer reduces inlet and discharge noise. Compact units with silencers include the Aerzen GMA11.4 and the Chicago Conveyor 616 RCS skid.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="construction-materials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Materials Are Industrial <span>Blowers</span> Made Of?</h2>
+            <p>Industrial blowers are made of carbon steel, stainless steel, titanium and fiberglass, and some housings carry a Halar lining. The air stream decides the material, because moisture, chemicals and heat each attack a blower differently.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Industrial Blowers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel combines strength and weldability for dry, non-corrosive air. It leads our blower listings with 42 entries.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and keeps its strength at raised temperature. Grades 304, 316 and 321 are represented, on Buffalo Forge, Meidinger, Buhler and FIMA units among others.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Titanium</h3>
+                    <p>Titanium pairs high strength and chloride resistance with low weight. A pair of FIMA RC1 U80 blowers has titanium impellers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fill-drip"></i></div>
+                    <h3>Halar Lining</h3>
+                    <p>Halar lining is a fluoropolymer barrier against corrosive vapor. The same FIMA pair sets its impellers in Halar lined housings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Fiberglass</h3>
+                    <p>Fiberglass resists wet, corrosive fumes at moderate temperature. The unused Hartzell 42-14-FH3 radial blower is built from it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="impellers">
+    <div class="container">
+        <div class="section-header">
+            <h2>Which <span>Blower</span> Impeller Types Match Each Air Stream?</h2>
+            <p>The blower impeller types that match each air stream are airfoil and forward curved wheels for clean air, backward inclined wheels for steady power, and radial or radial tip wheels for dust. Blade shape decides how a centrifugal blower handles clean, dusty or sticky air, and listings name the wheel where the source states it.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Blower Impeller Types Match Each Air Stream?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plane"></i></div>
+                    <h3>Airfoil</h3>
+                    <p>Airfoil wheels carry hollow, wing-shaped blades that reach high efficiency in clean, dry air. Dust and moisture unbalance the blades.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-undo"></i></div>
+                    <h3>Backward Inclined</h3>
+                    <p>Backward inclined wheels lean flat or curved blades away from rotation. Efficiency is high, and the power curve does not overload the motor.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-asterisk"></i></div>
+                    <h3>Radial</h3>
+                    <p>Radial wheels run straight blades out from the hub and shed dust and stringy material at a lower efficiency. The Hartzell 42-14-FH3 has this flat blade design.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-star-of-life"></i></div>
+                    <h3>Radial Tip</h3>
+                    <p>Radial tip wheels curve at the heel and straighten at the tip. They handle light dust with better efficiency than a radial wheel.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-redo"></i></div>
+                    <h3>Forward Curved</h3>
+                    <p>Forward curved wheels bend shallow blades into the rotation. They move a high volume of clean air at low pressure and low speed.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CODES AND STANDARDS ===== -->
+<section id="standards">
+    <div class="container">
+        <div class="section-header">
+            <h2>Which Codes and Standards Do Industrial <span>Blowers</span> Follow?</h2>
+            <p>The codes and standards that industrial blowers follow are ANSI/AMCA 210, ASME PTC 10, ASME PTC 13, API Standard 673, two OSHA rules and the ATEX Directive. They define how a fan is rated, how a blower package is tested and how its belt drive is guarded. The plant engineer and the local authority decide which ones govern an installation.</p>
+        </div>
+
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Do Industrial Blowers Follow?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>ANSI/AMCA 210: Fan Rating Tests</h3>
+                    <p>ANSI/AMCA 210, also ANSI/ASHRAE 51, sets uniform laboratory tests of fan airflow, pressure, power and speed. A rating such as 5,500 CFM at 15 in static pressure on the New York Blower Series 20 GI rests on this kind of test. Positive displacement machines are outside its scope.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME PTC 10: Centrifugal Stage Performance</h3>
+                    <p>ASME PTC 10 provides performance test methods for the compressing stage of axial and centrifugal machines. Blowers rated by flow and discharge pressure, such as the Hoffman 65207B, fall in this group.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>ASME PTC 13: Complete Blower Packages</h3>
+                    <p>ASME PTC 13 compares electric power input with delivered air for whole blower systems, both dynamic and rotary positive displacement. Aerzen GMA packages combine the motor, silencer and drive that a wire-to-air test includes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>API Standard 673: Process Service Fans</h3>
+                    <p>API Standard 673 lists minimum requirements for continuous duty centrifugal fans that serve the petroleum, chemical and gas industries. Positive displacement blowers are excluded.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.219: Belt Drive Guards</h3>
+                    <p>OSHA 29 CFR 1910.219 calls for guards on pulleys with any part 7 ft (2.13 m) or less above the floor or platform. Belts and couplings between motor and blower come under the rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-volume-up"></i></div>
+                    <h3>OSHA 29 CFR 1910.95: Noise Exposure</h3>
+                    <p>OSHA 29 CFR 1910.95 requires a hearing conservation program where exposure reaches 85 dBA as an 8-hour average. Silencers and sound enclosures on Aerzen, Hoffman and Schenck units reduce the noise at the source.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>ATEX Directive 2014/34/EU: Ex Motors</h3>
+                    <p>ATEX Directive 2014/34/EU covers equipment intended for potentially explosive atmospheres in the European Union. Motors on Hansa and Meidinger units show Ex II 2G, EEx e II and Ex e T3 markings.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section id="advantages">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Buy Used Industrial <span>Blowers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used blowers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
+        </div>
+
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Reduce Capital Cost by Up to 50%</h3>
+                <p>International Process Plants reduces the capital cost of an air or gas handling project, since buying used saves up to 50% of capital and 90% of lead time versus buying new. Pricing follows blower type, flow rate, material and included motor, and we quote each blower on request.</p>
+                <a href="https://internationalprocessplants.com/contact/" class="card-link">Request a Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-truck-fast"></i></div>
+                <h3>Restore Production Capacity Faster</h3>
+                <p>In-stock blowers from International Process Plants restore airflow without a blower factory queue, because every listed unit ships from existing inventory on the buyer's schedule.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Check Availability <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-industry"></i></div>
+                <h3>Simplify OEM Matching</h3>
+                <p>International Process Plants simplifies OEM matching by stocking blowers from Hoffman, Aerzen, Fuller, Hansa, FIMA, Gardner Denver, Robuschi, New York Blower, Lamson and Buffalo Forge. Model numbers such as Hoffman 65207B, Robuschi RVT-60/V and Lamson 604-1-3-AD appear on the listings, so a plant matches the blower already in service.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Browse Manufacturers <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Optimize Specification Matching</h3>
+                <p>International Process Plants optimizes specification matching by stocking a wide range of blowers, from 255 m³/h (150 CFM) to 88,452 m³/h (52,061 CFM), at pressures up to 1.03 bar (15 psi). Listed materials span carbon steel, stainless steel 304, 316 and 321, titanium with a Halar lined housing, and fiberglass.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">View Materials <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-globe"></i></div>
+                <h3>Strengthen Local Support in 15 Countries</h3>
+                <p>International Process Plants strengthens local support for blower buyers through offices in 15 countries, from the United States, Canada, Mexico and Brazil to Germany, France, Italy, Portugal, Romania, Turkey, the Czech Republic and the United Kingdom, and on to India, China and Pakistan. Our regional teams arrange inspection of a blower and coordinate its freight from the office closest to the buyer.</p>
+                <a href="https://internationalprocessplants.com/contact/" class="card-link">Find Nearest Office <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-tags"></i></div>
+                <h3>Secure Informed Purchases</h3>
+                <p>International Process Plants secures informed purchases by listing blowers in good used, refurbished and unused surplus condition. The data sheet for a blower adds a condition report with photographs.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Browse by Condition <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Does Purchasing a <span>Used Blower</span> Work?</h2>
+            <p>Purchasing a used blower works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Submit Requirements</h4>
+                <p>Send International Process Plants the blower specifications: gas handled, flow rate in CFM or m³/h, inlet and discharge pressure, gas temperature, material and motor voltage. Our team matches the specifications to available blowers.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Receive Data Package</h4>
+                <p>International Process Plants sends a detailed equipment data sheet with flow rate, pressure, speed, motor power, material, dimensions and a condition report with photographs.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Inspect the Equipment</h4>
+                <p>International Process Plants arranges an on-site visit or a live video walkthrough of the blower with a member of our team at one of our global locations.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Refurbishment Options</h4>
+                <p>The condition report and the plant's flow, pressure and motor supply requirements set the refurbishment scope for a blower. Our team answers questions about refurbishing a specific blower before purchase.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h4>Packaging &amp; Delivery</h4>
+                <p>International Process Plants coordinates packaging, crating, freight and delivery for each blower.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="cta-banner">
+    <div class="container">
+        <h2>Looking for a Specific Blower?</h2>
+        <p>Send International Process Plants the flow rate, pressure, gas and motor power requirements. Our team will match the specifications against blowers currently in stock and provide a detailed quote.</p>
+        <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
+    </div>
+</div>
+
+<!-- ===== INDUSTRIES SERVED ===== -->
+<section id="industries">
+    <div class="container">
+        <div class="section-header">
+            <h2>Which Industries Buy <span>Used Blowers</span>?</h2>
+            <p>The industries that buy used blowers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
+        </div>
+
+        <div class="industry-grid">
+            <div class="industry-tag"><i class="fas fa-pills"></i> Pharmaceutical</div>
+            <div class="industry-tag"><i class="fas fa-flask"></i> Chemical Processing</div>
+            <div class="industry-tag"><i class="fas fa-dna"></i> Biotechnology</div>
+            <div class="industry-tag"><i class="fas fa-wheat-awn"></i> Food &amp; Beverage</div>
+            <div class="industry-tag"><i class="fas fa-pump-soap"></i> Cosmetics</div>
+            <div class="industry-tag"><i class="fas fa-vial"></i> Fine Chemicals</div>
+            <div class="industry-tag"><i class="fas fa-seedling"></i> Agrochemicals</div>
+            <div class="industry-tag"><i class="fas fa-link"></i> Polymers &amp; Resins</div>
+            <div class="industry-tag"><i class="fas fa-droplet"></i> Paints &amp; Coatings</div>
+            <div class="industry-tag"><i class="fas fa-oil-well"></i> Petrochemicals</div>
+        </div>
+    </div>
+</section>
+
 <!-- ===== COMPARISON ===== -->
 <section id="comparison">
     <div class="container">
         <div class="section-header">
-            <h2>Centrifugal vs <span>Positive Displacement Blowers</span></h2>
-            <p>International Process Plants stocks centrifugal blowers and positive displacement blowers, and the two respond in opposite ways when system pressure changes: a centrifugal blower loses flow as pressure climbs, while a positive displacement blower holds its flow close to constant at a fixed speed.</p>
+            <h2>What Is the Difference Between Centrifugal and Positive Displacement <span>Blowers</span>?</h2>
+            <p>The difference between centrifugal and positive displacement blowers is their response to a change in system pressure. A centrifugal blower loses flow as pressure climbs, while a positive displacement blower holds its flow close to constant at a fixed speed. Flow control, drive and pressure range follow from that behavior.</p>
         </div>
 
         <table class="comparison-table">
@@ -1665,385 +2131,12 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="equipment-types">
-    <div class="container">
-        <div class="section-header">
-            <h2>Types of Industrial Blowers</h2>
-            <p>International Process Plants stocks centrifugal and rotary blowers, and regenerative blowers complete the three main types. Centrifugal blowers add pressure by impeller speed, and positive displacement blowers move a fixed volume with each turn.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Blower Type</th>
-                    <th>Design</th>
-                    <th>Flow and Pressure Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Single Stage Centrifugal Blower</strong></td>
-                    <td class="highlight">One impeller in a volute casing</td>
-                    <td>Flow falls as the system pressure rises</td>
-                </tr>
-                <tr>
-                    <td><strong>Multistage Centrifugal Blower</strong></td>
-                    <td class="highlight">Two or more impellers in series on one shaft</td>
-                    <td>Each stage adds pressure to the same air stream</td>
-                </tr>
-                <tr>
-                    <td><strong>High-Speed Turbo Blower</strong></td>
-                    <td class="highlight">Direct-drive or geared impeller at high speed</td>
-                    <td>Reaches its pressure with one compact stage</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Lobe Blower</strong></td>
-                    <td class="highlight">Two lobed rotors turning against each other, known as a Roots blower or PD blower</td>
-                    <td>Moves a fixed volume per turn as pressure changes</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Screw Blower</strong></td>
-                    <td class="highlight">Two meshing helical rotors</td>
-                    <td>Compresses the air inside the casing before discharge</td>
-                </tr>
-                <tr>
-                    <td><strong>Regenerative Blower</strong></td>
-                    <td class="highlight">Bladed impeller beside a side channel</td>
-                    <td>Recirculates air through the blades to raise pressure at small flows</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="key-features">
-    <div class="container">
-        <div class="section-header">
-            <h2>Components of an Industrial Blower</h2>
-            <p>International Process Plants records the drive, motor and accessories listed with each blower. Bare blowers and complete packages both appear in the inventory, so the component list shows what a plant still has to add.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Housing</strong></td>
-                    <td class="highlight">Collects the air and converts its speed into pressure</td>
-                    <td>Carbon steel, stainless steel and fiberglass housings</td>
-                </tr>
-                <tr>
-                    <td><strong>Impeller or Rotors</strong></td>
-                    <td class="highlight">Move the air by centrifugal force or by trapped volume</td>
-                    <td>Titanium impellers and three lobe rotors</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft and Bearings</strong></td>
-                    <td class="highlight">Carry the rotating element at its rated speed</td>
-                    <td>Speeds from 516 rpm to 11,350 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Transfers motor power by belt or direct coupling</td>
-                    <td>Belt driven and direct coupled units, and Voith speed increasers</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet Filter</strong></td>
-                    <td class="highlight">Keeps dust out of the blower</td>
-                    <td>Packages with inlet filter and discharge manifold</td>
-                </tr>
-                <tr>
-                    <td><strong>Silencer</strong></td>
-                    <td class="highlight">Reduces inlet and discharge noise</td>
-                    <td>Compact units with silencers</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="construction-materials">
-    <div class="container">
-        <div class="section-header">
-            <h2>Industrial Blower Materials of Construction</h2>
-            <p>International Process Plants offers blowers in carbon steel, stainless steel, titanium and fiberglass. The air stream decides the material, because moisture, chemicals and heat each attack a blower differently.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Form</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Strength and weldability for dry, non-corrosive air</td>
-                    <td>The leading housing material in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Corrosion resistance and strength at raised temperature</td>
-                    <td>Grades 304, 316 and 321</td>
-                </tr>
-                <tr>
-                    <td><strong>Titanium</strong></td>
-                    <td class="highlight">High strength and chloride resistance at low weight</td>
-                    <td>Titanium impellers</td>
-                </tr>
-                <tr>
-                    <td><strong>Halar Lining</strong></td>
-                    <td class="highlight">A fluoropolymer barrier against corrosive vapor</td>
-                    <td>Halar lined housings paired with titanium impellers</td>
-                </tr>
-                <tr>
-                    <td><strong>Fiberglass</strong></td>
-                    <td class="highlight">Resistance to wet, corrosive fumes at moderate temperature</td>
-                    <td>Fiberglass blower</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="impellers">
-    <div class="container">
-        <div class="section-header">
-            <h2>Blower Impeller Types by Air Stream</h2>
-            <p>International Process Plants names the blower type on each listing where the source states it. Impeller blade shape decides how a centrifugal blower handles clean, dusty or sticky air.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Impeller Type</th>
-                    <th>Blade Shape</th>
-                    <th>Behavior in the Air Stream</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Airfoil</strong></td>
-                    <td class="highlight">Hollow, wing-shaped blades</td>
-                    <td>High efficiency in clean, dry air; dust and moisture unbalance the blades</td>
-                </tr>
-                <tr>
-                    <td><strong>Backward Inclined</strong></td>
-                    <td class="highlight">Flat or curved blades that lean away from rotation</td>
-                    <td>High efficiency and a power curve that does not overload</td>
-                </tr>
-                <tr>
-                    <td><strong>Radial</strong></td>
-                    <td class="highlight">Straight blades from the hub</td>
-                    <td>Sheds dust and stringy material at lower efficiency</td>
-                </tr>
-                <tr>
-                    <td><strong>Radial Tip</strong></td>
-                    <td class="highlight">Curved heel with a radial tip</td>
-                    <td>Handles light dust with better efficiency than a radial wheel</td>
-                </tr>
-                <tr>
-                    <td><strong>Forward Curved</strong></td>
-                    <td class="highlight">Shallow blades curved into rotation</td>
-                    <td>High volume at low pressure and low speed in clean air</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CODES AND STANDARDS ===== -->
-<section id="standards">
-    <div class="container">
-        <div class="section-header">
-            <h2>Codes and Standards for Industrial Blowers</h2>
-            <p>International Process Plants lists centrifugal, rotary and exhaust blowers, and separate documents define how a fan is rated, how a blower package is tested and how its belt drive is guarded. The plant engineer and the local authority decide which of them apply to an installation.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Airflow and static pressure ratings, such as 5,500 CFM at 15 in on the New York Blower Series 20 GI</strong></td>
-                    <td class="highlight">ANSI/AMCA 210 (ANSI/ASHRAE 51): laboratory methods of testing fans</td>
-                    <td>Uniform tests of airflow, pressure, power and speed; positive displacement machines are outside its scope</td>
-                </tr>
-                <tr>
-                    <td><strong>Centrifugal blowers rated by flow and discharge pressure, such as the Hoffman 65207B</strong></td>
-                    <td class="highlight">ASME PTC 10: axial and centrifugal compressors</td>
-                    <td>Performance test methods for the compressing stage itself</td>
-                </tr>
-                <tr>
-                    <td><strong>Packaged blowers with motor, silencer and drive, such as the Aerzen GMA units</strong></td>
-                    <td class="highlight">ASME PTC 13: wire-to-air performance test code for blower systems</td>
-                    <td>Electric power input against delivered air for dynamic and rotary positive displacement packages</td>
-                </tr>
-                <tr>
-                    <td><strong>Centrifugal fans in petroleum, chemical and gas industry services</strong></td>
-                    <td class="highlight">API Standard 673: centrifugal fans</td>
-                    <td>Minimum requirements for continuous duty fans; positive displacement blowers are excluded</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt drives and couplings between motor and blower</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards for pulleys with any part 7 ft (2.13 m) or less above the floor or platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Silencers and sound enclosures on the Aerzen, Hoffman and Schenck units</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.95: occupational noise exposure</td>
-                    <td>A hearing conservation program where exposure reaches 85 dBA as an 8-hour average</td>
-                </tr>
-                <tr>
-                    <td><strong>Ex II 2G, EEx e II and Ex e T3 motor markings on Hansa and Meidinger units</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU</td>
-                    <td>Equipment intended for potentially explosive atmospheres in the European Union</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== ADVANTAGES ===== -->
-<section id="advantages">
-    <div class="container">
-        <div class="section-header">
-            <h2>Advantages of Buying <span>Used Blowers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial blowers ready for production. Blower buyers secure centrifugal, rotary and exhaust designs in one inventory, with bare units and complete motor-driven packages listed as such.</p>
-        </div>
-
-        <div class="advantage-grid">
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-piggy-bank"></i></div>
-                <h3>Reduce Capital Cost by Up to 50%</h3>
-                <p>International Process Plants reduces the capital cost of an air or gas handling project, since buying used saves up to 50% of capital and 90% of lead time versus buying new. Pricing follows blower type, flow rate, material and included motor, and we quote each blower on request.</p>
-                <a href="https://internationalprocessplants.com/contact/" class="card-link">Request a Quote <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-truck-fast"></i></div>
-                <h3>Restore Production Capacity Faster</h3>
-                <p>In-stock blowers from International Process Plants restore airflow without a blower factory queue, because every listed unit ships from existing inventory on the buyer's schedule.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Check Availability <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-industry"></i></div>
-                <h3>Simplify OEM Matching</h3>
-                <p>International Process Plants simplifies OEM matching by stocking blowers from Hoffman, Aerzen, Fuller, Hansa, FIMA, Gardner Denver, Robuschi, New York Blower, Lamson and Buffalo Forge. Model numbers such as Hoffman 65207B, Robuschi RVT-60/V and Lamson 604-1-3-AD appear on the listings, so a plant matches the blower already in service.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Browse Manufacturers <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-layer-group"></i></div>
-                <h3>Optimize Specification Matching</h3>
-                <p>International Process Plants optimizes specification matching by stocking a wide range of blowers, from 255 m³/h (150 CFM) to 88,452 m³/h (52,061 CFM), at pressures up to 1.03 bar (15 psi). Listed materials span carbon steel, stainless steel 304, 316 and 321, titanium with a Halar lined housing, and fiberglass.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">View Materials <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-globe"></i></div>
-                <h3>Strengthen Local Support in 15 Countries</h3>
-                <p>International Process Plants strengthens local support for blower buyers through offices in 15 countries, from the United States, Canada, Mexico and Brazil to Germany, France, Italy, Portugal, Romania, Turkey, the Czech Republic and the United Kingdom, and on to India, China and Pakistan. Our regional teams arrange inspection of a blower and coordinate its freight from the office closest to the buyer.</p>
-                <a href="https://internationalprocessplants.com/contact/" class="card-link">Find Nearest Office <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-tags"></i></div>
-                <h3>Secure Informed Purchases</h3>
-                <p>International Process Plants secures informed purchases by listing blowers in good used, refurbished and unused surplus condition. The data sheet for a blower adds a condition report with photographs.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="card-link">Browse by Condition <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== PROCESS ===== -->
-<section id="process">
-    <div class="container">
-        <div class="section-header">
-            <h2>How Purchasing a <span>Used Blower</span> Works</h2>
-            <p>Buying a used blower from International Process Plants follows five steps, from specification to delivery.</p>
-        </div>
-
-        <div class="process-grid">
-            <div class="process-step">
-                <div class="step-number">1</div>
-                <h4>Submit Requirements</h4>
-                <p>Send International Process Plants the blower specifications: gas handled, flow rate in CFM or m³/h, inlet and discharge pressure, gas temperature, material and motor voltage. Our team matches the specifications to available blowers.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">2</div>
-                <h4>Receive Data Package</h4>
-                <p>International Process Plants sends a detailed equipment data sheet with flow rate, pressure, speed, motor power, material, dimensions and a condition report with photographs.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">3</div>
-                <h4>Inspect the Equipment</h4>
-                <p>International Process Plants arranges an on-site visit or a live video walkthrough of the blower with a member of our team at one of our global locations.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">4</div>
-                <h4>Refurbishment Options</h4>
-                <p>The condition report and the plant's flow, pressure and motor supply requirements set the refurbishment scope for a blower. Our team answers questions about refurbishing a specific blower before purchase.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">5</div>
-                <h4>Packaging &amp; Delivery</h4>
-                <p>International Process Plants coordinates packaging, crating, freight and delivery for each blower.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="cta-banner">
-    <div class="container">
-        <h2>Need a Blower? Ask Our Experts.</h2>
-        <p>Send International Process Plants the flow rate, pressure, gas and motor power requirements. Our team will match the specifications against blowers currently in stock and provide a detailed quote.</p>
-        <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
-    </div>
-</div>
-
-<!-- ===== INDUSTRIES SERVED ===== -->
-<section id="industries">
-    <div class="container">
-        <div class="section-header">
-            <h2>Industries That Buy <span>Used Blowers</span></h2>
-            <p>International Process Plants supplies used blowers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
-        </div>
-
-        <div class="industry-grid">
-            <div class="industry-tag"><i class="fas fa-pills"></i> Pharmaceutical</div>
-            <div class="industry-tag"><i class="fas fa-flask"></i> Chemical Processing</div>
-            <div class="industry-tag"><i class="fas fa-dna"></i> Biotechnology</div>
-            <div class="industry-tag"><i class="fas fa-wheat-awn"></i> Food &amp; Beverage</div>
-            <div class="industry-tag"><i class="fas fa-pump-soap"></i> Cosmetics</div>
-            <div class="industry-tag"><i class="fas fa-vial"></i> Fine Chemicals</div>
-            <div class="industry-tag"><i class="fas fa-seedling"></i> Agrochemicals</div>
-            <div class="industry-tag"><i class="fas fa-link"></i> Polymers &amp; Resins</div>
-            <div class="industry-tag"><i class="fas fa-droplet"></i> Paints &amp; Coatings</div>
-            <div class="industry-tag"><i class="fas fa-oil-well"></i> Petrochemicals</div>
-        </div>
-    </div>
-</section>
-
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Blowers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used blower with a new OEM build below on cost, delivery, flow rate, blower types and materials.</p>
+            <h2>How Do <span>Used Blowers</span> Compare with New Ones?</h2>
+            <p>Used blowers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the flow rate, blower types and materials already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2099,8 +2192,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Blowers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used blowers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Blowers</span>?</h2>
+            <p>Buyers ask about used blower stock, savings, condition, delivery, sizing, high flow units, rotary designs and corrosion resistant materials. Ratings in the answers below come from listed Hoffman, Aerzen, Fuller, FIMA, Robuschi, New York Blower and Lone Star machines.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2171,7 +2264,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Blower?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the flow rate, pressure, gas and motor power, and our team will respond with pricing and matching blowers.</p>
+        <p>Send us the flow rate, pressure, gas and motor power, and our team will respond with pricing and matching blowers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/blower" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Blower Inventory</a>
@@ -2524,6 +2617,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1283,6 +1283,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1416,8 +1475,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <!-- ===== SOURCING (no units listed on IMS) ===== -->
 <section class="rf-wrap" id="sourcing" style="padding: 48px 0;">
 <div class="container">
-<div class="section-header"><h2>Static Mixers Sourced <span>to Specification</span></h2></div>
-<section class="rf"><div class="empty-state"><p>International Process Plants sources used static mixers to specification and adds each unit to the listing as it arrives. Our sourcing team searches the global used equipment market for the element type, housing material, line size, end connections and design pressure a plant specifies, and returns candidate units with data sheets and photographs. A plant can buy a static mixer matched to its specification by starting a sourcing request, and our used mixers page lists the dynamic mixers in inventory today.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/mixer/"><i class="fas fa-blender"></i> See Our Used Mixers</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/static-mixer" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Static Mixers</a></div></div></section>
+<div class="section-header"><h2>How Does a Plant Source a <span>Used Static Mixer</span>?</h2></div>
+<section class="rf"><div class="empty-state"><p>A plant sources a used static mixer by sending International Process Plants the element type, housing material, line size, end connections and design pressure. Our sourcing team searches the global used equipment market and returns candidate units with data sheets and photographs. Plants that want to buy a static mixer start with a sourcing request, and our used mixers page lists the dynamic mixers in inventory.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/mixer/"><i class="fas fa-blender"></i> See Our Used Mixers</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/static-mixer" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Static Mixers</a></div></div></section>
 </div>
 </section>
 
@@ -1435,8 +1494,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1464,102 +1523,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Static Mixers vs <span>Dynamic Mixers</span></h2>
-            <p>International Process Plants supplies both mixer designs, static mixers sourced to specification and dynamic mixers from our used mixer inventory, and the source of the mixing energy separates them. A static mixer draws its mixing energy from the pressure drop of the process stream across fixed elements inside the pipe, while a dynamic mixer spends motor power on a rotating impeller, rotor or agitator, inline or in a vessel.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Static Mixer</th>
-                    <th>Dynamic Mixer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Moving Parts</strong></td>
-                    <td class="highlight">None: stationary elements fixed in the housing</td>
-                    <td>Motor-driven impeller, rotor or agitator with shaft seals and bearings</td>
-                </tr>
-                <tr>
-                    <td><strong>Mixing Energy</strong></td>
-                    <td class="highlight">Pressure drop across the elements, supplied by the line pump</td>
-                    <td>Shaft power from the drive motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Operating Mode</strong></td>
-                    <td class="highlight">Continuous inline mixing of flowing streams</td>
-                    <td>Batch mixing in a vessel or continuous inline mixing</td>
-                </tr>
-                <tr>
-                    <td><strong>Mixing Control</strong></td>
-                    <td class="highlight">Set by the element count and the flow rates through the housing</td>
-                    <td>Set by rotor speed, independent of line flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Installed Footprint</strong></td>
-                    <td class="highlight">A pipe section in the process line</td>
-                    <td>A vessel or inline housing with its drive</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Static Mixers</h2>
-            <p>International Process Plants sources static mixers by element geometry, because the element decides how the stream divides. The main types are helical, plate-type, corrugated, X-grid and wafer static mixers.</p>
+            <h2>What Are the Types of <span>Static Mixers</span>?</h2>
+            <p>The types of static mixers are helical, plate-type, corrugated plate, X-grid, wafer and removable element mixers. Element geometry separates them, because the element decides how the stream divides. We source every design to the plant&#x27;s specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Static Mixer Type</th>
-                    <th>Element Design</th>
-                    <th>Mixing Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Helical Static Mixer</strong></td>
-                    <td class="highlight">Alternating left-hand and right-hand twisted elements, the classic helical mixer</td>
-                    <td>Splits and rotates the stream at every element</td>
-                </tr>
-                <tr>
-                    <td><strong>Plate-Type Static Mixer</strong></td>
-                    <td class="highlight">Angled tabs or semi-elliptical plates fixed in the pipe</td>
-                    <td>Creates vortices in turbulent flow at a low pressure drop</td>
-                </tr>
-                <tr>
-                    <td><strong>Corrugated Plate Static Mixer</strong></td>
-                    <td class="highlight">Stacked corrugated sheets with crossing channels</td>
-                    <td>Divides the stream into crossing layers</td>
-                </tr>
-                <tr>
-                    <td><strong>X-Grid Static Mixer</strong></td>
-                    <td class="highlight">Crossed bars set at an angle to the flow</td>
-                    <td>Divides and recombines viscous laminar flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Wafer Static Mixer</strong></td>
-                    <td class="highlight">Short body clamped between two pipe flanges</td>
-                    <td>Mixes within a short pipe length</td>
-                </tr>
-                <tr>
-                    <td><strong>Removable Element Mixer</strong></td>
-                    <td class="highlight">Static mixer elements that slide out of the housing as one insert</td>
-                    <td>Opens the housing and the elements for cleaning</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-helical" aria-controls="type-helical" aria-selected="true" class="active">Helical Static Mixer</button>
+            <button type="button" role="tab" id="tab-type-plate-type" aria-controls="type-plate-type" aria-selected="false" tabindex="-1">Plate-Type Static Mixer</button>
+            <button type="button" role="tab" id="tab-type-corrugated" aria-controls="type-corrugated" aria-selected="false" tabindex="-1">Corrugated Plate Static Mixer</button>
+            <button type="button" role="tab" id="tab-type-x-grid" aria-controls="type-x-grid" aria-selected="false" tabindex="-1">X-Grid Static Mixer</button>
+            <button type="button" role="tab" id="tab-type-wafer" aria-controls="type-wafer" aria-selected="false" tabindex="-1">Wafer Static Mixer</button>
+            <button type="button" role="tab" id="tab-type-removable" aria-controls="type-removable" aria-selected="false" tabindex="-1">Removable Element Mixer</button>
+        </div>
+        <div class="ty-panel active" id="type-helical" role="tabpanel" aria-labelledby="tab-type-helical">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/helical.svg" alt="Cutaway drawing of a helical static mixer with alternating twisted elements inside a pipe" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Helical Static Mixer</h3>
+                <details class="ty-more">
+                    <summary>A helical static mixer lines up twisted elements with alternating left-hand and right-hand turns. Each element splits the stream in two and rotates it before the next edge cuts it again. We source helical static mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a helical mixer request:</p>
+                        <ul><li>Element count and pipe diameter</li><li>Flow rate and viscosity of each stream</li><li>Allowable pressure drop</li><li>Fixed or removable elements</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-plate-type" role="tabpanel" aria-labelledby="tab-type-plate-type">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/plate-type.svg" alt="Cutaway drawing of a plate-type static mixer with angled tabs creating vortices behind them" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Plate-Type Static Mixer</h3>
+                <details class="ty-more">
+                    <summary>A plate-type static mixer fixes angled tabs or semi-elliptical plates to the pipe wall. Turbulent flow curls into vortices behind each plate at a low pressure drop. We source plate-type static mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a plate-type mixer, send us:</p>
+                        <ul><li>Pipe or duct size</li><li>Main flow rate and dosing rate</li><li>Pressure available on the line</li><li>Straight pipe length downstream</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-corrugated" role="tabpanel" aria-labelledby="tab-type-corrugated">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/corrugated.svg" alt="Cutaway drawing of a corrugated plate static mixer with crossing channels in alternating elements" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Corrugated Plate Static Mixer</h3>
+                <details class="ty-more">
+                    <summary>A corrugated plate static mixer stacks corrugated sheets so that their channels cross. The stream divides into layers that slide over one another and change direction at the next element. We source corrugated plate static mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A corrugated plate enquiry names:</p>
+                        <ul><li>Gas, liquid or two-phase duty</li><li>Pipe diameter and element count</li><li>Sheet and housing material</li><li>Design temperature and pressure</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-x-grid" role="tabpanel" aria-labelledby="tab-type-x-grid">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/x-grid.svg" alt="Cutaway drawing of an X-grid static mixer with crossed bars set at an angle to the flow" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>X-Grid Static Mixer</h3>
+                <details class="ty-more">
+                    <summary>An X-grid static mixer sets crossed bars at an angle to the flow. The bars cut viscous laminar flow into strands, and the strands recombine in a new order. We source X-grid static mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>X-grid sourcing depends on:</p>
+                        <ul><li>Viscosity of each stream at line temperature</li><li>Mass flow rate</li><li>Pump pressure on the line</li><li>Jacketed or plain housing</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-wafer" role="tabpanel" aria-labelledby="tab-type-wafer">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/wafer.svg" alt="Cutaway drawing of a wafer static mixer clamped between two pipe flanges" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Wafer Static Mixer</h3>
+                <details class="ty-more">
+                    <summary>A wafer static mixer places its elements in a short body clamped between two pipe flanges. The mixer works within a short pipe length and shares the bolts of the flange pair. We source wafer static mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The flange pair sets these wafer mixer details:</p>
+                        <ul><li>Flange standard, size and pressure class</li><li>Face-to-face space on the line</li><li>Injection port position</li><li>Gasket and body material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-removable" role="tabpanel" aria-labelledby="tab-type-removable">
+            <div class="ty-photo"><img src="/assets/types/mixer-static/removable.svg" alt="Cutaway drawing of a removable element static mixer with its insert sliding out of the housing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Removable Element Mixer</h3>
+                <details class="ty-more">
+                    <summary>A removable element mixer holds its static mixer elements on one insert that slides out of the housing. The open housing and the bare elements are then both free to clean and inspect. We source removable element mixers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Plants looking for a removable insert specify:</p>
+                        <ul><li>Element type on the insert</li><li>Withdrawal space beside the line</li><li>Sanitary clamp or flanged ends</li><li>Surface finish and cleaning method</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1567,51 +1629,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Key Features of Static Mixers</h2>
-            <p>International Process Plants matches a sourced static mixer to a process line by six design features: the mixing elements, the housing, the injection port, the element mounting, the end connections and the jacket. The elements perform the mixing, and the other five fix how the unit fits, feeds and serves the line.</p>
+            <h2>What Are the Key Features of a <span>Static Mixer</span>?</h2>
+            <p>The key features of a static mixer are the mixing elements, housing, injection port, element mounting, end connections and jacket. The elements perform the mixing, and the other five fix how the unit fits, feeds and serves the process line.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Feature</th>
-                    <th>Design Options</th>
-                    <th>Function in the Mixer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Mixing Elements</strong></td>
-                    <td class="highlight">Helical, plate, corrugated or X-grid elements, each turned 90 degrees from the one before</td>
-                    <td>Divide, rotate and recombine the stream at every element</td>
-                </tr>
-                <tr>
-                    <td><strong>Housing</strong></td>
-                    <td class="highlight">Pipe section, static mixer tube or short wafer body</td>
-                    <td>Contains the line pressure and holds the elements in the flow path</td>
-                </tr>
-                <tr>
-                    <td><strong>Injection Port</strong></td>
-                    <td class="highlight">Fixed nozzle or removable quill upstream of the elements</td>
-                    <td>Feeds the second stream into the line before mixing starts</td>
-                </tr>
-                <tr>
-                    <td><strong>Element Mounting</strong></td>
-                    <td class="highlight">Welded in place or removable as an insert</td>
-                    <td>Removable elements slide out of the housing for cleaning and inspection</td>
-                </tr>
-                <tr>
-                    <td><strong>End Connections</strong></td>
-                    <td class="highlight">Threaded, weld or sanitary clamp ends, or a flanged static mixer body</td>
-                    <td>Join the mixer to the existing pipe without a separate foundation</td>
-                </tr>
-                <tr>
-                    <td><strong>Jacket</strong></td>
-                    <td class="highlight">Optional jacketed housing</td>
-                    <td>Heats or cools the stream while the elements mix it</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Key Features of a Static Mixer?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-random"></i></div>
+                    <h3>Mixing Elements</h3>
+                    <p>The mixing elements divide, rotate and recombine the stream. Helical, plate, corrugated or X-grid elements each sit 90 degrees from the one before.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Housing</h3>
+                    <p>The housing contains the line pressure and holds the elements in the flow path. It takes the form of a pipe section, a static mixer tube or a short wafer body.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-syringe"></i></div>
+                    <h3>Injection Port</h3>
+                    <p>The injection port feeds the second stream into the line before mixing starts. Designs include a fixed nozzle and a removable quill upstream of the elements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
+                    <h3>Element Mounting</h3>
+                    <p>The element mounting fixes the elements to the housing by weld or as a loose insert. Removable elements slide out for cleaning and inspection.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-link"></i></div>
+                    <h3>End Connections</h3>
+                    <p>The end connections join the mixer to the existing pipe without a separate foundation. Threaded, weld, sanitary clamp and flanged ends cover the common line types.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Jacket</h3>
+                    <p>The jacket heats or cools the stream while the elements mix it. A jacketed housing is an option on request.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1619,51 +1677,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Static Mixer Materials of Construction</h2>
-            <p>International Process Plants records the housing material and the element material separately for each sourced static mixer, because the two parts can differ. Static mixers use stainless steel, carbon steel, nickel alloys, titanium, plastics and lined steel, and chemical compatibility, temperature and pressure decide between them.</p>
+            <h2>What Materials Are <span>Static Mixers</span> Made Of?</h2>
+            <p>Static mixers are made of stainless steel, carbon steel, Hastelloy, titanium, PVC, CPVC, polypropylene, PVDF and lined steel. The housing and the elements can differ in material, so each sourced unit is recorded with both. Chemical compatibility, temperature and pressure decide between them.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Static Mixer Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>304 and 316 Stainless Steel</strong></td>
-                    <td class="highlight">Housings and elements</td>
-                    <td>Corrosion resistance, with molybdenum in 316 adding resistance to chlorides; a stainless steel static mixer takes the polished finish sanitary lines need</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Housings</td>
-                    <td>Pressure strength at a lower material cost than stainless steel, with a lining for corrosive streams</td>
-                </tr>
-                <tr>
-                    <td><strong>Hastelloy and Titanium</strong></td>
-                    <td class="highlight">Housings and elements</td>
-                    <td>Hastelloy resists strong acids, and titanium resists chloride solutions</td>
-                </tr>
-                <tr>
-                    <td><strong>PVC and CPVC</strong></td>
-                    <td class="highlight">Housings and elements</td>
-                    <td>A plastic static mixer resists many acids and alkalis at low temperature, with CPVC rated for hotter streams than PVC</td>
-                </tr>
-                <tr>
-                    <td><strong>Polypropylene and PVDF</strong></td>
-                    <td class="highlight">Housings and elements</td>
-                    <td>Broad chemical resistance, with PVDF rated for hotter streams than polypropylene</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE and Glass Linings</strong></td>
-                    <td class="highlight">Lined steel housings and elements</td>
-                    <td>A corrosion barrier over the steel that carries the pressure</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Static Mixers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>304 and 316 Stainless Steel</h3>
+                    <p>304 and 316 stainless steel resist corrosion in housings and elements, and the molybdenum in 316 adds resistance to chlorides. A stainless steel static mixer takes the polished finish sanitary lines need.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel holds pressure at a lower material cost than stainless steel. Housings in this metal carry a lining for corrosive streams.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Hastelloy and Titanium</h3>
+                    <p>Hastelloy resists strong acids, and titanium resists chloride solutions. Both metals form complete housings and elements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>PVC and CPVC</h3>
+                    <p>PVC and CPVC resist acid and alkali streams at low temperature. A plastic static mixer in CPVC is rated for hotter streams than one in PVC.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Polypropylene and PVDF</h3>
+                    <p>Polypropylene and PVDF combine low weight with broad chemical resistance. PVDF is rated for hotter streams than polypropylene.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>PTFE and Glass Linings</h3>
+                    <p>PTFE and glass linings form a corrosion barrier over steel. The steel carries the pressure, and the lining faces the process stream.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1671,46 +1725,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process-media">
     <div class="container">
         <div class="section-header">
-            <h2>Process Media Mixed in Static Mixers</h2>
-            <p>International Process Plants asks for the phase, flow rate and viscosity of each stream, because process media and element geometry set how a static mixer performs. Static mixers blend liquids, disperse one liquid in another, contact gas with liquid and mix gas streams. The plant's process engineers confirm the final match for their own stream.</p>
+            <h2>Which Process Media Do <span>Static Mixers</span> Mix?</h2>
+            <p>The process media that static mixers mix are miscible liquids, immiscible liquids, gas and liquid streams, gas streams and viscous liquids. Static mixer uses follow from these phases: blending, dispersing, gas contact and gas mixing. Flow rate and viscosity set the element geometry, and the plant's process engineers confirm the match for their own stream.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Process Media</th>
-                    <th>What Happens in the Mixer</th>
-                    <th>Element Geometry</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Miscible Liquids</strong></td>
-                    <td class="highlight">Turbulent flow blends low-viscosity streams to one concentration</td>
-                    <td>Helical, corrugated, plate or wafer</td>
-                </tr>
-                <tr>
-                    <td><strong>Immiscible Liquids</strong></td>
-                    <td class="highlight">Shear at the elements disperses one liquid as droplets in the other</td>
-                    <td>Helical or corrugated</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas and Liquid</strong></td>
-                    <td class="highlight">The elements break the gas into bubbles and enlarge the contact area with the liquid</td>
-                    <td>Helical or corrugated</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Streams</strong></td>
-                    <td class="highlight">Turbulent flow evens out concentration and temperature across the pipe or duct</td>
-                    <td>Corrugated or V-shaped plate</td>
-                </tr>
-                <tr>
-                    <td><strong>Viscous Liquids</strong></td>
-                    <td class="highlight">Laminar flow is split and stacked into thinner layers at each element</td>
-                    <td>X-grid or helical</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Process Media Do Static Mixers Mix?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Miscible Liquids</h3>
+                    <p>Miscible liquids of low viscosity blend to one concentration in turbulent flow. Helical, corrugated, plate and wafer elements all create that turbulence.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Immiscible Liquids</h3>
+                    <p>Immiscible liquids form droplets as shear at the elements disperses one phase in the other. Helical and corrugated elements supply the shear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-soap"></i></div>
+                    <h3>Gas and Liquid</h3>
+                    <p>Gas and liquid streams gain contact area when the elements break the gas into bubbles. Helical and corrugated geometries handle this duty.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Gas Streams</h3>
+                    <p>Gas streams reach even concentration and temperature across the pipe or duct through turbulent flow. Corrugated and V-shaped plate elements span wide ducts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Viscous Liquids</h3>
+                    <p>Viscous liquids move in laminar flow, so each element splits and stacks them into thinner layers. X-grid and helical elements repeat that division along the housing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1718,8 +1768,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Static Mixers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to source used static mixers to specification.</p>
+            <h2>Why Buy <span>Used Static Mixers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used static mixers from International Process Plants start with lower capital cost and a global search in place of a fabrication wait. Units from any maker, specification matching, local offices and documented condition complete the list. More than 46 years in process equipment and nearly 150 colleagues stand behind each sourcing request.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1767,8 +1817,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Static Mixer</span> Works</h2>
-            <p>Buying a used static mixer from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Static Mixer</span> Work?</h2>
+            <p>Purchasing a used static mixer works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1803,7 +1853,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Static Mixer? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Static Mixer?</h2>
         <p>Send International Process Plants the element type, housing material and line size requirements. Our sourcing team will search the global used equipment market for matching static mixers and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1813,8 +1863,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Static Mixers</span></h2>
-            <p>International Process Plants supplies used mixers and process equipment to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Static Mixers</span>?</h2>
+            <p>The industries that buy used static mixers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1832,12 +1882,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a <span>Static Mixer</span> and a Dynamic Mixer?</h2>
+            <p>The difference between a static mixer and a dynamic mixer is the source of the mixing energy. A static mixer spends the pressure drop of the stream across fixed elements inside the pipe. A dynamic mixer spends motor power on a rotating impeller, rotor or agitator, inline or in a vessel.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Static Mixer</th>
+                    <th>Dynamic Mixer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Moving Parts</strong></td>
+                    <td class="highlight">None: stationary elements fixed in the housing</td>
+                    <td>Motor-driven impeller, rotor or agitator with shaft seals and bearings</td>
+                </tr>
+                <tr>
+                    <td><strong>Mixing Energy</strong></td>
+                    <td class="highlight">Pressure drop across the elements, supplied by the line pump</td>
+                    <td>Shaft power from the drive motor</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating Mode</strong></td>
+                    <td class="highlight">Continuous inline mixing of flowing streams</td>
+                    <td>Batch mixing in a vessel or continuous inline mixing</td>
+                </tr>
+                <tr>
+                    <td><strong>Mixing Control</strong></td>
+                    <td class="highlight">Set by the element count and the flow rates through the housing</td>
+                    <td>Set by rotor speed, independent of line flow</td>
+                </tr>
+                <tr>
+                    <td><strong>Installed Footprint</strong></td>
+                    <td class="highlight">A pipe section in the process line</td>
+                    <td>A vessel or inline housing with its drive</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Static Mixers vs <span>Buying New</span></h2>
-            <p>Buying used static mixers from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The table compares a sourced used static mixer with a new OEM build across key factors.</p>
+            <h2>How Do <span>Used Static Mixers</span> Compare with New Ones?</h2>
+            <p>Used static mixers save up to 50% of capital and up to 90% of lead time compared with new ones. We match a sourced unit to the element type, housing material and line size in the request, while an OEM fabricates a new mixer at full list price on its own schedule.</p>
         </div>
 
         <table class="comparison-table">
@@ -1883,8 +1980,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Static Mixers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used static mixers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Static Mixers</span>?</h2>
+            <p>Buyers ask about static mixer sourcing, cost, delivery, operating principle, inline mixer terms and pressure drop. The answers below explain each point and list the details a plant sends with a request.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -1943,7 +2040,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Static Mixer?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the element type, housing material and line size, and our team will respond with candidate units and pricing.</p>
+        <p>Send us the element type, housing material and line size, and our team will respond with candidate units and pricing. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/static-mixer" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Static Mixer Inventory</a>
@@ -2296,6 +2393,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1529,8 +1588,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1558,102 +1617,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Air Cooled vs <span>Water Cooled Chillers</span></h2>
-            <p>International Process Plants stocks air cooled chillers and water cooled chillers, and the two differ in where the condenser sends the heat: an air cooled chiller blows outside air across condenser coils, while a water cooled chiller passes the heat to a cooling water circuit.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Air Cooled Chiller</th>
-                    <th>Water Cooled Chiller</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Heat Rejection</strong></td>
-                    <td class="highlight">Fans draw outside air across finned condenser coils</td>
-                    <td>Cooling water flows through a shell and tube condenser</td>
-                </tr>
-                <tr>
-                    <td><strong>Supporting Equipment</strong></td>
-                    <td class="highlight">Power supply and chilled fluid piping</td>
-                    <td>Condenser water pumps, piping, water treatment and a cooling tower or other water source</td>
-                </tr>
-                <tr>
-                    <td><strong>Location</strong></td>
-                    <td class="highlight">Outdoors, with clear airflow around the coils</td>
-                    <td>Indoors in a machine room, with the cooling tower outside</td>
-                </tr>
-                <tr>
-                    <td><strong>Energy Use</strong></td>
-                    <td class="highlight">Higher per ton, because the refrigerant condenses against the outdoor air temperature</td>
-                    <td>Lower per ton, because cooling water keeps the condensing temperature down</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Use</strong></td>
-                    <td class="highlight">No condenser water</td>
-                    <td>Make-up water replaces evaporation and blowdown at the cooling tower</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Capacities</strong></td>
-                    <td class="highlight">30 tons G &amp; S Hermetique to 113 tons SCM Frigo</td>
-                    <td>10 tons Edwards to 3,000 tons Trane</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Chillers</h2>
-            <p>International Process Plants stocks centrifugal, screw and reciprocating chillers in air cooled and water cooled versions. The compressor defines the main types of chillers, and an absorption chiller replaces the compressor with heat.</p>
+            <h2>What Are the Types of Industrial <span>Chillers</span>?</h2>
+            <p>The types of industrial chillers are centrifugal, screw, scroll, reciprocating and absorption chillers. The compressor design separates four of them, and an absorption chiller runs on heat instead. We stock centrifugal, screw and reciprocating units in air cooled and water cooled versions, and we source scroll and absorption chillers to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Chiller Type</th>
-                    <th>Refrigerant Drive</th>
-                    <th>Capacity Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Centrifugal Chiller</strong></td>
-                    <td class="highlight">Impeller compressor, as on the Trane CVHE450</td>
-                    <td>Adjusts capacity with inlet vanes or motor speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Screw Chiller</strong></td>
-                    <td class="highlight">Two helical rotors, as on the McQuay WHS.325.3.ST</td>
-                    <td>Adjusts capacity steadily with a slide valve</td>
-                </tr>
-                <tr>
-                    <td><strong>Scroll Chiller</strong></td>
-                    <td class="highlight">Orbiting spiral compressors, often several per unit</td>
-                    <td>Adjusts capacity by switching compressors on and off</td>
-                </tr>
-                <tr>
-                    <td><strong>Reciprocating Chiller</strong></td>
-                    <td class="highlight">Piston compressors, as on the Carrier 30HR</td>
-                    <td>Adjusts capacity in steps by unloading cylinders</td>
-                </tr>
-                <tr>
-                    <td><strong>Absorption Chiller</strong></td>
-                    <td class="highlight">Heat source and absorbent solution in place of a compressor</td>
-                    <td>Runs on steam, hot water or waste heat</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-centrifugal" aria-controls="type-centrifugal" aria-selected="true" class="active">Centrifugal Chiller</button>
+            <button type="button" role="tab" id="tab-type-screw" aria-controls="type-screw" aria-selected="false" tabindex="-1">Screw Chiller</button>
+            <button type="button" role="tab" id="tab-type-scroll" aria-controls="type-scroll" aria-selected="false" tabindex="-1">Scroll Chiller</button>
+            <button type="button" role="tab" id="tab-type-reciprocating" aria-controls="type-reciprocating" aria-selected="false" tabindex="-1">Reciprocating Chiller</button>
+            <button type="button" role="tab" id="tab-type-absorption" aria-controls="type-absorption" aria-selected="false" tabindex="-1">Absorption Chiller</button>
+        </div>
+        <div class="ty-panel active" id="type-centrifugal" role="tabpanel" aria-labelledby="tab-type-centrifugal">
+            <div class="ty-photo"><img src="/assets/types/chiller/centrifugal.webp" alt="Unused Trane CDHF3000 centrifugal chiller with two compressors above its evaporator and condenser shells" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Centrifugal Chiller</h3>
+                <details class="ty-more">
+                    <summary>A centrifugal chiller compresses refrigerant vapor with a high-speed impeller. Inlet vanes or motor speed adjust the capacity to the load. We stock centrifugal units from Trane and Snyder General, all water cooled.</summary>
+                    <div class="ty-rest">
+                        <p>Centrifugal chillers on our list:</p>
+                        <ul><li>Trane CDHF3000, unused, 3,000 tons with two direct drive compressors</li><li>Trane CVHE450 CenTraVac, 450 nominal tons</li><li>Snyder General PEH-100, 600 to 850 tons</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/water-cooled/216599" target="_blank" rel="noopener">View the Trane CDHF3000</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-screw" role="tabpanel" aria-labelledby="tab-type-screw">
+            <div class="ty-photo"><img src="/assets/types/chiller/screw.webp" alt="Used Trane RTHD water cooled chiller with a helical rotary compressor and a control cabinet above the shell" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Screw Chiller</h3>
+                <details class="ty-more">
+                    <summary>A screw chiller traps refrigerant between helical rotors and squeezes it as the rotors turn. A slide valve adjusts the capacity steadily across the load range. Our screw chillers include helical rotary, single screw and multiple compressor units.</summary>
+                    <div class="ty-rest">
+                        <p>Listed units with screw compressors:</p>
+                        <ul><li>Trane RTHD, 200 tons on R-134a with a hermetic helical rotary compressor</li><li>McQuay WHS.325.3.ST, 325 tons with three screw compressors</li><li>APV LFEM 853Y-1, 324 kW (92 tons) with one open type single screw</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/233260" target="_blank" rel="noopener">View the Trane RTHD</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-scroll" role="tabpanel" aria-labelledby="tab-type-scroll">
+            <div class="ty-photo"><img src="/assets/types/chiller/scroll.svg" alt="Cutaway drawing of a scroll compressor with an orbiting spiral inside a fixed spiral" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Scroll Chiller</h3>
+                <details class="ty-more">
+                    <summary>A scroll chiller compresses refrigerant between a fixed spiral and an orbiting one. The gas pockets shrink on their way to the center port. Several scroll compressors often share one unit and switch on and off with the load. We source scroll chillers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a scroll chiller request:</p>
+                        <ul><li>Cooling load in tons or kW</li><li>Chilled fluid with inlet and outlet temperature</li><li>Air cooled or water cooled condenser</li><li>Supply voltage and frequency</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-reciprocating" role="tabpanel" aria-labelledby="tab-type-reciprocating">
+            <div class="ty-photo"><img src="/assets/types/chiller/reciprocating.webp" alt="Used Carrier 30HR water cooled chiller with four reciprocating compressors in a green steel frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Reciprocating Chiller</h3>
+                <details class="ty-more">
+                    <summary>A reciprocating chiller compresses refrigerant with pistons in cylinders. Unloading cylinders lowers the capacity in steps. We stock reciprocating chillers with one, three and four compressors, in water cooled and air cooled versions.</summary>
+                    <div class="ty-rest">
+                        <p>Reciprocating units in the listings:</p>
+                        <ul><li>Carrier 30HR, 58 tons (205 kW) with four compressors on R-22</li><li>York LCHM115WL, 307 kW with 8 cylinders and steps of 100, 75, 50 and 25%</li><li>G &amp; S Hermetique, 30 tons with three Carlyle compressors, air cooled</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/chiller/compressor/706049" target="_blank" rel="noopener">View the Carrier 30HR</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-absorption" role="tabpanel" aria-labelledby="tab-type-absorption">
+            <div class="ty-photo"><img src="/assets/types/chiller/absorption.svg" alt="Diagram of an absorption chiller with a generator, condenser, evaporator, absorber and solution pump" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Absorption Chiller</h3>
+                <details class="ty-more">
+                    <summary>An absorption chiller replaces the compressor with a heat source and an absorbent solution. The absorber takes in refrigerant vapor, and the generator drives it out again with steam, hot water or waste heat. We source absorption chillers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An absorption chiller inquiry states:</p>
+                        <ul><li>Heat source: steam, hot water or waste heat</li><li>Cooling load and chilled water temperature</li><li>Cooling water temperature and flow</li><li>Space for the unit and its cooling tower</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1661,51 +1708,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Chiller</h2>
-            <p>International Process Plants outlines the compressor, condenser and evaporator of a used chiller beside its cooling capacity. Four refrigeration components and two support systems complete the package.</p>
+            <h2>What Are the Components of an Industrial <span>Chiller</span>?</h2>
+            <p>The components of an industrial chiller are the compressor, condenser, expansion valve, evaporator, circulation pump and controls. Refrigerant circulates through four of these parts in a closed circuit, while the pump and controls connect that circuit to the plant's cooling loop and hold the outlet temperature.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Compressor</strong></td>
-                    <td class="highlight">Raises the refrigerant pressure and temperature</td>
-                    <td>Trane Optimus helical rotary and CenTraVac centrifugal chillers</td>
-                </tr>
-                <tr>
-                    <td><strong>Condenser</strong></td>
-                    <td class="highlight">Rejects heat to cooling water or outside air</td>
-                    <td>Shell and tube condensers and 16 fan air cooled units</td>
-                </tr>
-                <tr>
-                    <td><strong>Expansion Valve</strong></td>
-                    <td class="highlight">Drops the refrigerant pressure and temperature</td>
-                    <td>Matched to the refrigerant and load</td>
-                </tr>
-                <tr>
-                    <td><strong>Evaporator</strong></td>
-                    <td class="highlight">Absorbs heat from the process fluid</td>
-                    <td>Skid mounted unit with a 272 tube evaporator</td>
-                </tr>
-                <tr>
-                    <td><strong>Circulation Pump</strong></td>
-                    <td class="highlight">Moves the chilled fluid through the plant loop</td>
-                    <td>Specified for flow and pressure drop</td>
-                </tr>
-                <tr>
-                    <td><strong>Controls</strong></td>
-                    <td class="highlight">Hold the outlet temperature and protect the compressor</td>
-                    <td>Specified with the supply voltage</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Chiller?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Compressor</h3>
+                    <p>The compressor raises the pressure and temperature of the refrigerant vapor. Trane CenTraVac centrifugal and Optimus helical rotary compressors drive several of our listed chillers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Condenser</h3>
+                    <p>The condenser rejects heat from the refrigerant to cooling water or outside air. We list shell and tube condensers on water cooled units and 16 fan condensers on the SCM Frigo chillers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Expansion Valve</h3>
+                    <p>The expansion valve drops the pressure and temperature of the liquid refrigerant. The cold mixture then enters the evaporator, where it boils again.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Evaporator</h3>
+                    <p>The evaporator absorbs heat from the process fluid as the refrigerant boils. The York LCHM115WL in stock holds 272 tubes in its evaporator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Circulation Pump</h3>
+                    <p>The circulation pump moves chilled fluid through the plant loop and back to the evaporator. The listed evaporator flow of the Smardt SWA088-2HG8-44F is 596 GPM.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Controls</h3>
+                    <p>The controls hold the outlet temperature and protect the compressor. A digital micro control panel runs the FES 19ME, and electronic controls run the Trane CDHF3000.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1713,46 +1756,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Chiller Evaporator and Condenser Materials</h2>
-            <p>International Process Plants lists chillers with ammonia and fluorocarbon refrigerants, and the refrigerant decides which tube metals are compatible. Ammonia rules out copper, which narrows the material choice.</p>
+            <h2>What Materials Are <span>Chiller</span> Evaporators and Condensers Made Of?</h2>
+            <p>Chiller evaporators and condensers are made of copper, copper-nickel, carbon steel, stainless steel and aluminum. The refrigerant narrows the choice of tube metal, because ammonia attacks copper, and the condenser water or outside air decides how much corrosion resistance the heat exchanger needs.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Chiller Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Evaporator and condenser tubes with fluorocarbon refrigerants</td>
-                    <td>High thermal conductivity</td>
-                </tr>
-                <tr>
-                    <td><strong>Copper-Nickel</strong></td>
-                    <td class="highlight">Condenser tubes with brackish or sea water</td>
-                    <td>Resistance to chloride corrosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Shells, tube sheets and ammonia piping</td>
-                    <td>Pressure strength and compatibility with ammonia</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Brazed plate evaporators and process side parts</td>
-                    <td>Corrosion resistance and clean surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Fins on air cooled condensers</td>
-                    <td>Low weight and fast heat transfer</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Chiller Evaporators and Condensers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper transfers heat quickly through evaporator and condenser tubes. Chillers on fluorocarbon refrigerants use copper tubes, and ammonia chillers exclude the metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Copper-Nickel</h3>
+                    <p>Copper-nickel resists chloride corrosion in condenser tubes. Condensers cooled with brackish water or sea water use this alloy.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel combines pressure strength with ammonia compatibility. Shells, tube sheets and ammonia piping use the material, and one York LCHM115WL lists a carbon steel evaporator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and keeps process side surfaces clean. Brazed plate evaporators use thin stainless plates in place of tubes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum fins spread heat from the condenser tubes into the air stream. The metal keeps the coils of an air cooled condenser light.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1760,46 +1799,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="fluids">
     <div class="container">
         <div class="section-header">
-            <h2>Chilled Fluids and Their Temperature Limits</h2>
-            <p>International Process Plants notes the fluid and outlet temperature where the chiller record includes them. The freezing point of the fluid limits how cold a chiller can run.</p>
+            <h2>What Are the Chilled Fluids and Temperature Limits of an Industrial <span>Chiller</span>?</h2>
+            <p>The chilled fluids of an industrial chiller are water, propylene glycol, ethylene glycol, glycol mixtures and brines, and the temperature limits follow the freezing point of each fluid. Our listings run from a 6 °C (42.8 °F) outlet down to a -25 °C (-13 °F) fluid.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Chilled Fluid</th>
-                    <th>Fluid Property</th>
-                    <th>Listed Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Water</strong></td>
-                    <td class="highlight">The highest heat transfer, with a freezing point of 0 °C (32 °F)</td>
-                    <td>Outlet at 6 °C (42.8 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Propylene Glycol and Water</strong></td>
-                    <td class="highlight">Low toxicity, with higher viscosity when cold</td>
-                    <td>Fluid at 0 °C (32 °F) in and -3.89 °C (25 °F) out</td>
-                </tr>
-                <tr>
-                    <td><strong>Ethylene Glycol and Water</strong></td>
-                    <td class="highlight">Lower viscosity than propylene glycol, and toxic if swallowed</td>
-                    <td>Specified by concentration</td>
-                </tr>
-                <tr>
-                    <td><strong>Glycol Mixtures</strong></td>
-                    <td class="highlight">Freezing point falls as the glycol share rises, up to a limit</td>
-                    <td>CIAT chiller for 45% glycol</td>
-                </tr>
-                <tr>
-                    <td><strong>Brine and Low Temperature Fluids</strong></td>
-                    <td class="highlight">Stay liquid well below the freezing point of water</td>
-                    <td>Fluid at -20 °C (-4 °F) in and -25 °C (-13 °F) out</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Chilled Fluids and Temperature Limits of an Industrial Chiller?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Water</h3>
+                    <p>Water transfers more heat than the other chilled fluids and freezes at 0 °C (32 °F). A 6 °C (42.8 °F) outlet appears among our listed water temperatures.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Propylene Glycol and Water</h3>
+                    <p>Propylene glycol combines low toxicity with a viscosity that rises in the cold. The Trane RTHC evaporator cools it from 0 °C (32 °F) to -3.89 °C (25 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Ethylene Glycol and Water</h3>
+                    <p>Ethylene glycol flows with a lower viscosity than propylene glycol at the same temperature. Its toxicity if swallowed keeps it in closed loops, away from product contact.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-percentage"></i></div>
+                    <h3>Glycol Mixtures</h3>
+                    <p>Glycol mixtures freeze at a lower temperature as the glycol share rises, up to a limit. The CIAT chillers on our APV LFEM 853Y-1 listings are specified for 45% glycol.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Brine and Low Temperature Fluids</h3>
+                    <p>Brines stay liquid well below the freezing point of water. Our SCM Frigo SW002F chillers take fluid in at -20 °C (-4 °F) and return it at -25 °C (-13 °F).</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1807,56 +1842,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Chillers</h2>
-            <p>International Process Plants lists chillers on six refrigerants, and separate documents define how a chiller is rated, how its refrigerant is handled and how its pressure vessels are built. The plant engineer and the local authority decide which of them apply to an installation.</p>
+            <h2>Which Codes and Standards Apply to Industrial <span>Chillers</span>?</h2>
+            <p>The codes and standards for industrial chillers are AHRI 550/590 for ratings, ANSI/ASHRAE 15 and ANSI/IIAR 2 for refrigerant safety, OSHA 29 CFR 1910.119 for ammonia, 40 CFR Part 82 for R-22 and R-123, and ASME Section VIII for the vessels. The plant engineer and the local authority decide which of them govern an installation.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cooling capacity in tons and power input in kW, such as 325 tons and 262 kW on the McQuay WHS.325.3.ST</strong></td>
-                    <td class="highlight">AHRI Standard 550/590: water-chilling packages using the vapor compression cycle</td>
-                    <td>Test requirements, rating requirements and nameplate data for factory-made water cooled and air cooled packages</td>
-                </tr>
-                <tr>
-                    <td><strong>Refrigeration systems on R-22, R-123, R-134a, R-404A and R-410A</strong></td>
-                    <td class="highlight">ANSI/ASHRAE Standard 15: safety standard for refrigeration systems</td>
-                    <td>Safe design and installation; Addendum q to the 2022 edition excludes ammonia systems and refers them to ANSI/IIAR 2</td>
-                </tr>
-                <tr>
-                    <td><strong>Ammonia (R-717) in the York chiller skids, the Vilter compressor and the Northstar ice system</strong></td>
-                    <td class="highlight">ANSI/IIAR 2: safe design of closed-circuit ammonia refrigeration systems</td>
-                    <td>Design safety of the ammonia circuit</td>
-                </tr>
-                <tr>
-                    <td><strong>Ammonia charge, such as 650 kg (1,433 lb) on each York skid</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.119: process safety management</td>
-                    <td>Processes that hold 10,000 lb or more of anhydrous ammonia</td>
-                </tr>
-                <tr>
-                    <td><strong>R-22 and R-123 as the listed refrigerant</strong></td>
-                    <td class="highlight">40 CFR Part 82, Subpart A: production and consumption controls</td>
-                    <td>Phaseout dates for ozone-depleting refrigerants in the United States</td>
-                </tr>
-                <tr>
-                    <td><strong>R-22 and R-123 charges of 50 lb or more, such as 1,250 lb on the FES 19ME</strong></td>
-                    <td class="highlight">40 CFR 82.157: appliance leak repair</td>
-                    <td>Leak rate calculation, repair and inspection duties of the owner or operator</td>
-                </tr>
-                <tr>
-                    <td><strong>Shell and tube evaporators and condensers</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Construction of pressure vessels operating above 15 psig</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Chillers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>AHRI 550/590: Capacity Ratings</h3>
+                    <p>AHRI Standard 550/590 defines the test requirements, rating requirements and nameplate data for water-chilling packages on the vapor compression cycle. Tons and kilowatts, such as 325 tons and 262 kW on the McQuay WHS.325.3.ST, are the values it rates.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ANSI/ASHRAE 15: Refrigeration Safety</h3>
+                    <p>ANSI/ASHRAE Standard 15 covers the safe design and installation of refrigeration systems, including those on R-22, R-123, R-134a, R-404A and R-410A. Addendum q to the 2022 edition excludes ammonia systems and refers them to ANSI/IIAR 2.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>ANSI/IIAR 2: Ammonia Circuits</h3>
+                    <p>ANSI/IIAR 2 sets the design safety rules for closed-circuit ammonia refrigeration systems. The York chiller skids, the Vilter compressor and the Northstar ice system in our inventory run on ammonia (R-717).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.119: Ammonia Quantity</h3>
+                    <p>OSHA 29 CFR 1910.119 requires process safety management where a process holds 10,000 lb or more of anhydrous ammonia. Each listed York skid carries a charge of 650 kg (1,433 lb), and the plant adds up the total of the whole process.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>40 CFR Part 82, Subpart A: Refrigerant Phaseout</h3>
+                    <p>40 CFR Part 82, Subpart A sets the phaseout dates for the production and consumption of ozone-depleting refrigerants in the United States. R-22 and R-123 are the two listed refrigerants under this rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-search"></i></div>
+                    <h3>40 CFR 82.157: Refrigerant Leaks</h3>
+                    <p>40 CFR 82.157 assigns the owner or operator the duty to calculate leak rates, correct leaks and inspect the appliance. It covers R-22 and R-123 charges of 50 lb or more, such as the 1,250 lb in the FES 19ME.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME Section VIII: Pressure Vessels</h3>
+                    <p>ASME Boiler and Pressure Vessel Code, Section VIII, Division 1 governs the construction of vessels that operate above 15 psig. Shell and tube evaporators and condensers belong to this group.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1864,8 +1895,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Chillers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial chillers ready for production. Chiller buyers secure water cooled, air cooled and low temperature designs in one inventory, with bare compressor packages listed as such.</p>
+            <h2>Why Buy <span>Used Chillers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used chillers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1913,8 +1944,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Chiller</span> Works</h2>
-            <p>Buying a used chiller from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Chiller</span> Work?</h2>
+            <p>Purchasing a used chiller works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1949,7 +1980,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Chiller? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Chiller?</h2>
         <p>Send International Process Plants the cooling load, outlet temperature, condenser type and voltage requirements. Our team will match the specifications against chillers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1959,8 +1990,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Chillers</span></h2>
-            <p>International Process Plants supplies used chillers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Chillers</span>?</h2>
+            <p>The industries that buy used chillers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1978,12 +2009,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Air Cooled and Water Cooled <span>Chillers</span>?</h2>
+            <p>The difference between air cooled and water cooled chillers is where the condenser sends the heat. An air cooled chiller blows outside air across condenser coils, while a water cooled chiller passes the heat to a cooling water circuit. The air cooled vs water cooled choice therefore changes the location, energy use and water use of the plant's cooling system.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Air Cooled Chiller</th>
+                    <th>Water Cooled Chiller</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Heat Rejection</strong></td>
+                    <td class="highlight">Fans draw outside air across finned condenser coils</td>
+                    <td>Cooling water flows through a shell and tube condenser</td>
+                </tr>
+                <tr>
+                    <td><strong>Supporting Equipment</strong></td>
+                    <td class="highlight">Power supply and chilled fluid piping</td>
+                    <td>Condenser water pumps, piping, water treatment and a cooling tower or other water source</td>
+                </tr>
+                <tr>
+                    <td><strong>Location</strong></td>
+                    <td class="highlight">Outdoors, with clear airflow around the coils</td>
+                    <td>Indoors in a machine room, with the cooling tower outside</td>
+                </tr>
+                <tr>
+                    <td><strong>Energy Use</strong></td>
+                    <td class="highlight">Higher per ton, because the refrigerant condenses against the outdoor air temperature</td>
+                    <td>Lower per ton, because cooling water keeps the condensing temperature down</td>
+                </tr>
+                <tr>
+                    <td><strong>Water Use</strong></td>
+                    <td class="highlight">No condenser water</td>
+                    <td>Make-up water replaces evaporation and blowdown at the cooling tower</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Capacities</strong></td>
+                    <td class="highlight">30 tons G &amp; S Hermetique to 113 tons SCM Frigo</td>
+                    <td>10 tons Edwards to 3,000 tons Trane</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Chillers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used chiller with a new OEM build below on cost, delivery, cooling capacity, chiller types and refrigerants.</p>
+            <h2>How Do <span>Used Chillers</span> Compare with New Ones?</h2>
+            <p>Used chillers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the cooling capacity, chiller types and refrigerants already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2039,8 +2122,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Chillers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used chillers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Chillers</span>?</h2>
+            <p>Buyers ask about used chillers in stock, savings, condition, delivery, sizing in tons, refrigerants and governing codes. The answers below draw on our listed Trane, York, Smardt, McQuay, Carrier, FES and SCM Frigo units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2111,7 +2194,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Chiller?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the cooling load, outlet temperature, condenser type and voltage, and our team will respond with pricing and matching chillers.</p>
+        <p>Send us the cooling load, outlet temperature, condenser type and voltage, and our team will respond with pricing and matching chillers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/chiller" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Chiller Inventory</a>
@@ -2464,6 +2547,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1514,8 +1573,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1543,102 +1602,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Precoat Rotary Vacuum Filters vs <span>Cake Discharge Drum Filters</span></h2>
-            <p>International Process Plants stocks both rotary vacuum filter designs, and the filter medium separates them: a precoat rotary vacuum filter traps solids in a layer of filter aid built on the drum, while a cake discharge drum filter forms a filter cake on the cloth and removes it every revolution. Both run continuously under vacuum, and the slurry decides between them: solids that build a cake thick enough to release suit the cake discharge drum, while fine or slimy solids need a precoat to hold them.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Precoat Rotary Vacuum Filter</th>
-                    <th>Cake Discharge Drum Filter</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Filter Medium</strong></td>
-                    <td class="highlight">A precoat of filter aid, such as diatomaceous earth or perlite, laid over the filter cloth</td>
-                    <td>The filter cloth on the drum surface, which holds the filter cake</td>
-                </tr>
-                <tr>
-                    <td><strong>Cake Discharge</strong></td>
-                    <td class="highlight">An advancing knife that shaves a thin layer of precoat and trapped solids, such as the new advancing knife on the Komline Sanderson precoat filter</td>
-                    <td>Scraper, fixed knife, roller or air blow-off, as on the Eimco Shriver, Ametek, Krauss Maffei TSF and Bird Young units</td>
-                </tr>
-                <tr>
-                    <td><strong>Operating Cycle</strong></td>
-                    <td class="highlight">A precoat build step, then continuous filtration until the knife reaches the cloth</td>
-                    <td>Cake formation, cake washing, drying and discharge on every revolution</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Feed</strong></td>
-                    <td class="highlight">Dilute slurries with fine or slimy solids where a clear filtrate is the product</td>
-                    <td>Slurries whose solids build a cake that releases from the cloth</td>
-                </tr>
-                <tr>
-                    <td><strong>Drum Speed Listed</strong></td>
-                    <td class="highlight">0.14 to 0.87 rpm drum output on the Chemieanlagebau Stassfurt</td>
-                    <td>0.10 to 1.0 rpm on the Ametek and 0.153 rpm on a Krauss Maffei TSF 2.9 QM</td>
-                </tr>
-                <tr>
-                    <td><strong>Filtration Area in Stock</strong></td>
-                    <td class="highlight">0.873 m² (9.4 ft²) on the Komline Sanderson to 8 m² (86.1 ft²) on the Chemieanlagebau Stassfurt</td>
-                    <td>0.437 m² (4.7 ft²) on an Eimco Shriver to 19.5 m² (210 ft²) on a Dorr Oliver</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Rotary Vacuum Filters</h2>
-            <p>International Process Plants stocks rotary drum vacuum filters in cake discharge and precoat designs. Disc and pan filters complete the types of rotary vacuum filters, and the shape of the filtering surface separates all three.</p>
+            <h2>What Are the Types of <span>Rotary Vacuum Filters</span>?</h2>
+            <p>The types of rotary vacuum filters are rotary drum, precoat drum, rotary disc, ceramic disc and rotary pan filters. The shape of the filtering surface separates them. We stock rotary drum vacuum filters in cake discharge and precoat designs, and we source disc and pan filters to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Rotary Vacuum Filter Type</th>
-                    <th>Filtering Surface</th>
-                    <th>Cake Formation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rotary Drum Filter</strong></td>
-                    <td class="highlight">Cloth on the outside of a horizontal drum</td>
-                    <td>Cake builds as the drum turns through the slurry</td>
-                </tr>
-                <tr>
-                    <td><strong>Precoat Drum Filter</strong></td>
-                    <td class="highlight">Bed of filter aid laid on the drum</td>
-                    <td>A knife exposes fresh precoat with each turn</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Disc Filter</strong></td>
-                    <td class="highlight">Cloth covered discs on one horizontal shaft</td>
-                    <td>Cake forms on both faces of each disc</td>
-                </tr>
-                <tr>
-                    <td><strong>Ceramic Disc Filter</strong></td>
-                    <td class="highlight">Microporous ceramic plates</td>
-                    <td>Capillary action draws filtrate and holds air back</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Pan Filter</strong></td>
-                    <td class="highlight">Horizontal round table fed from above</td>
-                    <td>Slurry settles onto the cloth and washes in zones</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-rotary-drum" aria-controls="type-rotary-drum" aria-selected="true" class="active">Rotary Drum Filter</button>
+            <button type="button" role="tab" id="tab-type-precoat-drum" aria-controls="type-precoat-drum" aria-selected="false" tabindex="-1">Precoat Drum Filter</button>
+            <button type="button" role="tab" id="tab-type-rotary-disc" aria-controls="type-rotary-disc" aria-selected="false" tabindex="-1">Rotary Disc Filter</button>
+            <button type="button" role="tab" id="tab-type-ceramic-disc" aria-controls="type-ceramic-disc" aria-selected="false" tabindex="-1">Ceramic Disc Filter</button>
+            <button type="button" role="tab" id="tab-type-rotary-pan" aria-controls="type-rotary-pan" aria-selected="false" tabindex="-1">Rotary Pan Filter</button>
+        </div>
+        <div class="ty-panel active" id="type-rotary-drum" role="tabpanel" aria-labelledby="tab-type-rotary-drum">
+            <div class="ty-photo"><img src="/assets/types/filter-rotary-vacuum/rotary-drum.webp" alt="Used Krauss Maffei TSF 2.9 QM rotary drum vacuum filter with a stainless steel hood over the drum" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Drum Filter</h3>
+                <details class="ty-more">
+                    <summary>A rotary drum filter carries its cloth on the outside of a horizontal drum. The cake builds as the drum turns through the slurry and dries under vacuum before discharge. We stock drum filters from makers such as Eimco Shriver, Dorr Oliver, Krauss Maffei and Bird Young.</summary>
+                    <div class="ty-rest">
+                        <p>Drum filters listed with their areas:</p>
+                        <ul><li>Dorr Oliver carbon steel drum with 19.5 m² (210 ft²), 50% submerged</li><li>Krauss Maffei TSF 2.9 QM pair with 2.9 m² (31.2 ft²) each and roller discharge</li><li>Eimco Shriver pair with 2.23 m² (24 ft²) each and scraper discharge</li><li>Dorr Oliver 5FI, refurbished, with 2.62 m² (28.2 ft²)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="drum">View Rotary Drum Filters in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-precoat-drum" role="tabpanel" aria-labelledby="tab-type-precoat-drum">
+            <div class="ty-photo"><img src="/assets/types/filter-rotary-vacuum/precoat-drum.webp" alt="Used Chemieanlagebau Stassfurt precoat drum filter in stainless steel 316 with the perforated drum exposed" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Precoat Drum Filter</h3>
+                <details class="ty-more">
+                    <summary>A precoat drum filter lays a bed of filter aid, such as diatomaceous earth or perlite, on the drum before filtration starts. A knife exposes fresh precoat with each turn, so the fine solids leave with the shaved layer. We stock precoat rotary vacuum filters from Chemieanlagebau Stassfurt and Komline Sanderson.</summary>
+                    <div class="ty-rest">
+                        <p>Precoat filters in our listings:</p>
+                        <ul><li>Chemieanlagebau Stassfurt in stainless steel 316 with 8 m² (86.1 ft²)</li><li>Stassfurt drum speed of 0.14 to 0.87 rpm</li><li>Komline Sanderson in stainless steel 304, refurbished, with 0.873 m² (9.4 ft²)</li><li>Komline Sanderson advancing knife discharge and rocker agitator</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="precoat">View Precoat Filters in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-disc" role="tabpanel" aria-labelledby="tab-type-rotary-disc">
+            <div class="ty-photo"><img src="/assets/types/filter-rotary-vacuum/rotary-disc.svg" alt="Cutaway drawing of a rotary disc filter with four cloth-covered discs on one shaft in a slurry tank" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Disc Filter</h3>
+                <details class="ty-more">
+                    <summary>A rotary disc filter mounts cloth-covered discs on one horizontal shaft. Cake forms on both faces of each disc, so the machine carries more filtering area on the same floor space than a drum. We source rotary disc filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Rotary disc filter requests need:</p>
+                        <ul><li>Slurry solids content and particle size</li><li>Filtering area or cake rate</li><li>Disc diameter and disc count, where known</li><li>Tank and sector material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-ceramic-disc" role="tabpanel" aria-labelledby="tab-type-ceramic-disc">
+            <div class="ty-photo"><img src="/assets/types/filter-rotary-vacuum/ceramic-disc.svg" alt="Cutaway drawing of a ceramic disc filter with a magnified section of the microporous plate" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Ceramic Disc Filter</h3>
+                <details class="ty-more">
+                    <summary>A ceramic disc filter replaces the cloth with microporous ceramic plates. Capillary action draws filtrate into the wet pores and holds air back, so the vacuum pump handles little air. We source ceramic disc filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a ceramic disc filter, buyers specify:</p>
+                        <ul><li>Solids tonnage per hour</li><li>Target cake moisture</li><li>Slurry pH and temperature</li><li>Plate cleaning method</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotary-pan" role="tabpanel" aria-labelledby="tab-type-rotary-pan">
+            <div class="ty-photo"><img src="/assets/types/filter-rotary-vacuum/rotary-pan.svg" alt="Cutaway drawing of a rotary pan filter with a round table, wash sprays and a discharge screw" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotary Pan Filter</h3>
+                <details class="ty-more">
+                    <summary>A rotary pan filter turns a horizontal round table that is fed from above. The slurry settles onto the cloth, passes under wash sprays in zones and leaves by a discharge screw. We source rotary pan filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A rotary pan filter search begins with:</p>
+                        <ul><li>Feed rate and solids settling behavior</li><li>Number of wash zones</li><li>Table diameter or filtering area</li><li>Material in contact with the slurry</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1646,56 +1693,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Rotary Drum Vacuum Filter</h2>
-            <p>International Process Plants lists the drum size, trough, discharge and vacuum pump with a rotary vacuum filter. These parts move one drum surface through cake formation, washing, drying and discharge.</p>
+            <h2>What Are the Components of a Rotary Drum Vacuum Filter?</h2>
+            <p>The components of a rotary drum vacuum filter are the drum, filter cloth or precoat, trough and agitator, rotary valve, cake discharge, vacuum pump and hood. Together they move one drum surface through cake formation, washing, drying and discharge on every turn.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Drum</strong></td>
-                    <td class="highlight">Carries the filter cloth through the slurry on a segmented surface</td>
-                    <td>Diameters from 406 mm (16 in) to 2,032 mm (80 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Cloth or Precoat</strong></td>
-                    <td class="highlight">Holds the solids while filtrate passes into the drum</td>
-                    <td>Polypropylene media and precoat designs</td>
-                </tr>
-                <tr>
-                    <td><strong>Trough and Agitator</strong></td>
-                    <td class="highlight">Hold the slurry and keep the solids suspended</td>
-                    <td>Agitated troughs with rocker and stainless steel 316 agitators</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary Valve</strong></td>
-                    <td class="highlight">Switches each drum segment between vacuum and air blow</td>
-                    <td>Bird Young rotary valve with air blow-off</td>
-                </tr>
-                <tr>
-                    <td><strong>Cake Discharge</strong></td>
-                    <td class="highlight">Removes the cake from the drum</td>
-                    <td>Scraper, advancing knife and roller designs</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum Pump</strong></td>
-                    <td class="highlight">Draws the filtrate through the cloth</td>
-                    <td>Nash and Hick Hargreaves pumps</td>
-                </tr>
-                <tr>
-                    <td><strong>Hood</strong></td>
-                    <td class="highlight">Contains vapor and supports the cake wash</td>
-                    <td>Vapor tight hoods with sight glasses</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Rotary Drum Vacuum Filter?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-drum"></i></div>
+                    <h3>Drum</h3>
+                    <p>The drum carries the filter cloth through the slurry on a segmented surface. Drum diameters in stock range from 406 mm (16 in) to 2,032 mm (80 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Filter Cloth or Precoat</h3>
+                    <p>The filter cloth or precoat holds the solids while filtrate passes into the drum. The Komline Sanderson Mini-filter lists polypropylene media, and our precoat drums use filter aid instead.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-blender"></i></div>
+                    <h3>Trough and Agitator</h3>
+                    <p>The trough holds the slurry, and the agitator keeps the solids suspended. Rocker agitators and stainless steel 316 agitators appear on the listed units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Rotary Valve</h3>
+                    <p>The rotary valve switches each drum segment between vacuum and air blow. The Bird YU Filter discharges its cake through a Bird Young rotary valve.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cut"></i></div>
+                    <h3>Cake Discharge</h3>
+                    <p>The cake discharge removes the cake from the drum before the segment re-enters the slurry. We stock scraper, advancing knife and roller arrangements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Vacuum Pump</h3>
+                    <p>The vacuum pump draws the filtrate through the cloth. Nash and Hick Hargreaves pumps accompany several units, including the Dorr Oliver and Stockdale drums.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Hood</h3>
+                    <p>The hood contains vapor and supports the cake wash. The Dorr Oliver 5FI carries a vapor tight hood with sight glasses.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1703,46 +1746,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Rotary Vacuum Filter Materials of Construction</h2>
-            <p>International Process Plants holds rotary vacuum filters mainly in stainless steel 316 and 304, with one carbon steel unit. Slurry chemistry sets the metal, and temperature sets the limit for any plastic part.</p>
+            <h2>What Materials Are <span>Rotary Vacuum Filters</span> Made Of?</h2>
+            <p>Rotary vacuum filters are made of stainless steel 316, stainless steel 304, carbon steel, polypropylene and rubber-lined steel. Slurry chemistry sets the metal, and temperature sets the limit for any plastic part. Stainless steel leads our stock, beside a carbon steel Dorr Oliver drum.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Filter Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 316</strong></td>
-                    <td class="highlight">Drums, troughs and agitators</td>
-                    <td>Resistance to chlorides and organic acids</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Drums, hoods and spray piping</td>
-                    <td>General corrosion resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Frames, skids and vacuum pumps</td>
-                    <td>Strength for dry or neutral areas</td>
-                </tr>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Drum, trough and filter cloth</td>
-                    <td>Broad acid and alkali resistance at moderate temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Rubber Lining</strong></td>
-                    <td class="highlight">Troughs and receivers</td>
-                    <td>A corrosion and abrasion barrier over carbon steel</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Rotary Vacuum Filters Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316</h3>
+                    <p>Stainless steel 316 resists chlorides and organic acids in drums, troughs and agitators. Six of our listed rotary vacuum filters use this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 provides general corrosion resistance in drums, hoods and spray piping. The Eimco Shriver pair and the Dorr Oliver 5FI are built in 304.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies strength for frames, skids and vacuum pumps in dry or neutral areas. One Dorr Oliver filter in stock lists carbon steel as its main material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene withstands acids and alkalis while the slurry stays at moderate temperature. The Komline Sanderson Mini-filter has a polypropylene drum and trough.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Rubber Lining</h3>
+                    <p>Rubber lining forms a corrosion and abrasion barrier over carbon steel. Troughs and receivers carry the lining where the slurry attacks bare metal.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1750,46 +1789,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="discharge">
     <div class="container">
         <div class="section-header">
-            <h2>Cake Discharge Types on Rotary Vacuum Filters</h2>
-            <p>International Process Plants states the discharge type on drum filters that document it. Cake thickness and stickiness decide which discharge clears the cloth.</p>
+            <h2>Which Cake Discharge Types Do <span>Rotary Vacuum Filters</span> Use?</h2>
+            <p>The cake discharge types that rotary vacuum filters use are scraper, roller, string, belt and advancing knife. Cake thickness and stickiness decide which one clears the cloth, and our drum filter listings state the discharge wherever the maker documents it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Discharge Type</th>
-                    <th>How It Works</th>
-                    <th>Cake It Handles</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Scraper</strong></td>
-                    <td class="highlight">Air blow loosens the cake and a fixed blade deflects it</td>
-                    <td>Thick, firm and granular cake</td>
-                </tr>
-                <tr>
-                    <td><strong>Roller</strong></td>
-                    <td class="highlight">A roll turning with the drum peels the cake by adhesion</td>
-                    <td>Thin, sticky, clay-like cake</td>
-                </tr>
-                <tr>
-                    <td><strong>String</strong></td>
-                    <td class="highlight">Endless strings lift the cake off the cloth</td>
-                    <td>Fibrous cake and soft cake with structure</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt</strong></td>
-                    <td class="highlight">The cloth leaves the drum and passes a small roll</td>
-                    <td>Thin cake that also needs cloth washing</td>
-                </tr>
-                <tr>
-                    <td><strong>Advancing Knife</strong></td>
-                    <td class="highlight">A knife shaves the precoat surface with each turn</td>
-                    <td>Fine or slimy solids on a precoat bed</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Cake Discharge Types Do Rotary Vacuum Filters Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cut"></i></div>
+                    <h3>Scraper</h3>
+                    <p>Scraper discharge loosens the cake with an air blow and deflects it with a fixed blade. Thick, firm and granular cake leaves the cloth this way.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Roller</h3>
+                    <p>Roller discharge peels the cake by adhesion onto a roll that turns with the drum. The method clears thin, sticky, clay-like cake, and our Krauss Maffei TSF 2.9 QM pair uses it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>String</h3>
+                    <p>String discharge lifts the cake off the cloth on endless strings. Fibrous cake and soft cake with structure hold together on the strings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Belt</h3>
+                    <p>Belt discharge carries the cloth itself off the drum and over a small roll. Thin cake drops at the roll, and the cloth is washed before it returns.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-right"></i></div>
+                    <h3>Advancing Knife</h3>
+                    <p>An advancing knife shaves the precoat surface with each turn. Fine or slimy solids leave with the shaved layer, as on the refurbished Komline Sanderson precoat filter.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1797,56 +1832,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Rotary Vacuum Filters</h2>
-            <p>International Process Plants maps every motor, drive, pressure and enclosure attribute on these rotary vacuum filters to its governing rule, and the buyer's electrical inspector, pressure equipment authority and safety program decide how each rule applies on site.</p>
+            <h2>Which Codes and Standards Apply to <span>Rotary Vacuum Filters</span>?</h2>
+            <p>The codes and standards for rotary vacuum filters are NFPA 70, IEC 60034-1, IEC 60079-1, the Pressure Equipment Directive, ASME Section VIII and three OSHA rules. Each one follows from a motor, drive, pressure or enclosure detail on the listing, and the buyer's safety program decides how it applies on site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Drive motors such as the 1.49 kW (2 HP) motor at 60 Hz, 460 V on the Bird YU Filter</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means sized from the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Motors rated 50 Hz, such as 690 V on the Krauss Maffei TSF 2.9 QM pair and 415 V on the BHS Werk K3-190</strong></td>
-                    <td class="highlight">IEC 60034-1: rotating electrical machines, rating and performance</td>
-                    <td>A plant supply that matches the rated voltage and frequency on the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Flameproof motors on the BHS Werk K3-190 drive and the Stockdale's Hick Hargreaves vacuum pump</strong></td>
-                    <td class="highlight">IEC 60079-1: equipment protection by flameproof enclosures "d", with IEC 60079-14 for installation</td>
-                    <td>Ex marking that matches the hazardous area classification where the filter is installed</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure rating of 3 bar (43.5 psi) on the fully enclosed BHS Werk K3-190 housing</strong></td>
-                    <td class="highlight">EU Pressure Equipment Directive 2014/68/EU above 0.5 bar (7.25 psi); ASME BPVC Section VIII, Division 1 above 15 psi in the United States</td>
-                    <td>Design verification and marking under the local pressure equipment rules before the housing returns to pressure service</td>
-                </tr>
-                <tr>
-                    <td><strong>Variable speed drives and gearboxes such as Reeves varidrives, PIV reduction gearboxes and the HSV hydrostatic gearbox</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on gears, sprockets, pulleys, belts and shafting within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotating drums, trough agitators and discharge knives</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.212(a)(1): general machine guarding</td>
-                    <td>Guarding that protects operators from nip points and rotating parts</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum pumps, filtrate pumps and circulation pumps listed with the filters</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147: control of hazardous energy</td>
-                    <td>Lockout of electrical energy and release of vacuum before servicing the drum or pumps</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Rotary Vacuum Filters?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70, Article 430: Drive Motors</h3>
+                    <p>Article 430 of NFPA 70 governs the motor circuit of a drum filter. Conductors, overload protection and the disconnect follow the nameplate, such as 1.49 kW (2 HP) at 60 Hz, 460 V on the Bird YU Filter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>IEC 60034-1: Motors Rated 50 Hz</h3>
+                    <p>IEC 60034-1 sets rating and performance rules for rotating electrical machines. The plant supply matches the nameplate voltage and frequency, such as 690 V on the Krauss Maffei TSF 2.9 QM pair and 415 V on the BHS Werk K3-190.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>IEC 60079-1 and 60079-14: Flameproof Motors</h3>
+                    <p>IEC 60079-1 covers flameproof enclosures, and IEC 60079-14 covers their installation. The Ex marking has to match the hazardous area classification. Flameproof motors are listed on the BHS Werk K3-190 drive and the Stockdale vacuum pump.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>PED 2014/68/EU and ASME Section VIII: Enclosed Housing</h3>
+                    <p>Directive 2014/68/EU applies above 0.5 bar (7.25 psi), and ASME Section VIII, Division 1 applies above 15 psi in the United States. The fully enclosed BHS Werk K3-190 housing is rated 3 bar (43.5 psi), so local rules verify its design before pressure service.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>OSHA 29 CFR 1910.219: Drives and Gearboxes</h3>
+                    <p>OSHA 29 CFR 1910.219 requires guards on gears, sprockets, pulleys, belts and shafting within 7 ft (2.1 m) of the floor or working platform. Reeves varidrives, PIV reduction gearboxes and the HSV hydrostatic gearbox come under the rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.212: Drum and Knife</h3>
+                    <p>OSHA 29 CFR 1910.212(a)(1) requires guarding against nip points and rotating parts. Rotating drums, trough agitators and discharge knives are the guarded points on a drum filter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Pump and Drum Lockout</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of electrical energy and release of vacuum before work on the drum or pumps. The rule covers the vacuum, filtrate and circulation pumps listed with the filters.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1854,8 +1885,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Rotary Vacuum Filters</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver rotary vacuum filters ready for production. A filtration plant adding a drum station secures Eimco Shriver, Dorr Oliver and Krauss Maffei drums, precoat and cake discharge designs, filtering areas from 0.437 m² (4.7 ft²) to 19.5 m² (210 ft²), and refurbished/rebuilt units next to good used stock.</p>
+            <h2>Why Buy <span>Used Rotary Vacuum Filters</span> from International Process Plants?</h2>
+            <p>The reasons to buy used rotary vacuum filters from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1904,8 +1935,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Rotary Vacuum Filter</span> Works</h2>
-            <p>Buying a used rotary vacuum filter from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Rotary Vacuum Filter</span> Work?</h2>
+            <p>Purchasing a used rotary vacuum filter works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1940,7 +1971,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Rotary Vacuum Filter? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Rotary Vacuum Filter?</h2>
         <p>Send International Process Plants the feed rate, filtering area and discharge method requirements. Our team will match the specifications against rotary vacuum filters currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1950,8 +1981,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Rotary Vacuum Filters</span></h2>
-            <p>International Process Plants supplies used rotary vacuum filters to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Rotary Vacuum Filters</span>?</h2>
+            <p>The industries that buy used rotary vacuum filters are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1969,12 +2000,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Precoat <span>Rotary Vacuum Filter</span> and a Cake Discharge Drum Filter?</h2>
+            <p>The difference between a precoat rotary vacuum filter and a cake discharge drum filter is the filter medium. A precoat filter traps solids in a layer of filter aid that a knife shaves away, while a cake discharge drum forms the cake on its cloth and removes it every revolution. Fine or slimy solids need the precoat.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Precoat Rotary Vacuum Filter</th>
+                    <th>Cake Discharge Drum Filter</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Filter Medium</strong></td>
+                    <td class="highlight">A precoat of filter aid, such as diatomaceous earth or perlite, laid over the filter cloth</td>
+                    <td>The filter cloth on the drum surface, which holds the filter cake</td>
+                </tr>
+                <tr>
+                    <td><strong>Cake Discharge</strong></td>
+                    <td class="highlight">An advancing knife that shaves a thin layer of precoat and trapped solids, such as the new advancing knife on the Komline Sanderson precoat filter</td>
+                    <td>Scraper, fixed knife, roller or air blow-off, as on the Eimco Shriver, Ametek, Krauss Maffei TSF and Bird Young units</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating Cycle</strong></td>
+                    <td class="highlight">A precoat build step, then continuous filtration until the knife reaches the cloth</td>
+                    <td>Cake formation, cake washing, drying and discharge on every revolution</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Feed</strong></td>
+                    <td class="highlight">Dilute slurries with fine or slimy solids where a clear filtrate is the product</td>
+                    <td>Slurries whose solids build a cake that releases from the cloth</td>
+                </tr>
+                <tr>
+                    <td><strong>Drum Speed Listed</strong></td>
+                    <td class="highlight">0.14 to 0.87 rpm drum output on the Chemieanlagebau Stassfurt</td>
+                    <td>0.10 to 1.0 rpm on the Ametek and 0.153 rpm on a Krauss Maffei TSF 2.9 QM</td>
+                </tr>
+                <tr>
+                    <td><strong>Filtration Area in Stock</strong></td>
+                    <td class="highlight">0.873 m² (9.4 ft²) on the Komline Sanderson to 8 m² (86.1 ft²) on the Chemieanlagebau Stassfurt</td>
+                    <td>0.437 m² (4.7 ft²) on an Eimco Shriver to 19.5 m² (210 ft²) on a Dorr Oliver</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Rotary Vacuum Filters vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used rotary vacuum filter with a new OEM build below on cost, delivery, designs, filtration area and drum.</p>
+            <h2>How Do <span>Used Rotary Vacuum Filters</span> Compare with New Ones?</h2>
+            <p>Used rotary vacuum filters cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the designs, filtration area and drum already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2030,8 +2113,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Rotary Vacuum Filters</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used rotary vacuum filters from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Rotary Vacuum Filters</span>?</h2>
+            <p>Buyers ask about used rotary vacuum filters in stock, savings, condition, delivery, precoat operation, discharge methods and applicable codes. The answers below cite the listed Dorr Oliver, Eimco Shriver, Krauss Maffei and Komline Sanderson drums.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2098,7 +2181,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Rotary Vacuum Filter?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the feed rate, filtering area and discharge method, and our team will respond with pricing and matching rotary vacuum filters.</p>
+        <p>Send us the feed rate, filtering area and discharge method, and our team will respond with pricing and matching rotary vacuum filters. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/filter/rotary-vacuum" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Rotary Vacuum Filter Inventory</a>
@@ -2451,6 +2534,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

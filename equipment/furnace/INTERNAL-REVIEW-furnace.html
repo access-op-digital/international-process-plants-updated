@@ -1305,6 +1305,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1460,8 +1519,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1489,108 +1548,121 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Vacuum vs Electric vs <span>Natural Gas Fired Industrial Furnaces</span></h2>
-            <p>International Process Plants lists a vacuum furnace, an electric furnace and a natural gas fired furnace, and the heat source and chamber atmosphere separate the three designs. A vacuum furnace heats the load inside an evacuated chamber, an electric furnace heats the load with resistance elements in air, and a gas fired furnace heats the load with burner flame and hot combustion gas, so a plant picks among them by the atmosphere its product tolerates and the energy supply on site.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Vacuum Furnace</th>
-                    <th>Electric Furnace</th>
-                    <th>Natural Gas Fired Furnace</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Heat Source</strong></td>
-                    <td class="highlight">Heating inside a sealed chamber under vacuum; the AVS listing names a graphite vacuum furnace</td>
-                    <td>Electric resistance heating, 6 kW (0.0205 MMBtu/h) at 220 V on the K.H. Huppert ST</td><td>Natural gas burners, John Zink VBMR16 with pilots on the Econo-Therm</td>
-                </tr>
-                <tr>
-                    <td><strong>Chamber Atmosphere</strong></td>
-                    <td class="highlight">Air removed by a vacuum pump, here a Kinney KMBD-850MS oil seal pump with booster</td>
-                    <td>Air at atmospheric pressure</td><td>Products of combustion from the burner flame</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Controls</strong></td>
-                    <td class="highlight">Martin temperature controllers, Pennwalt Wallace digital monitors and a Rosemount analyzer</td>
-                    <td>Not stated in the listing</td><td>Burner pilots listed; controls not stated</td>
-                </tr>
-                <tr>
-                    <td><strong>Loading</strong></td>
-                    <td class="highlight">A Stäubli RX90-C57 robot arm loads, sprays and holds parts in the vacuum chamber</td>
-                    <td>305 x 305 mm (12 x 12 in) hinged front door</td><td>12.8 m³ (453 ft³) of oven volume</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Ratings</strong></td>
-                    <td class="highlight">Chamber rated 4.83 bar (70 psi) at -6.7 to 93.3 °C (20 to 200 °F)</td>
-                    <td>6 kW (0.0205 MMBtu/h)</td><td>4,396 kW (15 MMBtu/h), 190 bar (2,750 psi), 510 °C (950 °F)</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Furnaces</h2>
-            <p>International Process Plants lists vacuum, electric and natural gas fired furnaces. Industrial furnace types also divide by loading, since a batch furnace heats one charge while a continuous furnace moves work through heating zones.</p>
+            <h2>What Are the Types of <span>Industrial Furnaces</span>?</h2>
+            <p>The types of industrial furnaces are box, car bottom, pusher, roller hearth, vacuum and controlled atmosphere furnaces, plus fired heaters. They also divide by loading, since a batch furnace heats one charge while a continuous furnace moves work through heating zones. Our stock holds vacuum, electric and natural gas fired units, and we source the rest.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Furnace Type</th>
-                    <th>Design</th>
-                    <th>Heating Method</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Box Furnace</strong></td>
-                    <td class="highlight">Closed chamber with one door, also called a chamber furnace</td>
-                    <td>Heats one batch by elements or burners</td>
-                </tr>
-                <tr>
-                    <td><strong>Car Bottom Furnace</strong></td>
-                    <td class="highlight">Hearth built on a rail car</td>
-                    <td>Rolls out for loading heavy work by crane</td>
-                </tr>
-                <tr>
-                    <td><strong>Pusher Furnace</strong></td>
-                    <td class="highlight">Trays pushed end to end through a tunnel</td>
-                    <td>Heats the work zone by zone</td>
-                </tr>
-                <tr>
-                    <td><strong>Roller Hearth Furnace</strong></td>
-                    <td class="highlight">Driven rollers carry the work</td>
-                    <td>Heats and cools the work in one continuous line</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum Furnace</strong></td>
-                    <td class="highlight">Sealed chamber with the air removed</td>
-                    <td>Heats by radiation without oxidation</td>
-                </tr>
-                <tr>
-                    <td><strong>Controlled Atmosphere Furnace</strong></td>
-                    <td class="highlight">Gas tight chamber filled with protective gas</td>
-                    <td>Limits scaling, or adds carbon to the surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Fired Heater</strong></td>
-                    <td class="highlight">Process fluid in tubes above a burner</td>
-                    <td>Heats the fluid directly, while our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a> raise steam for indirect heating</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-vacuum" aria-controls="type-vacuum" aria-selected="true" class="active">Vacuum Furnace</button>
+            <button type="button" role="tab" id="tab-type-box" aria-controls="type-box" aria-selected="false" tabindex="-1">Box Furnace</button>
+            <button type="button" role="tab" id="tab-type-car-bottom" aria-controls="type-car-bottom" aria-selected="false" tabindex="-1">Car Bottom Furnace</button>
+            <button type="button" role="tab" id="tab-type-pusher" aria-controls="type-pusher" aria-selected="false" tabindex="-1">Pusher Furnace</button>
+            <button type="button" role="tab" id="tab-type-roller-hearth" aria-controls="type-roller-hearth" aria-selected="false" tabindex="-1">Roller Hearth Furnace</button>
+            <button type="button" role="tab" id="tab-type-controlled-atmosphere" aria-controls="type-controlled-atmosphere" aria-selected="false" tabindex="-1">Controlled Atmosphere Furnace</button>
+            <button type="button" role="tab" id="tab-type-fired-heater" aria-controls="type-fired-heater" aria-selected="false" tabindex="-1">Fired Heater</button>
+        </div>
+        <div class="ty-panel active" id="type-vacuum" role="tabpanel" aria-labelledby="tab-type-vacuum">
+            <div class="ty-photo"><img src="/assets/types/furnace/vacuum.webp" alt="Used AVS Astro Series 1000A graphite vacuum furnace with control panels and a Stäubli robot arm" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vacuum Furnace</h3>
+                <details class="ty-more">
+                    <summary>A vacuum furnace heats the load inside a sealed chamber with the air removed. Heat reaches the work by radiation, and the absence of air prevents oxidation. We stock an AVS Astro Series 1000A graphite vacuum furnace with a robotic spray casting system.</summary>
+                    <div class="ty-rest">
+                        <p>The AVS system includes:</p>
+                        <ul><li>Chamber rated 4.83 bar (70 psi)</li><li>Kinney KMBD-850MS oil seal vacuum pump</li><li>Stäubli RX90-C57 robot arm</li><li>Martin temperature controllers and a Rosemount analyzer</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="heat" data-v="vacuum">View Vacuum Furnaces in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-box" role="tabpanel" aria-labelledby="tab-type-box">
+            <div class="ty-photo"><img src="/assets/types/furnace/box.svg" alt="Cutaway drawing of a box furnace with a refractory lining, heating elements above and below the load, and one hinged door" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Box Furnace</h3>
+                <details class="ty-more">
+                    <summary>A box furnace, also called a chamber furnace, is a closed chamber with one door. Elements or burners heat one batch at a time, and the load rests on a fixed hearth. We source box furnaces to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Box furnace searches begin with:</p>
+                        <ul><li>Chamber width, height and depth</li><li>Maximum temperature</li><li>Electric or gas heating</li><li>Load weight per batch</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-car-bottom" role="tabpanel" aria-labelledby="tab-type-car-bottom">
+            <div class="ty-photo"><img src="/assets/types/furnace/car-bottom.svg" alt="Cutaway drawing of a car bottom furnace with a loaded hearth on a rail car rolling out of the chamber" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Car Bottom Furnace</h3>
+                <details class="ty-more">
+                    <summary>A car bottom furnace builds its hearth on a rail car. The car rolls out so that a crane can load heavy work, then rolls back to close the chamber floor. We source car bottom furnaces to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Heavy loads make these details matter:</p>
+                        <ul><li>Largest workpiece and car load</li><li>Rail length and crane access</li><li>Burner fuel or electric supply</li><li>Heating and cooling rate</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-pusher" role="tabpanel" aria-labelledby="tab-type-pusher">
+            <div class="ty-photo"><img src="/assets/types/furnace/pusher.svg" alt="Cutaway drawing of a pusher furnace with a ram moving trays end to end through three heating zones" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Pusher Furnace</h3>
+                <details class="ty-more">
+                    <summary>A pusher furnace moves trays end to end through a tunnel. A ram pushes one tray in, the whole row advances, and the work heats zone by zone. We source pusher furnaces to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Throughput data for a pusher line:</p>
+                        <ul><li>Tray size and weight</li><li>Production rate per hour</li><li>Number of zones and their temperatures</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-roller-hearth" role="tabpanel" aria-labelledby="tab-type-roller-hearth">
+            <div class="ty-photo"><img src="/assets/types/furnace/roller-hearth.svg" alt="Cutaway drawing of a roller hearth furnace with driven rollers carrying work through a heating zone and a cooling zone" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Roller Hearth Furnace</h3>
+                <details class="ty-more">
+                    <summary>A roller hearth furnace carries the work on driven rollers. One continuous line heats the pieces and then cools them, without trays pushing against each other. We source roller hearth furnaces to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Line details to state:</p>
+                        <ul><li>Work length, width and thickness</li><li>Line speed</li><li>Heating and cooling zone lengths</li><li>Atmosphere in the tunnel</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-controlled-atmosphere" role="tabpanel" aria-labelledby="tab-type-controlled-atmosphere">
+            <div class="ty-photo"><img src="/assets/types/furnace/controlled-atmosphere.svg" alt="Cutaway drawing of a controlled atmosphere furnace with a gas inlet, a circulation fan and a gas tight door seal" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Controlled Atmosphere Furnace</h3>
+                <details class="ty-more">
+                    <summary>A controlled atmosphere furnace fills a gas tight chamber with protective gas. The gas limits scaling on the work, or adds carbon to its surface. We source controlled atmosphere furnaces to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Gas and process data required:</p>
+                        <ul><li>Type of protective gas</li><li>Gas supply rate and pressure</li><li>Maximum temperature</li><li>Batch or continuous loading</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-fired-heater" role="tabpanel" aria-labelledby="tab-type-fired-heater">
+            <div class="ty-photo"><img src="/assets/types/furnace/fired-heater.svg" alt="Cutaway drawing of a fired heater with a burner, radiant tubes, convection tubes and a stack" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Fired Heater</h3>
+                <details class="ty-more">
+                    <summary>A fired heater passes process fluid through tubes above a burner. The flame heats the tubes directly, and the flue gas warms more tubes on its way to the stack. We stock a natural gas fired Econo-Therm furnace in carbon steel and source fired heaters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The Econo-Therm gas fired furnace lists:</p>
+                        <ul><li>Rating of 4,396 kW (15 MMBtu/h)</li><li>Pressure of 190 bar (2,750 psi) and temperature of 510 °C (950 °F)</li><li>John Zink VBMR16 burners with pilots</li><li>Height and width of 3.2 m (10.5 ft)</li></ul>
+                        <p>Our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a> raise steam for indirect heating.</p>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="heat" data-v="gas">View Gas Fired Furnaces in Stock</button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1598,51 +1670,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Furnace</h2>
-            <p>International Process Plants describes the heat source, chamber and controls on its furnace listings. Heating method changes the component list, since a vacuum chamber and a fired heater share few parts.</p>
+            <h2>What Are the Components of an <span>Industrial Furnace</span>?</h2>
+            <p>The components of an industrial furnace are the chamber, heating elements or burners, refractory or insulation, door, controls and, on vacuum designs, a vacuum system. The heating method changes the list, since a vacuum chamber and a fired heater share few parts.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Chamber</strong></td>
-                    <td class="highlight">Holds the load or process tubes at temperature</td>
-                    <td>Vacuum chamber rated 4.83 bar (70 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Heating Elements or Burners</strong></td>
-                    <td class="highlight">Supply the heat</td>
-                    <td>John Zink VBMR16 burners and electric heating</td>
-                </tr>
-                <tr>
-                    <td><strong>Refractory or Insulation</strong></td>
-                    <td class="highlight">Keeps heat inside the chamber</td>
-                    <td>Specified for the chamber temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Door or Load Opening</strong></td>
-                    <td class="highlight">Admits the load and seals the chamber</td>
-                    <td>305 x 305 mm (12 x 12 in) hinged front door</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum System</strong></td>
-                    <td class="highlight">Removes air from a vacuum furnace</td>
-                    <td>Kinney KMBD-850MS pump and booster</td>
-                </tr>
-                <tr>
-                    <td><strong>Controls</strong></td>
-                    <td class="highlight">Hold the temperature and prove safe firing</td>
-                    <td>Specified with the fuel or supply voltage</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Furnace?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Chamber</h3>
+                    <p>The chamber holds the load or the process tubes at temperature. The vacuum chamber on the AVS furnace is rated 4.83 bar (70 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Heating Elements or Burners</h3>
+                    <p>The heating elements or burners supply the heat. Our listings show electric heating on the K.H. Huppert ST and John Zink VBMR16 burners on the Econo-Therm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Refractory or Insulation</h3>
+                    <p>The refractory or insulation keeps heat inside the chamber. Its grade and thickness follow the chamber temperature.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Door or Load Opening</h3>
+                    <p>The door admits the load and seals the chamber during heating. The K.H. Huppert ST lists a 305 x 305 mm (12 x 12 in) hinged front door.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Vacuum System</h3>
+                    <p>The vacuum system removes air from a vacuum furnace. A Kinney KMBD-850MS oil seal pump evacuates the AVS unit in stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Controls</h3>
+                    <p>The controls hold the chamber temperature and prove safe firing. Martin temperature controllers and a Rosemount analyzer are listed on the AVS panel.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1650,46 +1718,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Furnace Refractory and Hot Zone Materials</h2>
-            <p>International Process Plants identifies graphite and carbon steel construction on its furnaces. The hot zone sees the full temperature, so its material has to resist heat, atmosphere and thermal shock.</p>
+            <h2>What Refractory and Hot Zone Materials Do Furnaces Use?</h2>
+            <p>The refractory and hot zone materials that furnaces use are fireclay and high-alumina brick, ceramic fiber, castable refractory and graphite, inside a carbon steel shell. The hot zone sees the full temperature, so its material has to resist heat, atmosphere and thermal shock.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Furnace Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fireclay and High-Alumina Brick</strong></td>
-                    <td class="highlight">Walls, hearths and arches</td>
-                    <td>Strength at high temperature; heat resistance rises with alumina content</td>
-                </tr>
-                <tr>
-                    <td><strong>Ceramic Fiber</strong></td>
-                    <td class="highlight">Wall and door insulation</td>
-                    <td>Low heat storage and fast heating</td>
-                </tr>
-                <tr>
-                    <td><strong>Castable Refractory</strong></td>
-                    <td class="highlight">Burner blocks and shaped areas</td>
-                    <td>Formed in place without joints</td>
-                </tr>
-                <tr>
-                    <td><strong>Graphite</strong></td>
-                    <td class="highlight">Vacuum hot zones and elements</td>
-                    <td>Strength that rises with temperature; oxidizes in hot air</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Shell and frame</td>
-                    <td>Structural strength outside the insulation</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Refractory and Hot Zone Materials Do Furnaces Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th-large"></i></div>
+                    <h3>Fireclay and High-Alumina Brick</h3>
+                    <p>Fireclay and high-alumina brick stay strong at high temperature, and heat resistance rises with alumina content. Furnace walls, hearths and arches are built from them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Ceramic Fiber</h3>
+                    <p>Ceramic fiber stores little heat, so the furnace heats fast. It insulates the walls and the door.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fill-drip"></i></div>
+                    <h3>Castable Refractory</h3>
+                    <p>Castable refractory is formed in place without joints. Burner blocks and shaped areas take this material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Graphite</h3>
+                    <p>Graphite gains strength as temperature rises and oxidizes in hot air. Vacuum hot zones and elements use it, and the AVS furnace in our stock is a graphite unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel provides structural strength outside the insulation. Shells and frames use it, and the Econo-Therm furnace is listed in this material.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1697,46 +1761,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="elements">
     <div class="container">
         <div class="section-header">
-            <h2>Heating Element Materials for Electric Furnaces</h2>
-            <p>International Process Plants lists electric and vacuum furnaces, where the element material limits the chamber temperature and atmosphere. An element survives only in the atmosphere that protects its surface.</p>
+            <h2>What Heating Element Materials Do Electric Furnaces Use?</h2>
+            <p>The heating element materials that electric furnaces use are nickel-chromium, iron-chromium-aluminum, silicon carbide, molybdenum disilicide and graphite. The element material limits the chamber temperature and atmosphere, because an element survives only in the atmosphere that protects its surface.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Element Material</th>
-                    <th>Relative Temperature Range</th>
-                    <th>Atmosphere</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Nickel-Chromium</strong></td>
-                    <td class="highlight">Low to medium</td>
-                    <td>Air, with a protective oxide layer</td>
-                </tr>
-                <tr>
-                    <td><strong>Iron-Chromium-Aluminum</strong></td>
-                    <td class="highlight">Medium, above nickel-chromium in air</td>
-                    <td>Air, with an alumina layer</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicon Carbide</strong></td>
-                    <td class="highlight">High</td>
-                    <td>Air and neutral gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Molybdenum Disilicide</strong></td>
-                    <td class="highlight">Very high</td>
-                    <td>Air, with a silica layer</td>
-                </tr>
-                <tr>
-                    <td><strong>Graphite</strong></td>
-                    <td class="highlight">Very high</td>
-                    <td>Vacuum or inert gas only</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Heating Element Materials Do Electric Furnaces Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Nickel-Chromium</h3>
+                    <p>Nickel-chromium elements run in the low to medium temperature range. They work in air, where a protective oxide layer forms on the wire.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Iron-Chromium-Aluminum</h3>
+                    <p>Iron-chromium-aluminum elements reach medium temperatures, above nickel-chromium in air. An alumina layer protects their surface.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Silicon Carbide</h3>
+                    <p>Silicon carbide elements serve the high temperature range. They operate in air and in neutral gas.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>Molybdenum Disilicide</h3>
+                    <p>Molybdenum disilicide elements reach very high temperature in air. A silica layer shields the material as it heats.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Graphite</h3>
+                    <p>Graphite elements also reach very high temperature, but only in vacuum or inert gas. Oxygen in hot air consumes them.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1744,51 +1804,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Furnaces</h2>
-            <p>International Process Plants maps each burner, chamber, motor and robot attribute on these furnaces to its governing furnace, vessel, electrical or robot code, and the authority having jurisdiction at the new site decides how each rule applies. NFPA 86 covers fuel-fired, electric and vacuum furnaces in one standard, while the vacuum chamber's pressure rating and the robot arm bring their own codes.</p>
+            <h2>Which Codes and Standards Cover <span>Industrial Furnaces</span>?</h2>
+            <p>The codes and standards that cover industrial furnaces are NFPA 86, ASME Section VIII Division 1, NB-23, NFPA 70 Article 430 and ANSI/RIA R15.06. NFPA 86 addresses fuel-fired, electric and vacuum furnaces in one standard, and the authority having jurisdiction at the new site decides how each rule applies.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Natural gas firing with John Zink VBMR16 burners and pilots, 4,396 kW (15 MMBtu/h), on the Econo-Therm</strong></td>
-                    <td class="highlight">NFPA 86, Standard for Ovens and Furnaces: fuel-fired furnaces</td>
-                    <td>Combustion safeguards: flame supervision of burners and pilots, safety shutoff valves and a purge of the combustion chamber before ignition</td>
-                </tr>
-                <tr>
-                    <td><strong>Electric heating, 6 kW (0.0205 MMBtu/h) at 220 V, on the K.H. Huppert ST</strong></td>
-                    <td class="highlight">NFPA 86: electrically heated furnaces</td>
-                    <td>An excess temperature limit controller that cuts heating power above a set temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Graphite vacuum furnace, AVS Astro Series 1000A</strong></td>
-                    <td class="highlight">NFPA 86: Class D furnaces (vacuum furnaces)</td>
-                    <td>Safety controls for the heating, vacuum pumping and cooling systems of the vacuum furnace</td>
-                </tr>
-                <tr>
-                    <td><strong>AVS chamber with National Board number 44, rated 4.83 bar (70 psi)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII Division 1, and the National Board Inspection Code (NB-23)</td>
-                    <td>Design and stamping rules for the pressure vessel, and in-service inspection rules for a National Board registered vessel</td>
-                </tr>
-                <tr>
-                    <td><strong>Kinney vacuum pump motor, 1.49 kW (2 HP) at 460 V, 60 Hz</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means sized from the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Stäubli RX90-C57 robot arm for spraying, loading and holding parts</strong></td>
-                    <td class="highlight">ANSI/RIA R15.06: industrial robots and robot systems, safety requirements</td>
-                    <td>Safeguarding of the robot cell, such as perimeter guarding and safety-rated stops, before operators enter the work envelope</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Industrial Furnaces?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 86: Fuel-Fired Furnaces</h3>
+                    <p>NFPA 86, the Standard for Ovens and Furnaces, sets combustion safeguards: flame supervision, safety shutoff valves and a purge of the chamber before ignition. It covers natural gas firing such as the John Zink VBMR16 burners and pilots on the 4,396 kW (15 MMBtu/h) Econo-Therm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 86: Electrically Heated Furnaces</h3>
+                    <p>NFPA 86 asks electric furnaces for an excess temperature limit controller that cuts heating power above a set temperature. The K.H. Huppert ST, rated 6 kW (0.0205 MMBtu/h) at 220 V, is an electric furnace.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>NFPA 86 Class D: Vacuum Furnaces</h3>
+                    <p>NFPA 86 places vacuum furnaces in Class D. Its safety controls address the heating, vacuum pumping and cooling systems of units such as the AVS Astro Series 1000A.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME Section VIII and NB-23: Vacuum Chamber</h3>
+                    <p>ASME Section VIII Division 1 contains design and stamping rules for pressure vessels, and NB-23 contains in-service inspection rules. The AVS chamber carries National Board number 44 and a rating of 4.83 bar (70 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NFPA 70 Article 430: Motors</h3>
+                    <p>NFPA 70 Article 430 uses the motor nameplate to size the branch circuit, the overload protection and the disconnect. The Kinney vacuum pump motor is rated 1.49 kW (2 HP) at 460 V, 60 Hz.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-robot"></i></div>
+                    <h3>ANSI/RIA R15.06: Robot Safety</h3>
+                    <p>ANSI/RIA R15.06 requires safeguarding of a robot cell, such as perimeter guarding and safety-rated stops, before operators enter the work envelope. The Stäubli RX90-C57 arm on the AVS system falls under it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1796,8 +1852,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Industrial Furnaces</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial furnaces ready for production. Thermal processing buyers weigh six advantages here: a lower capital outlay, furnaces ready to ship, AVS, K.H. Huppert and Econo-Therm makes, vacuum, electric and natural gas heat sources, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Industrial Furnaces</span> from International Process Plants?</h2>
+            <p>The reasons to buy used industrial furnaces from International Process Plants are units ready in stock, a reduced capital cost, three heat sources, named makers, local offices and graded condition. A team of nearly 150 colleagues, with over 46 years of experience behind it, answers furnace questions before purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1845,8 +1901,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Industrial Furnace</span> Works</h2>
-            <p>Buying a used industrial furnace from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Industrial Furnace</span> Work?</h2>
+            <p>Purchasing a used industrial furnace works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1881,7 +1937,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need an Industrial Furnace? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Industrial Furnace?</h2>
         <p>Send International Process Plants the heat source, maximum temperature and atmosphere requirements. Our team will match the specifications against industrial furnaces currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1891,8 +1947,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Industrial Furnaces</span></h2>
-            <p>International Process Plants supplies used industrial furnaces to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Industrial Furnaces</span>?</h2>
+            <p>The industries that buy used industrial furnaces are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1910,12 +1966,60 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Vacuum, Electric and Natural Gas Fired <span>Industrial Furnaces</span>?</h2>
+            <p>The difference between vacuum, electric and natural gas fired industrial furnaces is the heat source and the chamber atmosphere. A vacuum furnace heats the load in an evacuated chamber, an electric furnace uses resistance elements in air, and a gas fired furnace uses burner flame and hot combustion gas. The product's atmosphere limits and the site's energy supply decide between them.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Vacuum Furnace</th>
+                    <th>Electric Furnace</th>
+                    <th>Natural Gas Fired Furnace</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Heat Source</strong></td>
+                    <td class="highlight">Heating inside a sealed chamber under vacuum; the AVS listing names a graphite vacuum furnace</td>
+                    <td>Electric resistance heating, 6 kW (0.0205 MMBtu/h) at 220 V on the K.H. Huppert ST</td><td>Natural gas burners, John Zink VBMR16 with pilots on the Econo-Therm</td>
+                </tr>
+                <tr>
+                    <td><strong>Chamber Atmosphere</strong></td>
+                    <td class="highlight">Air removed by a vacuum pump, here a Kinney KMBD-850MS oil seal pump with booster</td>
+                    <td>Air at atmospheric pressure</td><td>Products of combustion from the burner flame</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Controls</strong></td>
+                    <td class="highlight">Martin temperature controllers, Pennwalt Wallace digital monitors and a Rosemount analyzer</td>
+                    <td>Not stated in the listing</td><td>Burner pilots listed; controls not stated</td>
+                </tr>
+                <tr>
+                    <td><strong>Loading</strong></td>
+                    <td class="highlight">A Stäubli RX90-C57 robot arm loads, sprays and holds parts in the vacuum chamber</td>
+                    <td>305 x 305 mm (12 x 12 in) hinged front door</td><td>12.8 m³ (453 ft³) of oven volume</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Ratings</strong></td>
+                    <td class="highlight">Chamber rated 4.83 bar (70 psi) at -6.7 to 93.3 °C (20 to 200 °F)</td>
+                    <td>6 kW (0.0205 MMBtu/h)</td><td>4,396 kW (15 MMBtu/h), 190 bar (2,750 psi), 510 °C (950 °F)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Industrial Furnaces vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used industrial furnace with a new OEM build below on cost, delivery, heat sources, ratings and controls.</p>
+            <h2>How Do <span>Used Industrial Furnaces</span> Compare with New Ones?</h2>
+            <p>Used industrial furnaces cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the heat sources, ratings and controls already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1971,8 +2075,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Industrial Furnaces</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used industrial furnaces from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Industrial Furnaces</span>?</h2>
+            <p>Buyers ask about used industrial furnaces by stock, savings, condition, delivery, heat treating, vacuum operation and codes. The answers below include the specifications of the AVS, K.H. Huppert and Econo-Therm furnaces.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2035,7 +2139,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Industrial Furnace?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the heat source, maximum temperature and atmosphere, and our team will respond with pricing and matching industrial furnaces.</p>
+        <p>Send us the heat source, maximum temperature and atmosphere, and our team will respond with pricing and matching industrial furnaces. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/furnace" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Industrial Furnace Inventory</a>
@@ -2388,6 +2492,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

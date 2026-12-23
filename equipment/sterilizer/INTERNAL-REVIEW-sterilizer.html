@@ -1299,6 +1299,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1453,8 +1512,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1482,97 +1541,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Pass-Through vs <span>Single-Door Industrial Sterilizers</span></h2>
-            <p>International Process Plants stocks both door layouts, and the door count decides how loads travel between the loading area and the clean side of a plant. A pass-through (double-door) sterilizer mounts through a wall between two rooms, so operators load on the non-sterile side and unload treated loads on the clean side, and door interlocks hold one door shut while the other opens. A single-door sterilizer loads and unloads through one door in the same room and occupies a single wall opening or a free-standing position.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Pass-Through Sterilizer</th>
-                    <th>Single-Door Sterilizer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Doors</strong></td>
-                    <td class="highlight">One door at each end of the chamber</td>
-                    <td>One door at the front</td>
-                </tr>
-                <tr>
-                    <td><strong>Load Flow</strong></td>
-                    <td class="highlight">Load on the non-sterile side, unload on the clean side</td>
-                    <td>Load and unload on the same side</td>
-                </tr>
-                <tr>
-                    <td><strong>Installation</strong></td>
-                    <td class="highlight">Through a wall that separates two rooms</td>
-                    <td>Inside one room</td>
-                </tr>
-                <tr>
-                    <td><strong>Door Interlocks</strong></td>
-                    <td class="highlight">One door opens only while the other stays closed and the chamber holds no pressure</td>
-                    <td>The door stays locked while the chamber holds pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Supply</strong></td>
-                    <td class="highlight">Plant steam from a header or a boiler, such as our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a></td>
-                    <td>Steam at 54 kg/h (120 lb/h) and 4.1 to 5.5 bar (60 to 80 psig) on the Getinge PACS50</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Sterilizers</h2>
-            <p>International Process Plants lists steam sterilizers in pass-through and single-door designs. Air removal separates the types of autoclaves, and a dry heat sterilizer works without steam.</p>
+            <h2>What Are the Types of Autoclaves and <span>Industrial Sterilizers</span>?</h2>
+            <p>The types of autoclaves and industrial sterilizers are gravity displacement, prevacuum, steam flush pressure pulse and air overpressure autoclaves, plus dry heat sterilizers. Air removal separates each steam autoclave from the next, and dry heat works without steam. Our stock holds a pass-through vacuum sterilizer and a single-door Getinge PACS50.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Sterilizer Type</th>
-                    <th>Air Removal or Medium</th>
-                    <th>Sterilizing Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Gravity Displacement Autoclave</strong></td>
-                    <td class="highlight">Steam enters high and pushes the heavier air out of a low drain</td>
-                    <td>Saturated steam reaches exposed surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Prevacuum Sterilizer</strong></td>
-                    <td class="highlight">Vacuum pump draws the air out before steam enters, as in any vacuum autoclave</td>
-                    <td>Steam penetrates porous and wrapped loads</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Flush Pressure Pulse Sterilizer</strong></td>
-                    <td class="highlight">Repeated steam flushes and pressure pulses</td>
-                    <td>Removes air without a deep vacuum</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Overpressure Autoclave</strong></td>
-                    <td class="highlight">Steam mixed with compressed air</td>
-                    <td>Balances the pressure inside sealed containers</td>
-                </tr>
-                <tr>
-                    <td><strong>Dry Heat Sterilizer</strong></td>
-                    <td class="highlight">Circulated hot air</td>
-                    <td>Needs a higher temperature and longer exposure than a steam autoclave</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-gravity" aria-controls="type-gravity" aria-selected="true" class="active">Gravity Displacement Autoclave</button>
+            <button type="button" role="tab" id="tab-type-prevacuum" aria-controls="type-prevacuum" aria-selected="false" tabindex="-1">Prevacuum Sterilizer</button>
+            <button type="button" role="tab" id="tab-type-steam-flush" aria-controls="type-steam-flush" aria-selected="false" tabindex="-1">Steam Flush Pressure Pulse Sterilizer</button>
+            <button type="button" role="tab" id="tab-type-air-overpressure" aria-controls="type-air-overpressure" aria-selected="false" tabindex="-1">Air Overpressure Autoclave</button>
+            <button type="button" role="tab" id="tab-type-dry-heat" aria-controls="type-dry-heat" aria-selected="false" tabindex="-1">Dry Heat Sterilizer</button>
+        </div>
+        <div class="ty-panel active" id="type-gravity" role="tabpanel" aria-labelledby="tab-type-gravity">
+            <div class="ty-photo"><img src="/assets/types/sterilizer/gravity.svg" alt="Cutaway drawing of a gravity displacement autoclave with steam entering at the top and air leaving through a low drain" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Gravity Displacement Autoclave</h3>
+                <details class="ty-more">
+                    <summary>A gravity displacement autoclave admits steam high in the chamber. The steam pushes the heavier air down and out of a low drain, then saturates the exposed surfaces of the load. We source gravity displacement autoclaves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A gravity autoclave search uses:</p>
+                        <ul><li>Chamber width, height and depth</li><li>Load type and load weight</li><li>Cycle temperature</li><li>Plant steam pressure or built-in steam generator</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-prevacuum" role="tabpanel" aria-labelledby="tab-type-prevacuum">
+            <div class="ty-photo"><img src="/assets/types/sterilizer/prevacuum.webp" alt="Used pass-through vacuum sterilizer with a stainless steel front, control panel and open chamber door" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Prevacuum Sterilizer</h3>
+                <details class="ty-more">
+                    <summary>A prevacuum sterilizer, also called a vacuum autoclave, draws the air out with a pump before steam enters. The steam then reaches the inside of porous and wrapped loads. We stock a pass-through vacuum sterilizer with quick-open doors front and back.</summary>
+                    <div class="ty-rest">
+                        <p>The pass-through sterilizer listing covers:</p>
+                        <ul><li>Chamber lined with stainless steel 316</li><li>Shell rated 45 psi and full vacuum at 149 °C (300 °F)</li><li>Vacuum skid with a water seal pump and condenser</li><li>Control panel with chart recorder</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/sterilizer/207687" target="_blank" rel="noopener">View the Pass-Through Vacuum Sterilizer</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-steam-flush" role="tabpanel" aria-labelledby="tab-type-steam-flush">
+            <div class="ty-photo"><img src="/assets/types/sterilizer/steam-flush.svg" alt="Diagram of a steam flush pressure pulse sterilizer with a pressure curve that pulses above atmospheric pressure" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Steam Flush Pressure Pulse Sterilizer</h3>
+                <details class="ty-more">
+                    <summary>A steam flush pressure pulse sterilizer removes air with repeated steam flushes and pressure pulses. The chamber pressure stays above atmospheric, so the cycle runs without a deep vacuum. We source steam flush pressure pulse sterilizers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For this pulsing design, the request states:</p>
+                        <ul><li>Wrapped, porous or solid load</li><li>Steam flow available at peak demand</li><li>Single-door or pass-through layout</li><li>Controls and cycle records required</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-air-overpressure" role="tabpanel" aria-labelledby="tab-type-air-overpressure">
+            <div class="ty-photo"><img src="/assets/types/sterilizer/air-overpressure.svg" alt="Cutaway drawing of an air overpressure autoclave with a fan mixing steam and compressed air around sealed containers" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Air Overpressure Autoclave</h3>
+                <details class="ty-more">
+                    <summary>An air overpressure autoclave mixes compressed air with the steam. The added air balances the pressure inside sealed containers, so they hold their shape through heating and cooling. We source air overpressure autoclaves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Sealed container loads call for these details:</p>
+                        <ul><li>Container type, size and fill volume</li><li>Compressed air pressure on site</li><li>Batch size per cycle</li><li>Cooling method and water supply</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-dry-heat" role="tabpanel" aria-labelledby="tab-type-dry-heat">
+            <div class="ty-photo"><img src="/assets/types/sterilizer/dry-heat.svg" alt="Cutaway drawing of a dry heat sterilizer with a fan circulating hot air over a heater and through shelves" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Dry Heat Sterilizer</h3>
+                <details class="ty-more">
+                    <summary>A dry heat sterilizer circulates hot air through the load in place of steam. Dry air transfers heat slowly, so the cycle runs hotter and longer than a steam autoclave cycle. We source dry heat sterilizers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>We search for dry heat units by:</p>
+                        <ul><li>Operating temperature and exposure time</li><li>Internal chamber size and shelf count</li><li>Electric, steam or gas heating</li><li>Air filtration at the inlet and exhaust</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1580,56 +1632,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Steam Sterilizer</h2>
-            <p>International Process Plants states the door type, chamber and jacket rating of a steam sterilizer. Seven components control steam, air removal and safe access to the load.</p>
+            <h2>What Are the Components of an Industrial Steam Sterilizer?</h2>
+            <p>The components of an industrial steam sterilizer are the chamber, jacket, door and gasket, steam supply, vacuum system, steam trap and drain, and controller with recorder. Together they control the steam, remove the air and keep access to the load safe.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Chamber</strong></td>
-                    <td class="highlight">Holds the load in saturated steam</td>
-                    <td>635 x 1,219 x 914 mm (25 x 48 x 36 in) stainless steel 304 chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Jacket</strong></td>
-                    <td class="highlight">Warms the chamber walls and limits condensate</td>
-                    <td>Jacket rated 3.1 bar (45 psi) at 149 °C (300 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Door and Gasket</strong></td>
-                    <td class="highlight">Seal the chamber during the cycle</td>
-                    <td>Quick-open doors front and back, and a hinged front door</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Supply</strong></td>
-                    <td class="highlight">Feeds saturated steam at a controlled pressure</td>
-                    <td>Steam at 4.1 to 5.5 bar (60 to 80 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum System</strong></td>
-                    <td class="highlight">Removes air before steam enters</td>
-                    <td>Skid with a water seal vacuum pump and condenser</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Trap and Drain</strong></td>
-                    <td class="highlight">Remove condensate and cool air</td>
-                    <td>Specified with the chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Controller and Recorder</strong></td>
-                    <td class="highlight">Run the cycle and document its time, temperature and pressure</td>
-                    <td>Operator interface with alarms and a chart recorder</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Steam Sterilizer?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Chamber</h3>
+                    <p>The chamber holds the load in saturated steam. The Getinge PACS50 in stock has a stainless steel 304 chamber listed at 635 x 1,219 x 914 mm (25 x 48 x 36 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Jacket</h3>
+                    <p>The jacket warms the chamber walls and limits condensate. Both listed units carry a jacket rated 3.1 bar (45 psi) at 149 °C (300 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Door and Gasket</h3>
+                    <p>The door and gasket seal the chamber during the cycle. Quick-open doors serve the front and back of the pass-through unit, and a hinged front door serves the PACS50.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Steam Supply</h3>
+                    <p>The steam supply feeds saturated steam at a controlled pressure. The PACS50 listing states steam at 4.1 to 5.5 bar (60 to 80 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Vacuum System</h3>
+                    <p>The vacuum system removes air before steam enters. A skid with a water seal vacuum pump and a condenser comes with the pass-through sterilizer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Steam Trap and Drain</h3>
+                    <p>The steam trap and drain remove condensate and cool air from the chamber. The trap closes once hot steam reaches it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>Controller and Recorder</h3>
+                    <p>The controller runs the cycle, and the recorder documents its time, temperature and pressure. The pass-through unit lists an operator interface with alarms and a chart recorder.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1637,46 +1685,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Steam Sterilizer Materials of Construction</h2>
-            <p>International Process Plants lists sterilizers with stainless steel 304 and 316 chambers. Steam, chlorides and repeated heating stress the metal, which makes the alloy and the weld quality decisive.</p>
+            <h2>What Materials Are Steam Sterilizers Made Of?</h2>
+            <p>Steam sterilizers are made of stainless steel 316, 316L and 304, with carbon steel in the frame and silicone rubber in the door gasket. Steam, chlorides and repeated heating stress the metal, which makes the alloy and the weld quality decisive.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Sterilizer Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 316</strong></td>
-                    <td class="highlight">Chamber lining</td>
-                    <td>Resistance to chloride pitting in hot condensate</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316L</strong></td>
-                    <td class="highlight">Welded chambers and clean steam piping</td>
-                    <td>Low carbon content that protects the welds</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Chamber and jacket</td>
-                    <td>Corrosion resistance and strength in clean steam</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Frames and some jackets</td>
-                    <td>Strength outside the steam contact area</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicone Rubber</strong></td>
-                    <td class="highlight">Door gasket</td>
-                    <td>Elasticity through repeated steam cycles</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Steam Sterilizers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316</h3>
+                    <p>Stainless steel 316 resists chloride pitting in hot condensate. The chamber lining of our pass-through sterilizer is made of this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Stainless Steel 316L</h3>
+                    <p>Stainless steel 316L protects welds through its low carbon content. Welded chambers and clean steam piping use this alloy.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 combines strength with corrosion resistance in clean steam. The PACS50 chamber and the jacket of the pass-through unit list this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supports the sterilizer outside the steam contact area. Frames and some jackets use it for strength.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Silicone Rubber</h3>
+                    <p>Silicone rubber stays elastic through repeated steam cycles. Door gaskets rely on that elasticity to hold the seal.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1684,41 +1728,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="cycles">
     <div class="container">
         <div class="section-header">
-            <h2>Steam Sterilization Cycles by Load Type</h2>
-            <p>International Process Plants records whether a sterilizer includes a vacuum system, since that decides which cycles it can run. The plant validates the cycle for its own load.</p>
+            <h2>Which Steam Sterilization Cycles Match Each Load Type?</h2>
+            <p>The steam sterilization cycles that match each load type are gravity for open solid surfaces, prevacuum for porous and wrapped loads, liquid for filled vessels and air overpressure for sealed containers. A vacuum system decides which cycles a sterilizer can run, and the plant validates the cycle for its own load.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cycle</th>
-                    <th>Air Removal</th>
-                    <th>Load Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Gravity</strong></td>
-                    <td class="highlight">Steam pushes the heavier air out through the drain</td>
-                    <td>Steam reaches open, solid surfaces; porous loads trap air</td>
-                </tr>
-                <tr>
-                    <td><strong>Prevacuum</strong></td>
-                    <td class="highlight">A pump removes air in pulses before exposure</td>
-                    <td>Steam penetrates porous and wrapped loads</td>
-                </tr>
-                <tr>
-                    <td><strong>Liquid</strong></td>
-                    <td class="highlight">Gravity air removal with slow exhaust</td>
-                    <td>Slow pressure release prevents liquids from boiling over</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Overpressure</strong></td>
-                    <td class="highlight">Compressed air balances the pressure in the container</td>
-                    <td>Sealed containers keep their shape during cooling</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Steam Sterilization Cycles Match Each Load Type?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+                    <h3>Gravity Cycle</h3>
+                    <p>The gravity cycle relies on steam to push the heavier air out through the drain. Steam reaches open, solid surfaces, while porous loads trap air.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Prevacuum Cycle</h3>
+                    <p>The prevacuum cycle pumps air out in pulses before exposure. Steam then penetrates porous and wrapped loads.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Liquid Cycle</h3>
+                    <p>The liquid cycle pairs gravity air removal with a slow exhaust. Slow pressure release prevents liquids from boiling over.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Air Overpressure Cycle</h3>
+                    <p>The air overpressure cycle adds compressed air to balance the pressure in the container. Sealed containers keep their shape during cooling.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1726,56 +1766,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Sterilizers</h2>
-            <p>International Process Plants pairs each sterilizer attribute in this table with the code or standard written for it, and the plant's purchase specification, validation plan and jurisdiction set the final requirements. A pressure rating on a listing states the design limit of the chamber, while the plant's own cycle validation proves sterility on its loads.</p>
+            <h2>Which Codes and Standards Apply to <span>Industrial Sterilizers</span>?</h2>
+            <p>Industrial sterilizers fall under these codes and standards, which apply by attribute: ASME Section VIII, ISO 17665, ASME B31.3, NFPA 70 and OSHA 29 CFR 1910.147. A listed pressure rating states the design limit of the chamber, while the plant's own cycle validation proves sterility on its loads. The purchase specification and jurisdiction set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Chamber and jacket rated 3.1 bar (45 psi) at 149 °C (300 °F)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection and nameplate marking of the chamber and jacket as unfired pressure vessels for the stated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Full vacuum shell rating on the pass-through sterilizer</strong></td>
-                    <td class="highlight">ASME Section VIII, Division 1, UG-28: external pressure</td>
-                    <td>Shell thickness checked against collapse under full vacuum</td>
-                </tr>
-                <tr>
-                    <td><strong>Quick-open doors front and back</strong></td>
-                    <td class="highlight">ASME Section VIII, Division 1, UG-35.2: quick-actuating closures</td>
-                    <td>Locking elements fully engaged before pressure builds, and chamber pressure released before a door opens</td>
-                </tr>
-                <tr>
-                    <td><strong>Cycle time, chamber temperature and pressure readouts and the chart recorder</strong></td>
-                    <td class="highlight">ISO 17665: moist heat sterilization of health care products</td>
-                    <td>Development, validation and routine control of a moist heat cycle, with time and temperature recorded for each load</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam at 4.1 to 5.5 bar (60 to 80 psig) and control valves for process liquids</strong></td>
-                    <td class="highlight">ASME B31.3: process piping</td>
-                    <td>Steam, condensate and process liquid piping designed and pressure tested for the stated conditions</td>
-                </tr>
-                <tr>
-                    <td><strong>120 V controls, control panel and electric vacuum pump</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 409 and 430</td>
-                    <td>Industrial control panel ratings, motor circuits and disconnecting means</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam, compressed air and electrical supplies</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147</td>
-                    <td>Lockout of steam, compressed air and electrical energy before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Sterilizers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME Section VIII, Division 1: Chamber and Jacket</h3>
+                    <p>ASME Section VIII, Division 1 governs the design, fabrication, inspection and nameplate marking of unfired pressure vessels. It is the core ASME autoclave code, and it covers chambers and jackets such as ours, rated 3.1 bar (45 psi) at 149 °C (300 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>UG-28: Full Vacuum Service</h3>
+                    <p>UG-28 of ASME Section VIII, Division 1 covers external pressure on an autoclave pressure vessel. The rule checks shell thickness against collapse, which applies to the full vacuum rating on our pass-through sterilizer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>UG-35.2: Quick-Actuating Doors</h3>
+                    <p>UG-35.2 of ASME Section VIII, Division 1 governs quick-actuating closures. Locking elements engage fully before pressure builds, and the chamber releases its pressure before a quick-open door moves.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>ISO 17665: Moist Heat Validation</h3>
+                    <p>ISO 17665 defines the development, validation and routine control of a moist heat cycle for health care products. Autoclave validation records time and temperature for each load, a task supported by the digital readouts and chart recorder on the pass-through unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>ASME B31.3: Process Piping</h3>
+                    <p>ASME B31.3 sets design and pressure testing rules for steam, condensate and process liquid piping. The steam line at 4.1 to 5.5 bar (60 to 80 psig) and the control valves for process liquids connect to piping under this code.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 Articles 409 and 430: Panels and Motors</h3>
+                    <p>NFPA 70, the National Electrical Code, covers industrial control panels in Article 409 and motor circuits in Article 430. Both articles reach the control panel, the 120 V controls and the electric vacuum pump, including their disconnecting means.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of hazardous energy before servicing. A sterilizer brings three sources to isolate: steam, compressed air and electrical power.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1783,8 +1819,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Industrial Sterilizers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial sterilizers ready for production. Plants buying a used sterilizer draw six benefits from that scale: reduced capital cost, chambers ready to ship, named makers where the listing states one, published chamber ratings, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Industrial Sterilizers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used industrial sterilizers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1832,8 +1868,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Industrial Sterilizer</span> Works</h2>
-            <p>Buying a used industrial sterilizer from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Industrial Sterilizer</span> Work?</h2>
+            <p>Purchasing a used industrial sterilizer works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1868,7 +1904,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need an Industrial Sterilizer? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Industrial Sterilizer?</h2>
         <p>Send International Process Plants the chamber size, door layout and cycle temperature requirements. Our team will match the specifications against industrial sterilizers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1878,8 +1914,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Industrial Sterilizers</span></h2>
-            <p>International Process Plants supplies used industrial sterilizers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Industrial Sterilizers</span>?</h2>
+            <p>The industries that buy used industrial sterilizers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1897,12 +1933,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Pass-Through and Single-Door <span>Industrial Sterilizers</span>?</h2>
+            <p>The difference between pass-through and single-door industrial sterilizers is the path of the load. A pass-through autoclave stands in a wall between two rooms, so operators load on the non-sterile side and unload on the clean side through a second door. A single-door sterilizer loads and unloads through one front door in the same room.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Pass-Through Sterilizer</th>
+                    <th>Single-Door Sterilizer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Doors</strong></td>
+                    <td class="highlight">One door at each end of the chamber</td>
+                    <td>One door at the front</td>
+                </tr>
+                <tr>
+                    <td><strong>Load Flow</strong></td>
+                    <td class="highlight">Load on the non-sterile side, unload on the clean side</td>
+                    <td>Load and unload on the same side</td>
+                </tr>
+                <tr>
+                    <td><strong>Installation</strong></td>
+                    <td class="highlight">Through a wall that separates two rooms</td>
+                    <td>Inside one room</td>
+                </tr>
+                <tr>
+                    <td><strong>Door Interlocks</strong></td>
+                    <td class="highlight">One door opens only while the other stays closed and the chamber holds no pressure</td>
+                    <td>The door stays locked while the chamber holds pressure</td>
+                </tr>
+                <tr>
+                    <td><strong>Steam Supply</strong></td>
+                    <td class="highlight">Plant steam from a header or a boiler, such as our <a href="https://internationalprocessplants.com/process-equipment/boiler/">used boilers</a></td>
+                    <td>Steam at 54 kg/h (120 lb/h) and 4.1 to 5.5 bar (60 to 80 psig) on the Getinge PACS50</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Industrial Sterilizers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used industrial sterilizer with a new OEM build below on cost, delivery, door layouts, chamber rating and air removal.</p>
+            <h2>How Do <span>Used Industrial Sterilizers</span> Compare with New Ones?</h2>
+            <p>Used industrial sterilizers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the door layouts, chamber rating and air removal already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1958,8 +2041,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Industrial Sterilizers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used industrial sterilizers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Industrial Sterilizers</span>?</h2>
+            <p>Buyers ask about used industrial sterilizer inventory, autoclave cost, condition, delivery, operating principle and governing codes. The answers below cover the Getinge PACS50 and the pass-through vacuum sterilizer in our stock.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2022,7 +2105,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Industrial Sterilizer?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the chamber size, door layout and cycle temperature, and our team will respond with pricing and matching industrial sterilizers.</p>
+        <p>Send us the chamber size, door layout and cycle temperature, and our team will respond with pricing and matching industrial sterilizers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/sterilizer" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Sterilizer Inventory</a>
@@ -2375,6 +2458,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

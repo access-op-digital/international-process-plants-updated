@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1572,8 +1631,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1601,112 +1660,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Cartridge Filter Housings vs <span>Candle Filters</span></h2>
-            <p>International Process Plants stocks both filter designs, and the way each handles the retained solids separates the two. A cartridge filter housing traps particles inside or on replaceable filter elements and suits clarification and polishing of liquids with low solids, while a candle filter collects a thin cake on the outside of fixed candles, often over filter aids as a precoat, and sheds that cake by backpulse or pneumatic cake discharge without opening the housing.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Cartridge Filter Housing</th>
-                    <th>Candle Filter</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Solids Handling</strong></td>
-                    <td class="highlight">Retains particles in the filter media until the elements load</td>
-                    <td>Builds a thin filter cake on the candle surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Elements</strong></td>
-                    <td class="highlight">Replaceable cartridges: pleated, depth, lenticular or Zeta Plus stacks</td>
-                    <td>Fixed candles of porous metal, polypropylene or cloth-covered supports</td>
-                </tr>
-                <tr>
-                    <td><strong>Solids Removal</strong></td>
-                    <td class="highlight">Element change with the housing opened</td>
-                    <td>Backpulse or pneumatic cake discharge with the housing closed</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Duty</strong></td>
-                    <td class="highlight">Clarification and polishing of low-solids liquids</td>
-                    <td>Cake filtration and catalyst or crystal recovery from slurries</td>
-                </tr>
-                <tr>
-                    <td><strong>Heavier Solids Loads</strong></td>
-                    <td class="highlight">Shift to a candle or leaf design</td>
-                    <td>Cakes beyond the candle capacity suit our <a href="https://internationalprocessplants.com/process-equipment/filter/pressure-leaf/">used pressure leaf filters</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Filtration Area in Stock</strong></td>
-                    <td class="highlight">0.74 m² (7.97 ft²) on the Pall PAS122G63J pair to 18.6 m² (200 ft²) on the Crall Products 28-12-736-SST</td>
-                    <td>0.139 m² (1.5 ft²) on the Chemap Fundabac to 46 m² (495 ft²) on the DrM Fundabac R-46-72-2500/T140</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Cartridge Filter Housings</h2>
-            <p>International Process Plants groups its cartridge filter housings by the element inside and the way each design clears its solids. Single, multi cartridge, lenticular, bag, candle and self-cleaning housings are the main types.</p>
+            <h2>What Types of <span>Cartridge Filter Housings</span> Do We Stock?</h2>
+            <p>The types of cartridge filter housings we stock are single cartridge, multi cartridge, lenticular and bag filter housings, along with candle filters, self-cleaning filters and ceramic membrane filters. The element inside and the way each design clears its solids separate one type from the next.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Housing Type</th>
-                    <th>Filter Element</th>
-                    <th>Solids Removal</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Single Cartridge Housing</strong></td>
-                    <td class="highlight">One pleated or depth cartridge</td>
-                    <td>The cartridge is replaced when the pressure drop rises</td>
-                </tr>
-                <tr>
-                    <td><strong>Multi Cartridge Housing</strong></td>
-                    <td class="highlight">Several cartridges sealed in one tube sheet</td>
-                    <td>All cartridges are changed in one opening</td>
-                </tr>
-                <tr>
-                    <td><strong>Lenticular Filter Housing</strong></td>
-                    <td class="highlight">Stacked disc cartridges, as on the Pall 55 liter units</td>
-                    <td>Disc stacks lift out as one module</td>
-                </tr>
-                <tr>
-                    <td><strong>Bag Filter Housing</strong></td>
-                    <td class="highlight">Filter bags in support baskets, as on the Rosedale units</td>
-                    <td>Holds more solids per change than a cartridge filter, at a coarser rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Candle Filter</strong></td>
-                    <td class="highlight">Fixed vertical candles</td>
-                    <td>Gas or liquid backflow drops the cake</td>
-                </tr>
-                <tr>
-                    <td><strong>Self Cleaning Filter</strong></td>
-                    <td class="highlight">Woven screens with automatic backwash, as on the Ronningen-Petter unit</td>
-                    <td>Cleans itself at a set pressure differential</td>
-                </tr>
-                <tr>
-                    <td><strong>Ceramic Membrane Filter</strong></td>
-                    <td class="highlight">Ceramic membrane elements, as on the SCT Membralox units</td>
-                    <td>Crossflow sweeps solids along the membrane</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-single-cartridge" aria-controls="type-single-cartridge" aria-selected="true" class="active">Single Cartridge Housing</button>
+            <button type="button" role="tab" id="tab-type-multi-cartridge" aria-controls="type-multi-cartridge" aria-selected="false" tabindex="-1">Multi Cartridge Housing</button>
+            <button type="button" role="tab" id="tab-type-lenticular" aria-controls="type-lenticular" aria-selected="false" tabindex="-1">Lenticular Filter Housing</button>
+            <button type="button" role="tab" id="tab-type-bag" aria-controls="type-bag" aria-selected="false" tabindex="-1">Bag Filter Housing</button>
+            <button type="button" role="tab" id="tab-type-candle" aria-controls="type-candle" aria-selected="false" tabindex="-1">Candle Filter</button>
+            <button type="button" role="tab" id="tab-type-self-cleaning" aria-controls="type-self-cleaning" aria-selected="false" tabindex="-1">Self Cleaning Filter</button>
+            <button type="button" role="tab" id="tab-type-ceramic-membrane" aria-controls="type-ceramic-membrane" aria-selected="false" tabindex="-1">Ceramic Membrane Filter</button>
+        </div>
+        <div class="ty-panel active" id="type-single-cartridge" role="tabpanel" aria-labelledby="tab-type-single-cartridge">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/single-cartridge.webp" alt="Used REBATEC OMNI 2000A single cartridge filter housing in stainless steel with a clamped top cover" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Cartridge Housing</h3>
+                <details class="ty-more">
+                    <summary>A single cartridge housing seals one pleated or depth cartridge inside a compact shell. Liquid passes from the outside of the cartridge to its hollow core, and the operator replaces the cartridge when the pressure drop rises. We stock the REBATEC OMNI 2000A.</summary>
+                    <div class="ty-rest">
+                        <p>The REBATEC OMNI 2000A listing records:</p>
+                        <ul><li>One cartridge in an 80 liter housing</li><li>Stainless steel body, 300 mm (11.8 in) in diameter</li><li>Clamped cover and welded dished bottom</li><li>Leg mounting</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/filter/cartridge-and-candle/204200" target="_blank" rel="noopener">View the REBATEC OMNI 2000A</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-multi-cartridge" role="tabpanel" aria-labelledby="tab-type-multi-cartridge">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/multi-cartridge.webp" alt="Used Pall PAS122G63J pair of multi cartridge filter housings on a stainless steel skid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multi Cartridge Housing</h3>
+                <details class="ty-more">
+                    <summary>A multi cartridge housing seals 12, 30 or more cartridges in one tube sheet, so a larger flow shares one shell. All of the cartridges are changed in a single opening. We stock multi cartridge filter housings from Pall, Filterite and Allegheny Bradford.</summary>
+                    <div class="ty-rest">
+                        <p>Multi cartridge housings in our listings:</p>
+                        <ul><li>Pall PAS122G63J pair with 12 elements per housing, 50 x 400 mm (2 x 15.7 in)</li><li>Filterite 267MSQH3 in Hastelloy, sized for thirty cartridges, 16.5 m² (178 ft²)</li><li>Allegheny Bradford sanitary housing with 12 cartridges, rated 10.3 bar (150 psi)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ftype" data-v="cartridge">View Cartridge Housings in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-lenticular" role="tabpanel" aria-labelledby="tab-type-lenticular">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/lenticular.svg" alt="Cutaway drawing of a lenticular filter housing with stacked disc cartridges on a central core" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Lenticular Filter Housing</h3>
+                <details class="ty-more">
+                    <summary>A lenticular filter housing holds disc cartridges stacked on a central core. Liquid enters the space around the stack, crosses the disc media and drains down the core. The disc stacks lift out as one module. We stock Pall lenticular housings.</summary>
+                    <div class="ty-rest">
+                        <p>The Pall lenticular listings state:</p>
+                        <ul><li>Hastelloy C22 construction</li><li>Volume of 55 liters</li><li>Rating of 8 bar (116 psi) at 150 °C (302 °F)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ftype" data-v="lenticular">View Lenticular Housings in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-bag" role="tabpanel" aria-labelledby="tab-type-bag">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/bag.svg" alt="Cutaway drawing of a bag filter housing with a filter bag inside a perforated support basket" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Bag Filter Housing</h3>
+                <details class="ty-more">
+                    <summary>A bag filter housing supports each filter bag in a perforated basket. Feed enters above the bag and flows from the inside out, so the solids stay in the bag. A bag holds more solids per change than a cartridge, at a coarser rating. We stock Rosedale and Hayward units.</summary>
+                    <div class="ty-rest">
+                        <p>Bag and basket housings we list:</p>
+                        <ul><li>Rosedale multi basket units in Hastelloy C276 with 6 baskets and 2.45 m² (26.4 ft²)</li><li>Rosedale jackets rated 6.89 bar (100 psi)</li><li>Hayward TBF-0102 in stainless steel 316 with a top inlet and hinged cover</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ftype" data-v="bag">View Bag Filter Housings in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-candle" role="tabpanel" aria-labelledby="tab-type-candle">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/candle.webp" alt="Used Pall FRE 350 candle filter in stainless steel with a conical bottom" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Candle Filter</h3>
+                <details class="ty-more">
+                    <summary>A candle filter hangs fixed vertical candles in a pressure vessel and collects a thin cake on their outer surface. A backflow of gas or liquid drops the cake into the conical bottom. We stock candle filters from DrM Fundabac, Pall, Mott Hypulse and De Dietrich.</summary>
+                    <div class="ty-rest">
+                        <p>Used candle filters in stock range across:</p>
+                        <ul><li>DrM Fundabac R-46-72-2500/T140 with 72 candles and 46 m² (495 ft²)</li><li>Pall FRE 350 with 7 candles, rated 10 bar (145 psi)</li><li>Mott Hypulse 8420002 with 19 porous metal elements</li><li>De Dietrich R 4.3-10-1650/T140, glass-lined, used and unused</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ftype" data-v="candle">View Candle Filters in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-self-cleaning" role="tabpanel" aria-labelledby="tab-type-self-cleaning">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/self-cleaning.webp" alt="Used Ronningen-Petter self cleaning backwash filter with two tubular filters and headers in a blue frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Self Cleaning Filter</h3>
+                <details class="ty-more">
+                    <summary>A self cleaning filter strains the liquid through woven screens and backwashes them automatically. A set pressure differential triggers each wash, so the screens clear without opening the housing. We stock a Ronningen-Petter backwash system with a microprocessor control.</summary>
+                    <div class="ty-rest">
+                        <p>The Ronningen-Petter unit includes:</p>
+                        <ul><li>Woven 316 screens rated from 1 to 1,650 microns</li><li>Filtration area of 0.65 m² (7 ft²)</li><li>Rating of 10.3 bar (150 psi) at 149 °C (300 °F)</li><li>Manual backwash provision and operator panel</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/filter/cartridge-and-candle/212640" target="_blank" rel="noopener">View the Ronningen-Petter Filter</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-ceramic-membrane" role="tabpanel" aria-labelledby="tab-type-ceramic-membrane">
+            <div class="ty-photo"><img src="/assets/types/filter-cartridge-housing/ceramic-membrane.webp" alt="Used SCT Membralox ceramic membrane filter housing standing upright with the ceramic elements visible at the open end" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Ceramic Membrane Filter</h3>
+                <details class="ty-more">
+                    <summary>A ceramic membrane filter runs the feed along the inside of ceramic elements while the filtrate passes through the wall. The crossflow sweeps solids along the membrane and limits cake growth. We stock SCT Membralox housings with ceramic elements.</summary>
+                    <div class="ty-rest">
+                        <p>The SCT Membralox listings show:</p>
+                        <ul><li>Filtration areas of 1 m² (10.8 ft²) and 0.0929 m² (1 ft²)</li><li>Stainless steel 316 body, 152 mm (6 in) in diameter</li><li>Two clamped sections with open ends</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ftype" data-v="membrane">View Ceramic Membrane Filters</button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1714,56 +1781,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Cartridge Filter Housing</h2>
-            <p>International Process Plants lists the heads, nozzles, supports and jackets of a cartridge filter housing with its filtration area. Those parts decide how the housing connects, opens and drains.</p>
+            <h2>What Are the Components of a <span>Cartridge Filter Housing</span>?</h2>
+            <p>The components of a cartridge filter housing are the shell, the top head and closure, the filter elements, the end caps and O-rings, the nozzles, the jacket and the support. Together they decide how the housing connects to the line, opens for an element change and drains.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Shell</strong></td>
-                    <td class="highlight">Contains the liquid or gas at the rated pressure</td>
-                    <td>Diameters from 150 mm (5.91 in) to 1,600 mm (63 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Top Head and Closure</strong></td>
-                    <td class="highlight">Seals the shell and opens for element changes where bolted or clamped</td>
-                    <td>Dished and flat heads with bolted, clamped or welded fastening</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Elements</strong></td>
-                    <td class="highlight">Hold the solids while the filtrate passes through</td>
-                    <td>Counts such as 7, 10, 12 and 19 elements, in lengths such as 400 mm (15.7 in) and 1,650 mm (65 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>End Caps and O-Rings</strong></td>
-                    <td class="highlight">Seal each cartridge against its seat so liquid cannot bypass the media</td>
-                    <td>Specified with the cartridge</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzles</strong></td>
-                    <td class="highlight">Connect the feed, filtrate, vent and drain lines through threaded NPT, flanged or sanitary fittings</td>
-                    <td>Flanged and sanitary ferrule connections</td>
-                </tr>
-                <tr>
-                    <td><strong>Jacket</strong></td>
-                    <td class="highlight">Heats or cools the housing to hold the process temperature</td>
-                    <td>Jackets rated from 2.96 bar (43 psi) to 6.89 bar (100 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Support</strong></td>
-                    <td class="highlight">Carries the housing at the working height</td>
-                    <td>Legs, lugs, skids and stainless steel carts on castors</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Cartridge Filter Housing?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Shell</h3>
+                    <p>The shell contains the liquid or gas at the rated pressure. Diameters in our listings run from 150 mm (5.91 in) to 1,600 mm (63 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Top Head and Closure</h3>
+                    <p>The top head seals the shell and opens for element changes where it is bolted or clamped. Our listings record dished and flat heads with bolted, clamped or welded fastening.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Filter Elements</h3>
+                    <p>The filter elements hold the solids while the filtrate passes through. Listed counts include 7, 10, 12 and 19 elements, in lengths such as 400 mm (15.7 in) and 1,650 mm (65 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>End Caps and O-Rings</h3>
+                    <p>End caps and O-rings seal each cartridge against its seat. A tight seat sends all of the liquid through the media and stops bypass.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Nozzles</h3>
+                    <p>The nozzles connect the feed, filtrate, vent and drain lines through threaded NPT, flanged or sanitary fittings. Flanged and sanitary ferrule connections appear across our stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Jacket</h3>
+                    <p>The jacket heats or cools the housing to hold the process temperature. Jacketed units in our stock carry ratings from 2.96 bar (43 psi) to 6.89 bar (100 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Support</h3>
+                    <p>The support carries the housing at its working height. Legs, lugs, skids and stainless steel carts on castors all appear in our listings.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1771,46 +1834,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Cartridge Filter Housing Materials of Construction</h2>
-            <p>International Process Plants stocks stainless steel 316 housings alongside Hastelloy, carbon steel and lined housings. Corrosion, cleanliness and pressure set the housing material, and the element material is chosen separately.</p>
+            <h2>What Materials Are <span>Cartridge Filter Housings</span> Made Of?</h2>
+            <p>Cartridge filter housings are made of stainless steel 316 and 316L, stainless steel 304, Hastelloy, carbon steel, or steel lined with rubber or glass. Corrosion, cleanliness and pressure decide the housing material, and the element material is chosen on its own.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Housing Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Grades</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 316 and 316L</strong></td>
-                    <td class="highlight">Chloride resistance and a surface suited to polishing</td>
-                    <td>The leading housing material in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">General corrosion resistance at a lower alloy content</td>
-                    <td>Grades 304 and 304L</td>
-                </tr>
-                <tr>
-                    <td><strong>Hastelloy</strong></td>
-                    <td class="highlight">Resistance to strong acids and chlorides</td>
-                    <td>Grades C276 and C22</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Pressure strength for non-corrosive liquids and gases</td>
-                    <td>Carbon steel housings</td>
-                </tr>
-                <tr>
-                    <td><strong>Rubber and Glass Linings</strong></td>
-                    <td class="highlight">A corrosion barrier inside a steel shell</td>
-                    <td>Rubber-lined housings and glass-lined De Dietrich candle filters</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Cartridge Filter Housings Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316 and 316L</h3>
+                    <p>Stainless steel 316 and 316L resist chlorides and accept a polished surface. The two grades lead our listings for used stainless steel filter housings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 resists general corrosion at a lower alloy content than 316. We stock housings in grades 304 and 304L.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Hastelloy</h3>
+                    <p>Hastelloy withstands strong acids and chlorides. Listed Hastelloy filter housings use grades C276 and C22, with units from Pall and Rosedale.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel carries pressure in service with non-corrosive liquids and gases. The Filterite 36MSO3 in our stock is a carbon steel housing rated 20.7 bar (300 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Rubber and Glass Linings</h3>
+                    <p>Rubber and glass linings place a corrosion barrier inside a steel shell. We list rubber-lined DrM Fundabac filters and glass-lined De Dietrich candle filters.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1818,46 +1877,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="elements">
     <div class="container">
         <div class="section-header">
-            <h2>Cartridge and Candle Filter Element Materials</h2>
-            <p>International Process Plants states the element type and material where a listing records them. The element touches the process stream over its whole surface, so its chemistry and temperature limit matter as much as the housing.</p>
+            <h2>What Materials Are Cartridge and Candle Filter Elements Made Of?</h2>
+            <p>Cartridge and candle filter elements are made of polypropylene, PTFE, nylon, stainless steel, porous metal or ceramic. The element touches the process stream over its whole surface, so its chemistry and temperature limit matter as much as those of the housing.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Element Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Broad resistance to acids and alkalis at moderate temperature</td>
-                    <td>Polypropylene candles, 82 x 1,650 mm (3.2 x 65 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE</strong></td>
-                    <td class="highlight">Inert to aggressive chemicals and solvents, and water repellent</td>
-                    <td>Specified with the housing</td>
-                </tr>
-                <tr>
-                    <td><strong>Nylon</strong></td>
-                    <td class="highlight">Naturally water wetting, for aqueous and solvent streams</td>
-                    <td>Specified with the housing</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel and Porous Metal</strong></td>
-                    <td class="highlight">Strength at high temperature, and cleanable for reuse</td>
-                    <td>Woven 316 screens and porous metal elements</td>
-                </tr>
-                <tr>
-                    <td><strong>Ceramic</strong></td>
-                    <td class="highlight">Hard, heat resistant and backwashable</td>
-                    <td>Ceramic membrane housings</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Cartridge and Candle Filter Elements Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene stands up to acids and alkalis in moderate heat. Polypropylene candles measuring 82 x 1,650 mm (3.2 x 65 in) appear in our stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>PTFE</h3>
+                    <p>PTFE stays inert to aggressive chemicals and solvents, and its surface repels water. A buyer names the solvent and the temperature when requesting PTFE elements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Nylon</h3>
+                    <p>Nylon wets naturally with water, so aqueous streams enter the membrane without a wetting step. Solvent streams also pass through nylon elements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Stainless Steel and Porous Metal</h3>
+                    <p>Stainless steel and porous metal elements keep their strength at high temperature and are cleaned for reuse. Our stock includes woven 316 screens and porous metal elements.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Ceramic</h3>
+                    <p>Ceramic elements are hard, heat resistant and backwashable. The SCT Membralox housings we list hold ceramic membrane elements.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1865,61 +1920,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Cartridge Filter Housings</h2>
-            <p>International Process Plants maps the ratings printed on these filter housing listings to the codes behind them, and the plant's service conditions, purchase specification and local jurisdiction settle what a given installation must meet. Whether a housing operates under internal pressure decides whether the pressure vessel code applies to a given unit.</p>
+            <h2>Which Codes and Standards Apply to <span>Cartridge Filter Housings</span>?</h2>
+            <p>The codes and standards for cartridge filter housings are ASME Section VIII, ASME Section II, ASME BPE, ISO 28721 and OSHA 29 CFR 1910.147. Internal pressure decides whether the pressure vessel code covers a unit, and the plant's purchase specification and local jurisdiction settle the rest.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Pressure ratings from 4.14 bar (60 psi) to 20.7 bar (300 psi)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection and nameplate stamping of the housing for its maximum allowable working pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Hydrostatic test pressure, such as 195 psi on the Crall Products 28-12-736-SST rated 150 psi</strong></td>
-                    <td class="highlight">ASME Section VIII, UG-99</td>
-                    <td>A hydrostatic test at 1.3 times the maximum allowable working pressure before the vessel enters service</td>
-                </tr>
-                <tr>
-                    <td><strong>Minimum design metal temperature, such as 0 °F at 150 psi on the Crall Products housing</strong></td>
-                    <td class="highlight">ASME Section VIII, UG-20 and UCS-66</td>
-                    <td>Impact test exemption or Charpy testing of carbon steel shells for the lowest metal temperature in service</td>
-                </tr>
-                <tr>
-                    <td><strong>Hastelloy C-276 and C-22 shells</strong></td>
-                    <td class="highlight">ASME Section II, SB-575 nickel-chromium-molybdenum alloy plate</td>
-                    <td>Material certification for the corrosion-resistant alloy in pressure-retaining parts</td>
-                </tr>
-                <tr>
-                    <td><strong>Sanitary housings with sanitary fittings, such as the Allegheny Bradford sanitary pressure cartridge filter</strong></td>
-                    <td class="highlight">ASME BPE: bioprocessing equipment</td>
-                    <td>Product-contact surface finish, drainability and sanitary connections for bioprocessing service</td>
-                </tr>
-                <tr>
-                    <td><strong>Glass-lined De Dietrich candle filters</strong></td>
-                    <td class="highlight">ISO 28721: glass-lined apparatus for process plants</td>
-                    <td>Quality requirements and tests for the vitreous enamel lining of the vessel</td>
-                </tr>
-                <tr>
-                    <td><strong>Overpressure protection on the process line</strong></td>
-                    <td class="highlight">ASME Section VIII, UG-125 to UG-140</td>
-                    <td>A pressure relief device that keeps the housing below its rated pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Opening a housing to change elements or discharge a cake</strong></td>
-                    <td class="highlight">29 CFR 1910.147</td>
-                    <td>Isolation and lockout of pressure and energy sources before the cover or head is opened</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Cartridge Filter Housings?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII, Division 1: Pressure Rating and Hydrostatic Test</h3>
+                    <p>ASME Section VIII, Division 1 governs design, fabrication, inspection and nameplate stamping for the maximum allowable working pressure and temperature. UG-99 sets the hydrostatic test at 1.3 times that pressure. Our listed ratings run from 4.14 bar (60 psi) to 20.7 bar (300 psi), and the Crall Products 28-12-736-SST rated 150 psi records a 195 psi test.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>ASME UG-20 and UCS-66: Minimum Design Metal Temperature</h3>
+                    <p>UG-20 and UCS-66 define when a carbon steel shell is exempt from impact testing and when it needs a Charpy test for the lowest metal temperature in service. The Crall Products housing lists 0 °F at 150 psi.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME Section II, SB-575: Hastelloy Plate</h3>
+                    <p>SB-575 in ASME Section II covers nickel-chromium-molybdenum alloy plate. The specification supports the material certification of pressure-retaining parts on Hastelloy C-276 and C-22 shells.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>ASME BPE: Sanitary Housings</h3>
+                    <p>ASME BPE defines product contact surface finish, drainability and sanitary connections for bioprocessing equipment. The Allegheny Bradford sanitary pressure cartridge filter in our stock carries sanitary fittings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>ISO 28721: Glass-Lined Vessels</h3>
+                    <p>ISO 28721 sets the quality requirements and tests for the vitreous enamel lining of process vessels. The standard covers the lining on glass-lined De Dietrich candle filters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ASME UG-125 to UG-140: Overpressure Protection</h3>
+                    <p>UG-125 to UG-140 require a pressure relief device that keeps the housing below its rated pressure. The device protects the process line that feeds the filter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout Before Opening</h3>
+                    <p>OSHA 29 CFR 1910.147 requires isolation and lockout of pressure and energy sources before the cover or head is opened. The rule covers an element change as well as a cake discharge.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1927,8 +1973,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Cartridge Filter Housings</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver cartridge filter housings and candle filters ready for production. Filtration teams buying a used housing collect six gains from that depth: lower capital cost, housings ready to ship, Cuno, Pall and DrM Fundabac makes, filtration areas and pressure ratings on every listing that records them, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Cartridge Filter Housings</span> from International Process Plants?</h2>
+            <p>The reasons to buy used cartridge filter housings from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1977,8 +2023,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Cartridge Filter Housing</span> Works</h2>
-            <p>Buying a used cartridge filter housing from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Cartridge Filter Housing</span> Work?</h2>
+            <p>Purchasing a used cartridge filter housing works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -2013,7 +2059,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Cartridge Filter Housing? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Cartridge Filter Housing?</h2>
         <p>Send International Process Plants the flow rate, element type and design pressure requirements. Our team will match the specifications against cartridge filter housings currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -2023,8 +2069,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Cartridge Filter Housings</span></h2>
-            <p>International Process Plants supplies used cartridge filter housings to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Cartridge Filter Housings</span>?</h2>
+            <p>The industries that buy used cartridge filter housings are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -2042,12 +2088,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a <span>Cartridge Filter Housing</span> and a Candle Filter?</h2>
+            <p>The difference between a cartridge filter housing and a candle filter is where the solids collect and how they leave. A cartridge filter housing traps particles in replaceable elements, while a candle filter builds a thin cake on fixed candles, often over a precoat of filter aids, and sheds it by backpulse with the vessel closed.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Cartridge Filter Housing</th>
+                    <th>Candle Filter</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Solids Handling</strong></td>
+                    <td class="highlight">Retains particles in the filter media until the elements load</td>
+                    <td>Builds a thin filter cake on the candle surface</td>
+                </tr>
+                <tr>
+                    <td><strong>Filter Elements</strong></td>
+                    <td class="highlight">Replaceable cartridges: pleated, depth, lenticular or Zeta Plus stacks</td>
+                    <td>Fixed candles of porous metal, polypropylene or cloth-covered supports</td>
+                </tr>
+                <tr>
+                    <td><strong>Solids Removal</strong></td>
+                    <td class="highlight">Element change with the housing opened</td>
+                    <td>Backpulse or pneumatic cake discharge with the housing closed</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Duty</strong></td>
+                    <td class="highlight">Clarification and polishing of low-solids liquids</td>
+                    <td>Cake filtration and catalyst or crystal recovery from slurries</td>
+                </tr>
+                <tr>
+                    <td><strong>Heavier Solids Loads</strong></td>
+                    <td class="highlight">Shift to a candle or leaf design</td>
+                    <td>Cakes beyond the candle capacity suit our <a href="https://internationalprocessplants.com/process-equipment/filter/pressure-leaf/">used pressure leaf filters</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Filtration Area in Stock</strong></td>
+                    <td class="highlight">0.74 m² (7.97 ft²) on the Pall PAS122G63J pair to 18.6 m² (200 ft²) on the Crall Products 28-12-736-SST</td>
+                    <td>0.139 m² (1.5 ft²) on the Chemap Fundabac to 46 m² (495 ft²) on the DrM Fundabac R-46-72-2500/T140</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Cartridge Filter Housings vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used cartridge filter housing with a new OEM build below on cost, delivery, filter types, filtration area and rated pressure.</p>
+            <h2>How Do <span>Used Cartridge Filter Housings</span> Compare with New Ones?</h2>
+            <p>Used cartridge filter housings cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the filter types, filtration area and rated pressure already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2103,8 +2201,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Cartridge Filter Housings</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used cartridge filter housings from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Cartridge Filter Housings</span>?</h2>
+            <p>Buyers ask about used cartridge filter housings in stock, savings, condition, delivery, working principle, micron rating and applicable codes. The answers below name the listed Cuno, Pall, Filterite and DrM Fundabac units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2167,7 +2265,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Cartridge Filter Housing?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the flow rate, element type and design pressure, and our team will respond with pricing and matching cartridge filter housings.</p>
+        <p>Send us the flow rate, element type and design pressure, and our team will respond with pricing and matching cartridge filter housings. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/filter/cartridge-and-candle" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Cartridge Filter Inventory</a>
@@ -2520,6 +2618,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

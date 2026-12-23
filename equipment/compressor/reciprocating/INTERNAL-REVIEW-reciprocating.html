@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1531,8 +1590,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1560,107 +1619,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Piston vs <span>Diaphragm Compressors</span></h2>
-            <p>International Process Plants stocks piston compressors and diaphragm compressors, and the gas seal separates the two designs: a piston seals against the cylinder wall with rings, while a diaphragm compressor flexes a metal membrane between the gas and a hydraulic fluid.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Piston Compressor</th>
-                    <th>Diaphragm Compressor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Gas Displacement</strong></td>
-                    <td class="highlight">A piston sweeps the cylinder and compresses the gas directly</td>
-                    <td>A piston pressurizes hydraulic fluid, which pushes the diaphragm into the gas chamber</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Seal</strong></td>
-                    <td class="highlight">Piston rings, plus packing rings around the piston rod</td>
-                    <td>Metal diaphragms clamped at the edge of the compressor head</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil and Gas Separation</strong></td>
-                    <td class="highlight">Lubricated or nonlubricated cylinders, or a labyrinth piston</td>
-                    <td>Gas touches only the process diaphragm and the process head</td>
-                </tr>
-                <tr>
-                    <td><strong>Cylinder Action</strong></td>
-                    <td class="highlight">Single acting or double acting</td>
-                    <td>One gas chamber per head</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Flow Rates</strong></td>
-                    <td class="highlight">17 m³/h (10 CFM) Ingersoll Rand T-30 to 4,417 m³/h (2,600 CFM) Sulzer 4D-250-3B</td>
-                    <td>51 m³/h (30 CFM) and 53 m³/h (31.2 CFM)</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Discharge Pressures</strong></td>
-                    <td class="highlight">Up to 69 bar (1,001 psi) gauge on the Burckhardt 3K140-3F-1</td>
-                    <td>Up to 139 bar (2,016 psi) on the Burton Corblin A5CC150</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Reciprocating Compressors</h2>
-            <p>International Process Plants stocks piston and diaphragm compressors, from single-stage units to three-stage machines such as the Sulzer 4D-250-3B. Piston action, stage count and lubrication separate the types of reciprocating compressors.</p>
+            <h2>What Types of Reciprocating <span>Compressors</span> Do We Offer?</h2>
+            <p>The types of reciprocating compressors we offer are multistage, single-stage, diaphragm, non-lubricated, single acting and double acting machines. Stage count, piston action and lubrication separate the piston designs, and a flexing metal membrane sets the diaphragm compressor apart. One machine often combines two of these traits.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Reciprocating Compressor Type</th>
-                    <th>Design</th>
-                    <th>Compression Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Single Acting Compressor</strong></td>
-                    <td class="highlight">Gas on one side of the piston</td>
-                    <td>Compresses once per shaft revolution</td>
-                </tr>
-                <tr>
-                    <td><strong>Double Acting Compressor</strong></td>
-                    <td class="highlight">Valves at both ends of the cylinder</td>
-                    <td>Compresses on the advancing and retreating strokes</td>
-                </tr>
-                <tr>
-                    <td><strong>Single-Stage Compressor</strong></td>
-                    <td class="highlight">One compression step</td>
-                    <td>Reaches final pressure in one pass</td>
-                </tr>
-                <tr>
-                    <td><strong>Multistage Compressor</strong></td>
-                    <td class="highlight">Two or more cylinders in series, with a two stage unit the simplest case</td>
-                    <td>Cools the gas between stages</td>
-                </tr>
-                <tr>
-                    <td><strong>Diaphragm Compressor</strong></td>
-                    <td class="highlight">Flexible metal diaphragm moved by hydraulic oil</td>
-                    <td>Keeps the process gas away from the piston and oil</td>
-                </tr>
-                <tr>
-                    <td><strong>Non-Lubricated Compressor</strong></td>
-                    <td class="highlight">Self-lubricating piston rings and packing</td>
-                    <td>Runs without oil in the cylinder</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-multistage" aria-controls="type-multistage" aria-selected="true" class="active">Multistage Compressor</button>
+            <button type="button" role="tab" id="tab-type-single-stage" aria-controls="type-single-stage" aria-selected="false" tabindex="-1">Single-Stage Compressor</button>
+            <button type="button" role="tab" id="tab-type-diaphragm" aria-controls="type-diaphragm" aria-selected="false" tabindex="-1">Diaphragm Compressor</button>
+            <button type="button" role="tab" id="tab-type-non-lubricated" aria-controls="type-non-lubricated" aria-selected="false" tabindex="-1">Non-Lubricated Compressor</button>
+            <button type="button" role="tab" id="tab-type-single-acting" aria-controls="type-single-acting" aria-selected="false" tabindex="-1">Single Acting Compressor</button>
+            <button type="button" role="tab" id="tab-type-double-acting" aria-controls="type-double-acting" aria-selected="false" tabindex="-1">Double Acting Compressor</button>
+        </div>
+        <div class="ty-panel active" id="type-multistage" role="tabpanel" aria-labelledby="tab-type-multistage">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/multistage.webp" alt="Used Burckhardt 3K140-3F-1 three-stage reciprocating boil-off gas compressor with a yellow vertical frame and flywheel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multistage Compressor</h3>
+                <details class="ty-more">
+                    <summary>A multistage compressor sends gas through two or more cylinders in series and cools it between them. A two stage unit is the simplest case. Splitting the pressure rise holds down the discharge temperature of every stage.</summary>
+                    <div class="ty-rest">
+                        <p>Two and three stage units in stock include:</p>
+                        <ul><li>Burckhardt 3K140-3F-1, three stages to 69 bar (1,001 psi) gauge</li><li>Sulzer 4D-250-3B, three stages for CO2</li><li>Neuman &amp; Esser 3V1-440/335/180, a three-stage V-type hydrogen system</li><li>Sulzer 2D200-2K, two stages with labyrinth pistons</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/reciprocating/225409" target="_blank" rel="noopener">View the Burckhardt 3K140-3F-1</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-stage" role="tabpanel" aria-labelledby="tab-type-single-stage">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/single-stage.webp" alt="Used Neuman &amp; Esser BV 35-110 single-stage hydrogen compressor on a blue skid with gas cooler and piping" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single-Stage Compressor</h3>
+                <details class="ty-more">
+                    <summary>A single-stage compressor reaches final pressure in one compression step. The gas passes one cylinder stage and needs no intercooler. We stock the Neuman &amp; Esser BV 35-110, a water cooled hydrogen skid with one stage.</summary>
+                    <div class="ty-rest">
+                        <p>Data on the BV 35-110 listing:</p>
+                        <ul><li>Suction at 16 bar (232 psi), discharge at 50 bar (725 psi)</li><li>Hydrogen flow of 650 Nm³/h</li><li>Speed of 780 rpm on a V-belt drive</li><li>Gas cooler and two pulsation dampers on the skid</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/reciprocating/220598" target="_blank" rel="noopener">View the BV 35-110</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-diaphragm" role="tabpanel" aria-labelledby="tab-type-diaphragm">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/diaphragm.webp" alt="Used Seybert &amp; Rahier MV 3402 diaphragm hydrogen compressor with a round bolted head and a belt drive" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Diaphragm Compressor</h3>
+                <details class="ty-more">
+                    <summary>A diaphragm compressor moves a flexible metal diaphragm with hydraulic oil, so the process gas never touches the piston or the oil. The bolted head clamps the membrane at its edge. Our diaphragm units come from Seybert &amp; Rahier and Burton Corblin.</summary>
+                    <div class="ty-rest">
+                        <p>Diaphragm compressors in stock include:</p>
+                        <ul><li>Seybert &amp; Rahier MV 3402 for hydrogen, 53 m³/h (31.2 CFM) at 23 bar (334 psi)</li><li>Burton Corblin A5CC150 for air, 51 m³/h (30 CFM) at 139 bar (2,016 psi)</li><li>Stainless steel 316 and a belt drive on both</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ctype" data-v="dia">View Diaphragm Compressors in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-non-lubricated" role="tabpanel" aria-labelledby="tab-type-non-lubricated">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/non-lubricated.webp" alt="Used Atlas Copco 40-P27 oil-free reciprocating air compressor with its motor and control cabinet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Non-Lubricated Compressor</h3>
+                <details class="ty-more">
+                    <summary>A non-lubricated compressor runs without oil in the cylinder. Self-lubricating piston rings and packing slide dry against the metal, or a labyrinth piston seals without contact. We stock the oil-free Atlas Copco 40-P27 air compressor.</summary>
+                    <div class="ty-rest">
+                        <p>Each Atlas Copco 40-P27 is recorded with:</p>
+                        <ul><li>Oil-free air at 42 bar (609 psi)</li><li>Flow of 1,224 m³/h (720 CFM)</li><li>220 kW (295 HP) motor</li><li>MTA DE235 HP refrigerated air dryer</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/reciprocating/245815" target="_blank" rel="noopener">View the Atlas Copco 40-P27</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-acting" role="tabpanel" aria-labelledby="tab-type-single-acting">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/single-acting.svg" alt="Cutaway drawing of a single acting compressor with gas above the piston and a crankshaft below" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Acting Compressor</h3>
+                <details class="ty-more">
+                    <summary>A single acting compressor works the gas on one side of the piston only. Each shaft revolution brings one intake stroke and one compression stroke, and the open side of the piston faces the crankcase. We source single acting compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Useful data for a single acting unit:</p>
+                        <ul><li>Gas or air quality at the inlet</li><li>Free air delivery or gas flow</li><li>Final pressure and duty cycle</li><li>Motor voltage and frequency</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-double-acting" role="tabpanel" aria-labelledby="tab-type-double-acting">
+            <div class="ty-photo"><img src="/assets/types/compressor-reciprocating/double-acting.svg" alt="Cutaway drawing of a double acting compressor with valves at both ends of the cylinder and a crosshead drive" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Double Acting Compressor</h3>
+                <details class="ty-more">
+                    <summary>A double acting compressor has valves at both ends of the cylinder and compresses gas on the advancing and the retreating stroke. A crosshead guides the piston rod, and packing seals the rod where it leaves the cylinder. We source double acting compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The enquiry for a double acting cylinder states:</p>
+                        <ul><li>Gas analysis and suction temperature</li><li>Suction and discharge pressure</li><li>Lubricated or dry cylinder</li><li>Horizontal or vertical frame</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1668,56 +1725,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Reciprocating Compressor</h2>
-            <p>International Process Plants reports the frame maker, stage count and cooling on its reciprocating compressor listings. Seven component groups move gas from suction to discharge.</p>
+            <h2>What Are the Main Components of a Reciprocating <span>Compressor</span>?</h2>
+            <p>The main components of a reciprocating compressor are the cylinder and piston, valves, rings and rod packing, crankshaft assembly, coolers, pulsation dampeners and drive. The crankshaft side turns rotation into piston travel, and the cylinder side takes gas from suction to discharge pressure.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cylinder and Piston</strong></td>
-                    <td class="highlight">Trap the gas and compress it on each stroke</td>
-                    <td>Vertical four cylinder unit with a 250 mm (9.84 in) stroke</td>
-                </tr>
-                <tr>
-                    <td><strong>Suction and Discharge Valves</strong></td>
-                    <td class="highlight">Open and close on pressure difference to hold the gas in the cylinder</td>
-                    <td>Specified for the gas and speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Piston Rings and Rod Packing</strong></td>
-                    <td class="highlight">Seal the gas along the cylinder wall and piston rod</td>
-                    <td>Specified for lubricated or oil free cylinders</td>
-                </tr>
-                <tr>
-                    <td><strong>Crankshaft, Connecting Rod and Crosshead</strong></td>
-                    <td class="highlight">Convert motor rotation into straight piston travel</td>
-                    <td>V-type and vertical frames</td>
-                </tr>
-                <tr>
-                    <td><strong>Intercoolers and Aftercooler</strong></td>
-                    <td class="highlight">Remove heat between stages and after the last stage</td>
-                    <td>Skids with three intercoolers</td>
-                </tr>
-                <tr>
-                    <td><strong>Pulsation Dampeners</strong></td>
-                    <td class="highlight">Smooth the pressure pulses in the gas lines</td>
-                    <td>Skids with pulsation dampeners</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Turns the crankshaft directly or through belts</td>
-                    <td>V-belt drives and ATEX motors</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Main Components of a Reciprocating Compressor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Cylinder and Piston</h3>
+                    <p>The cylinder and piston trap the gas and compress it on each stroke. A vertical four cylinder unit in our inventory works with a 250 mm (9.84 in) stroke.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Suction and Discharge Valves</h3>
+                    <p>Suction and discharge valves open and close on pressure difference to hold the gas in the cylinder. Gas and speed determine the valve specification.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Piston Rings and Rod Packing</h3>
+                    <p>Piston rings seal the gas along the cylinder wall, and rod packing seals it around the piston rod. Lubricated and oil free cylinders take different ring sets.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Crankshaft, Connecting Rod and Crosshead</h3>
+                    <p>The crankshaft, connecting rod and crosshead convert motor rotation into straight piston travel. V-type and vertical frames both appear in stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Intercoolers and Aftercooler</h3>
+                    <p>Intercoolers remove heat between the stages, and an aftercooler cools the gas after the last one. The Burckhardt 3K140-3F-1 skid holds three intercoolers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wave-square"></i></div>
+                    <h3>Pulsation Dampeners</h3>
+                    <p>Pulsation dampeners smooth the pressure pulses that piston strokes send into the gas lines. The Neuman &amp; Esser BV 35-110 has one on suction and one on discharge.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive turns the crankshaft directly or through belts. Listed packages run on V-belt drives, and one carries an ATEX marked motor.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1725,46 +1778,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Reciprocating Compressor Materials of Construction</h2>
-            <p>International Process Plants flags special cylinder materials on compressor listings, such as Ni-Resist cylinders. Gas corrosiveness, pressure and rod load set the material of each part.</p>
+            <h2>Which Materials Are Used in Reciprocating <span>Compressors</span>?</h2>
+            <p>The materials used in reciprocating compressors are gray iron, ductile iron, cast steel and forged steel for cylinders, alloy or 17-4PH steel for piston rods, and filled PTFE or PEEK for rings and packing. Gas corrosiveness, pressure and rod load decide the choice for each part.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Typical Material</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cylinders</strong></td>
-                    <td class="highlight">Gray iron, ductile iron, cast steel or forged steel</td>
-                    <td>Pressure strength that rises from gray iron to forged steel</td>
-                </tr>
-                <tr>
-                    <td><strong>Ni-Resist Cylinders</strong></td>
-                    <td class="highlight">High nickel cast iron</td>
-                    <td>Corrosion and heat resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Piston Rods</strong></td>
-                    <td class="highlight">Alloy steel or 17-4PH stainless steel</td>
-                    <td>Fatigue strength with a hardened, wear resistant surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Piston Rings and Packing</strong></td>
-                    <td class="highlight">Filled PTFE or PEEK</td>
-                    <td>Low friction sealing with little or no oil</td>
-                </tr>
-                <tr>
-                    <td><strong>Valve Plates</strong></td>
-                    <td class="highlight">Stainless steel or PEEK</td>
-                    <td>Resistance to repeated impact and corrosion</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Materials Are Used in Reciprocating Compressors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Cylinders</h3>
+                    <p>Gray iron, ductile iron, cast steel and forged steel form the cylinders, with pressure strength that rises in that order. The bare Clark YRA cylinders we list are cast iron.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Ni-Resist Cylinders</h3>
+                    <p>Ni-Resist is a high nickel cast iron that resists corrosion and heat. The Neuman &amp; Esser 2V2-370/220 hydrogen compressor has Ni-Resist cylinders.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Piston Rods</h3>
+                    <p>Alloy steel and 17-4PH stainless steel combine fatigue strength with a hardened, wear resistant rod surface.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Piston Rings and Packing</h3>
+                    <p>Filled PTFE and PEEK seal at low friction with little or no oil in the piston rings and rod packing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Valve Plates</h3>
+                    <p>Stainless steel and PEEK withstand repeated impact and corrosion at the valve plates, which open and close on every stroke.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1772,51 +1821,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="gases">
     <div class="container">
         <div class="section-header">
-            <h2>Gases Compressed in Reciprocating Compressors</h2>
-            <p>International Process Plants includes the service gas on reciprocating compressor listings where the source states it. Each gas changes the sealing, materials and temperature limits of the machine.</p>
+            <h2>What Gases Do Reciprocating <span>Compressors</span> Handle?</h2>
+            <p>The gases that reciprocating compressors handle include hydrogen, air, ammonia, carbon dioxide, oxygen and nitrogen. Each gas changes the sealing, the materials and the temperature limit of the machine. The service gas appears on a listing when the source states it, and the gas filter above sorts units by that entry.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Gas</th>
-                    <th>Property That Shapes the Compressor</th>
-                    <th>Listed Service</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Hydrogen</strong></td>
-                    <td class="highlight">Small, light molecule that leaks easily and can embrittle hard steel</td>
-                    <td>Dry hydrogen skids and hydrogen compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Air</strong></td>
-                    <td class="highlight">Contains moisture that condenses after each cooler</td>
-                    <td>Plant air compressors with refrigerated dryers</td>
-                </tr>
-                <tr>
-                    <td><strong>Ammonia (R-717)</strong></td>
-                    <td class="highlight">Corrodes copper alloys, so wetted parts are iron and steel</td>
-                    <td>Ammonia refrigeration compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Dioxide</strong></td>
-                    <td class="highlight">Forms carbonic acid with moisture</td>
-                    <td>Carbon dioxide compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Oxygen</strong></td>
-                    <td class="highlight">Reacts with oil and needs oil free, degreased gas parts</td>
-                    <td>Oxygen compressor</td>
-                </tr>
-                <tr>
-                    <td><strong>Nitrogen</strong></td>
-                    <td class="highlight">Dry and inert, so ring material must tolerate dry running</td>
-                    <td>Nitrogen compressors</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Gases Do Reciprocating Compressors Handle?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-atom"></i></div>
+                    <h3>Hydrogen</h3>
+                    <p>Hydrogen is a small, light molecule that leaks easily and can embrittle hard steel. We stock dry hydrogen skids from Burton Corblin and hydrogen compressors from Neuman &amp; Esser.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Air</h3>
+                    <p>Air contains moisture that condenses after each cooler. Two Atlas Copco 40-P27 plant air compressors come with refrigerated dryers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Ammonia (R-717)</h3>
+                    <p>Ammonia corrodes copper alloys, so wetted parts are iron and steel. Sabroe supplies the ammonia refrigeration compressors on this page.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+                    <h3>Carbon Dioxide</h3>
+                    <p>Carbon dioxide forms carbonic acid when it meets moisture. Sulzer two-stage and three-stage CO2 compressors are in stock without a driver.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-burn"></i></div>
+                    <h3>Oxygen</h3>
+                    <p>Oxygen reacts with oil and needs oil free, degreased gas parts. A Worthington BDCB-3 is our listed oxygen compressor.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Nitrogen</h3>
+                    <p>Nitrogen is dry and inert, so the ring material must tolerate dry running. The Clark YRA nitrogen entries cover the cylinder only.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1824,56 +1869,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Reciprocating Compressors</h2>
-            <p>International Process Plants lists reciprocating compressors for process gas, refrigeration and compressed air, and each service refers to its own documents for the machine, its pressure vessels and its motor. The project engineer selects the documents for an installation, and a listing states a certification only where the nameplate or record shows it.</p>
+            <h2>What Codes and Standards Cover Reciprocating <span>Compressors</span>?</h2>
+            <p>The codes and standards that cover reciprocating compressors are API 618, ANSI/CAGI B19.1, ANSI/IIAR 2, ASME Section VIII, the ATEX Directive and two OSHA rules. Process gas, refrigeration and compressed air each refer to their own documents. The project engineer selects them, and a listing states a certification only where the nameplate or record shows it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Process gas piston compressors, such as the Dresser-Rand 2HSE-2 and the Neuman &amp; Esser BV 35-110</strong></td>
-                    <td class="highlight">API Standard 618: reciprocating compressors for petroleum, chemical and gas industry services</td>
-                    <td>Minimum requirements for design, manufacture and testing; the sixth edition of May 2024 does not cover diaphragm compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Plant air units, such as the Atlas Copco 40-P27 and Ingersoll Rand ESV-INL-2</strong></td>
-                    <td class="highlight">ANSI/CAGI B19.1: safety standard for air compressor systems</td>
-                    <td>Air compressor systems from the inlet device to the distribution system, outside petroleum, petrochemical and chemical processing facilities</td>
-                </tr>
-                <tr>
-                    <td><strong>Ammonia (R-717) on the Sabroe SMC106L, SMC116L8 and TSMC 116S</strong></td>
-                    <td class="highlight">ANSI/IIAR 2: safe design of closed-circuit ammonia refrigeration systems</td>
-                    <td>Design safety of the ammonia circuit</td>
-                </tr>
-                <tr>
-                    <td><strong>Ammonia as the listed refrigerant</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.119: process safety management</td>
-                    <td>Processes that hold 10,000 lb or more of anhydrous ammonia</td>
-                </tr>
-                <tr>
-                    <td><strong>Intercoolers, pulsation dampeners and separators, such as those on the Burckhardt 3K140-3F-1</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Construction of pressure vessels operating above 15 psig</td>
-                </tr>
-                <tr>
-                    <td><strong>Air tank, such as the 40 gallon tank on the Industrial Air Machine compressor</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.169: air receivers</td>
-                    <td>Installation, drains, gages and safety valves of compressed air receivers</td>
-                </tr>
-                <tr>
-                    <td><strong>ATEX and EEx d IIB T4 marking on the Burckhardt compressor motor</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU</td>
-                    <td>Equipment intended for potentially explosive atmospheres in the European Union</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Codes and Standards Cover Reciprocating Compressors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>API Standard 618: Process Gas Compressors</h3>
+                    <p>API Standard 618 states the minimum requirements for design, manufacture and testing of reciprocating compressors in petroleum, chemical and gas industry services. The sixth edition of May 2024 leaves out diaphragm compressors. Piston machines such as the Dresser-Rand 2HSE-2 and Neuman &amp; Esser BV 35-110 are process gas units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>ANSI/CAGI B19.1: Air Compressor Safety</h3>
+                    <p>ANSI/CAGI B19.1 addresses the safety of air compressor systems from the inlet device to the distribution system, outside petroleum, petrochemical and chemical processing facilities. Plant air units in stock include the Atlas Copco 40-P27 and the Ingersoll Rand ESV-INL-2.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>ANSI/IIAR 2: Ammonia Refrigeration</h3>
+                    <p>ANSI/IIAR 2 sets the design safety of closed-circuit ammonia refrigeration systems. Sabroe SMC106L, SMC116L8 and TSMC 116S compressors list ammonia (R-717) as the refrigerant.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.119: Ammonia Quantity</h3>
+                    <p>OSHA 29 CFR 1910.119 requires process safety management once a process contains 10,000 lb or more of anhydrous ammonia. Ammonia is the listed refrigerant on every Sabroe compressor in this group.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ASME Section VIII, Division 1: Coolers and Dampeners</h3>
+                    <p>ASME Section VIII, Division 1 covers how pressure vessels above 15 psig are built. Intercoolers, pulsation dampeners and separators around a compressor, such as those on the Burckhardt 3K140-3F-1, are vessels of this kind.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>OSHA 29 CFR 1910.169: Air Receivers</h3>
+                    <p>OSHA 29 CFR 1910.169 regulates the installation, drains, gages and safety valves of compressed air receivers. The Industrial Air Machine compressor stands on a 40 gallon tank.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>ATEX Directive 2014/34/EU: Explosive Atmospheres</h3>
+                    <p>ATEX Directive 2014/34/EU applies to equipment intended for potentially explosive atmospheres in the European Union. The Burckhardt compressor motor bears ATEX and EEx d IIB T4 marking.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1881,8 +1922,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Reciprocating Compressors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver reciprocating compressors ready for production. Compressor buyers secure hydrogen, CO2, ammonia, oxygen, boil-off gas and air units in one inventory, with bare cylinders and driverless frames listed as such.</p>
+            <h2>Why Buy Used Reciprocating <span>Compressors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used reciprocating compressors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1930,8 +1971,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Reciprocating Compressor</span> Works</h2>
-            <p>Buying a used reciprocating compressor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a Used Reciprocating <span>Compressor</span> Work?</h2>
+            <p>Purchasing a used reciprocating compressor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1966,7 +2007,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Reciprocating Compressor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Reciprocating Compressor?</h2>
         <p>Send International Process Plants the gas, flow rate, suction pressure, discharge pressure and voltage requirements. Our team will match the specifications against reciprocating compressors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1976,8 +2017,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Reciprocating Compressors</span></h2>
-            <p>International Process Plants supplies used reciprocating compressors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy Used Reciprocating <span>Compressors</span>?</h2>
+            <p>The industries that buy used reciprocating compressors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1995,12 +2036,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Piston <span>Compressor</span> and a Diaphragm Compressor?</h2>
+            <p>The difference between a piston compressor and a diaphragm compressor is the gas seal. A piston compressor seals gas against the cylinder wall with rings, while a diaphragm compressor flexes a metal membrane between the gas and a hydraulic fluid. That membrane keeps oil out of the gas and limits each head to one gas chamber.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Piston Compressor</th>
+                    <th>Diaphragm Compressor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gas Displacement</strong></td>
+                    <td class="highlight">A piston sweeps the cylinder and compresses the gas directly</td>
+                    <td>A piston pressurizes hydraulic fluid, which pushes the diaphragm into the gas chamber</td>
+                </tr>
+                <tr>
+                    <td><strong>Gas Seal</strong></td>
+                    <td class="highlight">Piston rings, plus packing rings around the piston rod</td>
+                    <td>Metal diaphragms clamped at the edge of the compressor head</td>
+                </tr>
+                <tr>
+                    <td><strong>Oil and Gas Separation</strong></td>
+                    <td class="highlight">Lubricated or nonlubricated cylinders, or a labyrinth piston</td>
+                    <td>Gas touches only the process diaphragm and the process head</td>
+                </tr>
+                <tr>
+                    <td><strong>Cylinder Action</strong></td>
+                    <td class="highlight">Single acting or double acting</td>
+                    <td>One gas chamber per head</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Flow Rates</strong></td>
+                    <td class="highlight">17 m³/h (10 CFM) Ingersoll Rand T-30 to 4,417 m³/h (2,600 CFM) Sulzer 4D-250-3B</td>
+                    <td>51 m³/h (30 CFM) and 53 m³/h (31.2 CFM)</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Discharge Pressures</strong></td>
+                    <td class="highlight">Up to 69 bar (1,001 psi) gauge on the Burckhardt 3K140-3F-1</td>
+                    <td>Up to 139 bar (2,016 psi) on the Burton Corblin A5CC150</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Reciprocating Compressors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used reciprocating compressor with a new OEM build below on cost, delivery, flow rate, discharge pressure and gas services.</p>
+            <h2>How Do Used Reciprocating <span>Compressors</span> Compare with New Ones?</h2>
+            <p>Used reciprocating compressors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the flow rate, discharge pressure and gas services already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2056,8 +2149,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Reciprocating Compressors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used reciprocating compressors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About Used Reciprocating <span>Compressors</span>?</h2>
+            <p>Buyers ask about used reciprocating compressor stock, savings, condition, delivery, sizing, gas services and applicable codes. Figures in the answers below come from listed Neuman &amp; Esser, Burton Corblin, Sulzer, Sabroe, Burckhardt and Atlas Copco machines.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2128,7 +2221,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Reciprocating Compressor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the gas, flow rate, suction pressure, discharge pressure and voltage, and our team will respond with pricing and matching reciprocating compressors.</p>
+        <p>Send us the gas, flow rate, suction pressure, discharge pressure and voltage, and our team will respond with pricing and matching reciprocating compressors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/compressor/reciprocating" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Reciprocating Compressor Inventory</a>
@@ -2481,6 +2574,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

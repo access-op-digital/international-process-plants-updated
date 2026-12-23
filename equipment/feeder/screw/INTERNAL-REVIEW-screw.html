@@ -1335,6 +1335,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1495,8 +1554,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1524,102 +1583,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Screw Feeder vs <span>Screw Conveyor</span></h2>
-            <p>International Process Plants lists feeders that meter bulk solids at a hopper outlet, and that metering duty separates a screw feeder from a screw conveyor. A screw feeder runs flood loaded, with its inlet full of material, so screw speed controls the discharge rate. A screw conveyor receives a flow already metered upstream and moves it to the next process step at a partial trough load. The Acrison BDF 4 in our stock joins both machines: twin feed screws meter from the bin and discharge into a 254 mm (10 in) screw conveyor.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Screw Feeder</th>
-                    <th>Screw Conveyor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Function</strong></td>
-                    <td class="highlight">Meters bulk solids at a controlled feed rate</td>
-                    <td>Transports bulk solids between two points</td>
-                </tr>
-                <tr>
-                    <td><strong>Position</strong></td>
-                    <td class="highlight">Directly under a hopper, bin or silo</td>
-                    <td>Downstream of a feeder or another metering device</td>
-                </tr>
-                <tr>
-                    <td><strong>Trough Loading</strong></td>
-                    <td class="highlight">Flood loaded at the inlet</td>
-                    <td>Control fed at a partial trough load</td>
-                </tr>
-                <tr>
-                    <td><strong>Rate Control</strong></td>
-                    <td class="highlight">Screw speed, screw diameter and screw pitch</td>
-                    <td>The upstream feeder</td>
-                </tr>
-                <tr>
-                    <td><strong>Screw Pitch</strong></td>
-                    <td class="highlight">Short or variable pitch under the inlet for an even draw from the hopper</td>
-                    <td>Constant pitch along the trough</td>
-                </tr>
-                <tr>
-                    <td><strong>Downstream Equipment</strong></td>
-                    <td class="highlight">Dosing into <a href="https://internationalprocessplants.com/process-equipment/mixer/continuous-mixer/">used continuous mixers</a>, dryers and reactors</td>
-                    <td>Transfer to storage, packaging or the next machine</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Screw Feeders</h2>
-            <p>International Process Plants lists single, twin and triple screw feeders from K-Tron, Acrison and Ajax Equipment. Metering method and screw geometry define the types of screw feeders.</p>
+            <h2>What Types of <span>Screw Feeders</span> Do We Offer?</h2>
+            <p>The types of screw feeders we offer are volumetric, gravimetric, variable pitch, conical and live bottom designs. Volumetric units from Schenck and Perfill are in stock, together with single, twin and triple screw feeders. We source the other types to specification. Metering method and screw geometry define each design.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Screw Feeder Type</th>
-                    <th>Design</th>
-                    <th>Metering Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Volumetric Screw Feeder</strong></td>
-                    <td class="highlight">Screw speed control without a scale</td>
-                    <td>Feeds a set volume per turn, so rate follows bulk density</td>
-                </tr>
-                <tr>
-                    <td><strong>Gravimetric Screw Feeder</strong></td>
-                    <td class="highlight">Screw feeder on load cells or a weigh belt</td>
-                    <td>Corrects screw speed against measured weight</td>
-                </tr>
-                <tr>
-                    <td><strong>Variable Pitch Screw Feeder</strong></td>
-                    <td class="highlight">Flight spacing widens toward the outlet</td>
-                    <td>Draws material evenly along the hopper slot</td>
-                </tr>
-                <tr>
-                    <td><strong>Conical Screw Feeder</strong></td>
-                    <td class="highlight">Screw or shaft diameter changes along the inlet</td>
-                    <td>Adds capacity in the direction of flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Live Bottom Screw Feeder</strong></td>
-                    <td class="highlight">Several parallel screws across the hopper floor</td>
-                    <td>Empties a wide outlet and limits bridging</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-volumetric" aria-controls="type-volumetric" aria-selected="true" class="active">Volumetric Screw Feeder</button>
+            <button type="button" role="tab" id="tab-type-gravimetric" aria-controls="type-gravimetric" aria-selected="false" tabindex="-1">Gravimetric Screw Feeder</button>
+            <button type="button" role="tab" id="tab-type-variable-pitch" aria-controls="type-variable-pitch" aria-selected="false" tabindex="-1">Variable Pitch Screw Feeder</button>
+            <button type="button" role="tab" id="tab-type-conical" aria-controls="type-conical" aria-selected="false" tabindex="-1">Conical Screw Feeder</button>
+            <button type="button" role="tab" id="tab-type-live-bottom" aria-controls="type-live-bottom" aria-selected="false" tabindex="-1">Live Bottom Screw Feeder</button>
+        </div>
+        <div class="ty-panel active" id="type-volumetric" role="tabpanel" aria-labelledby="tab-type-volumetric">
+            <div class="ty-photo"><img src="/assets/types/feeder-screw/volumetric.webp" alt="Used Schenck AccuRate Tuf-Flex volumetric screw feeder with a stainless steel hopper box, two blue motors and control boxes on a cart" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Volumetric Screw Feeder</h3>
+                <details class="ty-more">
+                    <summary>A volumetric screw feeder meters solids by screw speed alone, without a scale. Every turn delivers a set volume, so the mass rate follows the bulk density of the material. We stock volumetric feeders from Schenck AccuRate and Perfill.</summary>
+                    <div class="ty-rest">
+                        <p>Listed volumetric feeders include:</p>
+                        <ul><li>Schenck AccuRate Tuf-Flex Series 600 with a 50.8 mm (2 in) screw</li><li>25.5 L (0.9 ft³) vinyl flex hopper on the Schenck unit</li><li>Perfill PF-MRI, vertical, with a precision fill counter</li><li>Wheeled cart or stand under both feeders</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="vol">View Volumetric Feeders in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-gravimetric" role="tabpanel" aria-labelledby="tab-type-gravimetric">
+            <div class="ty-photo"><img src="/assets/types/feeder-screw/gravimetric.svg" alt="Diagram of a gravimetric screw feeder on load cells with a controller that corrects the drive motor speed" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Gravimetric Screw Feeder</h3>
+                <details class="ty-more">
+                    <summary>A gravimetric screw feeder weighs the solids on load cells or a weigh belt. A controller compares the measured weight with the target and corrects the screw speed, so the mass rate stays constant. We source gravimetric feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Metering data for a gravimetric feeder covers:</p>
+                        <ul><li>Target mass rate and accuracy</li><li>Bulk density range of the solid</li><li>Hopper volume and refill interval</li><li>Control signal to the plant system</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-variable-pitch" role="tabpanel" aria-labelledby="tab-type-variable-pitch">
+            <div class="ty-photo"><img src="/assets/types/feeder-screw/variable-pitch.svg" alt="Cutaway drawing of a variable pitch screw feeder with flight spacing that widens toward the outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Variable Pitch Screw Feeder</h3>
+                <details class="ty-more">
+                    <summary>A variable pitch screw feeder widens the spacing between its flights toward the outlet. Each pitch has room for more solids than the one behind it, so the screw draws evenly along the hopper slot. We source variable pitch feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The screw layout depends on:</p>
+                        <ul><li>Length and width of the hopper slot</li><li>Bulk density and particle size</li><li>Feed rate at the outlet</li><li>Contact material and flight hard facing</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-conical" role="tabpanel" aria-labelledby="tab-type-conical">
+            <div class="ty-photo"><img src="/assets/types/feeder-screw/conical.svg" alt="Cutaway drawing of a conical screw feeder with a shaft that tapers toward the outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Conical Screw Feeder</h3>
+                <details class="ty-more">
+                    <summary>A conical screw feeder changes its screw or shaft diameter along the inlet. The free volume between the flights grows in the direction of flow and leaves space for fresh solids along the whole opening. We source conical feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A quote for a conical screw starts from:</p>
+                        <ul><li>Inlet opening dimensions</li><li>Bulk solid and its flow test result</li><li>Required feed rate and turndown</li><li>Drive power and electrical area rating</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-live-bottom" role="tabpanel" aria-labelledby="tab-type-live-bottom">
+            <div class="ty-photo"><img src="/assets/types/feeder-screw/live-bottom.svg" alt="Cutaway drawing of a live bottom screw feeder seen from the end with four parallel screws across the hopper floor" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Live Bottom Screw Feeder</h3>
+                <details class="ty-more">
+                    <summary>A live bottom screw feeder covers the hopper floor with several parallel screws. The screws move solids from the full width of a wide outlet at once and limit bridging above them. We source live bottom feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Key dimensions for a live bottom unit are:</p>
+                        <ul><li>Bin outlet length and width</li><li>Number and diameter of the screws</li><li>Head of material above the floor</li><li>Discharge position and height</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1627,51 +1674,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Screw Feeder</h2>
-            <p>International Process Plants details the screw, hopper and drive of each screw feeder. The screw geometry and speed set the feed rate, and the hopper keeps the screw full.</p>
+            <h2>What Are the Components of a <span>Screw Feeder</span>?</h2>
+            <p>The components of a screw feeder are the screw, hopper, agitator or flex wall, trough or tube, lump breaker and drive. Screw geometry and screw speed set the feed rate together, and the hopper holds the material that keeps the screw full.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Screw</strong></td>
-                    <td class="highlight">Moves a fixed volume of material with each turn</td>
-                    <td>Diameters from 50.8 mm (2 in) to 813 mm (32 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Hopper</strong></td>
-                    <td class="highlight">Stores the material above the screw</td>
-                    <td>Capacities of 25.5 L (0.9 ft³), 2,400 L (84.8 ft³) and 2,500 L (88.3 ft³)</td>
-                </tr>
-                <tr>
-                    <td><strong>Agitator or Flex Wall</strong></td>
-                    <td class="highlight">Keeps cohesive powder moving into the screw</td>
-                    <td>Vinyl flex hopper with agitation</td>
-                </tr>
-                <tr>
-                    <td><strong>Trough or Tube</strong></td>
-                    <td class="highlight">Encloses the screw and controls the flow</td>
-                    <td>Horizontal and vertical designs</td>
-                </tr>
-                <tr>
-                    <td><strong>Lump Breaker</strong></td>
-                    <td class="highlight">Reduces lumps ahead of the discharge</td>
-                    <td>Screw feeders with a lump breaker</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Sets the screw speed</td>
-                    <td>Belt, chain and direct coupled drives</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Screw Feeder?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Screw</h3>
+                    <p>The screw moves a fixed volume of material with each turn. Screw diameters on our listed feeders run from 50.8 mm (2 in) on the Schenck Tuf-Flex to 813 mm (32 in) on a carbon steel twin screw unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Hopper</h3>
+                    <p>The hopper stores material above the screw and holds the inlet full. Listed capacities are 25.5 L (0.9 ft³), 2,400 L (84.8 ft³) and 2,500 L (88.3 ft³).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Agitator or Flex Wall</h3>
+                    <p>An agitator or flex wall keeps cohesive powder moving into the screw. The Schenck Tuf-Flex pairs a vinyl flex hopper with a second motor for agitation.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Trough or Tube</h3>
+                    <p>The trough or tube encloses the screw and controls the flow of solids along it. Our inventory includes horizontal feeders and a vertical Perfill unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Lump Breaker</h3>
+                    <p>The lump breaker reduces lumps before the solids reach the discharge. The K-Tron F-5 carries a rotor with four chopper blades in its trough, and an unbranded stainless steel 304 feeder breaks lumps in the hopper chamber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive sets the screw speed and with it the feed rate. Belt, chain and direct coupled drives all appear in our listings.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1679,46 +1722,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Screw Feeder Materials of Construction</h2>
-            <p>International Process Plants lists screw feeders in stainless steel 304, 316 and 316L and in carbon steel. Contact with a sliding solid wears the flight edge, so hardness counts beside corrosion resistance.</p>
+            <h2>What Materials of Construction Do <span>Screw Feeders</span> Use?</h2>
+            <p>Screw feeders use stainless steel 304, 316 and 316L and carbon steel as materials of construction, with hard facing on flight edges and vinyl or polyurethane in flexible hopper walls. A sliding solid wears the flight edge, so hardness counts beside corrosion resistance.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Feeder Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Screws, troughs and hoppers</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316 and 316L</strong></td>
-                    <td class="highlight">Product contact parts, including a highly polished unit</td>
-                    <td>Added resistance to chlorides and acids</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Large screws, frames and troughs</td>
-                    <td>Strength and weldability for dry solids</td>
-                </tr>
-                <tr>
-                    <td><strong>Hard Facing</strong></td>
-                    <td class="highlight">Flight edges</td>
-                    <td>Wear resistance against abrasive solids</td>
-                </tr>
-                <tr>
-                    <td><strong>Vinyl or Polyurethane</strong></td>
-                    <td class="highlight">Flexible hopper walls</td>
-                    <td>Flexing that breaks up bridges</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials of Construction Do Screw Feeders Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 resists corrosion and cleans to a smooth surface on screws, troughs and hoppers. The K-Tron F-5, the Schenck Tuf-Flex and the Acrison BDF 4 in our stock list this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Stainless Steel 316 and 316L</h3>
+                    <p>Stainless steel 316 and 316L add resistance to chlorides and acids on product contact parts. Our triple screw feeder from Ajax Equipment Bolton has highly polished 316 contact parts, and the AJAX Engineering unit is grade 316L.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies strength and weldability to large screws, frames and troughs that handle dry solids. The listed twin screw feed conveyor carries carbon steel screws 5,258 mm (207 in) long.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Hard Facing</h3>
+                    <p>Hard facing protects the flight edges of a screw against abrasive solids. The welded layer takes the wear in place of the base metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wave-square"></i></div>
+                    <h3>Vinyl or Polyurethane</h3>
+                    <p>Vinyl and polyurethane form flexible hopper walls that flex and break bridges in the powder. A vinyl flex hopper is fitted to the Schenck Tuf-Flex we list.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1726,46 +1765,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Bulk Material Behavior in Screw Feeders</h2>
-            <p>International Process Plants lists single, twin and triple screw feeders for bulk solids. The plant confirms the screw type with a flow test on its own material.</p>
+            <h2>How Does Bulk Material Behavior Affect a <span>Screw Feeder</span>?</h2>
+            <p>Bulk material behavior affects a screw feeder by changing how the solids fill, leave and wear the screw. Free flowing, cohesive, abrasive, sticky and fragile solids each call for a different design feature, and a flow test on the plant's own bulk materials confirms the screw type.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material Behavior</th>
-                    <th>Effect in the Feeder</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Free Flowing</strong></td>
-                    <td class="highlight">Can flood past a stopped screw</td>
-                    <td>Discharge valve or a longer tube section</td>
-                </tr>
-                <tr>
-                    <td><strong>Cohesive</strong></td>
-                    <td class="highlight">Bridges over the screw inlet</td>
-                    <td>Agitator, flex wall or twin screws</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears the flight edges and trough</td>
-                    <td>Hard faced flights at low speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky</strong></td>
-                    <td class="highlight">Builds up on the shaft and flights</td>
-                    <td>Self-cleaning twin screws</td>
-                </tr>
-                <tr>
-                    <td><strong>Fragile</strong></td>
-                    <td class="highlight">Breaks between the flight and the trough</td>
-                    <td>Low speed and wider clearance</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="How Does Bulk Material Behavior Affect a Screw Feeder?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Free Flowing Solids</h3>
+                    <p>Free flowing solids can flood past a stopped screw. A discharge valve or a longer tube section holds the material back.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Cohesive Solids</h3>
+                    <p>Cohesive solids form bridges over the screw inlet. An agitator, a flex wall or twin screws keep the powder moving down.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Abrasive Solids</h3>
+                    <p>Abrasive solids wear the flight edges and the trough. Hard faced flights that turn at low speed slow the wear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Sticky Solids</h3>
+                    <p>Sticky solids build layers on the shaft and flights and reduce the volume per turn. Self-cleaning twin screws wipe each other clear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Fragile Solids</h3>
+                    <p>Fragile solids break between the flight and the trough. Low screw speed and a wider clearance protect the particles.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1773,51 +1808,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Screw Feeders</h2>
-            <p>International Process Plants sets the standards below beside the listed attribute each one covers, and the plant's bulk solid, area classification and jurisdiction decide the final requirements. Dust and vapor around the hopper determine the electrical rating a feeder motor needs at the new site.</p>
+            <h2>Which Codes and Standards Cover <span>Screw Feeders</span>?</h2>
+            <p>The codes and standards that cover screw feeders are ANSI/CEMA 350, ASME B20.1, OSHA 29 CFR 1910.219 and 1910.147, NFPA 70, and ATEX with IEC 60079-1. The bulk solid, the area classification and the jurisdiction of the plant decide the final requirements at the new site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Screw diameter, screw speed and drive power, such as 125 mm (4.92 in) at 158 rpm and 1.5 HP on the K-Tron F-5</strong></td>
-                    <td class="highlight">ANSI/CEMA 350: screw conveyors for bulk materials, with a chapter on screw feeders</td>
-                    <td>Engineering practice for the speed, capacity and horsepower of single and multiple screw feeders</td>
-                </tr>
-                <tr>
-                    <td><strong>Screw conveyor section on the Acrison BDF 4</strong></td>
-                    <td class="highlight">ASME B20.1: safety standard for conveyors and related equipment</td>
-                    <td>Conveyor design, installation, operation and inspection with hazards controlled</td>
-                </tr>
-                <tr>
-                    <td><strong>Triple chain drive sprocket on the twin screw feed conveyor, belt drive on the K-Tron F-5</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219</td>
-                    <td>Sprockets and chains enclosed, and belts and pulleys guarded, within 2.13 m (7 ft) of the floor or platform</td>
-                </tr>
-                <tr>
-                    <td><strong>EEx d IIB T4 ABB motor on the Ajax triple screw feeder</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU and IEC 60079-1 for flameproof enclosures</td>
-                    <td>Installation only in a hazardous area that the motor marking covers</td>
-                </tr>
-                <tr>
-                    <td><strong>Class I, Group D enclosures on the Schenck Tuf-Flex</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 500 and 501</td>
-                    <td>Electrical equipment matched to the class, division and gas group of the location</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotating screws, lump breakers and hopper agitators</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147</td>
-                    <td>Lockout of drive energy before access to the screw or hopper</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Screw Feeders?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ANSI/CEMA 350: Screw Speed, Capacity and Horsepower</h3>
+                    <p>ANSI/CEMA 350 sets engineering practice for screw conveyors in bulk materials and carries a chapter on screw feeders. It covers the speed, capacity and horsepower of units such as the K-Tron F-5, with a 125 mm (4.92 in) screw at 158 rpm and a 1.5 HP drive.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>ASME B20.1: Conveyor Safety</h3>
+                    <p>ASME B20.1 governs the design, installation, operation and inspection of conveyors so that hazards stay controlled. The standard reaches the screw conveyor section on the Acrison BDF 4.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-link"></i></div>
+                    <h3>OSHA 29 CFR 1910.219: Drive Guards</h3>
+                    <p>OSHA 29 CFR 1910.219 calls for enclosed sprockets and chains, and guarded belts and pulleys, within 2.13 m (7 ft) of the floor or platform. It affects the triple chain drive sprocket on the twin screw feed conveyor and the belt drive on the K-Tron F-5.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>ATEX 2014/34/EU and IEC 60079-1: Flameproof Motors</h3>
+                    <p>ATEX Directive 2014/34/EU and IEC 60079-1 limit a flameproof motor to the hazardous area its marking covers. The Ajax triple screw feeder carries an ABB motor marked EEx d IIB T4.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NFPA 70, Articles 500 and 501: Classified Locations</h3>
+                    <p>NFPA 70 Articles 500 and 501 match electrical equipment to the class, division and gas group of the location. The Schenck Tuf-Flex lists Class I, Group D enclosures, and dust or vapor around the hopper sets the rating its new site needs.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout Before Access</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of the drive energy before anyone reaches the screw or the hopper. Rotating screws, lump breakers and hopper agitators all come under the rule.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1825,8 +1856,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Screw Feeders</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver screw feeders ready for production. Buyers replacing a metering screw gain six results from it: less capital tied to dosing equipment, feeders already built, named OEMs, listed screw and hopper dimensions, offices in 15 countries and a stated condition grade.</p>
+            <h2>Why Buy <span>Used Screw Feeders</span> from International Process Plants?</h2>
+            <p>The reasons to buy used screw feeders from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1874,8 +1905,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Screw Feeder</span> Works</h2>
-            <p>Buying a used screw feeder from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Screw Feeder</span> Work?</h2>
+            <p>Purchasing a used screw feeder works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1910,7 +1941,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Screw Feeder? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Screw Feeder?</h2>
         <p>Send International Process Plants the bulk solid, feed rate and hopper volume requirements. Our team will match the specifications against screw feeders currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1920,8 +1951,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Screw Feeders</span></h2>
-            <p>International Process Plants supplies used screw feeders to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Screw Feeders</span>?</h2>
+            <p>The industries that buy used screw feeders are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1939,12 +1970,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a <span>Screw Feeder</span> and a Screw Conveyor?</h2>
+            <p>The difference between a screw feeder and a screw conveyor is metering. A screw feeder runs flood loaded under a hopper, so its screw speed controls the discharge rate. A screw conveyor receives a flow that is already metered and moves it onward at a partial trough load. The Acrison BDF 4 in our stock joins both machines in one unit.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Screw Feeder</th>
+                    <th>Screw Conveyor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Function</strong></td>
+                    <td class="highlight">Meters bulk solids at a controlled feed rate</td>
+                    <td>Transports bulk solids between two points</td>
+                </tr>
+                <tr>
+                    <td><strong>Position</strong></td>
+                    <td class="highlight">Directly under a hopper, bin or silo</td>
+                    <td>Downstream of a feeder or another metering device</td>
+                </tr>
+                <tr>
+                    <td><strong>Trough Loading</strong></td>
+                    <td class="highlight">Flood loaded at the inlet</td>
+                    <td>Control fed at a partial trough load</td>
+                </tr>
+                <tr>
+                    <td><strong>Rate Control</strong></td>
+                    <td class="highlight">Screw speed, screw diameter and screw pitch</td>
+                    <td>The upstream feeder</td>
+                </tr>
+                <tr>
+                    <td><strong>Screw Pitch</strong></td>
+                    <td class="highlight">Short or variable pitch under the inlet for an even draw from the hopper</td>
+                    <td>Constant pitch along the trough</td>
+                </tr>
+                <tr>
+                    <td><strong>Downstream Equipment</strong></td>
+                    <td class="highlight">Dosing into <a href="https://internationalprocessplants.com/process-equipment/mixer/continuous-mixer/">used continuous mixers</a>, dryers and reactors</td>
+                    <td>Transfer to storage, packaging or the next machine</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Screw Feeders vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used screw feeder with a new OEM build below on cost, delivery, screw diameter, hopper volume and screw arrangement.</p>
+            <h2>How Do <span>Used Screw Feeders</span> Compare with New Ones?</h2>
+            <p>Used screw feeders cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the screw diameter, hopper volume and screw arrangement already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2000,8 +2083,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Screw Feeders</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used screw feeders from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Screw Feeders</span>?</h2>
+            <p>Buyers ask about used screw feeder stock, cost, condition, delivery, working principle, feeder types, hoppers and codes. The answers below cover the listed K-Tron, Schenck AccuRate, Perfill, Acrison and Ajax units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2072,7 +2155,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Screw Feeder?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the bulk solid, feed rate and hopper volume, and our team will respond with pricing and matching screw feeders.</p>
+        <p>Send us the bulk solid, feed rate and hopper volume, and our team will respond with pricing and matching screw feeders. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/screw" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Screw Feeder Inventory</a>
@@ -2425,6 +2508,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

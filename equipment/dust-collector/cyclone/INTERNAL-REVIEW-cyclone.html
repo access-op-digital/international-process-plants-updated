@@ -1335,6 +1335,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1494,8 +1553,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1523,97 +1582,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Cyclone Dust Collectors vs <span>Baghouse Dust Collectors</span></h2>
-            <p>International Process Plants lists both collector types, and the separating principle decides where each one belongs in a dust collection system. A heavy duty cyclone catches coarse, abrasive dust ahead of a baghouse, so the filter downstream handles a lower dust load.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Cyclone Dust Collector</th>
-                    <th>Baghouse Dust Collector</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Separating Principle</strong></td>
-                    <td class="highlight">Centrifugal force from a spinning gas stream</td>
-                    <td>Filtration through fabric bags or pleated media</td>
-                </tr>
-                <tr>
-                    <td><strong>Particle Range</strong></td>
-                    <td class="highlight">Coarse and medium particles</td>
-                    <td>Fine particulate, including the fraction a cyclone passes</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Media</strong></td>
-                    <td class="highlight">None: no bags or cartridges to replace</td>
-                    <td>Bags or cartridges cleaned by pulse jet, shaker or reverse air</td>
-                </tr>
-                <tr>
-                    <td><strong>Usual Position</strong></td>
-                    <td class="highlight">Pre-cleaner or product collector ahead of a filter</td>
-                    <td>Final collector before the fan and stack</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Temperature</strong></td>
-                    <td class="highlight">Set by the shell material: stainless steel 321 units here handle high temperatures, rated up to 250 °C (482 °F)</td>
-                    <td>Set by the filter fabric's temperature limit</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Cyclone Separators</h2>
-            <p>International Process Plants lists cyclones from Buehler, TREMA and Oneida. Inlet shape and tube arrangement define the types of centrifugal cyclone separator. Each cyclone separator collects dust without filter media.</p>
+            <h2>What Types of Cyclone Separators Are There?</h2>
+            <p>The types of cyclone separators are tangential inlet, axial inlet, multicyclone, high efficiency and high throughput designs. Inlet shape, body proportions and tube arrangement define each centrifugal cyclone separator, and every design collects dust without filter media. Vertical cyclones from Buehler, TREMA and Oneida are in stock.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cyclone Type</th>
-                    <th>Inlet and Body Design</th>
-                    <th>Separation Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Tangential Inlet Cyclone</strong></td>
-                    <td class="highlight">Gas enters along the wall of a cylinder and cone</td>
-                    <td>Spins down the wall and returns up the core as a reverse-flow vortex</td>
-                </tr>
-                <tr>
-                    <td><strong>Axial Inlet Cyclone</strong></td>
-                    <td class="highlight">Guide vanes swirl gas entering along the axis</td>
-                    <td>Creates the spin within a narrow body</td>
-                </tr>
-                <tr>
-                    <td><strong>Multicyclone</strong></td>
-                    <td class="highlight">Bank of small tubes in parallel</td>
-                    <td>Smaller diameters raise efficiency on finer dust</td>
-                </tr>
-                <tr>
-                    <td><strong>High Efficiency Cyclone</strong></td>
-                    <td class="highlight">Narrow inlet with a long body and cone</td>
-                    <td>Collects finer particles at a higher pressure drop</td>
-                </tr>
-                <tr>
-                    <td><strong>High Throughput Cyclone</strong></td>
-                    <td class="highlight">Wide inlet and outlet on a short body</td>
-                    <td>Passes more gas at a lower collection efficiency</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-tangential" aria-controls="type-tangential" aria-selected="true" class="active">Tangential Inlet Cyclone</button>
+            <button type="button" role="tab" id="tab-type-axial" aria-controls="type-axial" aria-selected="false" tabindex="-1">Axial Inlet Cyclone</button>
+            <button type="button" role="tab" id="tab-type-multicyclone" aria-controls="type-multicyclone" aria-selected="false" tabindex="-1">Multicyclone</button>
+            <button type="button" role="tab" id="tab-type-high-efficiency" aria-controls="type-high-efficiency" aria-selected="false" tabindex="-1">High Efficiency Cyclone</button>
+            <button type="button" role="tab" id="tab-type-high-throughput" aria-controls="type-high-throughput" aria-selected="false" tabindex="-1">High Throughput Cyclone</button>
+        </div>
+        <div class="ty-panel active" id="type-tangential" role="tabpanel" aria-labelledby="tab-type-tangential">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-cyclone/tangential.webp" alt="Used Buehler OKRA-240 cyclone in stainless steel 321 with a tangential side inlet and a long cone" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Tangential Inlet Cyclone</h3>
+                <details class="ty-more">
+                    <summary>A tangential inlet cyclone admits gas along the wall of a cylinder and cone. The gas spins down the wall, then returns up the core as a reverse-flow vortex. We stock vertical cyclones with side openings and top gas outlets, and we source other sizes to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Vertical process cyclones in stock include:</p>
+                        <ul><li>Buehler OKRA-240 and OKRB-240 at 2,400 mm (94.5 in) diameter with a 6,160 mm (243 in) cone</li><li>TREMA GA 240 with a 24,000 L (6,341 gal) volume</li><li>TREMA GA 215 rated 0.1 bar (1.45 psi) at 250 °C (482 °F)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="process">View Vertical Process Cyclones</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-axial" role="tabpanel" aria-labelledby="tab-type-axial">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-cyclone/axial.svg" alt="Cutaway drawing of an axial inlet cyclone with guide vanes around the central outlet tube" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Axial Inlet Cyclone</h3>
+                <details class="ty-more">
+                    <summary>An axial inlet cyclone receives gas along its own axis and swirls it with guide vanes. The vanes create the spin inside a narrow body, without a side duct. We source axial inlet cyclones to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An axial inlet cyclone is specified by:</p>
+                        <ul><li>Gas flow and temperature</li><li>Allowable pressure drop</li><li>Body diameter and installed length</li><li>Vane and body material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-multicyclone" role="tabpanel" aria-labelledby="tab-type-multicyclone">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-cyclone/multicyclone.svg" alt="Cutaway drawing of a multicyclone with four small cyclone tubes in parallel above one dust hopper" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multicyclone</h3>
+                <details class="ty-more">
+                    <summary>A multicyclone splits the gas between a bank of small cyclone tubes that work in parallel. The smaller tube diameter raises efficiency on finer dust, and one hopper collects the solids from every tube. We source multicyclones to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Four data points start a multicyclone search:</p>
+                        <ul><li>Total gas flow</li><li>Particle size distribution</li><li>Dust load and abrasiveness</li><li>Hopper discharge arrangement</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-high-efficiency" role="tabpanel" aria-labelledby="tab-type-high-efficiency">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-cyclone/high-efficiency.svg" alt="Cutaway drawing of a high efficiency cyclone with a narrow inlet and a long, slim cylinder and cone" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>High Efficiency Cyclone</h3>
+                <details class="ty-more">
+                    <summary>A high efficiency cyclone pairs a narrow inlet with a long body and cone. The shape collects finer particles and runs at a higher pressure drop. We source high efficiency cyclones to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Send these values for a high efficiency cyclone:</p>
+                        <ul><li>Target cut size or collection efficiency</li><li>Fan pressure available</li><li>Gas density and flow</li><li>Headroom for the long cone</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-high-throughput" role="tabpanel" aria-labelledby="tab-type-high-throughput">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-cyclone/high-throughput.svg" alt="Cutaway drawing of a high throughput cyclone with a wide inlet, a wide gas outlet and a short body" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>High Throughput Cyclone</h3>
+                <details class="ty-more">
+                    <summary>A high throughput cyclone uses a wide inlet and outlet on a short body. It passes more gas for its diameter and collects at a lower efficiency. We source high throughput cyclones to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A high throughput cyclone inquiry states:</p>
+                        <ul><li>Peak and normal gas flow</li><li>Coarse fraction of the dust</li><li>Inlet and outlet duct sizes</li><li>Shell material and any wear liner</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1621,51 +1673,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Cyclone Separator</h2>
-            <p>International Process Plants publishes diameter, cone length and outlet size for its cyclones. The proportions between these parts set the pressure drop and the cut size.</p>
+            <h2>What Are the Components of a Cyclone Separator?</h2>
+            <p>The components of a cyclone separator are the tangential inlet, cylinder, cone, vortex finder, solids outlet and airlock or receiver. The proportions between these parts set the pressure drop and the cut size. Our listings publish the diameter, cone length and outlet size for engineering review.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Tangential Inlet</strong></td>
-                    <td class="highlight">Starts the gas spinning along the wall</td>
-                    <td>203 mm (8 in) inlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Cylinder</strong></td>
-                    <td class="highlight">Holds the outer vortex</td>
-                    <td>Diameters from 457 mm (18 in) to 2,400 mm (94.5 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Cone</strong></td>
-                    <td class="highlight">Tightens the vortex and guides solids down</td>
-                    <td>Cone lengths from 686 mm (27 in) to 6,160 mm (243 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Vortex Finder</strong></td>
-                    <td class="highlight">Carries the clean gas out through the top</td>
-                    <td>Sized with the cylinder diameter</td>
-                </tr>
-                <tr>
-                    <td><strong>Solids Outlet</strong></td>
-                    <td class="highlight">Releases the solids at the cone tip</td>
-                    <td>Outlets such as 152 mm (6 in) and 250 mm (9.84 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Airlock or Receiver</strong></td>
-                    <td class="highlight">Stops air leaking up through the solids outlet</td>
-                    <td>Specified for the pressure and solids rate</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Cyclone Separator?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-in-alt"></i></div>
+                    <h3>Tangential Inlet</h3>
+                    <p>The tangential inlet starts the gas spinning along the cylinder wall. The Oneida V-System 3000 in stock has a 203 mm (8 in) inlet.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Cylinder</h3>
+                    <p>The cylinder holds the outer vortex. Diameters in our listings run from 457 mm (18 in) to 2,400 mm (94.5 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Cone</h3>
+                    <p>The cone tightens the vortex and guides solids down to the outlet. Listed cone lengths range from 686 mm (27 in) to 6,160 mm (243 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrow-up"></i></div>
+                    <h3>Vortex Finder</h3>
+                    <p>The vortex finder carries clean gas out through the top of the cyclone. Its diameter and depth follow the cylinder diameter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-down"></i></div>
+                    <h3>Solids Outlet</h3>
+                    <p>The solids outlet releases the collected dust at the cone tip. We list outlets such as 152 mm (6 in) on the Oneida unit and 250 mm (9.84 in) on a Buehler OKRA-240.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>Airlock or Receiver</h3>
+                    <p>The airlock or receiver stops air from leaking up through the solids outlet. System pressure and solids rate determine its size.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1673,46 +1721,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Cyclone Separator Materials and Wear Liners</h2>
-            <p>International Process Plants lists cyclones in stainless steel 321 and carbon steel. High gas velocity erodes the inlet and cone, so liners protect the areas that take the impact.</p>
+            <h2>What Are Cyclone Separators and Their Wear Liners Made Of?</h2>
+            <p>Cyclone separators are made of stainless steel 321 or carbon steel, and their wear liners are made of abrasion resistant plate, alumina ceramic tile or refractory. High gas velocity erodes the inlet and cone, so the liner protects the areas that take the impact.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Cyclone Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 321</strong></td>
-                    <td class="highlight">Cylinder and cone</td>
-                    <td>Titanium stabilized for welded service at raised temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Cylinder, cone and supports</td>
-                    <td>Strength for dry, non-corrosive gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasion Resistant Plate</strong></td>
-                    <td class="highlight">Inlet and cone</td>
-                    <td>Hardness against coarse, sharp particles</td>
-                </tr>
-                <tr>
-                    <td><strong>Alumina Ceramic Tile</strong></td>
-                    <td class="highlight">Inlet scroll and cone lining</td>
-                    <td>High sliding wear resistance and heat resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Refractory</strong></td>
-                    <td class="highlight">Lining for hot gas cyclones</td>
-                    <td>Insulation and erosion resistance</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are Cyclone Separators and Their Wear Liners Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 321</h3>
+                    <p>Stainless steel 321 contains titanium that stabilizes welds for service at raised temperature. The listed Buehler and TREMA cyclones have cylinders and cones in this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies strength for dry, non-corrosive gas. The Oneida V-System 3000 in our inventory is a carbon steel cyclone on a leg kit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Abrasion Resistant Plate</h3>
+                    <p>Abrasion resistant plate protects the inlet and cone with a hard surface. The plate withstands coarse, sharp particles.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>Alumina Ceramic Tile</h3>
+                    <p>Alumina ceramic tile combines high sliding wear resistance with heat resistance. The tile lines the inlet scroll and the cone.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Refractory</h3>
+                    <p>Refractory insulates the shell of a hot gas cyclone and resists erosion. The lining covers the inner wall.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1720,46 +1764,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="particles">
     <div class="container">
         <div class="section-header">
-            <h2>Particle Size and Cyclone Collection</h2>
-            <p>International Process Plants specifies the cyclone dimensions that an engineer needs to calculate a cut size. Collection falls as the particles become finer, whatever the size of the cyclone.</p>
+            <h2>How Does Particle Size Affect Cyclone Collection?</h2>
+            <p>Particle size affects cyclone collection through centrifugal force: collection is high above 10 µm, moderate from 5 to 10 µm and low below 5 µm. Sticky and abrasive dust change the result further by coating or eroding the wall. Cyclone dimensions let an engineer calculate the cut size.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Particle Group</th>
-                    <th>Behavior in the Cyclone</th>
-                    <th>Collection Result</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Coarse, Above 10 µm</strong></td>
-                    <td class="highlight">Centrifugal force throws the particles to the wall</td>
-                    <td>High collection as a stand-alone separator or pre-cleaner</td>
-                </tr>
-                <tr>
-                    <td><strong>Medium, 5 to 10 µm</strong></td>
-                    <td class="highlight">Partly follows the gas into the inner vortex</td>
-                    <td>Moderate collection that depends on diameter and velocity</td>
-                </tr>
-                <tr>
-                    <td><strong>Fine, Below 5 µm</strong></td>
-                    <td class="highlight">Follows the gas out through the top</td>
-                    <td>Low collection, so a filter normally follows</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky Dust</strong></td>
-                    <td class="highlight">Coats the cone and narrows the outlet</td>
-                    <td>Falling collection until the wall is cleaned</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive Dust</strong></td>
-                    <td class="highlight">Erodes the inlet and cone</td>
-                    <td>Steady collection with lined walls</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="How Does Particle Size Affect Cyclone Collection?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle"></i></div>
+                    <h3>Coarse Particles Above 10 µm</h3>
+                    <p>Coarse particles above 10 µm travel to the wall under centrifugal force. Collection is high, both in a stand-alone separator and in a pre-cleaner.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-dot-circle"></i></div>
+                    <h3>Medium Particles, 5 to 10 µm</h3>
+                    <p>Medium particles from 5 to 10 µm partly follow the gas into the inner vortex. Cyclone diameter and gas velocity decide how much is collected.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Fine Particles Below 5 µm</h3>
+                    <p>Fine particles below 5 µm leave with the gas through the top. Collection is low, so a filter normally follows the cyclone.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Sticky Dust</h3>
+                    <p>Sticky dust coats the cone and narrows the outlet. Collection drops until the wall is cleaned.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Abrasive Dust</h3>
+                    <p>Abrasive dust erodes the inlet and cone, the two areas of highest gas velocity. Lined walls keep the collection steady.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1767,46 +1807,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Cyclone Dust Collectors</h2>
-            <p>International Process Plants maps each attribute listed on these cyclones to the code that governs it once the unit handles combustible dust; the buyer's dust hazard analysis and the authority having jurisdiction set the final requirements. A cyclone installed in a hazardous location, or carrying an explosive dust atmosphere, follows the electrical and protective rows listed below.</p>
+            <h2>Which Codes and Standards Govern <span>Cyclone Dust Collectors</span>?</h2>
+            <p>The codes and standards that govern cyclone dust collectors are NFPA 660, NFPA 68, NFPA 69 and the OSHA Combustible Dust National Emphasis Program. They apply once the cyclone handles combustible dust. The buyer's dust hazard analysis and the authority having jurisdiction set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Rule</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air-material separator handling combustible dust</strong></td>
-                    <td class="highlight">NFPA 660 (2025), Chapter 7: dust hazard analysis</td>
-                    <td>A dust hazard analysis for new and existing processes, applied retroactively and reviewed every 5 years (7.1.1.1, 7.1.1.2, 7.1.4)</td>
-                </tr>
-                <tr>
-                    <td><strong>Enclosed volumes of 17,500 L and 24,000 L on the TREMA cyclones</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.4.4.6.1: location of air-material separators</td>
-                    <td>Where an explosion hazard exists, an air-material separator with a dirty-side volume of 8 ft³ (0.2 m³) or greater is located outside the building</td>
-                </tr>
-                <tr>
-                    <td><strong>Design pressure 0.09 to 0.1 bar (1.31 to 1.45 psi)</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.2.1 and 9.8.2.2, with NFPA 68 or NFPA 69</td>
-                    <td>Explosion protection for equipment over 8 ft³ (0.2 m³) where an explosion hazard exists: deflagration venting under NFPA 68, or inerting, containment or suppression under NFPA 69</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet and outlet ducts</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.3.1, with NFPA 69</td>
-                    <td>Isolation of connected ducts under NFPA 69 so a deflagration does not travel between pieces of equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>Facility handling combustible dust</strong></td>
-                    <td class="highlight">OSHA CPL 03-00-008, Combustible Dust National Emphasis Program</td>
-                    <td>Federal enforcement emphasis on facilities that handle combustible dust, in effect since January 30, 2023 until further notice</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Cyclone Dust Collectors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NFPA 660, Chapter 7: Dust Hazard Analysis</h3>
+                    <p>NFPA 660 (2025) treats a cyclone as an air-material separator, and Chapter 7 requires a dust hazard analysis where the dust is combustible. The analysis covers new and existing processes retroactively, with a review every 5 years (7.1.1.1, 7.1.1.2, 7.1.4).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>NFPA 660, 9.4.4.6.1: Separator Location</h3>
+                    <p>Section 9.4.4.6.1 locates an air-material separator outside the building where an explosion hazard exists and its dirty-side volume reaches 8 ft³ (0.2 m³). The TREMA cyclones in stock enclose 17,500 L and 24,000 L.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>NFPA 68 and NFPA 69: Explosion Protection</h3>
+                    <p>NFPA 68 sets the rules for deflagration venting, and NFPA 69 covers inerting, containment and suppression. NFPA 660 (9.8.2.1 and 9.8.2.2) requires one of these protections on equipment over 8 ft³ (0.2 m³) with an explosion hazard. Our stainless steel cyclones list design pressures of 0.09 to 0.1 bar (1.31 to 1.45 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>NFPA 660, 9.8.3.1: Duct Isolation</h3>
+                    <p>Section 9.8.3.1 requires isolation of the inlet and outlet ducts under NFPA 69. Isolation stops a deflagration from traveling between connected pieces of equipment.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA CPL 03-00-008: Combustible Dust Program</h3>
+                    <p>OSHA CPL 03-00-008 sets a federal enforcement emphasis on facilities that handle combustible dust. The program took effect on January 30, 2023 and continues until further notice.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1814,8 +1850,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Cyclone Dust Collectors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver cyclone dust collectors ready for production.</p>
+            <h2>Why Buy <span>Used Cyclone Dust Collectors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used cyclone dust collectors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1864,8 +1900,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Cyclone Dust Collector</span> Works</h2>
-            <p>Buying a used cyclone dust collector from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Cyclone Dust Collector</span> Work?</h2>
+            <p>Purchasing a used cyclone dust collector works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1900,7 +1936,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Cyclone Dust Collector? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Cyclone Dust Collector?</h2>
         <p>Send International Process Plants the gas flow, dust load and design temperature requirements. Our team will match the specifications against cyclone dust collectors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1910,8 +1946,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Cyclone Dust Collectors</span></h2>
-            <p>International Process Plants supplies used cyclone dust collectors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Cyclone Dust Collectors</span>?</h2>
+            <p>The industries that buy used cyclone dust collectors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1929,12 +1965,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Cyclone and a Baghouse Dust Collector?</h2>
+            <p>The difference between a cyclone and a baghouse dust collector is the separating principle. A cyclone spins coarse and medium particles out of the gas by centrifugal force, while a baghouse filters fine particulate through fabric. A heavy duty cyclone ahead of a baghouse lowers the dust load on the bags.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Cyclone Dust Collector</th>
+                    <th>Baghouse Dust Collector</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Separating Principle</strong></td>
+                    <td class="highlight">Centrifugal force from a spinning gas stream</td>
+                    <td>Filtration through fabric bags or pleated media</td>
+                </tr>
+                <tr>
+                    <td><strong>Particle Range</strong></td>
+                    <td class="highlight">Coarse and medium particles</td>
+                    <td>Fine particulate, including the fraction a cyclone passes</td>
+                </tr>
+                <tr>
+                    <td><strong>Filter Media</strong></td>
+                    <td class="highlight">None: no bags or cartridges to replace</td>
+                    <td>Bags or cartridges cleaned by pulse jet, shaker or reverse air</td>
+                </tr>
+                <tr>
+                    <td><strong>Usual Position</strong></td>
+                    <td class="highlight">Pre-cleaner or product collector ahead of a filter</td>
+                    <td>Final collector before the fan and stack</td>
+                </tr>
+                <tr>
+                    <td><strong>Gas Temperature</strong></td>
+                    <td class="highlight">Set by the shell material: stainless steel 321 units here handle high temperatures, rated up to 250 °C (482 °F)</td>
+                    <td>Set by the filter fabric's temperature limit</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Cyclone Dust Collectors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used cyclone dust collector with a new OEM build below on cost, delivery, cyclone sizes, materials and design ratings.</p>
+            <h2>How Do <span>Used Cyclone Dust Collectors</span> Compare with New Ones?</h2>
+            <p>Used cyclone dust collectors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the cyclone sizes, materials and design ratings already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1990,8 +2073,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Cyclone Dust Collectors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used cyclone dust collectors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Cyclone Dust Collectors</span>?</h2>
+            <p>Buyers ask about used cyclone inventory, savings, condition, delivery, working principle, design ratings and combustible dust codes. The answers below cover the listed Buehler, TREMA and Oneida Air Systems cyclones.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2027,7 +2110,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">What is stainless steel 321, and which cyclones use it? <i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-answer">Stainless steel 321 is an austenitic chromium-nickel stainless stabilized with titanium, which ties up carbon and resists intergranular corrosion after exposure to elevated temperatures. The Buehler OKRA-240 and OKRB-240 and the TREMA GA 215 and GA 240 units in stock are each a stainless steel cyclone separator built in 321, with design temperatures of 200 °C (392 °F) on the Buehler units and 250 °C (482 °F) on the TREMA GA 215 units.</div>
+                    <div class="faq-answer">Stainless steel 321 is an austenitic chromium-nickel stainless stabilized with titanium, which ties up carbon and resists intergranular corrosion after exposure to high temperatures. The Buehler OKRA-240 and OKRB-240 and the TREMA GA 215 and GA 240 units in stock are each a stainless steel cyclone separator built in 321, with design temperatures of 200 °C (392 °F) on the Buehler units and 250 °C (482 °F) on the TREMA GA 215 units.</div>
                 </div>
             </div>
 
@@ -2054,7 +2137,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Cyclone Dust Collector?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the gas flow, dust load and design temperature, and our team will respond with pricing and matching cyclone dust collectors.</p>
+        <p>Send us the gas flow, dust load and design temperature, and our team will respond with pricing and matching cyclone dust collectors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/dust-collector/cyclone" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Cyclone Dust Collector Inventory</a>
@@ -2407,6 +2490,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

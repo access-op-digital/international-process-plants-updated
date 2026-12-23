@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1638,8 +1697,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1667,12 +1726,409 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== TYPES (tabs) ===== -->
+<section id="equipment-types">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Are the Types of Distillation <span>Columns</span>?</h2>
+            <p>The types of distillation columns are packed and tray columns by internals, and batch, continuous, stripping and absorption columns by operating mode and duty. One column can belong to both groups, such as a packed stripper. We stock packed, tray, batch, stripping and scrubber columns, and we source continuous systems to specification.</p>
+        </div>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-packed" aria-controls="type-packed" aria-selected="true" class="active">Packed Distillation Column</button>
+            <button type="button" role="tab" id="tab-type-tray" aria-controls="type-tray" aria-selected="false" tabindex="-1">Tray Distillation Column</button>
+            <button type="button" role="tab" id="tab-type-batch" aria-controls="type-batch" aria-selected="false" tabindex="-1">Batch Column</button>
+            <button type="button" role="tab" id="tab-type-continuous" aria-controls="type-continuous" aria-selected="false" tabindex="-1">Continuous Column</button>
+            <button type="button" role="tab" id="tab-type-stripping" aria-controls="type-stripping" aria-selected="false" tabindex="-1">Stripping Column</button>
+            <button type="button" role="tab" id="tab-type-absorption" aria-controls="type-absorption" aria-selected="false" tabindex="-1">Absorption Column</button>
+        </div>
+        <div class="ty-panel active" id="type-packed" role="tabpanel" aria-labelledby="tab-type-packed">
+            <div class="ty-photo"><img src="/assets/types/column/packed.webp" alt="Used Kleiser packed column in stainless steel, 16 m long, lying in a storage yard" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Packed Distillation Column</h3>
+                <details class="ty-more">
+                    <summary>A packed distillation column brings vapor and liquid together across the surface of random or structured packing. A support grid carries each bed. We stock packed columns from Sulzer, Kleiser, Paul Mueller, Pfaudler and Julius Montz.</summary>
+                    <div class="ty-rest">
+                        <p>Packed columns on our list:</p>
+                        <ul><li>Kleiser, 1,300 mm (51.2 in) by 16,000 mm (630 in) with two packed sections</li><li>Sulzer rectification column, 400 mm (15.7 in) with 316L Sulzer packing</li><li>Paul Mueller, 1,524 mm (60 in) with Koch-Glitsch Fleximax 200 packing</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ctype" data-v="packed">View Packed Columns in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-tray" role="tabpanel" aria-labelledby="tab-type-tray">
+            <div class="ty-photo"><img src="/assets/types/column/tray.webp" alt="Unused Praj Industries sieve tray column in 304 stainless steel on supports in a storage yard" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Tray Distillation Column</h3>
+                <details class="ty-more">
+                    <summary>A tray distillation column stacks sieve, valve or bubble cap trays inside the shell. Vapor bubbles through the liquid held on each tray before it rises to the next. We stock sieve tray and valve tray columns.</summary>
+                    <div class="ty-rest">
+                        <p>Tray columns ready for inspection:</p>
+                        <ul><li>Praj Industries, unused, 4,293 mm (169 in) with 44 sieve trays</li><li>GIG, 34,000 mm (1,339 in) tall with 51 valve trays</li><li>Allen Tank, 3,048 mm (120 in) with 25 Glitsch Ballast valve trays</li><li>Pfaudler in Hastelloy C276 with a reflux splitter</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ctype" data-v="tray">View Tray Columns in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-batch" role="tabpanel" aria-labelledby="tab-type-batch">
+            <div class="ty-photo"><img src="/assets/types/column/batch.webp" alt="Used Sulzer batch solvent recovery system with vertical stainless steel columns in a process building" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Batch Column</h3>
+                <details class="ty-more">
+                    <summary>A batch column stands above a heated charge vessel and separates one charge at a time into successive fractions. We stock a Sulzer batch solvent recovery system that includes its packed distillation column and batch vessel.</summary>
+                    <div class="ty-rest">
+                        <p>The Sulzer system listing records:</p>
+                        <ul><li>Column of 500 mm (19.7 in) by 4,766 mm (188 in) in stainless steel 316L</li><li>Structured packing</li><li>Rating of 6 bar (87 psi) and vacuum at 180 °C (356 °F)</li><li>Glass-lined Pfaudler BE16000 batch vessel with an agitator</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/column/packed/234274" target="_blank" rel="noopener">View the Sulzer Batch System</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-continuous" role="tabpanel" aria-labelledby="tab-type-continuous">
+            <div class="ty-photo"><img src="/assets/types/column/continuous.svg" alt="Cutaway drawing of a continuous distillation column with a side feed between the rectifying and stripping sections" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Continuous Column</h3>
+                <details class="ty-more">
+                    <summary>A continuous column receives feed between the stripping and rectifying sections. It draws off distillate and bottoms while feed enters at a steady rate. We source continuous column systems to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A continuous column request describes:</p>
+                        <ul><li>Feed rate and composition</li><li>Purity of the distillate and the bottoms</li><li>Operating pressure and temperature</li><li>Diameter, height and preferred internals</li><li>Reboiler and condenser utilities</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-stripping" role="tabpanel" aria-labelledby="tab-type-stripping">
+            <div class="ty-photo"><img src="/assets/types/column/stripping.webp" alt="Used Mechanica Sarda stripping column with ladders and platforms in an outdoor process unit" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Stripping Column</h3>
+                <details class="ty-more">
+                    <summary>A stripping column feeds liquid at the top and gas or steam at the bottom. Volatile components move from the liquid into the gas as the two streams pass. We stock stripping columns with packing and with trays.</summary>
+                    <div class="ty-rest">
+                        <p>Strippers in the inventory:</p>
+                        <ul><li>Mechanica Sarda VCM stripping system, 1,355 mm (53.3 in) by 15,780 mm (621 in) in SAF 2507</li><li>Evans &amp; Sons packed stripper, 762 mm (30 in) by 14,707 mm (579 in)</li><li>Praj Industries column with 14 sieve trays, with stripping as its listed prior duty</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/column/packed/222790" target="_blank" rel="noopener">View the VCM Stripping System</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-absorption" role="tabpanel" aria-labelledby="tab-type-absorption">
+            <div class="ty-photo"><img src="/assets/types/column/absorption.webp" alt="Used Carl Capito packed exhaust gas scrubber column in stainless steel on a timber pallet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Absorption Column</h3>
+                <details class="ty-more">
+                    <summary>An absorption column sends gas upward against a falling solvent, and the liquid takes components out of the gas. A scrubber works on the same principle. We stock packed and sieve tray scrubber columns.</summary>
+                    <div class="ty-rest">
+                        <p>Scrubber columns in stock:</p>
+                        <ul><li>Carl Capito, 355 mm (14 in) by 6,900 mm (272 in) with two beds of Sulzer packing</li><li>Julius Montz, 508 mm (20 in) with Montz-Pak B1-400 structured packing</li><li>Hemminger, 1,143 mm (45 in), PTFE-lined with Koch random packing</li><li>Praj Industries, unused, with 30 sieve trays</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/column/packed/222630" target="_blank" rel="noopener">View the Carl Capito Scrubber</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="key-features">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Are the Components of a Distillation <span>Column</span>?</h2>
+            <p>The components of a distillation column are the shell, trays or packing, liquid distributor, reboiler, condenser and reflux drum. The shell and its internals travel with our listings, while the reboiler and condenser are separate equipment that completes the column on site unless the listing includes them.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Distillation Column?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Shell</h3>
+                    <p>The shell contains the pressure or vacuum and houses the internals. Our columns include shells of 305 mm (12 in), 610 mm (24 in) and 1,000 mm (39.4 in) in diameter.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Trays</h3>
+                    <p>The trays hold liquid on each stage while vapor bubbles through it. Sieve trays, Glitsch perforated trays and Varioflex valve trays are installed in listed columns.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>Packing</h3>
+                    <p>The packing spreads liquid over a large surface for continuous vapor contact. Sulzer 316L structured packing, ceramic Raschig rings and ceramic pall rings appear in our stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shower"></i></div>
+                    <h3>Liquid Distributor</h3>
+                    <p>The liquid distributor feeds liquid evenly over the packed bed. The Julius Montz scrubber column in stock carries a 316 stainless steel distribution plate with 22 holes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Reboiler</h3>
+                    <p>The reboiler vaporizes the bottoms liquid and drives the vapor up the column. A falling film evaporator in the base performs this duty on our Sulzer rectification columns.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Condenser and Reflux Drum</h3>
+                    <p>The condenser and reflux drum turn the overhead vapor into liquid and return part of it as reflux. One 316 stainless steel packed column system is listed with its condenser and reflux tank.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="construction-materials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Are the Materials of Construction of a Distillation <span>Column</span>?</h2>
+            <p>The materials of construction of a distillation column are stainless steel, glass-lined steel, borosilicate glass, Hastelloy, graphite and PTFE-lined carbon steel. Corrosion resistance leads the choice, and one column can pair two materials, such as a glass-lined shell with ceramic packing.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Materials of Construction of a Distillation Column?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and keeps clean surfaces in contact with organic chemicals. We list columns in grades 304, 316 and 321.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Glass-Lined Steel</h3>
+                    <p>Glass-lined steel joins an acid resistant surface to a pressure-bearing steel shell. De Dietrich, Estrella and Pfaudler built the lined columns in our inventory.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Borosilicate Glass</h3>
+                    <p>Borosilicate glass stays inert and transparent, so operators see the vapor and liquid contact. QVF and Schott built the glass columns in stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Hastelloy</h3>
+                    <p>Hastelloy withstands strong acids and chlorides at raised temperature. Grade C276 appears on Pfaudler tray columns, and grade C22 appears on a packed column.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Graphite</h3>
+                    <p>Graphite resists hot, non-oxidizing acids and conducts heat well. Vicarb, Sigri and Le Carbone Lorraine made the graphite columns we list.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>PTFE-Lined Carbon Steel</h3>
+                    <p>PTFE-lined carbon steel places a fluoropolymer barrier inside a steel pressure shell. A Hemminger scrubber column with an 80 mil lining is one listed example.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CORE ATTRIBUTE ===== -->
+<section id="regimes">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Operating Pressure of a Distillation <span>Column</span>?</h2>
+            <p>The operating pressure of a distillation column is vacuum, atmospheric or above atmospheric. Pressure moves the boiling points inside the column, which changes its diameter, wall thickness and internals. Our listings state the pressure and vacuum rating beside the temperature rating wherever the source records them.</p>
+        </div>
+
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Is the Operating Pressure of a Distillation Column?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Vacuum</h3>
+                    <p>Vacuum lowers the boiling temperature and protects heat-sensitive products. The larger vapor volume needs a wider shell, and listed ratings include 6 bar (87 psi) and vacuum.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Atmospheric</h3>
+                    <p>Atmospheric operation runs near ambient pressure with standard trays or packing. Our inventory includes columns rated atmospheric, one of them a PTFE-lined scrubber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Above Atmospheric</h3>
+                    <p>Operation above atmospheric pressure raises the condensing temperature of light components. The shell needs a thicker wall, and ratings such as 10.3 bar (150 psi) and vacuum are on file.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CODES AND STANDARDS ===== -->
+<section id="standards">
+    <div class="container">
+        <div class="section-header">
+            <h2>Which Codes and Standards Apply to Process <span>Columns</span>?</h2>
+            <p>The codes and standards for process columns, which apply by pressure, material and location, are ASME Section VIII, the European directive 2014/68/EU, EN ISO 28721-1, EN 1595 with ISO 3585, NB-23 and API 510. The plant engineer and the local pressure equipment authority confirm the final list for an installation.</p>
+        </div>
+
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Process Columns?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII: Pressure Vessels</h3>
+                    <p>ASME BPVC Section VIII, Division 1 sets the rules for designing, fabricating, inspecting, testing and certifying pressure vessels above 15 psig. The 3 in Pfaudler tray columns, rated 300 psi, exceed that threshold.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-globe-europe"></i></div>
+                    <h3>PED 2014/68/EU: European Pressure Equipment</h3>
+                    <p>Directive 2014/68/EU, which followed 97/23/EC, governs how pressure equipment is designed, manufactured and assessed for conformity in the European Union. It starts at 0.5 bar (7.25 psi). CE marking appears on the unused QVF glass column and the Pfaudler ion exchange column.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>EN ISO 28721-1: Glass-Lined Steel</h3>
+                    <p>EN ISO 28721-1 sets the quality requirements for glass-lined steel apparatus, components and accessories in process plants. It concerns the De Dietrich, Estrella and Pfaudler columns.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>EN 1595 and ISO 3585: Borosilicate Glass</h3>
+                    <p>EN 1595 covers the design, manufacture and testing of borosilicate glass 3.3 pressure equipment, and ISO 3585 defines the properties of the glass. The QVF column sections are made of this material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NB-23: Columns Returning to Service</h3>
+                    <p>NB-23, the National Board Inspection Code, covers installation and in-service inspection of pressure-retaining items. A used column meets it when the plant returns the vessel to service.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-search"></i></div>
+                    <h3>API 510: In-Service Inspection</h3>
+                    <p>API 510, the Pressure Vessel Inspection Code, directs the in-service inspection and rerating of pressure vessels and their pressure-relieving devices. Columns under a plant inspection plan follow it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section id="advantages">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Buy Used Distillation <span>Columns</span> from International Process Plants?</h2>
+            <p>The reasons to buy used distillation columns from International Process Plants are a lower capital cost, shells that already exist, named packing and tray makers, diameters from 76.2 mm (3 in) to 4,293 mm (169 in), offices in 15 countries and graded condition. Our column listings, sections and spares included, belong to a stock of 15,000 process systems and equipment pieces.</p>
+        </div>
+
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Reduce Capital Cost by Up to 50%</h3>
+                <p>International Process Plants reduces the capital cost of a separation train, since buying used saves up to 50% of capital and 90% of lead time versus buying new. Column type, diameter, height, alloy and included internals set the price, and we quote each column on request.</p>
+                <a href="https://internationalprocessplants.com/contact/" class="card-link">Request a Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-truck-fast"></i></div>
+                <h3>Restore Production Capacity Faster</h3>
+                <p>In-stock columns from International Process Plants restore separation capacity without a tower fabrication slot, because the shell already exists and ships from inventory.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Check Availability <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-industry"></i></div>
+                <h3>Simplify OEM Matching</h3>
+                <p>International Process Plants simplifies OEM matching by stocking columns from Pfaudler, De Dietrich, Sulzer, Kuhni, Schott, QVF, Julius Montz, Estrella, GIG, Gebr. Stahl, Praj Industries and Paul Mueller. Packing and tray makers are named too, including Koch-Glitsch Fleximax, Sulzer Mellapak and Glitsch Ballast, which pairs a column with internals already proven at the plant.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Browse Manufacturers <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Optimize Specification Matching</h3>
+                <p>International Process Plants optimizes specification matching with a wide range of column diameters, from 76.2 mm (3 in) to 4,293 mm (169 in), and pressure ratings up to 20.7 bar (300 psi). Materials span stainless steel, Hastelloy, glass-lined steel, borosilicate glass, graphite, zirconium and tantalum-lined steel.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">View Materials <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-globe"></i></div>
+                <h3>Strengthen Local Support in 15 Countries</h3>
+                <p>International Process Plants strengthens local support for column buyers through offices in 15 countries across the Americas, Europe and Asia, including the United States, Germany, Italy, Brazil, India and China. A tall column needs planned lifting and transport, and our regional teams arrange the inspection and coordinate the freight. International Process Plants has served 160,000+ customers worldwide.</p>
+                <a href="https://internationalprocessplants.com/contact/" class="card-link">Find Nearest Office <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-tags"></i></div>
+                <h3>Secure Informed Purchases</h3>
+                <p>International Process Plants secures informed purchases by grading each column as good used, re-glassed or unused surplus. Photographs and a condition report accompany every column data sheet, and the nozzle schedule is listed wherever it was recorded.</p>
+                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Browse by Condition <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Does Purchasing a Used Distillation <span>Column</span> Work?</h2>
+            <p>Purchasing a used distillation column works in five steps. The buyer submits the column requirements, receives the data package, inspects the shell and internals, reviews the refurbishment options, and approves the packaging and delivery plan.</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Submit Requirements</h4>
+                <p>Send International Process Plants the column specifications: diameter, overall height, tray count or packing, material, pressure, vacuum, temperature and code requirements. Our team matches the specifications to available columns.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Receive Data Package</h4>
+                <p>International Process Plants sends a detailed equipment data sheet with diameter, tray or packing details, nozzle schedule, pressure and temperature ratings, dimensions and a condition report with photographs.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Inspect the Equipment</h4>
+                <p>International Process Plants arranges an on-site visit or a live video walkthrough of the column with a member of our team at one of our global locations.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Refurbishment Options</h4>
+                <p>Refurbishment scope follows the condition report, the state of the trays or packing supports and the code the column has to meet. Contact our team before purchase to discuss refurbishment of a listed column.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h4>Packaging &amp; Delivery</h4>
+                <p>International Process Plants coordinates packaging, crating, freight and delivery for each column.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="cta-banner">
+    <div class="container">
+        <h2>Looking for a Specific Distillation Column?</h2>
+        <p>Send International Process Plants the column diameter, height, tray or packing type and material requirements. Our team will match the specifications against columns currently in stock and provide a detailed quote.</p>
+        <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
+    </div>
+</div>
+
+<!-- ===== INDUSTRIES SERVED ===== -->
+<section id="industries">
+    <div class="container">
+        <div class="section-header">
+            <h2>Which Industries Buy Used Distillation <span>Columns</span>?</h2>
+            <p>The industries that buy used distillation columns are chemical processing, pharmaceutical, petrochemicals, fine chemicals, agrochemicals, biotechnology, food and beverage, cosmetics, polymers and resins, and paints and coatings. International Process Plants supplies columns to manufacturers in all 10 industries worldwide.</p>
+        </div>
+
+        <div class="industry-grid">
+            <div class="industry-tag"><i class="fas fa-pills"></i> Pharmaceutical</div>
+            <div class="industry-tag"><i class="fas fa-flask"></i> Chemical Processing</div>
+            <div class="industry-tag"><i class="fas fa-dna"></i> Biotechnology</div>
+            <div class="industry-tag"><i class="fas fa-wheat-awn"></i> Food &amp; Beverage</div>
+            <div class="industry-tag"><i class="fas fa-pump-soap"></i> Cosmetics</div>
+            <div class="industry-tag"><i class="fas fa-vial"></i> Fine Chemicals</div>
+            <div class="industry-tag"><i class="fas fa-seedling"></i> Agrochemicals</div>
+            <div class="industry-tag"><i class="fas fa-link"></i> Polymers &amp; Resins</div>
+            <div class="industry-tag"><i class="fas fa-droplet"></i> Paints &amp; Coatings</div>
+            <div class="industry-tag"><i class="fas fa-oil-well"></i> Petrochemicals</div>
+        </div>
+    </div>
+</section>
+
 <!-- ===== COMPARISON ===== -->
 <section id="comparison">
     <div class="container">
         <div class="section-header">
-            <h2>Packed vs <span>Tray Distillation Columns</span></h2>
-            <p>International Process Plants stocks packed columns and tray columns, and the difference lies in how vapor meets liquid: a packed column spreads the liquid as a film over continuous packing, while a tray column holds the liquid in separate stages on perforated or valved plates.</p>
+            <h2>What Is the Difference Between Packed and Tray Distillation <span>Columns</span>?</h2>
+            <p>The difference between packed and tray distillation columns lies in how vapor meets liquid. A packed column spreads the liquid as a film over continuous packing, while a tray column holds the liquid in separate stages on perforated or valved plates. The packed column vs tray column choice sets pressure drop, fouling tolerance and height.</p>
         </div>
 
         <table class="comparison-table">
@@ -1729,375 +2185,12 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="equipment-types">
-    <div class="container">
-        <div class="section-header">
-            <h2>Types of Distillation Columns</h2>
-            <p>International Process Plants lists packed and tray distillation columns, the two main types by internals. Operating mode and duty divide a fractionating column again into batch, continuous, stripping and absorption types.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Column Type</th>
-                    <th>Design</th>
-                    <th>Operating Principle</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Packed Distillation Column</strong></td>
-                    <td class="highlight">Random or structured packing over a support grid</td>
-                    <td>Vapor and liquid meet continuously across the packing surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Tray Distillation Column</strong></td>
-                    <td class="highlight">Sieve, valve or bubble cap trays stacked in the shell</td>
-                    <td>Vapor bubbles through the liquid held on each tray</td>
-                </tr>
-                <tr>
-                    <td><strong>Batch Column</strong></td>
-                    <td class="highlight">Column above a heated charge vessel</td>
-                    <td>Separates one charge at a time into successive fractions</td>
-                </tr>
-                <tr>
-                    <td><strong>Continuous Column</strong></td>
-                    <td class="highlight">Feed enters between the stripping and rectifying sections</td>
-                    <td>Draws off products while feed enters at a steady rate</td>
-                </tr>
-                <tr>
-                    <td><strong>Stripping Column</strong></td>
-                    <td class="highlight">Liquid enters at the top, with gas or steam at the bottom</td>
-                    <td>Moves volatile components from the liquid into the gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Absorption Column</strong></td>
-                    <td class="highlight">Gas rises against a falling solvent</td>
-                    <td>Moves components from the gas into the liquid, as a scrubber does</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="key-features">
-    <div class="container">
-        <div class="section-header">
-            <h2>Components of a Distillation Column</h2>
-            <p>International Process Plants states the shell size, internals and pressure rating of a used column wherever the source records them. Shell and internals travel with the listing, while the reboiler and condenser complete the column on site.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Shell</strong></td>
-                    <td class="highlight">Contains the pressure or vacuum and houses the internals</td>
-                    <td>Diameters such as 305 mm (12 in), 610 mm (24 in) and 1,000 mm (39.4 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Trays</strong></td>
-                    <td class="highlight">Hold liquid on each stage while vapor bubbles through it</td>
-                    <td>Sieve trays, Glitsch perforated trays and Varioflex valve trays</td>
-                </tr>
-                <tr>
-                    <td><strong>Packing</strong></td>
-                    <td class="highlight">Spreads liquid over a large surface for continuous vapor contact</td>
-                    <td>Sulzer 316L structured packing, ceramic Raschig rings and ceramic pall rings</td>
-                </tr>
-                <tr>
-                    <td><strong>Liquid Distributor</strong></td>
-                    <td class="highlight">Feeds liquid evenly over the packed bed</td>
-                    <td>Specified with the packing</td>
-                </tr>
-                <tr>
-                    <td><strong>Reboiler</strong></td>
-                    <td class="highlight">Vaporizes the bottoms liquid and drives vapor up the column</td>
-                    <td>Separate equipment from the column listing</td>
-                </tr>
-                <tr>
-                    <td><strong>Condenser and Reflux Drum</strong></td>
-                    <td class="highlight">Condense the overhead vapor and return part of it as reflux</td>
-                    <td>Separate equipment from the column listing</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="construction-materials">
-    <div class="container">
-        <div class="section-header">
-            <h2>Distillation Column Materials of Construction</h2>
-            <p>International Process Plants carries columns from austenitic stainless steel to graphite, so corrosion resistance leads the material choice. One column can pair a glass-lined shell with ceramic packing.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Grades and Forms</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Corrosion resistance and clean surfaces for organic chemicals</td>
-                    <td>Grades 304, 316 and 321</td>
-                </tr>
-                <tr>
-                    <td><strong>Glass-Lined Steel</strong></td>
-                    <td class="highlight">Acid resistance on a pressure-bearing steel shell</td>
-                    <td>De Dietrich, Estrella and Pfaudler columns</td>
-                </tr>
-                <tr>
-                    <td><strong>Borosilicate Glass</strong></td>
-                    <td class="highlight">Inert, transparent sections that show the vapor and liquid contact</td>
-                    <td>QVF column sections</td>
-                </tr>
-                <tr>
-                    <td><strong>Hastelloy</strong></td>
-                    <td class="highlight">Resistance to strong acids and chlorides at raised temperature</td>
-                    <td>Grades C276 and C22</td>
-                </tr>
-                <tr>
-                    <td><strong>Graphite</strong></td>
-                    <td class="highlight">Resistance to hot, non-oxidizing acids with high thermal conductivity</td>
-                    <td>Graphite column shells</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE-Lined Carbon Steel</strong></td>
-                    <td class="highlight">A fluoropolymer barrier inside a steel pressure shell</td>
-                    <td>Lined carbon steel columns</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
-<section id="regimes">
-    <div class="container">
-        <div class="section-header">
-            <h2>Operating Pressure of Distillation Columns</h2>
-            <p>International Process Plants publishes the pressure and vacuum rating of a column beside its temperature rating. Operating pressure moves the boiling points in the column, which changes its diameter, wall thickness and internals.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Pressure Regime</th>
-                    <th>Effect Inside the Column</th>
-                    <th>Listed Ratings</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Vacuum</strong></td>
-                    <td class="highlight">Lowers the boiling temperature and protects heat-sensitive products; larger vapor volume needs a wider shell</td>
-                    <td>Ratings such as 6 bar (87 psi) and vacuum</td>
-                </tr>
-                <tr>
-                    <td><strong>Atmospheric</strong></td>
-                    <td class="highlight">Runs near ambient pressure with standard trays or packing</td>
-                    <td>Columns rated atmospheric</td>
-                </tr>
-                <tr>
-                    <td><strong>Above Atmospheric</strong></td>
-                    <td class="highlight">Raises the condensing temperature of light components; the shell needs a thicker wall</td>
-                    <td>Ratings such as 10.3 bar (150 psi) and vacuum</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CODES AND STANDARDS ===== -->
-<section id="standards">
-    <div class="container">
-        <div class="section-header">
-            <h2>Codes and Standards for Process Columns</h2>
-            <p>International Process Plants lists columns built in the United States, Europe and India, and the governing document changes with pressure, material and location. The plant engineer and the local pressure equipment authority confirm the final list for an installation.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Pressure ratings above 15 psi, such as 300 psi on the 3 in Pfaudler tray columns</strong></td>
-                    <td class="highlight">ASME BPVC Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection, testing and certification of pressure vessels above 15 psig</td>
-                </tr>
-                <tr>
-                    <td><strong>CE marking, as on the unused QVF glass column and the Pfaudler ion exchange column</strong></td>
-                    <td class="highlight">Pressure Equipment Directive 2014/68/EU, which followed 97/23/EC</td>
-                    <td>Design, manufacture and conformity assessment of pressure equipment above 0.5 bar (7.25 psi) in the European Union</td>
-                </tr>
-                <tr>
-                    <td><strong>Glass-lined steel, as on the De Dietrich, Estrella and Pfaudler columns</strong></td>
-                    <td class="highlight">EN ISO 28721-1: glass-lined apparatus for process plants</td>
-                    <td>Quality requirements for glass-lined steel apparatus, components and accessories</td>
-                </tr>
-                <tr>
-                    <td><strong>Borosilicate glass sections, as on the QVF column</strong></td>
-                    <td class="highlight">EN 1595 and ISO 3585</td>
-                    <td>Design, manufacture and testing of borosilicate glass 3.3 pressure equipment, and the properties of the glass</td>
-                </tr>
-                <tr>
-                    <td><strong>Used columns returning to service</strong></td>
-                    <td class="highlight">NB-23: National Board Inspection Code</td>
-                    <td>Installation and in-service inspection of pressure-retaining items</td>
-                </tr>
-                <tr>
-                    <td><strong>Columns under an in-service inspection plan</strong></td>
-                    <td class="highlight">API 510: Pressure Vessel Inspection Code</td>
-                    <td>In-service inspection and rerating of pressure vessels and their pressure-relieving devices</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== ADVANTAGES ===== -->
-<section id="advantages">
-    <div class="container">
-        <div class="section-header">
-            <h2>Advantages of Buying <span>Used Distillation Columns</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver separation columns ready for production. Column buyers match packed, tray and extraction designs in one inventory, and stripping columns, scrubbers and spare sections keep their own labels.</p>
-        </div>
-
-        <div class="advantage-grid">
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-piggy-bank"></i></div>
-                <h3>Reduce Capital Cost by Up to 50%</h3>
-                <p>International Process Plants reduces the capital cost of a separation train, since buying used saves up to 50% of capital and 90% of lead time versus buying new. Column type, diameter, height, alloy and included internals set the price, and we quote each column on request.</p>
-                <a href="https://internationalprocessplants.com/contact/" class="card-link">Request a Quote <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-truck-fast"></i></div>
-                <h3>Restore Production Capacity Faster</h3>
-                <p>In-stock columns from International Process Plants restore separation capacity without a tower fabrication slot, because the shell already exists and ships from inventory.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Check Availability <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-industry"></i></div>
-                <h3>Simplify OEM Matching</h3>
-                <p>International Process Plants simplifies OEM matching by stocking columns from Pfaudler, De Dietrich, Sulzer, Kuhni, Schott, QVF, Julius Montz, Estrella, GIG, Gebr. Stahl, Praj Industries and Paul Mueller. Packing and tray makers are named too, including Koch-Glitsch Fleximax, Sulzer Mellapak and Glitsch Ballast, which pairs a column with internals already proven at the plant.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Browse Manufacturers <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-layer-group"></i></div>
-                <h3>Optimize Specification Matching</h3>
-                <p>International Process Plants optimizes specification matching with a wide range of column diameters, from 76.2 mm (3 in) to 4,293 mm (169 in), and pressure ratings up to 20.7 bar (300 psi). Materials span stainless steel, Hastelloy, glass-lined steel, borosilicate glass, graphite, zirconium and tantalum-lined steel.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">View Materials <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-globe"></i></div>
-                <h3>Strengthen Local Support in 15 Countries</h3>
-                <p>International Process Plants strengthens local support for column buyers through offices in 15 countries across the Americas, Europe and Asia, including the United States, Germany, Italy, Brazil, India and China. A tall column needs planned lifting and transport, and our regional teams arrange the inspection and coordinate the freight. International Process Plants has served 160,000+ customers worldwide.</p>
-                <a href="https://internationalprocessplants.com/contact/" class="card-link">Find Nearest Office <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="advantage-card">
-                <div class="advantage-icon"><i class="fas fa-tags"></i></div>
-                <h3>Secure Informed Purchases</h3>
-                <p>International Process Plants secures informed purchases by grading each column as good used, re-glassed or unused surplus. Photographs and a condition report accompany every column data sheet, and the nozzle schedule is listed wherever it was recorded.</p>
-                <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="card-link">Browse by Condition <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== PROCESS ===== -->
-<section id="process">
-    <div class="container">
-        <div class="section-header">
-            <h2>How Purchasing a <span>Used Distillation Column</span> Works</h2>
-            <p>Buying a used column from International Process Plants follows five steps, from specification to delivery.</p>
-        </div>
-
-        <div class="process-grid">
-            <div class="process-step">
-                <div class="step-number">1</div>
-                <h4>Submit Requirements</h4>
-                <p>Send International Process Plants the column specifications: diameter, overall height, tray count or packing, material, pressure, vacuum, temperature and code requirements. Our team matches the specifications to available columns.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">2</div>
-                <h4>Receive Data Package</h4>
-                <p>International Process Plants sends a detailed equipment data sheet with diameter, tray or packing details, nozzle schedule, pressure and temperature ratings, dimensions and a condition report with photographs.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">3</div>
-                <h4>Inspect the Equipment</h4>
-                <p>International Process Plants arranges an on-site visit or a live video walkthrough of the column with a member of our team at one of our global locations.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">4</div>
-                <h4>Refurbishment Options</h4>
-                <p>Refurbishment scope follows the condition report, the state of the trays or packing supports and the code the column has to meet. Contact our team before purchase to discuss refurbishment of a listed column.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-number">5</div>
-                <h4>Packaging &amp; Delivery</h4>
-                <p>International Process Plants coordinates packaging, crating, freight and delivery for each column.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="cta-banner">
-    <div class="container">
-        <h2>Need a Distillation Column? Ask Our Experts.</h2>
-        <p>Send International Process Plants the column diameter, height, tray or packing type and material requirements. Our team will match the specifications against columns currently in stock and provide a detailed quote.</p>
-        <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
-    </div>
-</div>
-
-<!-- ===== INDUSTRIES SERVED ===== -->
-<section id="industries">
-    <div class="container">
-        <div class="section-header">
-            <h2>Industries That Buy <span>Used Distillation Columns</span></h2>
-            <p>International Process Plants supplies used columns to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
-        </div>
-
-        <div class="industry-grid">
-            <div class="industry-tag"><i class="fas fa-pills"></i> Pharmaceutical</div>
-            <div class="industry-tag"><i class="fas fa-flask"></i> Chemical Processing</div>
-            <div class="industry-tag"><i class="fas fa-dna"></i> Biotechnology</div>
-            <div class="industry-tag"><i class="fas fa-wheat-awn"></i> Food &amp; Beverage</div>
-            <div class="industry-tag"><i class="fas fa-pump-soap"></i> Cosmetics</div>
-            <div class="industry-tag"><i class="fas fa-vial"></i> Fine Chemicals</div>
-            <div class="industry-tag"><i class="fas fa-seedling"></i> Agrochemicals</div>
-            <div class="industry-tag"><i class="fas fa-link"></i> Polymers &amp; Resins</div>
-            <div class="industry-tag"><i class="fas fa-droplet"></i> Paints &amp; Coatings</div>
-            <div class="industry-tag"><i class="fas fa-oil-well"></i> Petrochemicals</div>
-        </div>
-    </div>
-</section>
-
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Distillation Columns vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used column with a new OEM build below on cost, delivery, diameter, internals and materials.</p>
+            <h2>How Do Used Distillation <span>Columns</span> Compare with New Ones?</h2>
+            <p>Used distillation columns compare with new ones on cost, lead time, diameter, internals and materials. A used column cuts capital by up to 50% and ships from stock with its listed trays or packing, while a new column carries the full OEM price and waits for a fabrication slot.</p>
         </div>
 
         <table class="comparison-table">
@@ -2153,8 +2246,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Distillation Columns</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used columns from International Process Plants.</p>
+            <h2>What Do Buyers Ask About Used Distillation <span>Columns</span>?</h2>
+            <p>Buyers ask about used distillation columns in stock, savings, condition, delivery, packing types, HETP and codes. The answers below cite listed packed, tray, glass-lined, glass and extraction columns from Pfaudler, Sulzer, GIG, Praj Industries, QVF and Kuhni.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2229,7 +2322,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Distillation Column?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the column diameter, height, tray or packing type and material, and our team will respond with pricing and matching columns.</p>
+        <p>Send us the column diameter, height, tray or packing type and material, and our team will respond with pricing and matching columns. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/column" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Column Inventory</a>
@@ -2582,6 +2675,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1277,6 +1277,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1410,8 +1469,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <!-- ===== SOURCING (no units listed on IMS) ===== -->
 <section class="rf-wrap" id="sourcing" style="padding: 48px 0;">
 <div class="container">
-<div class="section-header"><h2>Switchgear and Motor Starters Sourced <span>to Specification</span></h2></div>
-<section class="rf"><div class="empty-state"><p>International Process Plants sources used switchgear and motor starters to specification and adds each unit to the listing as it arrives. Our team checks the worldwide used equipment market for the system voltage, bus or motor current, short-circuit rating and enclosure type a plant specifies, and returns candidate units with data sheets and photographs. A plant can match used electrical switchgear, surplus motor control centers and motor starters to its one-line diagram, and buy switchgear section by section, by starting a sourcing request, and our process equipment pages list the machines in inventory today.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/starter-and-switch-gear" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Electrical Inventory</a></div></div></section>
+<div class="section-header"><h2>How Do We Source <span>Used Switchgear and Motor Starters</span> to Specification?</h2></div>
+<section class="rf"><div class="empty-state"><p>We source used switchgear and motor starters to specification by checking the worldwide used equipment market for the system voltage, bus or motor current, short-circuit rating and enclosure type a plant names. Candidate used electrical switchgear, surplus motor control centers and starters come back with data sheets and photographs. A plant can match them to its one-line diagram and buy switchgear section by section.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/starter-and-switch-gear" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Electrical Inventory</a></div></div></section>
 </div>
 </section>
 
@@ -1429,8 +1488,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1458,113 +1517,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Switchgear vs Motor Control Centers vs <span>Motor Starters</span></h2>
-            <p>International Process Plants sources all three equipment types to specification, and the circuit each one controls separates them. Switchgear switches and protects the distribution circuits that feed a plant, a motor control center houses the starters for a group of motors, and a motor starter controls and protects one motor.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Switchgear</th>
-                    <th>Motor Control Center (MCC)</th>
-                    <th>Motor Starter</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Function</strong></td>
-                    <td class="highlight">Distributes power, isolates circuits and clears faults</td>
-                    <td>Starts, stops and protects a group of motors from one lineup</td><td>Starts, stops and protects one motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Main Devices</strong></td>
-                    <td class="highlight">Power circuit breakers, busbars, instrument transformers and protective relays</td>
-                    <td>Plug-in units, also called buckets, with starters, soft starters or variable frequency drives (VFDs)</td><td>Contactor and overload relay</td>
-                </tr>
-                <tr>
-                    <td><strong>Voltage Class</strong></td>
-                    <td class="highlight">Low voltage up to 1,000 V, and medium voltage above 1,000 V</td>
-                    <td>Low voltage up to 1,000 V, with medium voltage versions for large motors</td><td>Low voltage up to 1,000 V, with medium voltage versions for large motors</td>
-                </tr>
-                <tr>
-                    <td><strong>Switching Duty</strong></td>
-                    <td class="highlight">Infrequent: isolation and fault clearing</td>
-                    <td>Frequent: motor starts and stops</td><td>Frequent: motor starts and stops</td>
-                </tr>
-                <tr>
-                    <td><strong>Protection</strong></td>
-                    <td class="highlight">Relays or breaker trip units that detect overcurrent and short circuits</td>
-                    <td>Short-circuit protection and an overload relay in each starter unit</td><td>Overload relay, paired with a separate fuse or circuit breaker for short circuits</td>
-                </tr>
-                <tr>
-                    <td><strong>Connected Load</strong></td>
-                    <td class="highlight">Feeders to transformers, motor control centers and panels</td>
-                    <td>Several motors on one common power bus</td><td>One motor, such as the drive on one of our <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Switchgear</h2>
-            <p>International Process Plants matches switchgear to three voltage classes: low, medium and high. Enclosure construction and insulating medium add metal clad, metal enclosed, air insulated and gas insulated types.</p>
+            <h2>What Are the Types of Switchgear?</h2>
+            <p>The types of switchgear are low, medium and high voltage by voltage class, metal clad and metal enclosed by construction, and air insulated and gas insulated by medium. One lineup carries a label from each group: medium voltage, metal clad and air insulated can describe the same unit. We source all seven to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Switchgear Type</th>
-                    <th>Voltage or Construction</th>
-                    <th>Design Trait</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Low Voltage Switchgear</strong></td>
-                    <td class="highlight">1,000 V AC or below</td>
-                    <td>Power circuit breakers feed plant loads</td>
-                </tr>
-                <tr>
-                    <td><strong>Medium Voltage Switchgear</strong></td>
-                    <td class="highlight">Above 1,000 V AC, with IEC 62271-200 covering units to 52 kV</td>
-                    <td>Vacuum breakers are the common interrupter</td>
-                </tr>
-                <tr>
-                    <td><strong>High Voltage Switchgear</strong></td>
-                    <td class="highlight">Above the medium voltage range</td>
-                    <td>Stands outdoors in air or inside gas filled enclosures</td>
-                </tr>
-                <tr>
-                    <td><strong>Metal Clad Switchgear</strong></td>
-                    <td class="highlight">Grounded metal barriers between compartments</td>
-                    <td>Breakers draw out from the bus and cable sections</td>
-                </tr>
-                <tr>
-                    <td><strong>Metal Enclosed Switchgear</strong></td>
-                    <td class="highlight">Metal housing with fewer internal barriers</td>
-                    <td>Fixed or drawout switches and fuses</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Insulated Switchgear</strong></td>
-                    <td class="highlight">Air between live parts</td>
-                    <td>Needs more clearance and floor space</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Insulated Switchgear</strong></td>
-                    <td class="highlight">Sealed tanks filled with insulating gas</td>
-                    <td>Fits a higher voltage into less space</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-low-voltage" aria-controls="type-low-voltage" aria-selected="true" class="active">Low Voltage Switchgear</button>
+            <button type="button" role="tab" id="tab-type-medium-voltage" aria-controls="type-medium-voltage" aria-selected="false" tabindex="-1">Medium Voltage Switchgear</button>
+            <button type="button" role="tab" id="tab-type-high-voltage" aria-controls="type-high-voltage" aria-selected="false" tabindex="-1">High Voltage Switchgear</button>
+            <button type="button" role="tab" id="tab-type-metal-clad" aria-controls="type-metal-clad" aria-selected="false" tabindex="-1">Metal Clad Switchgear</button>
+            <button type="button" role="tab" id="tab-type-metal-enclosed" aria-controls="type-metal-enclosed" aria-selected="false" tabindex="-1">Metal Enclosed Switchgear</button>
+            <button type="button" role="tab" id="tab-type-air-insulated" aria-controls="type-air-insulated" aria-selected="false" tabindex="-1">Air Insulated Switchgear</button>
+            <button type="button" role="tab" id="tab-type-gas-insulated" aria-controls="type-gas-insulated" aria-selected="false" tabindex="-1">Gas Insulated Switchgear</button>
+        </div>
+        <div class="ty-panel active" id="type-low-voltage" role="tabpanel" aria-labelledby="tab-type-low-voltage">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/low-voltage.svg" alt="Cutaway drawing of low voltage switchgear with four stacked power breakers, a vertical bus and rear load cables" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Low Voltage Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Low voltage switchgear operates at 1,000 V AC or below and feeds plant loads through power circuit breakers. The breakers stack in one section, a vertical bus supplies them, and the load cables leave at the rear. We source low voltage switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A low voltage inquiry names:</p>
+                        <ul><li>System voltage, phase and frequency</li><li>Main bus current</li><li>Breaker frame sizes and trip units</li><li>Short-circuit rating</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-medium-voltage" role="tabpanel" aria-labelledby="tab-type-medium-voltage">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/medium-voltage.svg" alt="Cutaway drawing of medium voltage switchgear with three vacuum bottles between the busbars and the outgoing cables" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Medium Voltage Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Medium voltage switchgear operates above 1,000 V AC, and IEC 62271-200 covers units to 52 kV. Vacuum breakers are the common interrupter: one sealed bottle per phase holds the contacts, and a single mechanism moves all three. We source medium voltage switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Ratings that narrow a medium voltage search:</p>
+                        <ul><li>Rated voltage and system grounding</li><li>Continuous current of the bus and breakers</li><li>Interrupting rating</li><li>Control voltage for the breaker mechanism</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-high-voltage" role="tabpanel" aria-labelledby="tab-type-high-voltage">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/high-voltage.svg" alt="Diagram of outdoor high voltage switchgear with a disconnect switch, circuit breaker and current transformer on insulators" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>High Voltage Switchgear</h3>
+                <details class="ty-more">
+                    <summary>High voltage switchgear operates above the medium voltage range. It stands outdoors in open air, with each device on its own insulators and steel support, or fits inside gas filled enclosures. We source high voltage switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a high voltage bay, the plant supplies:</p>
+                        <ul><li>Line voltage and frequency</li><li>Outdoor yard or indoor gas filled design</li><li>Breaker, disconnect and instrument transformer list</li><li>Site layout and clearances</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-metal-clad" role="tabpanel" aria-labelledby="tab-type-metal-clad">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/metal-clad.svg" alt="Cutaway drawing of metal clad switchgear with grounded barriers between the breaker, bus and cable compartments" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Metal Clad Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Metal clad switchgear places grounded metal barriers between its compartments. The breaker rolls out from the bus and cable sections, so a crew can withdraw it while the barriers cover the live parts. We source metal clad switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Matching a metal clad section takes:</p>
+                        <ul><li>Maker and model of the existing lineup</li><li>Breaker type and drawout position</li><li>Bus size and joint arrangement</li><li>Relay and meter requirements</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-metal-enclosed" role="tabpanel" aria-labelledby="tab-type-metal-enclosed">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/metal-enclosed.svg" alt="Cutaway drawing of metal enclosed switchgear with busbars, a load switch and fuses in one steel housing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Metal Enclosed Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Metal enclosed switchgear holds its bus, switches and fuses in a metal housing with fewer internal barriers. The switches and fuses are fixed or drawout, the switch opens the load, and the fuses clear a fault. We source metal enclosed switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a metal enclosed unit:</p>
+                        <ul><li>Voltage class and bus current</li><li>Fixed or drawout switch</li><li>Fuse type and rating</li><li>Indoor or outdoor housing</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-air-insulated" role="tabpanel" aria-labelledby="tab-type-air-insulated">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/air-insulated.svg" alt="Cutaway drawing of air insulated switchgear with busbars on insulators and air gaps between the phases" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Air Insulated Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Air insulated switchgear relies on the air between live parts as its insulation. The gap between phases and to the cubicle wall grows with the voltage, so the design needs more clearance and floor space. We source air insulated switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Floor space decides this type, so the request states:</p>
+                        <ul><li>Room dimensions and door width</li><li>Rated voltage and current</li><li>Front or rear access</li><li>Altitude and humidity at the site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-gas-insulated" role="tabpanel" aria-labelledby="tab-type-gas-insulated">
+            <div class="ty-photo"><img src="/assets/types/electrical-switchgear/gas-insulated.svg" alt="Cutaway drawing of gas insulated switchgear with conductors and a breaker inside a sealed gas tank" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Gas Insulated Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Gas insulated switchgear seals its conductors and breakers in tanks filled with insulating gas. The gas insulates across a shorter distance than air, which fits a higher voltage into less space. We source gas insulated switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Before we search for a gas insulated unit, we ask for:</p>
+                        <ul><li>Voltage, current and short-circuit rating</li><li>Type of insulating gas the site accepts</li><li>Cable or bus connection</li><li>Gas pressure and leak records wanted with the unit</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1572,56 +1638,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of Industrial Switchgear</h2>
-            <p>International Process Plants sources switchgear, motor control centers and starters, and the component list shows what a complete lineup contains. Power parts carry the current, and control parts decide when to interrupt it.</p>
+            <h2>What Are the Components of Industrial Switchgear?</h2>
+            <p>The components of industrial switchgear are circuit breakers, busbars, disconnect switches, protective relays, instrument transformers, contactors and the enclosure. Breakers, bars and contactors carry the load current, while relays and transformers measure it and decide when the circuit opens.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Design Options</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Circuit Breaker</strong></td>
-                    <td class="highlight">Interrupts load and fault current</td>
-                    <td>Air, molded case, vacuum or SF6</td>
-                </tr>
-                <tr>
-                    <td><strong>Busbars</strong></td>
-                    <td class="highlight">Distribute current between the sections</td>
-                    <td>Copper or aluminum, bare or insulated</td>
-                </tr>
-                <tr>
-                    <td><strong>Disconnect Switch</strong></td>
-                    <td class="highlight">Isolates a section for safe work</td>
-                    <td>Load break or no-load design</td>
-                </tr>
-                <tr>
-                    <td><strong>Protective Relays</strong></td>
-                    <td class="highlight">Detect faults and trip the breaker</td>
-                    <td>Electromechanical or digital</td>
-                </tr>
-                <tr>
-                    <td><strong>Current and Voltage Transformers</strong></td>
-                    <td class="highlight">Scale the current and voltage for meters and relays</td>
-                    <td>Ratio matched to the circuit</td>
-                </tr>
-                <tr>
-                    <td><strong>Contactors and Starters</strong></td>
-                    <td class="highlight">Switch motors on and off</td>
-                    <td>Full voltage, reduced voltage or soft start</td>
-                </tr>
-                <tr>
-                    <td><strong>Enclosure</strong></td>
-                    <td class="highlight">Separates live parts from people and weather</td>
-                    <td>NEMA or IP rated</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of Industrial Switchgear?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Circuit Breaker</h3>
+                    <p>The circuit breaker interrupts load current and fault current. Its design is air, molded case, vacuum or SF6, and the choice follows the voltage and the available fault current.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Busbars</h3>
+                    <p>The busbars distribute current between the sections of a lineup. They are copper or aluminum, and either bare or insulated.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Disconnect Switch</h3>
+                    <p>The disconnect switch isolates a section for safe work. A load break design opens under current, and a no-load design opens after the breaker has cleared the circuit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Protective Relays</h3>
+                    <p>The protective relays detect a fault and trip the breaker. Older lineups carry electromechanical relays, and later ones carry digital relays.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Current and Voltage Transformers</h3>
+                    <p>The current and voltage transformers scale the circuit values down for the meters and relays. Their ratio has to match the circuit they measure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-toggle-on"></i></div>
+                    <h3>Contactors and Starters</h3>
+                    <p>The contactors and starters switch motors on and off. Full voltage, reduced voltage and soft start versions limit the starting current to different degrees.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Enclosure</h3>
+                    <p>The enclosure separates live parts from people and weather. Its NEMA or IP rating states the protection, and we match that rating to the room or yard in the request.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1629,51 +1691,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Switchgear Busbar and Enclosure Materials</h2>
-            <p>International Process Plants sources switchgear by rating, and the busbar material sets how much copper or aluminum carries that current. Joints and coatings need the same attention as the metal, because heat starts at a loose joint.</p>
+            <h2>What Are Switchgear Busbars and Enclosures Made Of?</h2>
+            <p>Switchgear busbars are made of copper or aluminum with silver or tin plated joints, and enclosures are made of painted or stainless steel. Epoxy and porcelain hold the bars away from the housing. Joints deserve the same attention as the metal, because heat starts at a loose joint.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Switchgear Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Busbars and contacts</td>
-                    <td>High conductivity in a compact bar</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Busbars</td>
-                    <td>61% of the conductivity of copper at a much lower weight</td>
-                </tr>
-                <tr>
-                    <td><strong>Silver or Tin Plating</strong></td>
-                    <td class="highlight">Bus joints</td>
-                    <td>Low contact resistance and protection from oxidation</td>
-                </tr>
-                <tr>
-                    <td><strong>Painted Steel</strong></td>
-                    <td class="highlight">Enclosures</td>
-                    <td>Strength for indoor and sheltered locations</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Enclosures</td>
-                    <td>Corrosion resistance in wet or chemical areas</td>
-                </tr>
-                <tr>
-                    <td><strong>Epoxy and Porcelain</strong></td>
-                    <td class="highlight">Bus supports and insulators</td>
-                    <td>Electrical insulation with mechanical strength</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are Switchgear Busbars and Enclosures Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper combines high conductivity with a compact bar. Busbars and breaker contacts are the switchgear parts that use it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum conducts at 61% of the conductivity of copper and weighs much less. An aluminum busbar therefore has a larger cross section for the same current.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Silver or Tin Plating</h3>
+                    <p>Silver or tin plating keeps contact resistance low at the bus joints. The plated layer also protects the bare metal from oxidation.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Painted Steel</h3>
+                    <p>Painted steel supplies the strength of an enclosure in indoor and sheltered locations. The coating protects the sheet as long as it stays intact, so photographs of the doors and base belong in a condition review.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion in wet or chemical areas. The bare metal protects itself, so a scratch in the surface starts no rust under a coating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines-vertical"></i></div>
+                    <h3>Epoxy and Porcelain</h3>
+                    <p>Epoxy and porcelain insulate the live bars and hold them in place. Bus supports and insulators need both the electrical strength and the mechanical strength, since fault current pushes the bars apart.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1681,41 +1739,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="insulation">
     <div class="container">
         <div class="section-header">
-            <h2>Switchgear Insulation and Arc Interruption</h2>
-            <p>International Process Plants matches switchgear by voltage class, and the interrupting medium follows from that class. The same lineup can combine air insulated busbars with vacuum breakers.</p>
+            <h2>How Does Switchgear Insulate Live Parts and Interrupt an Arc?</h2>
+            <p>Switchgear insulates live parts and interrupts an arc with air, vacuum, SF6 gas or oil. The voltage class narrows the choice of medium. One lineup can also combine two of them, such as air insulated busbars with vacuum breakers.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Medium</th>
-                    <th>How It Works</th>
-                    <th>Characteristics</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air</strong></td>
-                    <td class="highlight">Air gaps insulate, and arc chutes stretch and cool the arc</td>
-                    <td>Larger footprint with simple inspection</td>
-                </tr>
-                <tr>
-                    <td><strong>Vacuum</strong></td>
-                    <td class="highlight">Contacts part inside a sealed vacuum bottle</td>
-                    <td>Compact medium voltage breakers with long contact life</td>
-                </tr>
-                <tr>
-                    <td><strong>SF6 Gas</strong></td>
-                    <td class="highlight">Pressurized gas insulates and quenches the arc</td>
-                    <td>Compact, with leak monitoring for a strong greenhouse gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil</strong></td>
-                    <td class="highlight">Oil insulates and cools the arc</td>
-                    <td>Older design with fluid checks and fire precautions</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="How Does Switchgear Insulate Live Parts and Interrupt an Arc?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Air</h3>
+                    <p>Air insulates through the gap between live parts, and arc chutes stretch and cool the arc. The gaps take a larger footprint, and the open layout keeps inspection simple.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Vacuum</h3>
+                    <p>A vacuum breaker parts its contacts inside a sealed bottle, where the arc has no gas to feed on. Medium voltage breakers of this kind are compact and have a long contact life.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+                    <h3>SF6 Gas</h3>
+                    <p>SF6 gas insulates under pressure and quenches the arc in a compact space. It is a strong greenhouse gas, so the equipment needs leak monitoring.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Oil</h3>
+                    <p>Oil insulates the contacts and cools the arc. The design is older, and it calls for fluid checks and fire precautions.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1723,56 +1777,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Switchgear and Motor Starters</h2>
-            <p>International Process Plants pairs each equipment type and rating with the standard that governs it, and the site, its purchase specification and the local electrical inspector set the final requirements for an installation. The voltage and current printed on the switchgear nameplate decide which switchgear standards apply, with ANSI switchgear built to the IEEE C37.20 series and IEC switchgear to the 62271 series.</p>
+            <h2>Which Codes and Standards Apply to <span>Switchgear and Motor Starters</span>?</h2>
+            <p>The switchgear and motor starter codes and standards that apply are IEEE C37.20.1 and C37.20.2, IEC 62271-200, IEC 60947-4-1, UL 845 and NFPA 70. The voltage and current on the switchgear nameplate decide which one governs: ANSI switchgear follows the IEEE C37.20 series, and IEC switchgear follows the 62271 series. The site, its purchase specification and the local electrical inspector set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Equipment or Rating</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Low voltage power circuit breaker switchgear</strong></td>
-                    <td class="highlight">IEEE C37.20.1</td>
-                    <td>Ratings, construction and testing of metal-enclosed ac switchgear at 1,000 V and below</td>
-                </tr>
-                <tr>
-                    <td><strong>Medium voltage metal-clad switchgear</strong></td>
-                    <td class="highlight">IEEE C37.20.2</td>
-                    <td>Ratings, construction and testing of metal-clad assemblies with drawout circuit breakers above 1,000 V ac</td>
-                </tr>
-                <tr>
-                    <td><strong>IEC medium voltage switchgear</strong></td>
-                    <td class="highlight">IEC 62271-200</td>
-                    <td>Prefabricated metal-enclosed ac switchgear and controlgear above 1 kV and up to 52 kV</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor control centers</strong></td>
-                    <td class="highlight">UL 845</td>
-                    <td>Single-phase and three-phase motor control centers rated 1,000 V or less</td>
-                </tr>
-                <tr>
-                    <td><strong>IEC contactors and motor starters</strong></td>
-                    <td class="highlight">IEC 60947-4-1</td>
-                    <td>Electromechanical contactors and starters on circuits up to 1,000 V ac</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor circuits and controllers in United States plants</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 430</td>
-                    <td>Branch-circuit conductors, overload protection, controllers and disconnects, with motor control centers in Part VIII</td>
-                </tr>
-                <tr>
-                    <td><strong>Interrupting and short-circuit ratings</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Sections 110.9 and 110.10</td>
-                    <td>Device interrupting ratings and equipment short-circuit ratings matched to the available fault current</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Switchgear and Motor Starters?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>IEEE C37.20.1: Low Voltage Switchgear</h3>
+                    <p>IEEE C37.20.1 covers low voltage power circuit breaker switchgear. It defines the ratings, construction and testing of metal-enclosed ac assemblies at 1,000 V and below.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>IEEE C37.20.2: Metal-Clad Switchgear</h3>
+                    <p>IEEE C37.20.2 covers medium voltage metal-clad switchgear above 1,000 V ac. Its rules on ratings, construction and testing apply to assemblies with drawout circuit breakers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-globe"></i></div>
+                    <h3>IEC 62271-200: Medium Voltage Switchgear</h3>
+                    <p>IEC 62271-200 covers prefabricated metal-enclosed ac switchgear and controlgear above 1 kV and up to 52 kV. It is the IEC counterpart to the metal-clad rules of the IEEE series.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>UL 845: Motor Control Centers</h3>
+                    <p>UL 845 covers motor control centers rated 1,000 V or less. Both single-phase and three-phase lineups fall within the standard.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-toggle-on"></i></div>
+                    <h3>IEC 60947-4-1: Contactors and Motor Starters</h3>
+                    <p>IEC 60947-4-1 covers electromechanical contactors and motor starters on circuits up to 1,000 V ac. Utilization categories such as AC-3 state the duty behind each current rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>NEC Article 430: Motor Circuits</h3>
+                    <p>NFPA 70 (NEC) Article 430 governs motor circuits and controllers in United States plants. It sets requirements for branch-circuit conductors, overload protection, controllers and disconnects, and Part VIII addresses motor control centers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>NEC 110.9 and 110.10: Fault Current Ratings</h3>
+                    <p>NFPA 70 (NEC) Sections 110.9 and 110.10 tie equipment ratings to the available fault current. The interrupting rating of each device and the short-circuit rating of the assembly both have to meet it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1780,8 +1830,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Switchgear and Motor Starters</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to source used switchgear and motor starters to specification. Electrical teams use that reach to match a replacement breaker section or starter to an existing bus, control voltage and fault level, with the condition documented before purchase.</p>
+            <h2>Why Buy <span>Used Switchgear and Motor Starters</span> from International Process Plants?</h2>
+            <p>The reasons to buy used switchgear and motor starters from International Process Plants are a smaller capital outlay, a shorter wait than a new build, a choice of makers, matched ratings, local offices and documented condition. Behind each search stand over 46 years of expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1829,8 +1879,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing Used Switchgear or a Motor <span>Starter Works</span></h2>
-            <p>Buying used switchgear or a used motor starter from International Process Plants follows five steps, from the electrical specification to delivery at the plant.</p>
+            <h2>How Does Purchasing Used Switchgear or a Motor Starter Work?</h2>
+            <p>Purchasing a used switchgear or motor starter unit works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1865,7 +1915,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need Switchgear or a Motor Starter? Ask Our Experts.</h2>
+        <h2>Looking for Specific Switchgear or a Motor Starter?</h2>
         <p>Send International Process Plants the system voltage, current rating and short-circuit rating requirements. We search used equipment sources worldwide for matching switchgear and motor starters and return a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1875,8 +1925,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Switchgear and Motor Starters</span></h2>
-            <p>International Process Plants sources used switchgear and motor starters for manufacturers in 10 process industries, and the same sourcing team serves chemical, pharmaceutical, food and petrochemical sites worldwide.</p>
+            <h2>Which Industries Buy <span>Used Switchgear and Motor Starters</span>?</h2>
+            <p>The industries that buy used switchgear and motor starters are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1894,12 +1944,65 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Switchgear, a Motor Control Center and a Motor Starter?</h2>
+            <p>The difference between switchgear, a motor control center and a motor starter is the circuit each one controls. Switchgear switches and protects the distribution circuits that feed a plant, a motor control center houses the starters for a group of motors, and a motor starter controls and protects one motor. We source all three to specification.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Switchgear</th>
+                    <th>Motor Control Center (MCC)</th>
+                    <th>Motor Starter</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Function</strong></td>
+                    <td class="highlight">Distributes power, isolates circuits and clears faults</td>
+                    <td>Starts, stops and protects a group of motors from one lineup</td><td>Starts, stops and protects one motor</td>
+                </tr>
+                <tr>
+                    <td><strong>Main Devices</strong></td>
+                    <td class="highlight">Power circuit breakers, busbars, instrument transformers and protective relays</td>
+                    <td>Plug-in units, also called buckets, with starters, soft starters or variable frequency drives (VFDs)</td><td>Contactor and overload relay</td>
+                </tr>
+                <tr>
+                    <td><strong>Voltage Class</strong></td>
+                    <td class="highlight">Low voltage up to 1,000 V, and medium voltage above 1,000 V</td>
+                    <td>Low voltage up to 1,000 V, with medium voltage versions for large motors</td><td>Low voltage up to 1,000 V, with medium voltage versions for large motors</td>
+                </tr>
+                <tr>
+                    <td><strong>Switching Duty</strong></td>
+                    <td class="highlight">Infrequent: isolation and fault clearing</td>
+                    <td>Frequent: motor starts and stops</td><td>Frequent: motor starts and stops</td>
+                </tr>
+                <tr>
+                    <td><strong>Protection</strong></td>
+                    <td class="highlight">Relays or breaker trip units that detect overcurrent and short circuits</td>
+                    <td>Short-circuit protection and an overload relay in each starter unit</td><td>Overload relay, paired with a separate fuse or circuit breaker for short circuits</td>
+                </tr>
+                <tr>
+                    <td><strong>Connected Load</strong></td>
+                    <td class="highlight">Feeders to transformers, motor control centers and panels</td>
+                    <td>Several motors on one common power bus</td><td>One motor, such as the drive on one of our <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Switchgear and Motor Starters vs <span>Buying New</span></h2>
-            <p>Buying used switchgear and motor starters from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The table sets sourced used switchgear and motor starters against a new OEM build across key factors.</p>
+            <h2>How Do <span>Used Switchgear and Motor Starters</span> Compare with New Ones?</h2>
+            <p>Used switchgear and motor starters save up to 50% of capital and 90% of lead time compared with new ones, which carry the full OEM list price and a factory schedule. The used market also holds earlier breaker and starter models that match an existing lineup.</p>
         </div>
 
         <table class="comparison-table">
@@ -1945,8 +2048,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Switchgear and Motor Starters</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used switchgear and motor starters from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Switchgear and Motor Starters</span>?</h2>
+            <p>Buyers ask about used switchgear and motor starters on sourcing, cost, delivery, operation, starter types, motor control centers, NEMA and IEC ratings, and short-circuit ratings. The replies also list the data that speeds a sourcing request and the standards that govern the equipment.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2025,7 +2128,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy Used Switchgear or Motor Starters?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the switchgear or motor starter requirements, and our sourcing team will respond with candidate units and pricing.</p>
+        <p>Send us the switchgear or motor starter requirements, and our sourcing team will respond with candidate units and pricing. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical/starter-and-switch-gear" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Switchgear Inventory</a>
@@ -2378,6 +2481,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

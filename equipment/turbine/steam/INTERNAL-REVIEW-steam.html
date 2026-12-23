@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1519,8 +1578,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1548,107 +1607,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Condensing vs <span>Backpressure Steam Turbines</span></h2>
-            <p>International Process Plants stocks both exhaust designs, and the exhaust pressure separates the two turbine designs and sets the power output each kilogram of steam delivers. Condensing turbines exhaust below atmospheric pressure into a condenser to extract the full steam energy as shaft power, and backpressure (non-condensing) turbines exhaust at a set pressure so the plant reuses the outlet steam for process heat. Steam turbine efficiency rises with higher inlet steam pressure and temperature and with a lower exhaust pressure, so a condensing turbine converts more of each kilogram of steam into shaft power, while a backpressure turbine passes the remaining heat to the process.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Condensing Steam Turbine</th>
-                    <th>Backpressure Steam Turbine</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Exhaust Pressure</strong></td>
-                    <td class="highlight">Below atmospheric, into a surface condenser</td>
-                    <td>Above atmospheric, into a process steam header</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust Steam Use</strong></td>
-                    <td class="highlight">Condensed and returned as feedwater</td>
-                    <td>Delivered to process heaters, dryers and reboilers</td>
-                </tr>
-                <tr>
-                    <td><strong>Power per kg of Steam</strong></td>
-                    <td class="highlight">Higher, from the full pressure drop</td>
-                    <td>Lower, since the exhaust keeps usable energy</td>
-                </tr>
-                <tr>
-                    <td><strong>Auxiliary Equipment</strong></td>
-                    <td class="highlight">Surface condenser, a shell and tube design like our <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/shell-and-tube/">used shell and tube heat exchangers</a>, plus cooling water and a vacuum system</td>
-                    <td>No condenser; exhaust piping to the steam header</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust Pressure in Stock</strong></td>
-                    <td class="highlight">0.117 bar (1.7 psi) on the Siemens K-1100-2</td>
-                    <td>14.1 bar (205 psi) on the Siemens HG32/20/10 and 37.9 bar (550 psi) on the Turbodyne U-22575</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Steam Turbines</h2>
-            <p>International Process Plants stocks condensing, backpressure and extraction steam turbines. Exhaust arrangement, blading and stage pressure divide the types of steam turbines.</p>
+            <h2>What Types of <span>Steam Turbines</span> Do We Offer?</h2>
+            <p>The types of steam turbines we offer from stock are condensing, backpressure, extraction and Rateau turbines. We source impulse, reaction and separate high and low pressure turbines to specification. Exhaust arrangement, blading and stage pressure divide the types, and one machine can belong to several of them.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Steam Turbine Type</th>
-                    <th>Steam Path</th>
-                    <th>Operating Principle</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Condensing Turbine</strong></td>
-                    <td class="highlight">Exhausts into a vacuum condenser</td>
-                    <td>Expands the steam below atmospheric pressure to raise shaft power</td>
-                </tr>
-                <tr>
-                    <td><strong>Backpressure Turbine</strong></td>
-                    <td class="highlight">Exhausts at a set pressure above atmospheric</td>
-                    <td>Passes the exhaust steam on to the process</td>
-                </tr>
-                <tr>
-                    <td><strong>Extraction Steam Turbine</strong></td>
-                    <td class="highlight">Bleeds steam between stages, as on the Escher Wyss REA 1600</td>
-                    <td>Supplies process steam and shaft power together</td>
-                </tr>
-                <tr>
-                    <td><strong>Impulse Steam Turbine</strong></td>
-                    <td class="highlight">Pressure falls in fixed nozzles only</td>
-                    <td>Steam jets push the moving blades</td>
-                </tr>
-                <tr>
-                    <td><strong>Reaction Turbine</strong></td>
-                    <td class="highlight">Pressure falls across fixed and moving blades</td>
-                    <td>Expansion through the moving blades adds thrust</td>
-                </tr>
-                <tr>
-                    <td><strong>Rateau Turbine</strong></td>
-                    <td class="highlight">Impulse stages in series, as on the Dresser-Rand units</td>
-                    <td>Divides the pressure drop to lower the blade speed</td>
-                </tr>
-                <tr>
-                    <td><strong>High and Low Pressure Turbine</strong></td>
-                    <td class="highlight">HP and LP sections in one or two casings</td>
-                    <td>Sizes each section for its own steam pressure and volume</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-condensing" aria-controls="type-condensing" aria-selected="true" class="active">Condensing Turbine</button>
+            <button type="button" role="tab" id="tab-type-backpressure" aria-controls="type-backpressure" aria-selected="false" tabindex="-1">Backpressure Turbine</button>
+            <button type="button" role="tab" id="tab-type-extraction" aria-controls="type-extraction" aria-selected="false" tabindex="-1">Extraction Steam Turbine</button>
+            <button type="button" role="tab" id="tab-type-rateau" aria-controls="type-rateau" aria-selected="false" tabindex="-1">Rateau Turbine</button>
+            <button type="button" role="tab" id="tab-type-impulse" aria-controls="type-impulse" aria-selected="false" tabindex="-1">Impulse Steam Turbine</button>
+            <button type="button" role="tab" id="tab-type-reaction" aria-controls="type-reaction" aria-selected="false" tabindex="-1">Reaction Turbine</button>
+            <button type="button" role="tab" id="tab-type-high-low-pressure" aria-controls="type-high-low-pressure" aria-selected="false" tabindex="-1">High and Low Pressure Turbine</button>
+        </div>
+        <div class="ty-panel active" id="type-condensing" role="tabpanel" aria-labelledby="tab-type-condensing">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/condensing.webp" alt="Used Dresser-Rand ET-5 condensing steam turbine with a large exhaust casing on blue supports" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Condensing Turbine</h3>
+                <details class="ty-more">
+                    <summary>A condensing turbine exhausts into a vacuum condenser. The steam expands below atmospheric pressure, which raises the shaft power taken from each kilogram. We stock condensing turbines from Siemens, Dresser-Rand, Worthington and Terry.</summary>
+                    <div class="ty-rest">
+                        <p>Condensing machines in our listings:</p>
+                        <ul><li>Dresser-Rand ET-5, 2,804 kW (3,760 HP), five stages</li><li>Siemens K-1100-2, unused, 6,048 kW (8,110 HP), 0.117 bar (1.7 psi) exhaust</li><li>Worthington 3TDFOV2 at 7,308 kW (9,800 HP) and 7,532 kW (10,100 HP)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="condensing">View Condensing Turbines in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-backpressure" role="tabpanel" aria-labelledby="tab-type-backpressure">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/backpressure.webp" alt="Used Siemens HG40/25/25 backpressure steam turbine with valve gear above the casing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Backpressure Turbine</h3>
+                <details class="ty-more">
+                    <summary>A backpressure turbine exhausts at a set pressure above atmospheric. The outlet steam passes on to process heaters, dryers or reboilers, so one steam flow serves two duties. We stock backpressure turbines from Siemens and Turbodyne.</summary>
+                    <div class="ty-rest">
+                        <p>Backpressure models on file:</p>
+                        <ul><li>Siemens HG40/25/25, 10,200 kW (13,678 HP), 14.1 bar (205 psi) exhaust</li><li>Siemens HG32/20/10, unused, 6,234 kW (8,360 HP)</li><li>Turbodyne U-22575, 8,572 kW (11,495 HP), 37.9 bar (550 psi) exhaust</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="backpressure">View Backpressure Turbines in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-extraction" role="tabpanel" aria-labelledby="tab-type-extraction">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/extraction.webp" alt="Unused Siemens EG-400-2 extraction backpressure steam turbine with a silver painted casing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Extraction Steam Turbine</h3>
+                <details class="ty-more">
+                    <summary>An extraction steam turbine bleeds steam between its stages. The bled steam feeds a plant header while the rest continues to the exhaust, so the machine supplies process steam and shaft power together. We stock extraction turbines from Siemens, Escher Wyss and Terry.</summary>
+                    <div class="ty-rest">
+                        <p>Extraction data from the listings:</p>
+                        <ul><li>Siemens EG-400-2, unused, single cylinder extraction at 14.1 bar (205 psi)</li><li>Escher Wyss REA 1600 generator set with two extraction points</li><li>Terry F26-10R with extraction between the 6th and 7th stages</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="extract" data-v="yes">View Extraction Turbines in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rateau" role="tabpanel" aria-labelledby="tab-type-rateau">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/rateau.webp" alt="Unused Dresser-Rand E-1SU2B1SU4 steam turbine with five Rateau stages on a blue base frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rateau Turbine</h3>
+                <details class="ty-more">
+                    <summary>A Rateau turbine places impulse stages in series. Each stage takes one share of the pressure drop, which lowers the blade speed. We stock an unused Dresser-Rand E-1SU2B1SU4 with five Rateau stages and a Woodward 505E governor.</summary>
+                    <div class="ty-rest">
+                        <p>The Dresser-Rand record shows:</p>
+                        <ul><li>Shaft power of 2,051 kW (2,750 HP)</li><li>Normal speed of 6,540 rpm and trip speed of 7,194 rpm</li><li>Steam extraction at 27.45 bar (398 psi)</li><li>Standalone oil system</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/turbine/steam/230240" target="_blank" rel="noopener">View the Dresser-Rand E-1SU2B1SU4</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-impulse" role="tabpanel" aria-labelledby="tab-type-impulse">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/impulse.svg" alt="Diagram of an impulse steam turbine stage with steam pressure falling in the fixed nozzles only" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Impulse Steam Turbine</h3>
+                <details class="ty-more">
+                    <summary>An impulse steam turbine drops the steam pressure in its fixed nozzles only. The nozzles form fast steam jets, and the jets push the cupped moving blades. We source impulse steam turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An impulse turbine inquiry states:</p>
+                        <ul><li>Shaft power and speed</li><li>Inlet pressure and temperature</li><li>Exhaust pressure</li><li>Single or multiple stages</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-reaction" role="tabpanel" aria-labelledby="tab-type-reaction">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/reaction.svg" alt="Diagram of a reaction turbine stage with steam pressure falling across the fixed and the moving blades" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Reaction Turbine</h3>
+                <details class="ty-more">
+                    <summary>A reaction turbine drops the steam pressure across both the fixed and the moving blades. Steam expands as it leaves the moving row, and that expansion adds thrust to the rotor. We source reaction turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Reaction machines are matched on:</p>
+                        <ul><li>Steam flow at full load</li><li>Inlet and exhaust conditions</li><li>Speed of the driven generator or compressor</li><li>Direction of rotation</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-high-low-pressure" role="tabpanel" aria-labelledby="tab-type-high-low-pressure">
+            <div class="ty-photo"><img src="/assets/types/turbine-steam/high-low-pressure.svg" alt="Cutaway drawing of a steam turbine with a high pressure section, a crossover pipe and a low pressure section on one shaft" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>High and Low Pressure Turbine</h3>
+                <details class="ty-more">
+                    <summary>A high and low pressure turbine divides the expansion between an HP section and an LP section, in one or two casings. Each section is sized for its own steam pressure and volume. We source HP and LP steam turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Sizing both sections requires:</p>
+                        <ul><li>Pressure at the HP inlet and LP exhaust</li><li>Steam flow through each section</li><li>One casing or two</li><li>Rated output at the coupling</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1656,56 +1728,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Steam Turbine</h2>
-            <p>International Process Plants publishes the governor, trip speed and stage data of a steam turbine where the source records them. Seven component groups expand the steam and control the shaft speed.</p>
+            <h2>What Are the Components of an Industrial <span>Steam Turbine</span>?</h2>
+            <p>The components of an industrial steam turbine are the rotor and blades, nozzles and diaphragms, casing, governor, trip system, lube oil system and gearbox. Together they expand the steam, control the shaft speed and match it to the driven machine. Listings name the governor, trip speed and stage count where the source records them.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rotor and Blades</strong></td>
-                    <td class="highlight">Turn the energy of the steam into rotation</td>
-                    <td>Single stage and five stage rotors, and separate spare rotors</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzles and Diaphragms</strong></td>
-                    <td class="highlight">Direct steam onto the moving blades</td>
-                    <td>Specified for each stage</td>
-                </tr>
-                <tr>
-                    <td><strong>Casing</strong></td>
-                    <td class="highlight">Contains the steam pressure around the rotor</td>
-                    <td>Inlet pressures from 10.3 bar (150 psi) to 128 bar (1,850 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Governor</strong></td>
-                    <td class="highlight">Controls the inlet valves to hold the speed</td>
-                    <td>Woodward 505E, PG-PL and 2301A governors</td>
-                </tr>
-                <tr>
-                    <td><strong>Trip System</strong></td>
-                    <td class="highlight">Closes the steam supply on overspeed</td>
-                    <td>Trip speeds up to 14,857 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Lube Oil System</strong></td>
-                    <td class="highlight">Feeds the bearings and control oil</td>
-                    <td>600 gallon (2,271 L) lube oil supply system</td>
-                </tr>
-                <tr>
-                    <td><strong>Gearbox</strong></td>
-                    <td class="highlight">Matches turbine speed to the driven machine</td>
-                    <td>Tacke and MAAG gearboxes</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Steam Turbine?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Rotor and Blades</h3>
+                    <p>The rotor and blades turn the energy of the steam into rotation. Our stock includes single stage and five stage rotors, and separate spare rotors.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Nozzles and Diaphragms</h3>
+                    <p>The nozzles and diaphragms direct steam onto the moving blades. Each stage has its own set, matched to the steam pressure at that point.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Casing</h3>
+                    <p>The casing contains the steam pressure around the rotor. Listed inlet pressures run from 10.3 bar (150 psi) to 128 bar (1,850 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Governor</h3>
+                    <p>The governor controls the inlet valves to hold the speed. Woodward 505E, PG-PL and 2301A governors appear on the listed turbines.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-stop-circle"></i></div>
+                    <h3>Trip System</h3>
+                    <p>The trip system closes the steam supply on overspeed. The highest trip speed in our listings is 14,857 rpm, on the Turbodyne U-22575.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>Lube Oil System</h3>
+                    <p>The lube oil system feeds the bearings and the control oil circuit. The Terry F26-10R comes with a 600 gallon (2,271 L) supply system.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Gearbox</h3>
+                    <p>The gearbox matches turbine speed to the driven machine. A Tacke gearbox accompanies the Terry unit, and a MAAG gearbox the Escher Wyss set.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1713,46 +1781,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Steam Turbine Materials of Construction</h2>
-            <p>International Process Plants specifies carbon steel, chrome steel or cast iron on turbines with a documented casing material. Steam temperature drives the choice, since metal under stress creeps when hot.</p>
+            <h2>What Materials of Construction Are Used in <span>Steam Turbines</span>?</h2>
+            <p>The materials of construction used in steam turbines are 12% chromium stainless steel, chromium-molybdenum-vanadium forged steel, cast chromium-molybdenum steel, carbon steel and cast iron, with carbon or labyrinth shaft seals. Steam temperature drives the choice, since metal under stress creeps when hot.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Typical Material</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Blades</strong></td>
-                    <td class="highlight">12% chromium stainless steel</td>
-                    <td>Fatigue strength with resistance to corrosion and droplet erosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotor</strong></td>
-                    <td class="highlight">Chromium-molybdenum-vanadium forged steel</td>
-                    <td>Creep strength at high steam temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>High Pressure Casing</strong></td>
-                    <td class="highlight">Cast chromium-molybdenum steel</td>
-                    <td>Creep and thermal fatigue resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Low Pressure Casing</strong></td>
-                    <td class="highlight">Carbon steel or cast iron</td>
-                    <td>Strength at low temperature and pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Seals</strong></td>
-                    <td class="highlight">Carbon rings or labyrinth strips</td>
-                    <td>Low leakage with little friction</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials of Construction Are Used in Steam Turbines?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Blades: 12% Chromium Stainless Steel</h3>
+                    <p>Blades of 12% chromium stainless steel combine fatigue strength with resistance to corrosion and droplet erosion. Wet steam at the exhaust end tests both properties.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Rotor: Cr-Mo-V Forged Steel</h3>
+                    <p>Chromium-molybdenum-vanadium forged steel keeps its creep strength at high steam temperature. The rotor spins under load at that temperature for the life of the machine.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>High Pressure Casing: Cast Cr-Mo Steel</h3>
+                    <p>Cast chromium-molybdenum steel resists creep and thermal fatigue. The Turbodyne U-22575 casing in our stock is a chrome-moly alloy.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Low Pressure Casing: Carbon Steel or Cast Iron</h3>
+                    <p>Carbon steel and cast iron provide strength at low temperature and pressure. We list carbon steel turbines from Dresser-Rand and Siemens and a cast iron Worthington 1SU2.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Shaft Seals: Carbon Rings or Labyrinth Strips</h3>
+                    <p>Carbon rings and labyrinth strips limit steam leakage with little friction. They surround the shaft where it passes through the casing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1760,46 +1824,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="steam">
     <div class="container">
         <div class="section-header">
-            <h2>Steam Conditions of Industrial Turbines</h2>
-            <p>International Process Plants states inlet and exhaust conditions as a pair, because the pressure drop between them sets the power. The plant steam balance confirms which design fits the header pressures.</p>
+            <h2>Which Steam Conditions Define an Industrial Turbine?</h2>
+            <p>The steam conditions that define an industrial turbine are inlet pressure, inlet temperature, exhaust pressure, extraction pressure and steam flow. The pressure drop between inlet and exhaust sets the power, and the plant steam balance confirms which design fits the header pressures.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Steam Condition</th>
-                    <th>What It Controls</th>
-                    <th>Listed Values</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inlet Pressure</strong></td>
-                    <td class="highlight">Casing rating and energy available per kg of steam</td>
-                    <td>41.4 bar (600 psi), 79.3 bar (1,150 psi) and 128 bar (1,850 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet Temperature</strong></td>
-                    <td class="highlight">Material grade and dryness at the exhaust</td>
-                    <td>399 °C (750 °F), 477 °C (890 °F) and 518 °C (965 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust Pressure</strong></td>
-                    <td class="highlight">Power output and use of the exhaust steam</td>
-                    <td>0.117 bar (1.7 psi) to 37.9 bar (550 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Extraction Pressure</strong></td>
-                    <td class="highlight">Steam taken between stages for the plant</td>
-                    <td>27.45 bar (398 psi) and 14.1 bar (205 psi) extractions</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Flow</strong></td>
-                    <td class="highlight">Power output at a given pressure drop</td>
-                    <td>19,450 kg/h (42,880 lb/h) to 132,086 kg/h (291,200 lb/h)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Steam Conditions Define an Industrial Turbine?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Inlet Pressure</h3>
+                    <p>Inlet pressure decides the casing rating and the energy available per kg of steam. Listed values include 41.4 bar (600 psi), 79.3 bar (1,150 psi) and 128 bar (1,850 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Inlet Temperature</h3>
+                    <p>Inlet temperature controls the material grade and the dryness of the steam at the exhaust. Our turbines list 399 °C (750 °F), 477 °C (890 °F) and 518 °C (965 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-out-alt"></i></div>
+                    <h3>Exhaust Pressure</h3>
+                    <p>Exhaust pressure shapes the power output and the use of the outlet steam. The stock spans 0.117 bar (1.7 psi) to 37.9 bar (550 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-code-branch"></i></div>
+                    <h3>Extraction Pressure</h3>
+                    <p>Extraction pressure is the level at which steam leaves between stages for the plant. Listed machines extract at 27.45 bar (398 psi) and 14.1 bar (205 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Steam Flow</h3>
+                    <p>Steam flow sets the power output at a given pressure drop. Listed flows range from 19,450 kg/h (42,880 lb/h) to 132,086 kg/h (291,200 lb/h).</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1807,56 +1867,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Steam Turbines</h2>
-            <p>International Process Plants ties each attribute listed on these steam turbines to the standard that governs it, while the end use, the purchase specification and the local code official decide the final requirements. Whether a turbine serves general-purpose or special-purpose duty decides which API standard applies to a given unit.</p>
+            <h2>Which Codes and Standards Govern <span>Steam Turbines</span>?</h2>
+            <p>The codes and standards that govern steam turbines are API Standards 611, 612 and 614, ASME B31.1, NFPA 70 Article 445, 29 CFR 1910.219 and 29 CFR 1910.147. General-purpose or special-purpose duty decides which API standard applies, and the purchase specification and local code official set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>General-purpose mechanical drive turbines such as the Worthington 1SU2 and the Turbodyne S5</strong></td>
-                    <td class="highlight">API Standard 611: general-purpose steam turbines for petroleum, chemical and gas industry services</td>
-                    <td>Minimum requirements for the turbine, its governor, its overspeed trip and its auxiliaries on non-critical, spared or small drives</td>
-                </tr>
-                <tr>
-                    <td><strong>Large compressor and generator drives such as the Siemens EG-400-2 and the Terry F26-10R</strong></td>
-                    <td class="highlight">API Standard 612: special-purpose steam turbines</td>
-                    <td>Design, inspection and testing requirements for unspared turbines in critical service</td>
-                </tr>
-                <tr>
-                    <td><strong>Trip speeds from 5,030 rpm to 14,857 rpm</strong></td>
-                    <td class="highlight">API 611 and API 612 overspeed protection</td>
-                    <td>An overspeed trip that shuts the steam supply independently of the governor before the rotor reaches an unsafe speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Lube oil systems such as the 600 gallon (2,271 L) system on the Terry F26-10R</strong></td>
-                    <td class="highlight">API Standard 614: lubrication, shaft-sealing and oil-control systems</td>
-                    <td>Oil reservoirs, pumps, coolers and filters sized and arranged for the turbine and its driven machine</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet steam up to 128 bar (1,850 psi) and 518 °C (965 °F)</strong></td>
-                    <td class="highlight">ASME B31.1: power piping</td>
-                    <td>Steam supply and exhaust piping designed, welded and tested for the stated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Generator sets such as the 5.28 MW Escher Wyss REA 1600</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 445: generators</td>
-                    <td>Generator conductors, overcurrent protection and disconnecting means sized for the rated output</td>
-                </tr>
-                <tr>
-                    <td><strong>Exposed shafts, couplings and gearboxes</strong></td>
-                    <td class="highlight">29 CFR 1910.219 and 29 CFR 1910.147</td>
-                    <td>Guards on shafting and couplings within 7 ft (2.1 m) of the floor or working platform, and lockout of steam and electrical energy before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Steam Turbines?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>API Standard 611: General-Purpose Turbines</h3>
+                    <p>API Standard 611 sets minimum requirements for general-purpose steam turbines, their governors, overspeed trips and auxiliaries on non-critical, spared or small drives. The Worthington 1SU2 and the Turbodyne S5 are mechanical drive units of this kind.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>API Standard 612: Special-Purpose Turbines</h3>
+                    <p>API Standard 612 covers design, inspection and testing of unspared turbines in critical service. Large compressor and generator drives such as the Siemens EG-400-2 and the Terry F26-10R meet that description.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>API 611 and 612: Overspeed Protection</h3>
+                    <p>API 611 and API 612 both require an overspeed trip that shuts the steam supply independently of the governor. Trip speeds in our listings run from 5,030 rpm to 14,857 rpm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>API Standard 614: Lube Oil Systems</h3>
+                    <p>API Standard 614 addresses lubrication, shaft-sealing and oil-control systems. Reservoirs, pumps, coolers and filters are sized for the turbine and its driven machine, as with the 600 gallon (2,271 L) system on the Terry F26-10R.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ASME B31.1: Power Piping</h3>
+                    <p>ASME B31.1 governs the design, welding and testing of steam supply and exhaust piping. Inlet steam on the listed turbines reaches 128 bar (1,850 psi) and 518 °C (965 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 Article 445: Generators</h3>
+                    <p>NFPA 70 (NEC) Article 445 sizes generator conductors, overcurrent protection and disconnecting means for the rated output. The 5.28 MW Escher Wyss REA 1600 generator set falls under it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.219 and 1910.147: Guarding and Lockout</h3>
+                    <p>29 CFR 1910.219 calls for guarding of shafts and couplings up to 7 ft (2.1 m) above the floor. 29 CFR 1910.147 calls for lockout of steam and electrical energy before servicing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1864,8 +1920,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Steam Turbines</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver steam turbines ready for production.</p>
+            <h2>Why Buy <span>Used Steam Turbines</span> from International Process Plants?</h2>
+            <p>The reasons to buy used steam turbines from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1914,8 +1970,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Steam Turbine</span> Works</h2>
-            <p>Buying a used steam turbine from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Steam Turbine</span> Work?</h2>
+            <p>Purchasing a used steam turbine works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1950,7 +2006,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Steam Turbine? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Steam Turbine?</h2>
         <p>Send International Process Plants the shaft power, steam conditions and exhaust pressure requirements. Our team will match the specifications against steam turbines currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1960,8 +2016,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Steam Turbines</span></h2>
-            <p>International Process Plants supplies used steam turbines to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Steam Turbines</span>?</h2>
+            <p>The industries that buy used steam turbines are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1979,12 +2035,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Condensing and Backpressure <span>Steam Turbines</span>?</h2>
+            <p>The difference between condensing and backpressure steam turbines is the exhaust pressure. Condensing turbines exhaust below atmospheric pressure into a condenser and extract the full steam energy as shaft power. Backpressure (non-condensing) turbines exhaust at a set pressure, so the plant reuses the outlet steam for process heat. Steam turbine efficiency rises with a higher inlet pressure and temperature and a lower exhaust pressure.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Condensing Steam Turbine</th>
+                    <th>Backpressure Steam Turbine</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Exhaust Pressure</strong></td>
+                    <td class="highlight">Below atmospheric, into a surface condenser</td>
+                    <td>Above atmospheric, into a process steam header</td>
+                </tr>
+                <tr>
+                    <td><strong>Exhaust Steam Use</strong></td>
+                    <td class="highlight">Condensed and returned as feedwater</td>
+                    <td>Delivered to process heaters, dryers and reboilers</td>
+                </tr>
+                <tr>
+                    <td><strong>Power per kg of Steam</strong></td>
+                    <td class="highlight">Higher, from the full pressure drop</td>
+                    <td>Lower, since the exhaust keeps usable energy</td>
+                </tr>
+                <tr>
+                    <td><strong>Auxiliary Equipment</strong></td>
+                    <td class="highlight">Surface condenser, a shell and tube design like our <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/shell-and-tube/">used shell and tube heat exchangers</a>, plus cooling water and a vacuum system</td>
+                    <td>No condenser; exhaust piping to the steam header</td>
+                </tr>
+                <tr>
+                    <td><strong>Exhaust Pressure in Stock</strong></td>
+                    <td class="highlight">0.117 bar (1.7 psi) on the Siemens K-1100-2</td>
+                    <td>14.1 bar (205 psi) on the Siemens HG32/20/10 and 37.9 bar (550 psi) on the Turbodyne U-22575</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Steam Turbines vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used steam turbine with a new OEM build below on cost, delivery, power ratings, exhaust designs and inlet steam.</p>
+            <h2>How Do <span>Used Steam Turbines</span> Compare with New Ones?</h2>
+            <p>Used steam turbines cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the power ratings, exhaust designs and inlet steam already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2040,8 +2143,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Steam Turbines</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used steam turbines from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Steam Turbines</span>?</h2>
+            <p>Buyers ask about used steam turbines by stock, savings, condition, delivery, governors, spare rotors and standards. The answers below cover the listed Siemens, Worthington, Turbodyne, Dresser-Rand, Terry and Escher Wyss machines.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2104,7 +2207,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Steam Turbine?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the shaft power, steam conditions and exhaust pressure, and our team will respond with pricing and matching steam turbines.</p>
+        <p>Send us the shaft power, steam conditions and exhaust pressure, and our team will respond with pricing and matching steam turbines. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/steam" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Steam Turbine Inventory</a>
@@ -2457,6 +2560,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1305,6 +1305,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1460,8 +1519,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1489,103 +1548,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Drop-Through vs Side-Entry vs <span>Blow-Through Rotary Valves</span></h2>
-            <p>International Process Plants lists a straight through rotary airlock in stainless steel 316, and the path of the solids separates that drop-through pattern from side-entry and blow-through rotary valves. A drop-through valve aligns its inlet above its outlet, a side-entry valve offsets the inlet so each pocket fills partway, and a blow-through valve mounts in the conveying line and empties its pockets with the conveying gas.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Drop-Through</th>
-                    <th>Side-Entry</th>
-                    <th>Blow-Through</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inlet and Outlet</strong></td>
-                    <td class="highlight">Vertically aligned, normally the same size</td>
-                    <td>Inlet offset from the vertical flow line</td><td>Top inlet, with gas connections at the two ends of the housing</td>
-                </tr>
-                <tr>
-                    <td><strong>Pocket Filling</strong></td>
-                    <td class="highlight">Solids fall straight into the open pocket</td>
-                    <td>Partial filling, which limits shearing of particles between rotor and housing</td><td>Solids fall straight into the open pocket</td>
-                </tr>
-                <tr>
-                    <td><strong>Discharge</strong></td>
-                    <td class="highlight">Gravity, through the bottom outlet</td>
-                    <td>Gravity, through an offset outlet</td><td>Conveying gas sweeps the pocket into the line</td>
-                </tr>
-                <tr>
-                    <td><strong>Position</strong></td>
-                    <td class="highlight">Under a hopper, receiver or dryer outlet, such as the discharge of <a href="https://internationalprocessplants.com/process-equipment/dryer/fluid-bed-dryer/">used fluid bed dryers</a></td>
-                    <td>Under a hopper that holds pellets or granules</td><td>Directly in the pneumatic conveying line</td>
-                </tr>
-                <tr>
-                    <td><strong>Solids Handled</strong></td>
-                    <td class="highlight">Free-flowing powders and granules</td>
-                    <td>Pellets and other coarse particles prone to shearing</td><td>Sticky powders that cling to the rotor pocket</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Rotary Feeder Valves</h2>
-            <p>International Process Plants lists a straight through rotary airlock in stainless steel 316 and sources the other body designs. The path of the material through the body names the types of rotary valves.</p>
+            <h2>What Types of <span>Rotary Feeder</span> Valves Do We Offer?</h2>
+            <p>The types of rotary feeder valves we offer are drop-through, blow-through, side-entry, airlock, quick clean and vented designs. Our stock holds a straight through rotary airlock in stainless steel 316, and the other bodies are sourced to specification. The path of the solids through the housing names each type.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Rotary Valve Type</th>
-                    <th>Body Design</th>
-                    <th>Discharge Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Drop-Through Rotary Valve</strong></td>
-                    <td class="highlight">Inlet at the top and outlet directly below</td>
-                    <td>Material falls out of the rotor pockets</td>
-                </tr>
-                <tr>
-                    <td><strong>Blow-Through Rotary Valve</strong></td>
-                    <td class="highlight">Conveying line passes through the lower body</td>
-                    <td>Conveying air sweeps each pocket clear</td>
-                </tr>
-                <tr>
-                    <td><strong>Side-Entry Rotary Valve</strong></td>
-                    <td class="highlight">Offset inlet on one side of the rotor</td>
-                    <td>Pockets fill partly, which limits shearing at the rotor tips</td>
-                </tr>
-                <tr>
-                    <td><strong>Airlock Valve</strong></td>
-                    <td class="highlight">Close rotor clearance under a cyclone or baghouse</td>
-                    <td>Holds the pressure difference while dust discharges</td>
-                </tr>
-                <tr>
-                    <td><strong>Quick Clean Rotary Valve</strong></td>
-                    <td class="highlight">Rotor and end cover slide out on rails</td>
-                    <td>Opens the pockets for washing without removing the valve</td>
-                </tr>
-                <tr>
-                    <td><strong>Vented Rotary Valve</strong></td>
-                    <td class="highlight">Vent port on the return side of the rotor</td>
-                    <td>Releases trapped gas before the pocket refills</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-drop-through" aria-controls="type-drop-through" aria-selected="true" class="active">Drop-Through Rotary Valve</button>
+            <button type="button" role="tab" id="tab-type-blow-through" aria-controls="type-blow-through" aria-selected="false" tabindex="-1">Blow-Through Rotary Valve</button>
+            <button type="button" role="tab" id="tab-type-side-entry" aria-controls="type-side-entry" aria-selected="false" tabindex="-1">Side-Entry Rotary Valve</button>
+            <button type="button" role="tab" id="tab-type-airlock" aria-controls="type-airlock" aria-selected="false" tabindex="-1">Airlock Valve</button>
+            <button type="button" role="tab" id="tab-type-quick-clean" aria-controls="type-quick-clean" aria-selected="false" tabindex="-1">Quick Clean Rotary Valve</button>
+            <button type="button" role="tab" id="tab-type-vented" aria-controls="type-vented" aria-selected="false" tabindex="-1">Vented Rotary Valve</button>
+        </div>
+        <div class="ty-panel active" id="type-drop-through" role="tabpanel" aria-labelledby="tab-type-drop-through">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/drop-through.webp" alt="Used stainless steel 316 straight through rotary airlock valve with a bolted top flange, chain guard and motor on a pallet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Drop-Through Rotary Valve</h3>
+                <details class="ty-more">
+                    <summary>A drop-through rotary valve places its inlet at the top and its outlet directly below. Solids enter the open pocket by gravity, ride around the housing and leave from the bottom. We stock a straight through unit in stainless steel 316.</summary>
+                    <div class="ty-rest">
+                        <p>The listing for this straight through valve records:</p>
+                        <ul><li>254 mm (10 in) diameter with 7 recessed vanes</li><li>Flanges of 406 mm (16 in) diameter, 508 mm (20 in) face to face</li><li>0.746 kW (1 HP) motor with chain and Cyclo gear drive</li><li>Mechanical seal and hinged side access door</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/rotary/200799" target="_blank" rel="noopener">View the 254 mm (10 in) Valve</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-blow-through" role="tabpanel" aria-labelledby="tab-type-blow-through">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/blow-through.svg" alt="Cutaway drawing of a blow-through rotary valve with conveying gas sweeping solids out of the lowest rotor pocket" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Blow-Through Rotary Valve</h3>
+                <details class="ty-more">
+                    <summary>A blow-through rotary valve forms part of the conveying line, because the line passes through its lower body. Gas enters one end of the housing, sweeps the lowest pocket clear and carries the solids onward. We source blow-through valves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Four details define a blow-through valve request:</p>
+                        <ul><li>Conveying line size and gas pressure</li><li>Bulk material and how strongly it sticks to the pocket</li><li>Feed rate into the line</li><li>Body and rotor material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-side-entry" role="tabpanel" aria-labelledby="tab-type-side-entry">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/side-entry.svg" alt="Cutaway drawing of a side-entry rotary valve with an offset inlet and partly filled rotor pockets" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Side-Entry Rotary Valve</h3>
+                <details class="ty-more">
+                    <summary>A side-entry rotary valve feeds the rotor through an inlet offset to one side. Each pocket fills partway, so fewer pellets meet the rotor tips at the housing edge and shearing stays limited. We source side entry rotary airlock valves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Buyers describe a side-entry valve by:</p>
+                        <ul><li>Pellet or granule size</li><li>Feed rate per hour</li><li>Pressure on both sides of the valve</li><li>Inlet and outlet flange size</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-airlock" role="tabpanel" aria-labelledby="tab-type-airlock">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/airlock.svg" alt="Cutaway drawing of a rotary airlock valve discharging dust from a cyclone while the rotor separates two pressure zones" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Airlock Valve</h3>
+                <details class="ty-more">
+                    <summary>An airlock valve discharges dust from a cyclone or baghouse while the pressure difference holds. The close clearance between the vanes and the bore limits air leakage. Our 254 mm (10 in) rotary airlock carries stainless steel 316 on every wetted part.</summary>
+                    <div class="ty-rest">
+                        <p>The airlock in stock lists:</p>
+                        <ul><li>Body and wetted parts in stainless steel 316</li><li>Mechanical seal on the driven shaft end</li><li>460 V motor, 256 to 1,765 rpm</li><li>87:1 Cyclo gear drive</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/feeder/rotary/200799" target="_blank" rel="noopener">View the Stainless Steel Airlock</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-quick-clean" role="tabpanel" aria-labelledby="tab-type-quick-clean">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/quick-clean.svg" alt="Diagram of a quick clean rotary valve with the end cover and rotor pulled out of the housing on slide rails" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Quick Clean Rotary Valve</h3>
+                <details class="ty-more">
+                    <summary>A quick clean rotary valve carries its rotor and end cover on rails. The two parts slide out together and expose the pockets for washing, while the housing stays bolted in the line. We source quick clean valves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A quick clean valve enquiry states:</p>
+                        <ul><li>Cleaning method, wet or dry</li><li>Surface finish on product contact parts</li><li>Clear space beside the valve for the rails</li><li>Seal material and temperature</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-vented" role="tabpanel" aria-labelledby="tab-type-vented">
+            <div class="ty-photo"><img src="/assets/types/feeder-rotary/vented.svg" alt="Cutaway drawing of a vented rotary valve with a vent port on the return side of the rotor" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vented Rotary Valve</h3>
+                <details class="ty-more">
+                    <summary>A vented rotary valve releases trapped gas through a port on the return side of the rotor. The empty pocket loses its pressure there and refills with solids at the inlet. We source vented valves to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The sizing data for a vented valve includes:</p>
+                        <ul><li>Pressure differential across the rotor</li><li>Vent connection and filter arrangement</li><li>Powder bulk density</li><li>Rotor speed and diameter</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1593,51 +1654,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Rotary Feeder Valve</h2>
-            <p>International Process Plants lists the rotor, seals and drive of a rotary feeder with its flange size. Tight clearance between rotor and housing creates the airlock.</p>
+            <h2>What Are the Components of a <span>Rotary Feeder</span> Valve?</h2>
+            <p>The components of a rotary feeder valve are the housing, rotor, end plates, bearings, shaft seals, drive and access door. The narrow clearance between the rotor and the housing forms the airlock, and the flange size sets the connection to the hopper above and the line below.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Housing</strong></td>
-                    <td class="highlight">Holds the rotor and carries the flanges</td>
-                    <td>254 mm (10 in) inlet and outlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotor</strong></td>
-                    <td class="highlight">Moves solids in pockets from inlet to outlet</td>
-                    <td>Rotor with 7 recessed vanes</td>
-                </tr>
-                <tr>
-                    <td><strong>End Plates and Bearings</strong></td>
-                    <td class="highlight">Center the rotor in the housing</td>
-                    <td>Specified with the shaft size</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Seals</strong></td>
-                    <td class="highlight">Keep dust and gas inside the valve</td>
-                    <td>Mechanical seal and packing gland designs</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Turns the rotor at a controlled speed</td>
-                    <td>0.746 kW (1 HP) motor, and a chain drive with speed switch</td>
-                </tr>
-                <tr>
-                    <td><strong>Access Door</strong></td>
-                    <td class="highlight">Opens the housing for cleaning</td>
-                    <td>Hinged side access door</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Rotary Feeder Valve?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Housing</h3>
+                    <p>The housing encloses the rotor and carries the inlet and outlet flanges. The Sprout Waldron valve in our stock lists a 254 mm (10 in) inlet and a 254 mm (10 in) outlet.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Rotor</h3>
+                    <p>The rotor carries solids in its pockets from the inlet to the outlet. Our stainless steel 316 airlock turns a rotor with 7 recessed vanes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>End Plates and Bearings</h3>
+                    <p>The end plates close the two ends of the housing, and the bearings center the rotor shaft between them. A centered rotor holds an even clearance all around the bore.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Shaft Seals</h3>
+                    <p>Shaft seals keep dust and gas inside the valve where the shaft leaves the housing. Our listings show both designs: a mechanical seal on the airlock and a packing gland on the Sprout Waldron unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive turns the rotor at a controlled speed and so sets the feed rate. Listed drives include a 0.746 kW (1 HP) motor on the airlock and a chain drive with speed switch on the Sprout Waldron valve.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Access Door</h3>
+                    <p>The access door opens the housing for cleaning and valve removal. The listed stainless steel airlock carries a hinged door on the side opposite the drive.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1645,46 +1702,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Rotary Feeder and Airlock Valve Materials</h2>
-            <p>International Process Plants lists rotary feeders in stainless steel 316 and carbon steel. The housing bore and rotor tips wear against the solids, which opens the clearance and leaks air.</p>
+            <h2>What Materials Are <span>Rotary Feeders</span> and Airlock Valves Made Of?</h2>
+            <p>Rotary feeders and airlock valves are made of cast iron, carbon steel, stainless steel 304 and 316, and aluminum, with hard chrome, carbide or ceramic on the wear surfaces. Solids wear the housing bore and the rotor tips, and that wear opens the clearance and leaks air.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Valve Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cast Iron</strong></td>
-                    <td class="highlight">Housings and end plates</td>
-                    <td>Rigidity and wear resistance for dry solids</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Rotors and fabricated housings</td>
-                    <td>Strength and weldability</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304 and 316</strong></td>
-                    <td class="highlight">Housings and rotors</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Small housings</td>
-                    <td>Low weight for low pressure duty</td>
-                </tr>
-                <tr>
-                    <td><strong>Hard Chrome, Carbide or Ceramic</strong></td>
-                    <td class="highlight">Bore and rotor tip surface</td>
-                    <td>Wear resistance against abrasive solids</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Rotary Feeders and Airlock Valves Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Cast Iron</h3>
+                    <p>Cast iron combines rigidity with wear resistance in dry solids. Valve housings and end plates use this metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel contributes strength and weldability to rotors and fabricated housings. The unused 305 mm (12 in) Sprout Waldron valve in our inventory is a carbon steel unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304 and 316</h3>
+                    <p>Stainless steel 304 and 316 resist corrosion and present a cleanable surface to the product. Two of our listed feeders use grade 316, and the airlock carries it on the body and all wetted parts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum lowers the weight of a small valve housing. The metal serves rotary valves that hold a low pressure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Hard Chrome, Carbide or Ceramic</h3>
+                    <p>Hard chrome, carbide and ceramic surfaces protect the bore and rotor tips from abrasive solids. The harder face preserves the clearance that forms the airlock.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1692,46 +1745,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="rotors">
     <div class="container">
         <div class="section-header">
-            <h2>Rotary Valve Rotor Types</h2>
-            <p>International Process Plants notes rotor details where a listing includes them, such as recessed vanes. Rotor design balances air leakage, product release and wear.</p>
+            <h2>What Are the Types of Rotary Valve Rotors?</h2>
+            <p>The types of rotary valve rotors are open end, closed end, adjustable tip, flexible tip and shallow or rounded pocket designs. Each rotor sets its own balance between air leakage, product release and wear, so the bulk material and the pressure differential decide the choice.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Rotor Type</th>
-                    <th>Design</th>
-                    <th>Behavior in Service</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Open End</strong></td>
-                    <td class="highlight">Vanes welded to the shaft without side plates</td>
-                    <td>Simple to clean, with solids in contact with the end plates</td>
-                </tr>
-                <tr>
-                    <td><strong>Closed End</strong></td>
-                    <td class="highlight">Side plates enclose the vanes</td>
-                    <td>Stiffer, and keeps solids off the end plates</td>
-                </tr>
-                <tr>
-                    <td><strong>Adjustable Tip</strong></td>
-                    <td class="highlight">Replaceable tips bolt to the vanes</td>
-                    <td>Restores the clearance as the tips wear</td>
-                </tr>
-                <tr>
-                    <td><strong>Flexible Tip</strong></td>
-                    <td class="highlight">Rubber or polymer tips wipe the bore</td>
-                    <td>Lower air leakage at moderate temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Shallow or Rounded Pocket</strong></td>
-                    <td class="highlight">Reduced pocket depth</td>
-                    <td>Releases sticky powder at a lower rate per turn</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Types of Rotary Valve Rotors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-asterisk"></i></div>
+                    <h3>Open End Rotor</h3>
+                    <p>An open end rotor carries vanes welded straight to the shaft, with no side plates. The pockets are simple to clean, and the solids touch the end plates of the housing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
+                    <h3>Closed End Rotor</h3>
+                    <p>A closed end rotor encloses its vanes between two side plates. The plates stiffen the rotor and keep solids away from the housing end plates.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Adjustable Tip Rotor</h3>
+                    <p>An adjustable tip rotor bolts replaceable tips to its vanes. Moving the tips outward restores the clearance after they wear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wave-square"></i></div>
+                    <h3>Flexible Tip Rotor</h3>
+                    <p>A flexible tip rotor wipes the bore with rubber or polymer tips. The contact lowers air leakage at moderate temperature.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Shallow or Rounded Pocket Rotor</h3>
+                    <p>A shallow or rounded pocket rotor releases sticky powder because the pocket has less depth and no sharp corner. Each turn delivers a lower volume. Recessed vanes appear on our stainless steel airlock.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1739,46 +1788,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Rotary Feeders and Airlock Valves</h2>
-            <p>International Process Plants matches the chain drive, motor and access door on these rotary valves to the safety and electrical rules that cover them, and the plant's own dust hazard review decides whether the combustible dust standards apply. OSHA rules cover guarding and energy isolation, NFPA 70 covers the motor circuit, and NFPA 69 and NFPA 660 cover explosion protection where the bulk material is a combustible dust.</p>
+            <h2>Which Codes and Standards Apply to <span>Rotary Feeders</span> and Airlock Valves?</h2>
+            <p>The codes and standards applying to rotary feeders and airlock valves are OSHA 29 CFR 1910.219, OSHA 29 CFR 1910.147, NFPA 70, NFPA 69 and NFPA 660. The OSHA rules cover guarding and energy isolation, and the plant's own dust hazard review decides whether the two combustible dust standards apply.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Chain drive on the stainless steel 316 airlock and chain and sprocket drive on the Sprout Waldron feeder valve</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219(f)(3): sprockets and chains</td>
-                    <td>Enclosed sprocket wheels and chains, unless they run more than 7 ft above the floor or platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Hinged side access door for cleaning and valve removal</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147: control of hazardous energy (lockout/tagout)</td>
-                    <td>Isolation of the drive before the door opens for servicing, so the rotor cannot start unexpectedly</td>
-                </tr>
-                <tr>
-                    <td><strong>Magnetek motor, 0.746 kW (1 HP), 460 V, 60 Hz</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means for the feeder motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary airlock between two pressure zones, where the solids form a combustible dust</strong></td>
-                    <td class="highlight">NFPA 69, Standard on Explosion Prevention Systems</td>
-                    <td>Rotor and clearance criteria for a valve used as an explosion isolation device; none of the listings states an isolation rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotary feeder handling combustible powders or granules</strong></td>
-                    <td class="highlight">NFPA 660, Standard for Combustible Dusts and Particulate Solids (2025)</td>
-                    <td>A dust hazard analysis of the process that includes the feeder and its connected vessels</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Rotary Feeders and Airlock Valves?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-link"></i></div>
+                    <h3>OSHA 29 CFR 1910.219(f)(3): Sprockets and Chains</h3>
+                    <p>OSHA 29 CFR 1910.219(f)(3) requires enclosed sprocket wheels and chains unless they run more than 7 ft above the floor or platform. The rule covers the chain drive on the stainless steel 316 airlock and the chain and sprocket drive on the Sprout Waldron feeder valve.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout/Tagout</h3>
+                    <p>OSHA 29 CFR 1910.147 controls hazardous energy during servicing. The plant isolates the drive before the hinged side access door opens, so the rotor stays still during cleaning and valve removal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70, Article 430: Feeder Motor Circuit</h3>
+                    <p>NFPA 70, the National Electrical Code, covers motors, motor circuits and controllers in Article 430. The 0.746 kW (1 HP), 460 V, 60 Hz Magnetek motor on the airlock needs branch-circuit conductors, overload protection and a disconnecting means.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 69: Explosion Prevention</h3>
+                    <p>NFPA 69 sets rotor and clearance criteria for a rotary valve that acts as an explosion isolation device. The standard matters where an airlock separates two pressure zones and the solids form a combustible dust. None of our listings states an isolation rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>NFPA 660: Combustible Dust</h3>
+                    <p>NFPA 660, the 2025 Standard for Combustible Dusts and Particulate Solids, calls for a dust hazard analysis of the process. The analysis includes the rotary feeder and the vessels connected to it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1786,8 +1831,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Rotary Feeders</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver rotary feeders ready for production. Bulk solids buyers compare six points: a smaller valve budget, feeders ready to ship, Premier Pneumatics and Sprout Waldron makes, stainless steel 316 and carbon steel bodies, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Rotary Feeders</span> from International Process Plants?</h2>
+            <p>The reasons to buy used rotary feeders from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1835,8 +1880,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Rotary Feeder</span> Works</h2>
-            <p>Buying a used rotary feeder from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Rotary Feeder</span> Work?</h2>
+            <p>Purchasing a used rotary feeder works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1871,7 +1916,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Rotary Feeder or Airlock Valve? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Rotary Feeder?</h2>
         <p>Send International Process Plants the diameter, body material and pressure differential requirements. Our team will match the specifications against rotary feeders currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1881,8 +1926,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Rotary Feeders</span></h2>
-            <p>International Process Plants supplies used rotary feeders to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Rotary Feeders</span>?</h2>
+            <p>The industries that buy used rotary feeders are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1900,12 +1945,60 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Drop-Through, Side-Entry and Blow-Through Rotary Valves?</h2>
+            <p>The difference between drop-through, side-entry and blow-through rotary valves is the path the solids take. A drop-through valve aligns its inlet above its outlet, a side entry rotary airlock offsets the inlet so each pocket fills partway, and a blow-through valve mounts in the conveying line and empties its pockets with the conveying gas.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Drop-Through</th>
+                    <th>Side-Entry</th>
+                    <th>Blow-Through</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Inlet and Outlet</strong></td>
+                    <td class="highlight">Vertically aligned, normally the same size</td>
+                    <td>Inlet offset from the vertical flow line</td><td>Top inlet, with gas connections at the two ends of the housing</td>
+                </tr>
+                <tr>
+                    <td><strong>Pocket Filling</strong></td>
+                    <td class="highlight">Solids fall straight into the open pocket</td>
+                    <td>Partial filling, which limits shearing of particles between rotor and housing</td><td>Solids fall straight into the open pocket</td>
+                </tr>
+                <tr>
+                    <td><strong>Discharge</strong></td>
+                    <td class="highlight">Gravity, through the bottom outlet</td>
+                    <td>Gravity, through an offset outlet</td><td>Conveying gas sweeps the pocket into the line</td>
+                </tr>
+                <tr>
+                    <td><strong>Position</strong></td>
+                    <td class="highlight">Under a hopper, receiver or dryer outlet, such as the discharge of <a href="https://internationalprocessplants.com/process-equipment/dryer/fluid-bed-dryer/">used fluid bed dryers</a></td>
+                    <td>Under a hopper that holds pellets or granules</td><td>Directly in the pneumatic conveying line</td>
+                </tr>
+                <tr>
+                    <td><strong>Solids Handled</strong></td>
+                    <td class="highlight">Free-flowing powders and granules</td>
+                    <td>Pellets and other coarse particles prone to shearing</td><td>Sticky powders that cling to the rotor pocket</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Rotary Feeders vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used rotary feeder with a new OEM build below on cost, delivery, diameters, body materials and drives.</p>
+            <h2>How Do <span>Used Rotary Feeders</span> Compare with New Ones?</h2>
+            <p>Used rotary feeders cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the diameters, body materials and drives already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1961,8 +2054,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Rotary Feeders</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used rotary feeders from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Rotary Feeders</span>?</h2>
+            <p>Buyers ask about used rotary feeder stock, savings, condition, delivery, sourcing, working principle, specifications and codes. The answers below cover the stainless steel 316 airlock valve, the Premier Pneumatics feeder and the Sprout Waldron feeder valve.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2033,7 +2126,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Rotary Feeder?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the diameter, body material and pressure differential, and our team will respond with pricing and matching rotary feeders.</p>
+        <p>Send us the diameter, body material and pressure differential, and our team will respond with pricing and matching rotary feeders. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/rotary" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Rotary Feeder Inventory</a>
@@ -2386,6 +2479,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

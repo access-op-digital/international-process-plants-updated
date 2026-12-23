@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1568,8 +1627,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1597,102 +1656,92 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Plate and Frame vs <span>Recessed Chamber Filter Presses</span></h2>
-            <p>International Process Plants stocks both chamber designs, and the way each press forms its chamber sets the cake thickness, the filter media and the discharge method. A plate and frame filter press alternates flat filter plates with hollow frames, so the frame thickness sets the cake depth and the cloth or filter sheet on each plate does the filtering, while a recessed chamber filter press forms each chamber from the dished faces of two adjoining plates and drops the cake when the plates separate. Plate and frame filters suit clarification and polishing duty where the liquid is the product, and recessed chamber presses suit dewatering duty where the filter cake is the product or the waste stream.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Plate and Frame Filter Press</th>
-                    <th>Recessed Chamber Filter Press</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Chamber</strong></td>
-                    <td class="highlight">A hollow frame clamped between two flat plates</td>
-                    <td>The recessed faces of two adjoining plates</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Media</strong></td>
-                    <td class="highlight">Filter cloths, filter paper or filter sheets laid over each plate</td>
-                    <td>Filter cloths fitted over each recessed plate</td>
-                </tr>
-                <tr>
-                    <td><strong>Cake Discharge</strong></td>
-                    <td class="highlight">Frames lifted out or the pack opened and the cake removed by hand</td>
-                    <td>Plates shifted apart, manually or by automatic plate shifters, so the cake falls by gravity</td>
-                </tr>
-                <tr>
-                    <td><strong>Membrane Squeeze</strong></td>
-                    <td class="highlight">Not part of the plate and frame design</td>
-                    <td>Available on membrane presses such as the Hoesch FP1200 and the Eberhard Hoesch 461406</td>
-                </tr>
-                <tr>
-                    <td><strong>Plate Sizes in Stock</strong></td>
-                    <td class="highlight">178 mm (7 in) to 1,000 mm (39.4 in)</td>
-                    <td>457 mm (18 in) to 1,500 mm (59.1 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Filtration Area in Stock</strong></td>
-                    <td class="highlight">1.3 m² (14 ft²) to 47.8 m² (515 ft²)</td>
-                    <td>2.46 m² (26.5 ft²) to 330 m² (3,557 ft²)</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Filter Presses</h2>
-            <p>International Process Plants offers plate and frame, recessed chamber and membrane filter presses. The way each chamber forms separates these three types, and polishing and automatic presses extend them.</p>
+            <h2>What Types of <span>Filter Presses</span> Are in Stock?</h2>
+            <p>The types of filter presses in stock are plate and frame, recessed chamber, membrane, polishing and automatic filter presses. The way each chamber forms separates the plate and frame, recessed and membrane designs, while polishing presses change the media and automatic presses change how the plates open.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Filter Press Type</th>
-                    <th>Chamber Design</th>
-                    <th>Operation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Plate and Frame Filter Press</strong></td>
-                    <td class="highlight">Flat plates alternating with hollow frames</td>
-                    <td>Frame thickness sets the cake thickness; washing and drying in one closed vessel is the work of our <a href="https://internationalprocessplants.com/process-equipment/filter/nutsche/">used nutsche filters</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Recessed Chamber Filter Press</strong></td>
-                    <td class="highlight">Recessed plate faces that meet to form the chamber</td>
-                    <td>Cake falls out as the plates part</td>
-                </tr>
-                <tr>
-                    <td><strong>Membrane Filter Press</strong></td>
-                    <td class="highlight">Flexible membrane on the plate face</td>
-                    <td>Inflates after filtration and squeezes more liquid from the cake</td>
-                </tr>
-                <tr>
-                    <td><strong>Polishing Filter Press</strong></td>
-                    <td class="highlight">Thin plates with filter sheets, as on the Schenk F1-1000/125</td>
-                    <td>Clarifies liquids low in solids, as do our <a href="https://internationalprocessplants.com/process-equipment/filter/pressure-leaf/">used pressure leaf filters</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Automatic Filter Press</strong></td>
-                    <td class="highlight">Powered plate shifter on a sidebar or overhead beam</td>
-                    <td>Opens the plates in sequence without manual handling</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-plate-and-frame" aria-controls="type-plate-and-frame" aria-selected="true" class="active">Plate and Frame Filter Press</button>
+            <button type="button" role="tab" id="tab-type-recessed-chamber" aria-controls="type-recessed-chamber" aria-selected="false" tabindex="-1">Recessed Chamber Filter Press</button>
+            <button type="button" role="tab" id="tab-type-membrane" aria-controls="type-membrane" aria-selected="false" tabindex="-1">Membrane Filter Press</button>
+            <button type="button" role="tab" id="tab-type-polishing" aria-controls="type-polishing" aria-selected="false" tabindex="-1">Polishing Filter Press</button>
+            <button type="button" role="tab" id="tab-type-automatic" aria-controls="type-automatic" aria-selected="false" tabindex="-1">Automatic Filter Press</button>
+        </div>
+        <div class="ty-panel active" id="type-plate-and-frame" role="tabpanel" aria-labelledby="tab-type-plate-and-frame">
+            <div class="ty-photo"><img src="/assets/types/filter-plate-and-frame/plate-and-frame.webp" alt="Used Shriver size 12 plate and frame filter press with polypropylene plates on a carbon steel skeleton" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Plate and Frame Filter Press</h3>
+                <details class="ty-more">
+                    <summary>A plate and frame filter press alternates flat plates with hollow frames. The frame thickness sets the cake thickness, and the operator lifts the cake out by hand. Our plate and frame presses include Seitz, Perrin, Shriver, Sperry and Carlson units.</summary>
+                    <div class="ty-rest">
+                        <p>Plate and frame presses in this range:</p>
+                        <ul><li>Shriver size 12 with 14 plates, 13 frames and 2.6 m² (28 ft²)</li><li>Perrin 800-P25-50-37-17MNLS with 33 m² (355 ft²), rated 6.89 bar (100 psi)</li><li>Seitz 40/60 with 400 mm (15.7 in) plates and 5.15 m² (55.4 ft²)</li><li>Sperry 47 with 47.8 m² (515 ft²)</li></ul>
+                        <p>Our <a href="https://internationalprocessplants.com/process-equipment/filter/nutsche/">used nutsche filters</a> wash and dry the cake in one closed vessel.</p>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ptype" data-v="pf">View Plate and Frame Presses</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-recessed-chamber" role="tabpanel" aria-labelledby="tab-type-recessed-chamber">
+            <div class="ty-photo"><img src="/assets/types/filter-plate-and-frame/recessed-chamber.webp" alt="Used JWI recessed chamber filter press with white polypropylene plates in a red steel skeleton" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Recessed Chamber Filter Press</h3>
+                <details class="ty-more">
+                    <summary>A recessed chamber filter press forms each chamber where two dished plate faces meet. A cloth covers every plate, and the cake falls out as the plates part. We stock recessed presses from JWI, US Filter, Andritz, Durco and Rittershaus &amp; Blecher.</summary>
+                    <div class="ty-rest">
+                        <p>Recessed chamber presses run from small to large:</p>
+                        <ul><li>Durco EP470/32-25 with 470 mm (18.5 in) plates and 11 m² (118 ft²)</li><li>Andritz pair with 1,001 mm (39.4 in) plates and 49.4 m² (532 ft²) each</li><li>JWI press with 42 plates and 119 m² (1,281 ft²)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ptype" data-v="recessed">View Recessed Chamber Presses</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-membrane" role="tabpanel" aria-labelledby="tab-type-membrane">
+            <div class="ty-photo"><img src="/assets/types/filter-plate-and-frame/membrane.webp" alt="Used Edwards and Jones A.O.H.C.1212 membrane filter press with polypropylene plates hanging from an overhead beam" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Membrane Filter Press</h3>
+                <details class="ty-more">
+                    <summary>A membrane filter press carries a flexible membrane on the plate face. Air or water inflates the membrane after filtration and squeezes more liquid from the cake. We stock membrane presses from Hoesch, Netzsch, Faure and Edwards and Jones.</summary>
+                    <div class="ty-rest">
+                        <p>Membrane presses and their filtration areas:</p>
+                        <ul><li>Edwards and Jones A.O.H.C.1212 with 98 m² (1,055 ft²)</li><li>Hoesch 461406 with 135 m² (1,448 ft²), rated 16 bar (232 psi)</li><li>Hoesch FP1000 with 46 plates and 68.6 m² (738 ft²)</li><li>Netzsch press with 51 plates and 61.2 m² (659 ft²)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ptype" data-v="membrane">View Membrane Filter Presses</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-polishing" role="tabpanel" aria-labelledby="tab-type-polishing">
+            <div class="ty-photo"><img src="/assets/types/filter-plate-and-frame/polishing.webp" alt="Used Schenk F1-1000/125 polishing filter press with stainless steel plates and a walkway platform" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Polishing Filter Press</h3>
+                <details class="ty-more">
+                    <summary>A polishing filter press packs thin plates with filter sheets between them. The sheets catch the last fine particles from liquids that are low in solids. We stock Schenk F1 polishing presses in stainless steel 316 and a Hercules press.</summary>
+                    <div class="ty-rest">
+                        <p>Polishing presses in our listings:</p>
+                        <ul><li>Schenk F1-1000/125 with 199 plates and 188 m² (2,019 ft²)</li><li>Schenk F1-1000/85 with 111 plates and 104 m² (1,119 ft²)</li><li>Hercules press with 48 plates and 13 m² (140 ft²)</li></ul>
+                        <p>Our <a href="https://internationalprocessplants.com/process-equipment/filter/pressure-leaf/">used pressure leaf filters</a> also clarify liquids low in solids.</p>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="ptype" data-v="polish">View Polishing Filter Presses</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-automatic" role="tabpanel" aria-labelledby="tab-type-automatic">
+            <div class="ty-photo"><img src="/assets/types/filter-plate-and-frame/automatic.webp" alt="Used US Filter 1500N32-88-175SYLC automatic filter press with sidebar mounted plates" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Automatic Filter Press</h3>
+                <details class="ty-more">
+                    <summary>An automatic filter press opens its plates in sequence with a powered shifter on a sidebar or overhead beam. The cake drops without manual plate handling. We list presses with automatic plate shifting in recessed chamber and membrane designs.</summary>
+                    <div class="ty-rest">
+                        <p>Automatic features recorded on the US Filter 1500N32-88-175SYLC:</p>
+                        <ul><li>Automatic plate shifter, cloth washer and drip trays</li><li>Light curtain and Bombay doors</li><li>Filtration area of 330 m² (3,557 ft²)</li><li>Cake volume of 4.96 m³ (175 ft³)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="shift" data-v="auto">View Automatic Filter Presses</button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1700,61 +1749,57 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Filter Press</h2>
-            <p>International Process Plants describes a filter press by its skeleton, plate pack and closing system. Skeletons and plate packs also appear as separate listings, so a plant can replace one part of a press.</p>
+            <h2>What Are the Components of a <span>Filter Press</span>?</h2>
+            <p>The components of a filter press are the skeleton, filter plates, filter chambers, filter cloths, feed port, hydraulic closure, plate shifter and filtrate discharge. Skeletons and plate packs also appear as separate listings, so a plant can replace one part of a press.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Skeleton</strong></td>
-                    <td class="highlight">Holds the plate pack between a fixed head and a moving head</td>
-                    <td>Carbon steel, 304 and 316L stainless steel frames</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Plates</strong></td>
-                    <td class="highlight">Form the chambers and carry the filter cloth</td>
-                    <td>Sizes from 178 mm (7 in) to 1,500 mm (59.1 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Chambers</strong></td>
-                    <td class="highlight">Collect the solids as filter cake</td>
-                    <td>Cake volumes from 0.017 m³ (0.6 ft³) to 4.96 m³ (175 ft³)</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Cloths</strong></td>
-                    <td class="highlight">Hold the cake while the filtrate drains behind them</td>
-                    <td>Matched to the plate size and slurry</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Port</strong></td>
-                    <td class="highlight">Fills the chambers with slurry</td>
-                    <td>Center, top and bottom feed</td>
-                </tr>
-                <tr>
-                    <td><strong>Hydraulic Closure</strong></td>
-                    <td class="highlight">Clamps the plate pack against the feed pressure</td>
-                    <td>Closing pressures such as 228 bar (3,300 psi) and 270 bar (3,916 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Plate Shifter</strong></td>
-                    <td class="highlight">Separates the plates for cake discharge</td>
-                    <td>Manual and automatic shifting</td>
-                </tr>
-                <tr>
-                    <td><strong>Filtrate Discharge</strong></td>
-                    <td class="highlight">Drains the clear liquid from the plate corners</td>
-                    <td>Corner and four corner discharge</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Filter Press?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-columns"></i></div>
+                    <h3>Skeleton</h3>
+                    <p>The skeleton holds the plate pack between a fixed head and a moving head. Carbon steel, 304 and 316L stainless steel frames appear in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Filter Plates</h3>
+                    <p>The filter plates form the chambers and carry the filter cloth. Plate sizes in stock run from 178 mm (7 in) to 1,500 mm (59.1 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Filter Chambers</h3>
+                    <p>The filter chambers collect the solids as filter cake. Listed cake volumes range from 0.017 m³ (0.6 ft³) to 4.96 m³ (175 ft³) per press.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-scroll"></i></div>
+                    <h3>Filter Cloths</h3>
+                    <p>The filter cloths hold the cake while the filtrate drains behind them. Plate size and slurry decide the cut and the weave of each cloth.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-in-alt"></i></div>
+                    <h3>Feed Port</h3>
+                    <p>The feed port fills the chambers with slurry. Center, top and bottom feed layouts are all represented among our presses.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Hydraulic Closure</h3>
+                    <p>The hydraulic closure clamps the plate pack against the feed pressure. Listed closing pressures include 228 bar (3,300 psi) on the JWI press and 270 bar (3,916 psi) on the Hoesch FP1200.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Plate Shifter</h3>
+                    <p>The plate shifter separates the plates for cake discharge. We list presses with manual shifting and presses with automatic shifters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Filtrate Discharge</h3>
+                    <p>The filtrate discharge drains clear liquid from the plate corners. Corner and four corner discharge layouts appear across the stock.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1762,41 +1807,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Filter Plate Materials of Construction</h2>
-            <p>International Process Plants supplies filter presses with polypropylene, stainless steel, aluminum and rubber-lined plates. The plate faces the slurry, so its material limits the pressure, temperature and chemistry of the press.</p>
+            <h2>What Materials Are <span>Filter Press</span> Plates Made Of?</h2>
+            <p>Filter press plates are made of polypropylene, stainless steel, aluminum or rubber-lined steel. The plate faces the slurry on every cycle, so its material limits the pressure, temperature and chemistry the press can handle.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Plate Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Use</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Light, with broad resistance to acids and alkalis at moderate temperature</td>
-                    <td>The leading plate material in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">High temperature strength and polished, cleanable surfaces</td>
-                    <td>Grades 304, 316 and 321</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Low weight with good heat transfer, for neutral slurries</td>
-                    <td>Aluminum plates</td>
-                </tr>
-                <tr>
-                    <td><strong>Rubber-Lined Steel</strong></td>
-                    <td class="highlight">A corrosion and abrasion barrier over a strong core</td>
-                    <td>Rubber-lined plates</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Filter Press Plates Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene keeps the plate light and resists acids and alkalis at moderate temperature. It is the leading plate material in our filter press listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel holds its strength at high temperature and polishes to a cleanable surface. Listed plates use grades 304, 316 and 321.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum combines low weight with good heat transfer in neutral slurries. The Seitz 60 and Carlson plate and frame presses in our stock carry aluminum plates.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Rubber-Lined Steel</h3>
+                    <p>Rubber-lined steel places a corrosion and abrasion barrier over a strong core. The Von Roll membrane press we list has rubber-lined plates.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1804,41 +1845,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="cloths">
     <div class="container">
         <div class="section-header">
-            <h2>Filter Cloth Materials for Filter Presses</h2>
-            <p>International Process Plants matches the plate size and feed type of a press, and the plant selects the cloth for its slurry. Fiber chemistry decides which cloth lasts in acid, alkali or heat.</p>
+            <h2>Which Filter Cloth Materials Do <span>Filter Presses</span> Use?</h2>
+            <p>The filter cloth materials that filter presses use are polypropylene, polyester, nylon and cotton. Fiber chemistry decides how long a cloth lasts in acid, alkali or heat. We match the plate size and feed type of a press, and the plant selects the cloth for its slurry.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cloth Material</th>
-                    <th>Chemical Resistance</th>
-                    <th>Working Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Resists acids and alkalis; weak against strong oxidizers</td>
-                    <td>Smooth fibers that release the cake</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyester</strong></td>
-                    <td class="highlight">Resists acids and oxidizers; weak against hot alkalis</td>
-                    <td>Holds its shape at higher temperature than polypropylene</td>
-                </tr>
-                <tr>
-                    <td><strong>Nylon</strong></td>
-                    <td class="highlight">Resists alkalis; weak against strong acids</td>
-                    <td>High abrasion resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Cotton</strong></td>
-                    <td class="highlight">Suits neutral slurries only</td>
-                    <td>Fibers swell when wet and hold fine particles</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Filter Cloth Materials Do Filter Presses Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene cloth resists acids and alkalis, and strong oxidizers attack it. Its smooth fibers release the cake when the press opens.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Polyester</h3>
+                    <p>Polyester cloth resists acids and oxidizers, and hot alkalis weaken it. The fiber holds its shape at higher temperature than polypropylene.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Nylon</h3>
+                    <p>Nylon cloth resists alkalis and withstands abrasion from hard particles. Strong acids shorten its service life.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+                    <h3>Cotton</h3>
+                    <p>Cotton cloth serves neutral slurries only. The fibers swell when wet, which tightens the weave and holds fine particles.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1846,56 +1883,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Filter Presses</h2>
-            <p>International Process Plants matches each listed filter press attribute to its governing code or standard; the purchase specification, the duty and the local code official decide what a given installation needs. Hydraulic closing, light curtains, explosion-protected motors and food-contact plates each bring their own standard.</p>
+            <h2>Which Codes and Standards Govern <span>Filter Presses</span>?</h2>
+            <p>The codes and standards that govern filter presses are ISO 4413, IEC 61496, NFPA 79, the ATEX Directive with NFPA 70, 21 CFR 177.1520 and two OSHA rules. Hydraulic closing, light curtains, explosion-protected motors and food-contact plates each bring their own standard, and the local code official confirms the final list.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Hydraulic closing systems, such as the 270 bar (3,916 psi) hydraulic rating on the Hoesch FP1200</strong></td>
-                    <td class="highlight">ISO 4413: hydraulic fluid power, general rules and safety requirements</td>
-                    <td>Hydraulic power packs, cylinders and hoses designed and protected against the rated hydraulic pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Light curtains on the US Filter, Andritz, Netzsch and Hoesch presses</strong></td>
-                    <td class="highlight">IEC 61496: electro-sensitive protective equipment</td>
-                    <td>Light curtains of a type and response time that stop plate movement before a person reaches the plate pack</td>
-                </tr>
-                <tr>
-                    <td><strong>Moving plates, plate shifters and closing heads</strong></td>
-                    <td class="highlight">29 CFR 1910.212: general machine guarding</td>
-                    <td>Guards or protective devices at the point of operation and at pinch points</td>
-                </tr>
-                <tr>
-                    <td><strong>Explosion-protected motors, such as EEx d IIB T4 on the Edwards and Jones A.O.H.C.1212 and Ex II 2G on the Begerow Beco-Integra 600/2 EC</strong></td>
-                    <td class="highlight">ATEX Directive 2014/34/EU and NFPA 70 (NEC) Articles 500 and 505</td>
-                    <td>Equipment category, gas group and temperature class matched to the hazardous area classification at the plant</td>
-                </tr>
-                <tr>
-                    <td><strong>Control panels and power packs</strong></td>
-                    <td class="highlight">NFPA 79: electrical standard for industrial machinery</td>
-                    <td>Machine wiring, emergency stop circuits and control enclosures built for the supply voltage</td>
-                </tr>
-                <tr>
-                    <td><strong>Polypropylene filter plates and frames in food and beverage duty</strong></td>
-                    <td class="highlight">21 CFR 177.1520: olefin polymers</td>
-                    <td>Plate resin that meets the FDA food-contact limits for polypropylene</td>
-                </tr>
-                <tr>
-                    <td><strong>Stored hydraulic and electrical energy</strong></td>
-                    <td class="highlight">29 CFR 1910.147: control of hazardous energy</td>
-                    <td>Lockout of the power pack and release of closing pressure before cloth changes or plate work</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Filter Presses?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>ISO 4413: Hydraulic Closing Systems</h3>
+                    <p>ISO 4413 sets general rules and safety requirements for hydraulic fluid power. Power packs, cylinders and hoses are designed and protected against the rated hydraulic pressure, such as 270 bar (3,916 psi) on the Hoesch FP1200.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-eye"></i></div>
+                    <h3>IEC 61496: Light Curtains</h3>
+                    <p>IEC 61496 covers electro-sensitive protective equipment. A light curtain of the correct type and response time stops plate movement before a person reaches the plate pack. US Filter, Andritz, Netzsch and Hoesch presses in our stock list light curtains.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.212: Machine Guarding</h3>
+                    <p>OSHA 29 CFR 1910.212 requires guards or protective devices at the point of operation and at pinch points. Moving plates, plate shifters and closing heads all create such points.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>ATEX 2014/34/EU and NFPA 70: Explosion-Protected Motors</h3>
+                    <p>The ATEX Directive 2014/34/EU and NFPA 70 Articles 500 and 505 match the equipment category, gas group and temperature class to the hazardous area. Listed examples are the EEx d IIB T4 motor on the Edwards and Jones A.O.H.C.1212 and the Ex II 2G rating on the Begerow Beco-Integra 600/2 EC.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 79: Control Panels and Power Packs</h3>
+                    <p>NFPA 79 is the electrical standard for industrial machinery. The standard covers machine wiring, emergency stop circuits and control enclosures built for the supply voltage.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>21 CFR 177.1520: Polypropylene Food Contact</h3>
+                    <p>21 CFR 177.1520 sets the FDA food-contact limits for olefin polymers. The rule covers the resin in polypropylene filter plates and frames on food and beverage duty.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout Before Cloth Changes</h3>
+                    <p>OSHA 29 CFR 1910.147 controls hazardous energy. The power pack is locked out and the closing pressure is released before cloth changes or plate work begin.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1903,8 +1936,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Filter Presses</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver filter presses ready for production. Plants sourcing a used filter press draw six benefits from that depth: lower capital cost, presses ready to ship, makers from Seitz to Hoesch, published plate and pressure data, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Filter Presses</span> from International Process Plants?</h2>
+            <p>The reasons to buy used filter presses from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1953,8 +1986,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Filter Press</span> Works</h2>
-            <p>Buying a used filter press from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Filter Press</span> Work?</h2>
+            <p>Purchasing a used filter press works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1989,7 +2022,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Filter Press? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Filter Press?</h2>
         <p>Send International Process Plants the press type, plate size and filtration area requirements. Our team will match the specifications against filter presses currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1999,8 +2032,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Filter Presses</span></h2>
-            <p>International Process Plants supplies used filter presses to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Filter Presses</span>?</h2>
+            <p>The industries that buy used filter presses are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -2018,12 +2051,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Plate and Frame and a Recessed Chamber <span>Filter Press</span>?</h2>
+            <p>The difference between a plate and frame and a recessed chamber filter press is how each one forms its chamber. A plate and frame press clamps a hollow frame between two flat plates, so the frame sets the cake depth. A recessed chamber press forms the chamber from two dished plate faces and drops the cake when the plates part.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Plate and Frame Filter Press</th>
+                    <th>Recessed Chamber Filter Press</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Chamber</strong></td>
+                    <td class="highlight">A hollow frame clamped between two flat plates</td>
+                    <td>The recessed faces of two adjoining plates</td>
+                </tr>
+                <tr>
+                    <td><strong>Filter Media</strong></td>
+                    <td class="highlight">Filter cloths, filter paper or filter sheets laid over each plate</td>
+                    <td>Filter cloths fitted over each recessed plate</td>
+                </tr>
+                <tr>
+                    <td><strong>Cake Discharge</strong></td>
+                    <td class="highlight">Frames lifted out or the pack opened and the cake removed by hand</td>
+                    <td>Plates shifted apart, manually or by automatic plate shifters, so the cake falls by gravity</td>
+                </tr>
+                <tr>
+                    <td><strong>Membrane Squeeze</strong></td>
+                    <td class="highlight">Not part of the plate and frame design</td>
+                    <td>Available on membrane presses such as the Hoesch FP1200 and the Eberhard Hoesch 461406</td>
+                </tr>
+                <tr>
+                    <td><strong>Plate Sizes in Stock</strong></td>
+                    <td class="highlight">178 mm (7 in) to 1,000 mm (39.4 in)</td>
+                    <td>457 mm (18 in) to 1,500 mm (59.1 in)</td>
+                </tr>
+                <tr>
+                    <td><strong>Filtration Area in Stock</strong></td>
+                    <td class="highlight">1.3 m² (14 ft²) to 47.8 m² (515 ft²)</td>
+                    <td>2.46 m² (26.5 ft²) to 330 m² (3,557 ft²)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Filter Presses vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used filter press with a new OEM build below on cost, delivery, plate sizes, press types and filtration area.</p>
+            <h2>How Do <span>Used Filter Presses</span> Compare with New Ones?</h2>
+            <p>Used filter presses cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the plate sizes, press types and filtration area already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2079,8 +2164,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Filter Presses</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used filter presses from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Filter Presses</span>?</h2>
+            <p>Buyers ask about used filter presses in stock, savings, condition, delivery, membrane squeeze, plate sizes and automatic shifters. The answers below cite the listed Seitz, Hoesch, US Filter and Rittershaus &amp; Blecher presses.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2143,7 +2228,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Filter Press?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the press type, plate size and filtration area, and our team will respond with pricing and matching filter presses.</p>
+        <p>Send us the press type, plate size and filtration area, and our team will respond with pricing and matching filter presses. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/filter/plate-and-frame" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Filter Press Inventory</a>
@@ -2496,6 +2581,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

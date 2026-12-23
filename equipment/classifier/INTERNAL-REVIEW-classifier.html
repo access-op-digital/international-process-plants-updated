@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1504,8 +1563,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1533,108 +1592,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Rotor vs Spiral vs <span>Turbo-Screen Air Classifiers</span></h2>
-            <p>International Process Plants stocks all three air classifier types, and the part that rejects the coarse particles separates them. A rotor classifier uses a spinning classifier wheel, a spiral classifier uses a vortex of air in a flat chamber, and a turbo-screen classifier adds a fine screen to the air stream.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Rotor Classifier</th>
-                    <th>Spiral Classifier</th>
-                    <th>Turbo-Screen Classifier</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Separating Element</strong></td>
-                    <td class="highlight">Rotating classifier wheel</td>
-                    <td>Spiral air vortex in a flat chamber</td><td>Fine screen in a high-velocity air stream</td>
-                </tr>
-                <tr>
-                    <td><strong>Coarse Reject</strong></td>
-                    <td class="highlight">Thrown outward by the wheel to the rejects line</td>
-                    <td>Thrown to the chamber wall and removed by a discharge drive</td><td>Held on the screen and cleared by a rotating air knife</td>
-                </tr>
-                <tr>
-                    <td><strong>Cut Size Set By</strong></td>
-                    <td class="highlight">Rotor speed and air flow</td>
-                    <td>Air flow and guide vane angle</td><td>Screen opening</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Duty</strong></td>
-                    <td class="highlight">Fine cuts on milled powder, often after <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
-                    <td>Splitting milled powder into fine and coarse fractions</td><td>Scalping oversize or dedusting</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Drive</strong></td>
-                    <td class="highlight">15 kW (20.1 HP), rotor up to 3,600 rpm</td>
-                    <td>32 kW (42.9 HP), plus 2 kW (2.7 HP) for coarse discharge</td><td>5.59 kW (7.5 HP) to 7.5 kW (10.1 HP)</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Material</strong></td>
-                    <td class="highlight">Carbon steel</td>
-                    <td>Stainless steel 321</td><td>Stainless steel 304</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Air Classifiers</h2>
-            <p>International Process Plants stocks rotor, spiral and turbo-screen air classifiers. Gravity, inertial and zigzag designs complete the types of air classifiers, and each balances air drag against a different force.</p>
+            <h2>What Types of <span>Air Classifiers</span> Are There?</h2>
+            <p>The types of air classifiers are rotor, spiral, turbo-screen, gravity, inertial and zigzag classifiers. Each balances air drag against a different force, such as the spin of a wheel or the weight of the particle. We stock rotor, spiral and turbo-screen units and source the other three to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Air Classifier Type</th>
-                    <th>Separating Force</th>
-                    <th>How It Cuts</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Gravity Classifier</strong></td>
-                    <td class="highlight">Weight against a rising or crossing air stream</td>
-                    <td>Coarse particles settle while fines travel with the air</td>
-                </tr>
-                <tr>
-                    <td><strong>Inertial Classifier</strong></td>
-                    <td class="highlight">Momentum through a sharp turn in the air path</td>
-                    <td>Coarse particles keep a straight path and fines turn</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotor Classifier</strong></td>
-                    <td class="highlight">Centrifugal force from a spinning wheel</td>
-                    <td>Wheel speed and airflow set the cut size</td>
-                </tr>
-                <tr>
-                    <td><strong>Spiral Classifier</strong></td>
-                    <td class="highlight">Centrifugal force from air spinning in a flat chamber</td>
-                    <td>Fines leave at the center and coarse material at the rim</td>
-                </tr>
-                <tr>
-                    <td><strong>Zigzag Classifier</strong></td>
-                    <td class="highlight">Repeated falls through a folded vertical channel</td>
-                    <td>Each bend separates the stream again</td>
-                </tr>
-                <tr>
-                    <td><strong>Turbo-Screen Classifier</strong></td>
-                    <td class="highlight">Rotor action through a cylindrical screen</td>
-                    <td>Screen openings limit the top size</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-rotor" aria-controls="type-rotor" aria-selected="true" class="active">Rotor Classifier</button>
+            <button type="button" role="tab" id="tab-type-spiral" aria-controls="type-spiral" aria-selected="false" tabindex="-1">Spiral Classifier</button>
+            <button type="button" role="tab" id="tab-type-turbo-screen" aria-controls="type-turbo-screen" aria-selected="false" tabindex="-1">Turbo-Screen Classifier</button>
+            <button type="button" role="tab" id="tab-type-gravity" aria-controls="type-gravity" aria-selected="false" tabindex="-1">Gravity Classifier</button>
+            <button type="button" role="tab" id="tab-type-inertial" aria-controls="type-inertial" aria-selected="false" tabindex="-1">Inertial Classifier</button>
+            <button type="button" role="tab" id="tab-type-zigzag" aria-controls="type-zigzag" aria-selected="false" tabindex="-1">Zigzag Classifier</button>
+        </div>
+        <div class="ty-panel active" id="type-rotor" role="tabpanel" aria-labelledby="tab-type-rotor">
+            <div class="ty-photo"><img src="/assets/types/classifier/rotor.webp" alt="Used Netzsch-Condux CSF 170 HD rotor air classifier in carbon steel on a skid" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotor Classifier</h3>
+                <details class="ty-more">
+                    <summary>A rotor classifier throws coarse particles outward with a spinning wheel while the air carries fines through it. Wheel speed and air flow set the cut size. We stock the Netzsch-Condux CSF 170 HD in carbon steel.</summary>
+                    <div class="ty-rest">
+                        <p>The CSF 170 HD is listed with:</p>
+                        <ul><li>Air flow of 2,000 to 2,600 m³/h (1,177 to 1,530 CFM)</li><li>Rotor speed of up to 3,600 rpm</li><li>15 kW (20.1 HP), 460 V drive</li><li>Hinged door to the classifier wheel</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="rotor">View Rotor Air Classifiers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-spiral" role="tabpanel" aria-labelledby="tab-type-spiral">
+            <div class="ty-photo"><img src="/assets/types/classifier/spiral.webp" alt="Used Hosokawa Alpine A 800 MP spiral air classifier with its main motor and coarse discharge drive" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Spiral Classifier</h3>
+                <details class="ty-more">
+                    <summary>A spiral classifier spins the air in a flat chamber, and centrifugal force makes the cut. Fines leave with the air at the center, and coarse material collects at the rim. We stock the Hosokawa Alpine A 800 MP.</summary>
+                    <div class="ty-rest">
+                        <p>Each A 800 MP listing records:</p>
+                        <ul><li>Stainless steel 321 construction on a baseplate</li><li>Main drive of 32 kW (42.9 HP)</li><li>Coarse discharge drive of 2 kW (2.7 HP)</li><li>Ex-marked motors at 660 V, 50 Hz</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="spiral">View Spiral Air Classifiers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-turbo-screen" role="tabpanel" aria-labelledby="tab-type-turbo-screen">
+            <div class="ty-photo"><img src="/assets/types/classifier/turbo-screen.webp" alt="Used Sweco TS-24S turbo-screen air classifier in stainless steel with a hinged front door on a blue base" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Turbo-Screen Classifier</h3>
+                <details class="ty-more">
+                    <summary>A turbo-screen classifier drives powder through a cylindrical screen in a high-velocity air stream. The screen openings limit the top size, and a rotating air knife clears the oversize. We stock Sweco units in stainless steel 304.</summary>
+                    <div class="ty-rest">
+                        <p>Sweco turbo-screen units in stock:</p>
+                        <ul><li>TS-24S classifiers with 610 mm (24 in) screens at 1,274 m³/h (750 CFM)</li><li>A 762 mm (30 in) classifier at 1,699 m³/h (1,000 CFM)</li><li>Screens as fine as 20 µm on the larger unit</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="screen">View Turbo-Screen Classifiers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-gravity" role="tabpanel" aria-labelledby="tab-type-gravity">
+            <div class="ty-photo"><img src="/assets/types/classifier/gravity.svg" alt="Cutaway drawing of a gravity classifier with powder falling through a crossing air stream into two hoppers" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Gravity Classifier</h3>
+                <details class="ty-more">
+                    <summary>A gravity classifier sets the weight of each particle against a rising or crossing air stream. Coarse particles settle into the near hopper while fines travel on with the air. We source gravity classifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Gravity classifier requests start with:</p>
+                        <ul><li>Powder name and bulk density</li><li>Feed rate</li><li>Target cut size and number of fractions</li><li>Contact material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-inertial" role="tabpanel" aria-labelledby="tab-type-inertial">
+            <div class="ty-photo"><img src="/assets/types/classifier/inertial.svg" alt="Cutaway drawing of an inertial classifier with air turning sharply around a baffle above a coarse hopper" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Inertial Classifier</h3>
+                <details class="ty-more">
+                    <summary>An inertial classifier sends the powder through a sharp turn in the air path. Coarse particles keep a straight path into the hopper, and fines follow the turning air to the outlet. We source inertial classifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>To match an inertial classifier, we ask for:</p>
+                        <ul><li>Particle size range of the feed</li><li>Air flow available from the plant fan</li><li>Solids loading in the air stream</li><li>Abrasiveness of the powder</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-zigzag" role="tabpanel" aria-labelledby="tab-type-zigzag">
+            <div class="ty-photo"><img src="/assets/types/classifier/zigzag.svg" alt="Cutaway drawing of a zigzag classifier with air rising through a folded vertical channel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Zigzag Classifier</h3>
+                <details class="ty-more">
+                    <summary>A zigzag classifier drops the feed through a folded vertical channel against rising air. Each bend separates the stream again, so one pass through the channel repeats the cut at every fold. We source zigzag classifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Zigzag classifier selection depends on:</p>
+                        <ul><li>Cut size and allowed fines in the coarse fraction</li><li>Throughput per hour</li><li>Particle shape and density</li><li>Headroom for the vertical channel</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1642,51 +1698,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Air Classifier</h2>
-            <p>International Process Plants describes air classifiers by separating element, airflow and connection size. A complete circuit adds a feeder, a fines collector and a fan to the classifier body.</p>
+            <h2>What Are the Components of an Industrial <span>Air Classifier</span>?</h2>
+            <p>The components of an industrial air classifier are the feed inlet, the classifying rotor or screen, the air inlet and vanes, the coarse discharge, the fines collector and the fan. The rotor or screen makes the cut, and the remaining parts disperse the powder, move the air and collect both fractions.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Feed Inlet</strong></td>
-                    <td class="highlight">Disperses the powder into the air stream</td>
-                    <td>152 mm (6 in) feed inlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Classifying Rotor or Screen</strong></td>
-                    <td class="highlight">Sets the cut size between fine and coarse particles</td>
-                    <td>Rotor rated to 3,600 rpm and 610 mm (24 in) turbo-screens</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Inlet and Vanes</strong></td>
-                    <td class="highlight">Create the rising or spiral airflow</td>
-                    <td>Spiral air classifiers</td>
-                </tr>
-                <tr>
-                    <td><strong>Coarse Discharge</strong></td>
-                    <td class="highlight">Collects the heavier particles</td>
-                    <td>Coarse reject drive of 2 kW (2.7 HP)</td>
-                </tr>
-                <tr>
-                    <td><strong>Fines Collector</strong></td>
-                    <td class="highlight">Separates the fine powder from the air</td>
-                    <td>Units with a fines cyclone</td>
-                </tr>
-                <tr>
-                    <td><strong>Fan</strong></td>
-                    <td class="highlight">Moves air through the classifier</td>
-                    <td>Flows from 1,274 m³/h (750 CFM) to 4,248 m³/h (2,500 CFM)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Air Classifier?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-in-alt"></i></div>
+                    <h3>Feed Inlet</h3>
+                    <p>The feed inlet disperses the powder into the air stream. Our 762 mm (30 in) Sweco classifier draws its feed through a 152 mm (6 in) suction inlet.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Classifying Rotor or Screen</h3>
+                    <p>The classifying rotor or screen sets the cut size between fine and coarse particles. The Netzsch-Condux rotor turns at up to 3,600 rpm, and the Sweco TS-24S units carry 610 mm (24 in) screens.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Air Inlet and Vanes</h3>
+                    <p>The air inlet and vanes create the rising or spiral air flow inside the chamber. Vane angle changes the spin of the air and, with it, the cut.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+                    <h3>Coarse Discharge</h3>
+                    <p>The coarse discharge collects the heavier particles and moves them out of the chamber. A separate 2 kW (2.7 HP) drive turns this part on the Hosokawa Alpine A 800 MP.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Fines Collector</h3>
+                    <p>The fines collector separates the fine powder from the air. A cyclone performs that step on the British Rema AJ 100 Minisplit, and we list separate carbon steel cyclones.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Fan</h3>
+                    <p>The fan moves air through the classifier and its collector. Listed air flows start at 1,274 m³/h (750 CFM) on the Sweco TS-24S and reach 4,248 m³/h (2,500 CFM) on a cyclone.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1694,46 +1746,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Air Classifier Construction and Wear Lining Materials</h2>
-            <p>International Process Plants lists classifiers in carbon steel and in stainless steel 304, 316 and 321. Powder hardness controls wear, so the lining deserves the same attention as the housing.</p>
+            <h2>What Construction and Wear Lining Materials Do <span>Air Classifiers</span> Use?</h2>
+            <p>Air classifiers use carbon steel and stainless steel as construction materials, with alumina ceramic, tungsten carbide and polyurethane as wear lining materials. Powder hardness controls wear, so the lining deserves the same attention as the housing. Our listed units are built in carbon steel and in stainless steel 304, 316 and 321.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Classifier Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Housings and stands</td>
-                    <td>Strength for powder that tolerates iron contact</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Housings, cyclones and rotors</td>
-                    <td>Corrosion resistance and low product contamination</td>
-                </tr>
-                <tr>
-                    <td><strong>Alumina Ceramic</strong></td>
-                    <td class="highlight">Lining of housings, cones and cyclones</td>
-                    <td>High sliding wear resistance with no iron contact</td>
-                </tr>
-                <tr>
-                    <td><strong>Tungsten Carbide</strong></td>
-                    <td class="highlight">Rotor blade facing</td>
-                    <td>Hardness with better impact strength than ceramic</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyurethane</strong></td>
-                    <td class="highlight">Lining and chutes</td>
-                    <td>Impact resistance at low temperature</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Construction and Wear Lining Materials Do Air Classifiers Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel provides strength for housings and stands where the powder tolerates iron contact. The Netzsch-Condux CSF 170 HD is a carbon steel unit on a skid.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and keeps product contamination low. Our Sweco units use grade 304, the British Rema units use 316 and the Hosokawa Alpine units use 321.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Alumina Ceramic</h3>
+                    <p>Alumina ceramic resists sliding wear and keeps iron out of the powder. The tiles line housings, cones and cyclones.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Tungsten Carbide</h3>
+                    <p>Tungsten carbide combines hardness with better impact strength than ceramic. Rotor blades carry it as a facing on the edges that meet the powder.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyurethane</h3>
+                    <p>Polyurethane absorbs impact at low temperature. Linings and chutes in this material protect the steel behind them from falling coarse particles.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1741,46 +1789,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Powder Properties in Air Classification</h2>
-            <p>International Process Plants publishes airflow and screen data that a plant can compare with its powder. A trial on the actual powder confirms the cut size and the yield.</p>
+            <h2>Which Powder Properties Affect Air Classification?</h2>
+            <p>The powder properties that affect air classification are particle density, cohesion, abrasiveness, moisture and particle shape. Each one shifts the cut size or the wear rate of the machine. A trial on the actual powder confirms the cut size and the yield before the plant fixes the rotor speed and air flow.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Powder Property</th>
-                    <th>Behavior in the Classifier</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Particle Density</strong></td>
-                    <td class="highlight">Dense particles report to the coarse stream at a smaller size</td>
-                    <td>Rotor speed and airflow setting</td>
-                </tr>
-                <tr>
-                    <td><strong>Cohesive Fines</strong></td>
-                    <td class="highlight">Form clusters that act like coarse particles</td>
-                    <td>Dispersion plate or high shear feed</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive Mineral</strong></td>
-                    <td class="highlight">Wears the rotor and cone</td>
-                    <td>Ceramic or carbide lining</td>
-                </tr>
-                <tr>
-                    <td><strong>Moist Powder</strong></td>
-                    <td class="highlight">Sticks to the walls and rotor</td>
-                    <td>Heated or dry air supply</td>
-                </tr>
-                <tr>
-                    <td><strong>Flake or Fiber Shape</strong></td>
-                    <td class="highlight">Rides the air farther than a round particle</td>
-                    <td>Adjusted cut size from a trial</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Powder Properties Affect Air Classification?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Particle Density</h3>
+                    <p>Particle density moves the cut size, because dense particles report to the coarse stream at a smaller diameter. Rotor speed and air flow settings correct for it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Cohesive Fines</h3>
+                    <p>Cohesive fines form clusters that act like coarse particles. A dispersion plate or a high shear feed separates the clusters ahead of the cut.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-mountain"></i></div>
+                    <h3>Abrasive Mineral</h3>
+                    <p>Abrasive mineral wears the rotor and the cone. A ceramic or carbide lining protects both parts and holds the clearances that set the cut.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Moist Powder</h3>
+                    <p>Moist powder sticks to the walls and the rotor. A heated or dry air supply keeps the particles free flowing inside the chamber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Flake or Fiber Shape</h3>
+                    <p>Flakes and fibers ride the air farther than round particles of equal weight. The plant adjusts the target cut size after a trial.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1788,51 +1832,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Air Classifiers</h2>
-            <p>International Process Plants matches each code below to the listed attribute it governs, and the powder, the installation and the local authority set the final requirements. Combustible powder, vessel pressure, motor location and dust in the work area are the four conditions that bring these rules into force on an air classifier.</p>
+            <h2>Which Codes and Standards Apply to <span>Air Classifiers</span>?</h2>
+            <p>Air classifiers come under these codes and standards, which apply by listed attribute: NFPA 660, ASME Section VIII, OSHA 29 CFR 1910.307, 1910.147 and 1910.1000, and ISO 9276-4. Combustible powder, vessel pressure, motor location and dust in the work area bring them into force, and the local authority sets the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air classifiers that handle combustible powder</strong></td>
-                    <td class="highlight">NFPA 660 (2025)</td>
-                    <td>Fire, flash fire and explosion hazards of combustible dusts and particulate solids, with a dust hazard analysis for existing and new processes under Chapter 7</td>
-                </tr>
-                <tr>
-                    <td><strong>3.45 bar (50 psi) rating on the Sweco TS-24S units</strong></td>
-                    <td class="highlight">ASME BPVC Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection, testing and certification of pressure vessels above 15 psig (1.03 barg); the 0.689 bar (10 psi) Sweco unit falls below that pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Ex-marked motors on the Hosokawa Alpine A 800 MP units</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.307</td>
-                    <td>Electric equipment in hazardous (classified) locations, marked for class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Classifier wheel, air knife and coarse discharge drives</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147</td>
-                    <td>Lockout of hazardous energy during servicing and maintenance</td>
-                </tr>
-                <tr>
-                    <td><strong>Fine powder in the work area</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.1000, Table Z-1</td>
-                    <td>Exposure limits of 15 mg/m³ total dust and 5 mg/m³ respirable fraction for particulates not otherwise regulated</td>
-                </tr>
-                <tr>
-                    <td><strong>Cut size and split between fine and coarse fractions</strong></td>
-                    <td class="highlight">ISO 9276-4:2001</td>
-                    <td>Mathematical background for characterizing a classification process from particle size analysis results</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Air Classifiers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 660: Combustible Powder</h3>
+                    <p>NFPA 660 (2025) addresses the fire, flash fire and explosion hazards of combustible dusts and particulate solids. Under Chapter 7, existing and new processes need a dust hazard analysis, and an air classifier that handles combustible powder is part of it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII: Pressure Rating</h3>
+                    <p>ASME BPVC Section VIII, Division 1 covers the design, fabrication, inspection, testing and certification of pressure vessels above 15 psig (1.03 barg). The Sweco TS-24S units carry a 3.45 bar (50 psi) rating, and the 0.689 bar (10 psi) Sweco unit falls below that pressure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>OSHA 29 CFR 1910.307: Motor Location</h3>
+                    <p>OSHA 29 CFR 1910.307 regulates electric equipment in hazardous (classified) locations and requires marking for class, group and operating temperature. The Hosokawa Alpine A 800 MP units run on Ex-marked motors.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of hazardous energy while a machine is serviced or maintained. The classifier wheel, the air knife and the coarse discharge drive each count as an energy source to isolate before a door is opened.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-head-side-mask"></i></div>
+                    <h3>OSHA 29 CFR 1910.1000: Work Area Dust</h3>
+                    <p>OSHA 29 CFR 1910.1000, Table Z-1 limits exposure to particulates not otherwise regulated. The limits are 15 mg/m³ for total dust and 5 mg/m³ for the respirable fraction, which applies wherever fine powder escapes to the work area.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-chart-area"></i></div>
+                    <h3>ISO 9276-4: Cut Size</h3>
+                    <p>ISO 9276-4:2001 defines the mathematical background for characterizing a classification process from particle size analysis results. Plants use it to state the cut size and the split between the fine and coarse fractions.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1840,8 +1880,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Air Classifiers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver air classifiers for dry powder plants. Six results follow for a powder line: lower capital spend, classifiers in stock, recognized makers, listed air flows, regional offices and a graded condition.</p>
+            <h2>Why Buy <span>Used Air Classifiers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used air classifiers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1889,8 +1929,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Air Classifier</span> Works</h2>
-            <p>Buying a used air classifier from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Air Classifier</span> Work?</h2>
+            <p>Purchasing a used air classifier works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1925,7 +1965,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need an Air Classifier? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Air Classifier?</h2>
         <p>Send International Process Plants the powder, feed rate and target cut size requirements. Our team will match the specifications against air classifiers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1935,8 +1975,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Air Classifiers</span></h2>
-            <p>International Process Plants supplies used air classifiers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Air Classifiers</span>?</h2>
+            <p>The industries that buy used air classifiers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1954,12 +1994,65 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Do Rotor, Spiral and Turbo-Screen <span>Air Classifiers</span> Differ?</h2>
+            <p>Rotor, spiral and turbo-screen air classifiers differ in the part that rejects the coarse particles. A rotor classifier uses a spinning classifier wheel, a spiral classifier uses a vortex of air in a flat chamber, and a turbo-screen classifier adds a fine screen to the air stream. We stock all three types.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Rotor Classifier</th>
+                    <th>Spiral Classifier</th>
+                    <th>Turbo-Screen Classifier</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Separating Element</strong></td>
+                    <td class="highlight">Rotating classifier wheel</td>
+                    <td>Spiral air vortex in a flat chamber</td><td>Fine screen in a high-velocity air stream</td>
+                </tr>
+                <tr>
+                    <td><strong>Coarse Reject</strong></td>
+                    <td class="highlight">Thrown outward by the wheel to the rejects line</td>
+                    <td>Thrown to the chamber wall and removed by a discharge drive</td><td>Held on the screen and cleared by a rotating air knife</td>
+                </tr>
+                <tr>
+                    <td><strong>Cut Size Set By</strong></td>
+                    <td class="highlight">Rotor speed and air flow</td>
+                    <td>Air flow and guide vane angle</td><td>Screen opening</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Duty</strong></td>
+                    <td class="highlight">Fine cuts on milled powder, often after <a href="https://internationalprocessplants.com/process-equipment/mill/">used mills</a></td>
+                    <td>Splitting milled powder into fine and coarse fractions</td><td>Scalping oversize or dedusting</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Drive</strong></td>
+                    <td class="highlight">15 kW (20.1 HP), rotor up to 3,600 rpm</td>
+                    <td>32 kW (42.9 HP), plus 2 kW (2.7 HP) for coarse discharge</td><td>5.59 kW (7.5 HP) to 7.5 kW (10.1 HP)</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Material</strong></td>
+                    <td class="highlight">Carbon steel</td>
+                    <td>Stainless steel 321</td><td>Stainless steel 304</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Air Classifiers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used air classifier with a new OEM build below on cost, delivery, classifier types, air flow and material.</p>
+            <h2>How Do <span>Used Air Classifiers</span> Compare with New Ones?</h2>
+            <p>Used air classifiers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the classifier types, air flow and material already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2015,8 +2108,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Air Classifiers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used air classifiers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Air Classifiers</span>?</h2>
+            <p>Buyers ask about used air classifiers in stock, cost, condition, delivery, cut size, screening and combustible powder codes. The answers below refer to our Netzsch-Condux, Hosokawa Alpine, Sweco and British Rema units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2095,7 +2188,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Air Classifier?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the powder, feed rate and target cut size, and our team will respond with pricing and matching air classifiers.</p>
+        <p>Send us the powder, feed rate and target cut size, and our team will respond with pricing and matching air classifiers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/classifier" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Classifier Inventory</a>
@@ -2448,6 +2541,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

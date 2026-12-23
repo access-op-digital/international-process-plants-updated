@@ -1299,6 +1299,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1453,8 +1512,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1482,108 +1541,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Lamella vs Circular vs <span>Rectangular Clarifiers</span></h2>
-            <p>International Process Plants stocks lamella clarifiers and sources circular and rectangular clarifiers to specification. The three types share gravity settling and differ in how they provide settling area: a lamella clarifier stacks inclined plates inside a compact tank, while circular and rectangular clarifiers use the open surface of a basin.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Lamella Clarifier</th>
-                    <th>Circular Clarifier</th>
-                    <th>Rectangular Clarifier</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Settling Area</strong></td>
-                    <td class="highlight">Projected area of a stack of inclined plates</td>
-                    <td>Surface of a round basin</td><td>Surface of a long basin</td>
-                </tr>
-                <tr>
-                    <td><strong>Flow Path</strong></td>
-                    <td class="highlight">Up between the plates while solids slide down</td>
-                    <td>Usually from a center feed well out to a rim weir</td><td>From an inlet end to an outlet end</td>
-                </tr>
-                <tr>
-                    <td><strong>Sludge Removal</strong></td>
-                    <td class="highlight">Solids slide off the plates into a hopper</td>
-                    <td>Rotating rake moves sludge to a center well</td><td>Chain and flight or traveling bridge scrapers</td>
-                </tr>
-                <tr>
-                    <td><strong>Floor Space</strong></td>
-                    <td class="highlight">Smallest; Parkson states one-tenth the space of conventional equipment with the same settling capacity</td>
-                    <td>Large round footprint</td><td>Long footprint, with walls that adjacent basins can share</td>
-                </tr>
-                <tr>
-                    <td><strong>Installation</strong></td>
-                    <td class="highlight">Packaged steel unit on legs, or plate packs set in a basin</td>
-                    <td>Field-built concrete or steel tank</td><td>Field-built concrete basin</td>
-                </tr>
-                <tr>
-                    <td><strong>Points to Check</strong></td>
-                    <td class="highlight">Plate fouling, hopper outlet and flow distribution</td>
-                    <td>Rake drive, center bearing and weir level</td><td>Chains, flights and weir level</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Clarifiers</h2>
-            <p>International Process Plants lists Parkson Lamella clarifiers and sources circular and rectangular units. Tank shape defines the main types of clarifiers, and position in the treatment line adds primary and secondary clarifiers.</p>
+            <h2>What Are the Types of <span>Clarifiers</span>?</h2>
+            <p>The types of clarifiers are circular, rectangular, lamella, solids contact, primary and secondary clarifiers. Tank shape and flow path define four of them, and the position in the treatment line names the primary and secondary units. We stock Parkson Lamella clarifiers and source the other types to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Clarifier Type</th>
-                    <th>Tank and Flow Design</th>
-                    <th>Solids Collection</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Circular Clarifier</strong></td>
-                    <td class="highlight">Center feed with outward flow to a rim weir</td>
-                    <td>Rotating rake moves sludge to a central hopper</td>
-                </tr>
-                <tr>
-                    <td><strong>Rectangular Clarifier</strong></td>
-                    <td class="highlight">Flow along the length of a basin</td>
-                    <td>Chain and flight scrapers push sludge to one end</td>
-                </tr>
-                <tr>
-                    <td><strong>Lamella Clarifier</strong></td>
-                    <td class="highlight">Upward flow between inclined plates</td>
-                    <td>Solids slide down the plates into a hopper</td>
-                </tr>
-                <tr>
-                    <td><strong>Solids Contact Clarifier</strong></td>
-                    <td class="highlight">Mixing, flocculation and settling in one tank</td>
-                    <td>Fresh solids meet recirculated sludge</td>
-                </tr>
-                <tr>
-                    <td><strong>Primary Clarifier</strong></td>
-                    <td class="highlight">Placed ahead of biological treatment</td>
-                    <td>Removes settleable solids from raw wastewater</td>
-                </tr>
-                <tr>
-                    <td><strong>Secondary Clarifier</strong></td>
-                    <td class="highlight">Placed after aeration</td>
-                    <td>Separates biological sludge and returns part of it</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-lamella" aria-controls="type-lamella" aria-selected="true" class="active">Lamella Clarifier</button>
+            <button type="button" role="tab" id="tab-type-circular" aria-controls="type-circular" aria-selected="false" tabindex="-1">Circular Clarifier</button>
+            <button type="button" role="tab" id="tab-type-rectangular" aria-controls="type-rectangular" aria-selected="false" tabindex="-1">Rectangular Clarifier</button>
+            <button type="button" role="tab" id="tab-type-solids-contact" aria-controls="type-solids-contact" aria-selected="false" tabindex="-1">Solids Contact Clarifier</button>
+            <button type="button" role="tab" id="tab-type-primary" aria-controls="type-primary" aria-selected="false" tabindex="-1">Primary Clarifier</button>
+            <button type="button" role="tab" id="tab-type-secondary" aria-controls="type-secondary" aria-selected="false" tabindex="-1">Secondary Clarifier</button>
+        </div>
+        <div class="ty-panel active" id="type-lamella" role="tabpanel" aria-labelledby="tab-type-lamella">
+            <div class="ty-photo"><img src="/assets/types/clarifier/lamella.webp" alt="Used Parkson Lamella 300/55 clarifier with its inclined plate packs visible beside a flocculation tank" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Lamella Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A lamella clarifier passes water upward between inclined plates while the solids slide down into a hopper. Each plate adds settling area, so the tank stays compact. We stock Parkson Lamella units in carbon steel and plastic.</summary>
+                    <div class="ty-rest">
+                        <p>Parkson Lamella clarifiers in stock:</p>
+                        <ul><li>Lamella 75/55, 5.68 m³/h (25 GPM) over 6.97 m² (75 ft²)</li><li>Lamella 300/55, 22.7 m³/h (100 GPM) over 27.9 m² (300 ft²)</li><li>Carbon steel flocculation tank with the 300/55</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="mfr" data-v="parkson">View Parkson Lamella Clarifiers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-circular" role="tabpanel" aria-labelledby="tab-type-circular">
+            <div class="ty-photo"><img src="/assets/types/clarifier/circular.svg" alt="Cutaway drawing of a circular clarifier with a center feed well, rotating rake and rim weirs" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Circular Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A circular clarifier feeds water at the center and draws it outward to a rim weir. A rotating rake moves the settled sludge to a central hopper. We source circular clarifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>For a circular clarifier, a sourcing request lists:</p>
+                        <ul><li>Average and peak flow rate</li><li>Tank diameter and side water depth</li><li>Rake drive and bridge arrangement</li><li>Suspended solids in the feed</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rectangular" role="tabpanel" aria-labelledby="tab-type-rectangular">
+            <div class="ty-photo"><img src="/assets/types/clarifier/rectangular.svg" alt="Cutaway drawing of a rectangular clarifier with an inlet baffle, a chain and flight scraper and an outlet weir" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rectangular Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A rectangular clarifier moves water along the length of a basin from an inlet end to an outlet end. Chain and flight scrapers push the sludge to a hopper at one end. We source rectangular clarifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A rectangular clarifier is matched on:</p>
+                        <ul><li>Basin length, width and depth</li><li>Flow rate and surface overflow rate</li><li>Scraper type: chain and flight or traveling bridge</li><li>Number of parallel basins</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-solids-contact" role="tabpanel" aria-labelledby="tab-type-solids-contact">
+            <div class="ty-photo"><img src="/assets/types/clarifier/solids-contact.svg" alt="Cutaway drawing of a solids contact clarifier with a mixing impeller, reaction zone and sludge recirculation" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Solids Contact Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A solids contact clarifier combines mixing, flocculation and settling in one tank. Fresh solids meet recirculated sludge under a central cone, which grows larger flocs before the water rises. We source solids contact clarifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Solids contact units are selected by:</p>
+                        <ul><li>Raw water flow and turbidity</li><li>Coagulant and other chemicals in use</li><li>Target clarity of the overflow</li><li>Tank material and coating</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-primary" role="tabpanel" aria-labelledby="tab-type-primary">
+            <div class="ty-photo"><img src="/assets/types/clarifier/primary.svg" alt="Diagram of a primary clarifier that settles raw wastewater ahead of biological treatment" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Primary Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A primary clarifier works ahead of biological treatment and removes settleable solids from raw wastewater. The settled water continues to the biological stage, and the primary sludge leaves through the hopper. We source primary clarifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Primary clarifier inquiries include:</p>
+                        <ul><li>Raw wastewater flow, average and peak</li><li>Settleable solids concentration</li><li>Preferred tank shape</li><li>Sludge withdrawal method</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-secondary" role="tabpanel" aria-labelledby="tab-type-secondary">
+            <div class="ty-photo"><img src="/assets/types/clarifier/secondary.svg" alt="Diagram of a secondary clarifier after an aeration tank with a return sludge line" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Secondary Clarifier</h3>
+                <details class="ty-more">
+                    <summary>A secondary clarifier follows the aeration tank and separates biological sludge from the treated water. Part of that sludge returns to aeration, and the excess leaves the system. We source secondary clarifiers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Secondary clarifier data to send:</p>
+                        <ul><li>Flow rate including return sludge</li><li>Mixed liquor solids concentration</li><li>Tank diameter or basin dimensions</li><li>Return sludge pumping rate</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1591,51 +1647,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Lamella Clarifier</h2>
-            <p>International Process Plants lists lamella clarifiers with their settling area, flow and flocculation equipment. Inclined plates stack the settling area above a small floor space.</p>
+            <h2>What Are the Components of a Lamella <span>Clarifier</span>?</h2>
+            <p>The components of a lamella clarifier are the flash mix and flocculation tank, inlet chamber, inclined plates, effluent weirs, sludge hopper, and the frame and tank. Together they condition the solids, settle them on stacked plates and discharge clear water above a small floor space.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Flash Mix and Flocculation Tank</strong></td>
-                    <td class="highlight">Blends the chemicals and grows settleable flocs</td>
-                    <td>Carbon steel flocculation tank included with one unit</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet Chamber</strong></td>
-                    <td class="highlight">Spreads the flow evenly between the plates</td>
-                    <td>Counter-current flow pattern</td>
-                </tr>
-                <tr>
-                    <td><strong>Inclined Plates</strong></td>
-                    <td class="highlight">Collect settling solids and let them slide down</td>
-                    <td>Settling areas of 6.97 m² (75 ft²) and 27.9 m² (300 ft²)</td>
-                </tr>
-                <tr>
-                    <td><strong>Effluent Weirs</strong></td>
-                    <td class="highlight">Draw the clear water evenly from the top</td>
-                    <td>Flows of 5.68 m³/h (25 GPM) and 22.7 m³/h (100 GPM)</td>
-                </tr>
-                <tr>
-                    <td><strong>Sludge Hopper</strong></td>
-                    <td class="highlight">Gathers and thickens the settled solids</td>
-                    <td>Specified with the sludge pump</td>
-                </tr>
-                <tr>
-                    <td><strong>Frame and Tank</strong></td>
-                    <td class="highlight">Support the plate pack and hold the water</td>
-                    <td>Carbon steel construction</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Lamella Clarifier?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-blender"></i></div>
+                    <h3>Flash Mix and Flocculation Tank</h3>
+                    <p>The flash mix and flocculation tank blends the chemicals and grows flocs that settle. A carbon steel flocculation tank accompanies our Parkson Lamella 300/55.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Inlet Chamber</h3>
+                    <p>The inlet chamber spreads the flow evenly between the plates. Water then climbs while solids slide down, the counter-current pattern of both Parkson units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Inclined Plates</h3>
+                    <p>The inclined plates collect settling solids and slide them toward the hopper. The Lamella 75/55 and 300/55 provide settling areas of 6.97 m² (75 ft²) and 27.9 m² (300 ft²).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Effluent Weirs</h3>
+                    <p>The effluent weirs draw clear water evenly from the top of the plate pack. Rated flows are 5.68 m³/h (25 GPM) and 22.7 m³/h (100 GPM).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Sludge Hopper</h3>
+                    <p>The sludge hopper gathers the settled solids and thickens them under their own weight. A sludge pump or valve at the outlet draws the solids off.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Frame and Tank</h3>
+                    <p>The frame and tank support the plate pack and hold the water. Our listed clarifiers combine a carbon steel structure with plastic parts.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1643,46 +1695,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Clarifier Tank and Plate Materials</h2>
-            <p>International Process Plants lists clarifiers in carbon steel with plastic parts. Tank and plates face the same water, yet stiffness matters more in the tank and a smooth surface matters more in the plates.</p>
+            <h2>What Are <span>Clarifier</span> Tanks and Plates Made Of?</h2>
+            <p>Clarifier tanks and plates are made of coated carbon steel, stainless steel 304 and 316, fiberglass, PVC, polypropylene and concrete. Tank and plates face the same water, yet stiffness matters more in the tank and a smooth surface matters more in the plates.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Clarifier Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Coated Carbon Steel</strong></td>
-                    <td class="highlight">Tanks and frames</td>
-                    <td>Strength, with a coating that carries the corrosion resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 304 and 316</strong></td>
-                    <td class="highlight">Tanks and plates</td>
-                    <td>Corrosion resistance and higher temperature limits</td>
-                </tr>
-                <tr>
-                    <td><strong>Fiberglass</strong></td>
-                    <td class="highlight">Tanks and plates</td>
-                    <td>Corrosion resistance with moderate stiffness</td>
-                </tr>
-                <tr>
-                    <td><strong>PVC and Polypropylene</strong></td>
-                    <td class="highlight">Plate or tube packs</td>
-                    <td>Low weight, smooth surface and a lower temperature limit</td>
-                </tr>
-                <tr>
-                    <td><strong>Concrete</strong></td>
-                    <td class="highlight">Large circular and rectangular basins</td>
-                    <td>Long life in permanent installations</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are Clarifier Tanks and Plates Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Coated Carbon Steel</h3>
+                    <p>Coated carbon steel provides the strength of tanks and frames. The coating carries the corrosion resistance, so its condition belongs in every inspection.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Stainless Steel 304 and 316</h3>
+                    <p>Stainless steel 304 and 316 resist corrosion without a coating and tolerate higher temperatures than plastics. Tanks and plates are both fabricated in these grades.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Fiberglass</h3>
+                    <p>Fiberglass (FRP) withstands corrosive water with moderate stiffness. Molded tanks and flat plates are its two clarifier parts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>PVC and Polypropylene</h3>
+                    <p>PVC and polypropylene form light plate and tube packs with a smooth surface. Solids slide off easily, and the plastics set a lower temperature limit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-building"></i></div>
+                    <h3>Concrete</h3>
+                    <p>Concrete reaches a long service life in permanent installations. Large circular and rectangular basins are cast in place from it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1690,46 +1738,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="solids">
     <div class="container">
         <div class="section-header">
-            <h2>Suspended Solids Properties in Clarification</h2>
-            <p>International Process Plants publishes settling area and flow for its clarifiers. A jar test and settling test on the plant's water confirm the chemical dose and the overflow rate.</p>
+            <h2>Which Suspended Solids Properties Affect Clarification?</h2>
+            <p>The suspended solids properties that affect clarification are density, floc strength, particle size, oil content and stickiness. They decide the overflow rate, the plate spacing and the chemical dose. A jar test and a settling test on the plant's own water confirm those values before a clarifier is chosen.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Solids Property</th>
-                    <th>Behavior in the Clarifier</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Dense, Coarse Solids</strong></td>
-                    <td class="highlight">Settle fast and pack in the hopper</td>
-                    <td>Steep hopper and frequent sludge draw</td>
-                </tr>
-                <tr>
-                    <td><strong>Light Floc</strong></td>
-                    <td class="highlight">Settles slowly and breaks under turbulence</td>
-                    <td>Low overflow rate and gentle inlet flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Colloidal Particles</strong></td>
-                    <td class="highlight">Stay suspended without treatment</td>
-                    <td>Coagulant dose and flocculation time</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil and Grease</strong></td>
-                    <td class="highlight">Float and coat the plates</td>
-                    <td>Oil separation ahead of the clarifier</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky Sludge</strong></td>
-                    <td class="highlight">Holds on the plates instead of sliding</td>
-                    <td>Wider plate spacing and wash access</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Suspended Solids Properties Affect Clarification?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Dense, Coarse Solids</h3>
+                    <p>Dense, coarse solids settle fast and pack in the hopper. A steep hopper and a frequent sludge draw keep the outlet open.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Light Floc</h3>
+                    <p>Light floc settles slowly and breaks under turbulence. A low overflow rate and a gentle inlet flow protect it, and both Parkson listings name light solids removal as the design duty.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-atom"></i></div>
+                    <h3>Colloidal Particles</h3>
+                    <p>Colloidal particles stay suspended until a coagulant neutralizes their charge. The coagulant dose and the flocculation time turn them into flocs large enough to settle.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>Oil and Grease</h3>
+                    <p>Oil and grease float to the surface and coat the plates. Oil separation ahead of the clarifier keeps the settling surface clean.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hand-paper"></i></div>
+                    <h3>Sticky Sludge</h3>
+                    <p>Sticky sludge holds on the plates instead of sliding. Wider plate spacing and wash access return the plates to full area.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1737,51 +1781,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Clarifiers</h2>
-            <p>International Process Plants matches the flow rate, surface area and construction on each clarifier listing to the rule or design guide that covers it, and the plant's engineer confirms the installation with the permitting authority. Federal rules cover the discharge and tank entry, and the Great Lakes-Upper Mississippi River Board design guides, known as the Ten States Standards, cover settling rates.</p>
+            <h2>Which Codes and Standards Govern <span>Clarifiers</span>?</h2>
+            <p>The codes and standards that govern clarifiers are 40 CFR Parts 403 and 433 for the discharge, the Ten States Standards for settling rates, NSF/ANSI/CAN 61 for drinking water contact and OSHA 29 CFR 1910.146 for tank entry. The plant's engineer confirms the installation with the permitting authority.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Clarifier Attribute</th>
-                    <th>Governing Code or Guide</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Clarified overflow sent to a public sewer</strong></td>
-                    <td class="highlight">40 CFR Part 403: general pretreatment regulations</td>
-                    <td>Industrial discharge that meets the national and local pretreatment standards of the public treatment works</td>
-                </tr>
-                <tr>
-                    <td><strong>Rinse water from plating and metal finishing lines</strong></td>
-                    <td class="highlight">40 CFR Part 433: metal finishing point source category</td>
-                    <td>Discharge limits for plants that run electroplating, anodizing, coating, etching or printed circuit board operations</td>
-                </tr>
-                <tr>
-                    <td><strong>Surface area of a municipal settling tank</strong></td>
-                    <td class="highlight">Recommended Standards for Wastewater Facilities, 2014 edition, Chapter 70: settling</td>
-                    <td>Surface overflow rates checked at design average flow and design peak hourly flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Inclined plates in drinking water service</strong></td>
-                    <td class="highlight">Recommended Standards for Water Works, 2018 edition, Section 4.2.6: tube or plate settlers</td>
-                    <td>A maximum plate loading of 0.5 GPM per square foot (1.2 m/h), based on 80% of the projected plate area</td>
-                </tr>
-                <tr>
-                    <td><strong>Steel, plastic and coatings that touch drinking water</strong></td>
-                    <td class="highlight">NSF/ANSI/CAN 61: drinking water system components, health effects</td>
-                    <td>Evaluation of the wetted materials before potable water use</td>
-                </tr>
-                <tr>
-                    <td><strong>Entry into the tank, hopper or flocculation tank</strong></td>
-                    <td class="highlight">29 CFR 1910.146: permit-required confined spaces (OSHA)</td>
-                    <td>A confined space evaluation, and an entry permit where the hazards call for one</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Clarifiers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>40 CFR Part 403: Discharge to a Public Sewer</h3>
+                    <p>40 CFR Part 403 sets the general pretreatment regulations for clarified overflow sent to a public sewer. The industrial discharge meets the national and local pretreatment standards of the public treatment works.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>40 CFR Part 433: Metal Finishing Rinse Water</h3>
+                    <p>40 CFR Part 433 limits discharges from the metal finishing point source category. It covers rinse water from plants that run electroplating, anodizing, coating, etching or printed circuit board operations.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>Ten States Standards, Wastewater: Surface Area</h3>
+                    <p>The Recommended Standards for Wastewater Facilities, 2014 edition, treat settling in Chapter 70. Engineers check the surface overflow rate of a municipal settling tank at design average flow and at design peak hourly flow.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Ten States Standards, Water Works: Plate Loading</h3>
+                    <p>The Recommended Standards for Water Works, 2018 edition, cover tube or plate settlers in Section 4.2.6. The Great Lakes-Upper Mississippi River Board limits plate loading to 0.5 GPM per square foot (1.2 m/h), based on 80% of the projected plate area.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>NSF/ANSI/CAN 61: Drinking Water Contact</h3>
+                    <p>NSF/ANSI/CAN 61 evaluates the health effects of drinking water system components. Steel, plastic and coatings that touch drinking water pass this evaluation before potable service.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.146: Tank Entry</h3>
+                    <p>29 CFR 1910.146 is the OSHA rule for permit-required confined spaces. Work inside the tank, hopper or flocculation tank starts with a confined space evaluation, and an entry permit follows where the hazards call for one.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1789,8 +1829,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Clarifiers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver clarifiers ready for production. Water and wastewater teams compare six points: a smaller treatment budget, clarifiers ready to ship, Parkson units identified by data plate, two flow ratings, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Clarifiers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used clarifiers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1838,8 +1878,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Clarifier</span> Works</h2>
-            <p>Buying a used clarifier from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Clarifier</span> Work?</h2>
+            <p>Purchasing a used clarifier works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1874,7 +1914,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Clarifier? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Clarifier?</h2>
         <p>Send International Process Plants the flow rate, suspended solids load and clarifier type requirements. Our team will match the specifications against clarifiers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1884,8 +1924,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Clarifiers</span></h2>
-            <p>International Process Plants supplies used clarifiers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Clarifiers</span>?</h2>
+            <p>The industries that buy used clarifiers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1903,12 +1943,65 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Do Lamella, Circular and Rectangular <span>Clarifiers</span> Compare?</h2>
+            <p>Lamella, circular and rectangular clarifiers compare on settling area, flow path, sludge removal and floor space. A lamella clarifier stacks inclined plates inside a compact tank, while conventional circular and rectangular clarifiers settle solids across the open surface of a basin. We stock lamella units and source the two basin types to specification.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Lamella Clarifier</th>
+                    <th>Circular Clarifier</th>
+                    <th>Rectangular Clarifier</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Settling Area</strong></td>
+                    <td class="highlight">Projected area of a stack of inclined plates</td>
+                    <td>Surface of a round basin</td><td>Surface of a long basin</td>
+                </tr>
+                <tr>
+                    <td><strong>Flow Path</strong></td>
+                    <td class="highlight">Up between the plates while solids slide down</td>
+                    <td>Usually from a center feed well out to a rim weir</td><td>From an inlet end to an outlet end</td>
+                </tr>
+                <tr>
+                    <td><strong>Sludge Removal</strong></td>
+                    <td class="highlight">Solids slide off the plates into a hopper</td>
+                    <td>Rotating rake moves sludge to a center well</td><td>Chain and flight or traveling bridge scrapers</td>
+                </tr>
+                <tr>
+                    <td><strong>Floor Space</strong></td>
+                    <td class="highlight">Smallest; Parkson states one-tenth the space of conventional equipment with the same settling capacity</td>
+                    <td>Large round footprint</td><td>Long footprint, with walls that adjacent basins can share</td>
+                </tr>
+                <tr>
+                    <td><strong>Installation</strong></td>
+                    <td class="highlight">Packaged steel unit on legs, or plate packs set in a basin</td>
+                    <td>Field-built concrete or steel tank</td><td>Field-built concrete basin</td>
+                </tr>
+                <tr>
+                    <td><strong>Points to Check</strong></td>
+                    <td class="highlight">Plate fouling, hopper outlet and flow distribution</td>
+                    <td>Rake drive, center bearing and weir level</td><td>Chains, flights and weir level</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Clarifiers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used clarifier with a new OEM build below on cost, delivery, flow rate, surface area and construction.</p>
+            <h2>How Do <span>Used Clarifiers</span> Compare with New Ones?</h2>
+            <p>Used clarifiers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the flow rate, surface area and construction already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1964,8 +2057,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Clarifiers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used clarifiers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Clarifiers</span>?</h2>
+            <p>Buyers ask about used clarifiers in stock, savings, condition, delivery, operating principle, surface overflow rate and discharge codes. The answers below use the Parkson Lamella models 75/55 and 300/55 as worked examples.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2040,7 +2133,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Clarifier?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the flow rate, suspended solids load and clarifier type, and our team will respond with pricing and matching clarifiers.</p>
+        <p>Send us the flow rate, suspended solids load and clarifier type, and our team will respond with pricing and matching clarifiers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/clarifier" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Clarifier Inventory</a>
@@ -2393,6 +2486,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

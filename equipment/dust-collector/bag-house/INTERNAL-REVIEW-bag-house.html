@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1523,8 +1582,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1552,97 +1611,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Baghouse vs <span>Cartridge Dust Collectors</span></h2>
-            <p>International Process Plants lists both filter types, and the filter element separates the two. Bag filters handle large air volumes and hot or abrasive dust, and pleated cartridges fit tight spaces by packing filter area into a compact housing.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Baghouse (Bag Filter)</th>
-                    <th>Cartridge Dust Collector</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Filter Element</strong></td>
-                    <td class="highlight">Long fabric bags on wire cages</td>
-                    <td>Pleated cartridges</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Area per Element</strong></td>
-                    <td class="highlight">Lower; more bags for the same area</td>
-                    <td>Higher; pleats pack more media into each cartridge</td>
-                </tr>
-                <tr>
-                    <td><strong>Dust Load and Temperature</strong></td>
-                    <td class="highlight">Heavy loads and hot gas; the Pergande filters are rated to 250 °C (482 °F)</td>
-                    <td>Lighter loads of fine, dry dust</td>
-                </tr>
-                <tr>
-                    <td><strong>Housing Size</strong></td>
-                    <td class="highlight">Taller vessels for long bags</td>
-                    <td>Compact cabinets, including portable units</td>
-                </tr>
-                <tr>
-                    <td><strong>Pre-Cleaning</strong></td>
-                    <td class="highlight">Pre-cleaning by our used cyclone dust collectors</td>
-                    <td>Same option ahead of the cartridges</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Baghouse Dust Collectors</h2>
-            <p>International Process Plants lists baghouses from Pergande, DCE Dalamatic, Flowtronics and Young Industries. The cleaning method names the main types of baghouse dust collectors.</p>
+            <h2>What Are the Main Types of <span>Baghouse Dust Collectors</span>?</h2>
+            <p>The main types of baghouse dust collectors are pulse jet, reverse air, shaker and rotating arm baghouses, plus bin vent filters. The bag cleaning method names four of them, and the mounting position names the bin vent. Pulse jet units from Pergande, DCE Dalamatic, Flowtronics and Young Industries are in stock, and we source the other designs to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Baghouse Type</th>
-                    <th>Bag Cleaning Method</th>
-                    <th>Operation During Cleaning</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Pulse Jet Baghouse</strong></td>
-                    <td class="highlight">Short bursts of compressed air down each bag</td>
-                    <td>Cleans row by row while the unit stays on line</td>
-                </tr>
-                <tr>
-                    <td><strong>Reverse Air Baghouse</strong></td>
-                    <td class="highlight">Low-pressure air blown back through the bags</td>
-                    <td>Isolates one compartment at a time</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaker Baghouse</strong></td>
-                    <td class="highlight">Mechanical shaking of the bag supports</td>
-                    <td>Stops airflow through the section it cleans</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotating Arm Baghouse</strong></td>
-                    <td class="highlight">Medium-pressure air from a turning arm above the bags</td>
-                    <td>Cleans a few bags at each position</td>
-                </tr>
-                <tr>
-                    <td><strong>Bin Vent Filter</strong></td>
-                    <td class="highlight">Pulse cleaned bags mounted on a bin or silo roof</td>
-                    <td>Drops the dust straight back into the bin</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-pulse-jet" aria-controls="type-pulse-jet" aria-selected="true" class="active">Pulse Jet Baghouse</button>
+            <button type="button" role="tab" id="tab-type-reverse-air" aria-controls="type-reverse-air" aria-selected="false" tabindex="-1">Reverse Air Baghouse</button>
+            <button type="button" role="tab" id="tab-type-shaker" aria-controls="type-shaker" aria-selected="false" tabindex="-1">Shaker Baghouse</button>
+            <button type="button" role="tab" id="tab-type-rotating-arm" aria-controls="type-rotating-arm" aria-selected="false" tabindex="-1">Rotating Arm Baghouse</button>
+            <button type="button" role="tab" id="tab-type-bin-vent" aria-controls="type-bin-vent" aria-selected="false" tabindex="-1">Bin Vent Filter</button>
+        </div>
+        <div class="ty-panel active" id="type-pulse-jet" role="tabpanel" aria-labelledby="tab-type-pulse-jet">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-bag-house/pulse-jet.webp" alt="Used Infrastaub AJN 203 UT pulse jet baghouse dust collector with a side mounted blower, cone hopper and support legs" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Pulse Jet Baghouse</h3>
+                <details class="ty-more">
+                    <summary>A pulse jet baghouse cleans its bags with short bursts of compressed air fired down each one. The bags are cleaned row by row while the unit stays on line. We stock pulse jet filters from Pergande, DCE Dalamatic, Infrastaub, Flowtronics and Young Industries.</summary>
+                    <div class="ty-rest">
+                        <p>Pulse jet baghouses listed include:</p>
+                        <ul><li>Pergande PHFR-90-2600-TR in stainless steel 321 with 88 m2 (947 ft2) of filter area</li><li>Infrastaub AJN 203 UT with 20 m2 (215 ft2) and an air flow of 1,800 m3/h (1,059 CFM)</li><li>Flowtronics collector in stainless steel 321 with 8 bags</li><li>Young Industries H63-27 with 27 horizontal bags</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="clean" data-v="pulse">View Pulse Jet Units in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-reverse-air" role="tabpanel" aria-labelledby="tab-type-reverse-air">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-bag-house/reverse-air.svg" alt="Cutaway drawing of a reverse air baghouse with one section filtering and one isolated section being cleaned" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Reverse Air Baghouse</h3>
+                <details class="ty-more">
+                    <summary>A reverse air baghouse blows low-pressure air back through its bags to release the dust. The collector isolates one compartment at a time, so the other compartments continue to filter. We source reverse air baghouses to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a reverse air baghouse request:</p>
+                        <ul><li>Gas volume and temperature</li><li>Number of compartments</li><li>Bag diameter, length and fabric</li><li>Dust load at the inlet</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-shaker" role="tabpanel" aria-labelledby="tab-type-shaker">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-bag-house/shaker.svg" alt="Cutaway drawing of a shaker baghouse with bags hung from a bar that an eccentric drive moves" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Shaker Baghouse</h3>
+                <details class="ty-more">
+                    <summary>A shaker baghouse moves the bag supports mechanically until the dust cake falls. Airflow stops through the section under cleaning. Our stock includes a shaker cleaned cartridge collector from Nederman MikroPul, and we source shaker baghouses to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The Nederman MikroPul listing records:</p>
+                        <ul><li>Shaker with a 0.25 kW motor and a built-in timer</li><li>Fan with a 1.5 kW (2.01 HP) motor</li><li>One cylindrical cartridge filter</li><li>Carbon steel frame</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/dust-collector/bag-house/705926" target="_blank" rel="noopener">View the Nederman MikroPul</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-rotating-arm" role="tabpanel" aria-labelledby="tab-type-rotating-arm">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-bag-house/rotating-arm.svg" alt="Cutaway drawing of a rotating arm baghouse with an air arm turning above the tube sheet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Rotating Arm Baghouse</h3>
+                <details class="ty-more">
+                    <summary>A rotating arm baghouse sends medium-pressure air into the bags from an arm that turns above the tube sheet. The arm cleans a few bags at each position as it moves around a round housing. We source rotating arm baghouses to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Our sourcing team works from these rotating arm data:</p>
+                        <ul><li>Housing diameter and available height</li><li>Total filter area</li><li>Cleaning air supply on site</li><li>Material of the housing and tube sheet</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-bin-vent" role="tabpanel" aria-labelledby="tab-type-bin-vent">
+            <div class="ty-photo"><img src="/assets/types/dust-collector-bag-house/bin-vent.svg" alt="Cutaway drawing of a bin vent filter on a silo roof with dust falling back into the silo" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Bin Vent Filter</h3>
+                <details class="ty-more">
+                    <summary>A bin vent filter mounts on the roof of a bin or silo and cleans the air that filling displaces. Pulse cleaned bags drop the dust straight back into the bin, so the unit carries no hopper. We source bin vent filters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A bin vent quote starts with four details:</p>
+                        <ul><li>Fill rate and conveying air volume</li><li>Roof opening dimensions</li><li>Bulk material and its moisture</li><li>Design vacuum or pressure of the bin</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1650,51 +1702,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Baghouse Dust Collector</h2>
-            <p>International Process Plants describes a baghouse by filtration area, housing size and cleaning method. Six components carry dusty air from the inlet to the clean air plenum.</p>
+            <h2>What Are the Components of a <span>Baghouse Dust Collector</span>?</h2>
+            <p>The components of a baghouse dust collector are the housing, filter bags or cartridges, cages and tube sheet, pulse jet valves, hopper and fan. Together they carry dusty air from the inlet to the clean air plenum. Filtration area, housing size and cleaning method describe each listed unit.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Housing</strong></td>
-                    <td class="highlight">Encloses the filter elements and holds the vacuum or pressure</td>
-                    <td>Round, square and rectangular housings</td>
-                </tr>
-                <tr>
-                    <td><strong>Filter Bags or Cartridges</strong></td>
-                    <td class="highlight">Collect dust on the surface while clean air passes</td>
-                    <td>Collectors with 4, 8, 16 and 27 bags</td>
-                </tr>
-                <tr>
-                    <td><strong>Cages and Tube Sheet</strong></td>
-                    <td class="highlight">Support the bags and separate dirty air from clean air</td>
-                    <td>Specified with the bag length</td>
-                </tr>
-                <tr>
-                    <td><strong>Pulse Jet Valves</strong></td>
-                    <td class="highlight">Release compressed air to knock dust off the bags</td>
-                    <td>Units with 1, 4, 6 and 16 valves</td>
-                </tr>
-                <tr>
-                    <td><strong>Hopper</strong></td>
-                    <td class="highlight">Collects the dust and directs it to the discharge</td>
-                    <td>Cone lengths from 305 mm (12 in) to 2,007 mm (79 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Fan</strong></td>
-                    <td class="highlight">Draws the air through the filter</td>
-                    <td>Motors from 1.12 kW (1.5 HP) to 29.8 kW (40 HP)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Baghouse Dust Collector?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Housing</h3>
+                    <p>The housing encloses the filter elements and withstands the vacuum or pressure of the system. Round, square and rectangular housings are all represented in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Filter Bags or Cartridges</h3>
+                    <p>Filter bags or cartridges collect dust on their surface while clean air passes through. We list collectors with 4, 8, 16 and 27 bags.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines-vertical"></i></div>
+                    <h3>Cages and Tube Sheet</h3>
+                    <p>The cages support the bags from inside, and the tube sheet separates dirty air from clean air. Pergande filters in stock hold cages 125 mm (4.9 in) in diameter and 2.6 m (8.5 ft) long.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Pulse Jet Valves</h3>
+                    <p>Pulse jet valves release compressed air that knocks the dust cake off the bags. Listed collectors carry 1, 4, 6 or 16 valves.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-down"></i></div>
+                    <h3>Hopper</h3>
+                    <p>The hopper gathers the falling dust and directs it to the discharge. Cone lengths on our units run from 305 mm (12 in) to 2,007 mm (79 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Fan</h3>
+                    <p>The fan draws air through the filter media. Fan motors in our listings range from 1.12 kW (1.5 HP) to 29.8 kW (40 HP).</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1702,51 +1750,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Baghouse Filter Bag Materials and Temperature</h2>
-            <p>International Process Plants quotes the housing and filtration area, and the plant selects the bag media for its gas. Gas temperature, moisture and chemistry decide which fiber lasts.</p>
+            <h2>Which Baghouse Filter Bag Materials Match Each Temperature?</h2>
+            <p>The baghouse filter bag materials that match each temperature are polypropylene to 77 °C (170 °F), polyester to 135 °C (275 °F), aramid to 200 °C (392 °F), and fiberglass or PTFE to 260 °C (500 °F). PPS covers acidic, moist flue gas. Gas moisture and chemistry decide the fiber within each temperature range.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Bag Material</th>
-                    <th>Continuous Temperature</th>
-                    <th>Media Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Polypropylene</strong></td>
-                    <td class="highlight">Up to 77 °C (170 °F)</td>
-                    <td>Resists moisture, acids and alkalis</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyester</strong></td>
-                    <td class="highlight">Up to 135 °C (275 °F)</td>
-                    <td>Strong and economical in dry gas; weakens in hot, moist gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Aramid</strong></td>
-                    <td class="highlight">Up to 200 °C (392 °F)</td>
-                    <td>Abrasion resistance at raised temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>PPS</strong></td>
-                    <td class="highlight">Between aramid and fiberglass duty, by grade</td>
-                    <td>Resists acids and moisture in hot flue gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Fiberglass</strong></td>
-                    <td class="highlight">Up to 260 °C (500 °F)</td>
-                    <td>High heat resistance with low flex strength</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE</strong></td>
-                    <td class="highlight">Up to 260 °C (500 °F)</td>
-                    <td>Broad chemical resistance and a non-stick surface</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Baghouse Filter Bag Materials Match Each Temperature?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Polypropylene</h3>
+                    <p>Polypropylene bags resist moisture, acids and alkalis. The fiber runs continuously at up to 77 °C (170 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyester</h3>
+                    <p>Polyester bags combine strength with low cost in dry gas at up to 135 °C (275 °F). Hot, moist gas weakens the fiber.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Aramid</h3>
+                    <p>Aramid bags resist abrasion at raised temperature. Their continuous limit is 200 °C (392 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>PPS</h3>
+                    <p>PPS bags withstand acids and moisture in hot flue gas. Their temperature limit lies between aramid and fiberglass and depends on the grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Fiberglass</h3>
+                    <p>Fiberglass bags tolerate continuous heat of up to 260 °C (500 °F). The fiber combines that heat resistance with low flex strength.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>PTFE</h3>
+                    <p>PTFE bags pair broad chemical resistance with a non-stick surface. They operate continuously at up to 260 °C (500 °F).</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1754,46 +1798,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="dust">
     <div class="container">
         <div class="section-header">
-            <h2>Dust Characteristics That Shape Baghouse Design</h2>
-            <p>International Process Plants provides airflow, filtration area and design pressure for baghouses with documented data. A dust test by the plant confirms the filter media and the explosion protection.</p>
+            <h2>Which Dust Characteristics Shape Baghouse Design?</h2>
+            <p>The dust characteristics that shape baghouse design are particle fineness, dust load, stickiness, abrasiveness and combustibility. Each one changes the filter media, the inlet or the protection fitted to the housing. A dust test by the plant confirms the media and the explosion protection.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Dust Characteristic</th>
-                    <th>Effect in the Baghouse</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fine Particles</strong></td>
-                    <td class="highlight">Penetrate the felt and raise the pressure drop</td>
-                    <td>Lower air-to-cloth ratio and membrane media</td>
-                </tr>
-                <tr>
-                    <td><strong>High Dust Load</strong></td>
-                    <td class="highlight">Overloads the cleaning cycle</td>
-                    <td>Cyclone or drop-out section ahead of the filter</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky or Moist</strong></td>
-                    <td class="highlight">Builds a cake that resists pulsing</td>
-                    <td>Coated media and an insulated or heated housing</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears the bags and inlet</td>
-                    <td>Inlet baffle and lower inlet velocity</td>
-                </tr>
-                <tr>
-                    <td><strong>Combustible</strong></td>
-                    <td class="highlight">Can ignite as a cloud inside the housing</td>
-                    <td>Explosion venting or suppression, with grounded media</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Dust Characteristics Shape Baghouse Design?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Fine Particles</h3>
+                    <p>Fine particles penetrate the felt and raise the pressure drop. A lower air-to-cloth ratio and membrane media hold them at the bag surface.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>High Dust Load</h3>
+                    <p>A high dust load overloads the cleaning cycle. A cyclone or drop-out section ahead of the filter removes the coarse share.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Sticky or Moist Dust</h3>
+                    <p>Sticky or moist dust builds a cake that resists pulsing. Coated media and an insulated or heated housing keep the cake loose.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Abrasive Dust</h3>
+                    <p>Abrasive dust wears the bags and the inlet. An inlet baffle and a lower inlet velocity protect both parts.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Combustible Dust</h3>
+                    <p>Combustible dust can ignite as a cloud inside the housing. Explosion venting or suppression, together with grounded media, controls that hazard.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1801,61 +1841,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Baghouse Dust Collectors</h2>
-            <p>International Process Plants maps each attribute listed on these collectors to the code that governs it; the buyer's dust hazard analysis, the air permit and the authority having jurisdiction set the final requirements. Collectors placed in a hazardous (classified) location or venting an explosive dust atmosphere meet the electrical and protective rows that apply.</p>
+            <h2>Which Codes and Standards Cover <span>Baghouse Dust Collectors</span>?</h2>
+            <p>The codes and standards that cover baghouse dust collectors are NFPA 660, NFPA 68, NFPA 69, EU Directives 2014/34/EU and 1999/92/EC, 40 CFR Parts 60 and 64, and the OSHA dust emphasis program. The plant's dust hazard analysis, its air permit and the authority having jurisdiction set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Rule</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Collector handling combustible dust</strong></td>
-                    <td class="highlight">NFPA 660 (2025), Chapter 7: dust hazard analysis</td>
-                    <td>A dust hazard analysis for new and existing processes, applied retroactively and reviewed every 5 years (7.1.1.1, 7.1.1.2, 7.1.4)</td>
-                </tr>
-                <tr>
-                    <td><strong>Vessel volumes up to 13,581 L on the Pergande filters</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.4.4.6.1: location of air-material separators</td>
-                    <td>Where an explosion hazard exists, an air-material separator with a dirty-side volume of 8 ft³ (0.2 m³) or greater is located outside the building</td>
-                </tr>
-                <tr>
-                    <td><strong>15 in Fike rupture disk on the Flowtronics collector</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.2.1 and 9.8.2.2, with NFPA 68 or NFPA 69</td>
-                    <td>Explosion protection for equipment over 8 ft³ (0.2 m³) where an explosion hazard exists: deflagration venting under NFPA 68, or inerting, containment or suppression under NFPA 69</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet and outlet ducts</strong></td>
-                    <td class="highlight">NFPA 660 (2025), 9.8.3.1, with NFPA 69</td>
-                    <td>Isolation of connected ducts under NFPA 69 so a deflagration does not travel between pieces of equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>EEX rating and CE certification on the Infrastaub AJN 203 UT</strong></td>
-                    <td class="highlight">EU Directive 2014/34/EU (equipment) and Directive 1999/92/EC (workplaces); 29 CFR 1910.307 in the US</td>
-                    <td>In an Ex II 1D or 2D marking, D means dust: Zone 20 requires category 1, Zone 21 permits category 1 or 2. A used unit imported into the EU must meet 2014/34/EU, and a US Class II location calls for marking by class, group and operating temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Stack discharge from a mineral processing line</strong></td>
-                    <td class="highlight">40 CFR Part 60, Subpart OOO (60.670 to 60.676)</td>
-                    <td>At nonmetallic mineral processing plants, a stack limit of 0.032 g/dscm (0.014 gr/dscf) for units built or modified on or after April 22, 2008, with baghouse monitoring under 60.674</td>
-                </tr>
-                <tr>
-                    <td><strong>Fabric filter used to meet an emission limit</strong></td>
-                    <td class="highlight">40 CFR Part 64: compliance assurance monitoring</td>
-                    <td>At major sources that hold a Part 70 or 71 permit, monitoring of a control device, fabric filters included, used to meet an emission limit</td>
-                </tr>
-                <tr>
-                    <td><strong>Facility handling combustible dust</strong></td>
-                    <td class="highlight">OSHA CPL 03-00-008, Combustible Dust National Emphasis Program</td>
-                    <td>Federal inspection focus on facilities that handle combustible dust, in effect since January 30, 2023 until further notice</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Baghouse Dust Collectors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NFPA 660, Chapter 7: Dust Hazard Analysis</h3>
+                    <p>NFPA 660 (2025), Chapter 7 requires a dust hazard analysis for every collector that handles combustible dust. The rule covers new and existing processes, applies retroactively and sets a review every 5 years (7.1.1.1, 7.1.1.2, 7.1.4).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>NFPA 660, 9.4.4.6.1: Outdoor Location</h3>
+                    <p>NFPA 660, 9.4.4.6.1 places an air-material separator outside the building where an explosion hazard exists and the dirty-side volume is 8 ft³ (0.2 m³) or greater. Pergande filters in stock hold up to 13,581 L, so that threshold applies to them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>NFPA 68 and NFPA 69: Explosion Protection and Isolation</h3>
+                    <p>NFPA 68 covers deflagration venting, and NFPA 69 covers inerting, containment, suppression and duct isolation. NFPA 660 (9.8.2.1, 9.8.2.2, 9.8.3.1) calls on both where an explosion hazard exists. The Flowtronics collector in stock carries a 15 in Fike rupture disk.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Directives 2014/34/EU and 1999/92/EC: Explosive Atmospheres</h3>
+                    <p>Directive 2014/34/EU covers equipment for explosive atmospheres, including used units imported into the EU, and Directive 1999/92/EC covers workplaces. Zone 20 requires category 1 equipment for dust, and Zone 21 permits category 1 or 2. The Infrastaub AJN 203 UT lists an EEX rating and CE certification. In the US, 29 CFR 1910.307 governs Class II locations.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>40 CFR Part 60, Subpart OOO: Mineral Processing Stacks</h3>
+                    <p>Subpart OOO limits stack discharge at nonmetallic mineral processing plants to 0.032 g/dscm (0.014 gr/dscf) for units built or modified on or after April 22, 2008. Section 60.674 adds baghouse monitoring.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>40 CFR Part 64: Compliance Assurance Monitoring</h3>
+                    <p>Part 64 requires monitoring of control devices, fabric filters included, that a major source uses to meet an emission limit. It applies to sources that hold a Part 70 or Part 71 permit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA CPL 03-00-008: Combustible Dust Inspections</h3>
+                    <p>OSHA CPL 03-00-008 directs federal inspections toward facilities that handle combustible dust. The National Emphasis Program has been in effect since January 30, 2023 and runs until further notice.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1863,8 +1894,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Baghouse Dust Collectors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver baghouse dust collectors ready for production.</p>
+            <h2>Why Buy <span>Used Baghouse Dust Collectors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used baghouse dust collectors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1913,8 +1944,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Baghouse Dust Collector</span> Works</h2>
-            <p>Buying a used baghouse dust collector from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Baghouse Dust Collector</span> Work?</h2>
+            <p>Purchasing a used baghouse dust collector works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1949,7 +1980,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Baghouse Dust Collector? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Baghouse Dust Collector?</h2>
         <p>Send International Process Plants the air flow, filter area and temperature requirements. Our team will match the specifications against baghouse dust collectors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1959,8 +1990,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Baghouse Dust Collectors</span></h2>
-            <p>International Process Plants supplies used baghouse dust collectors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Baghouse Dust Collectors</span>?</h2>
+            <p>The industries that buy used baghouse dust collectors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1978,12 +2009,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Baghouse and a Cartridge Dust Collector?</h2>
+            <p>The difference between a baghouse and a cartridge dust collector is the filter element. A baghouse holds long fabric bags on wire cages for large air volumes and hot or abrasive dust, while a cartridge collector packs pleated media into a compact housing. International Process Plants lists both designs.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Baghouse (Bag Filter)</th>
+                    <th>Cartridge Dust Collector</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Filter Element</strong></td>
+                    <td class="highlight">Long fabric bags on wire cages</td>
+                    <td>Pleated cartridges</td>
+                </tr>
+                <tr>
+                    <td><strong>Filter Area per Element</strong></td>
+                    <td class="highlight">Lower; more bags for the same area</td>
+                    <td>Higher; pleats pack more media into each cartridge</td>
+                </tr>
+                <tr>
+                    <td><strong>Dust Load and Temperature</strong></td>
+                    <td class="highlight">Heavy loads and hot gas; the Pergande filters are rated to 250 °C (482 °F)</td>
+                    <td>Lighter loads of fine, dry dust</td>
+                </tr>
+                <tr>
+                    <td><strong>Housing Size</strong></td>
+                    <td class="highlight">Taller vessels for long bags</td>
+                    <td>Compact cabinets, including portable units</td>
+                </tr>
+                <tr>
+                    <td><strong>Pre-Cleaning</strong></td>
+                    <td class="highlight">Pre-cleaning by our used cyclone dust collectors</td>
+                    <td>Same option ahead of the cartridges</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Baghouse Dust Collectors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used baghouse dust collector with a new OEM build below on cost, delivery, filter area, designs and materials.</p>
+            <h2>How Do <span>Used Baghouse Dust Collectors</span> Compare with New Ones?</h2>
+            <p>Used baghouse dust collectors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the filter area, designs and materials already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2039,8 +2117,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Baghouse Dust Collectors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used baghouse dust collectors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Baghouse Dust Collectors</span>?</h2>
+            <p>Buyers ask about used baghouse inventory, savings, condition, delivery, working principle, portable units and combustible dust codes. The answers below cover the listed Pergande, DCE Dalamatic, Donaldson Torit, Airflow Systems and UAS dust collectors.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2107,7 +2185,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Baghouse Dust Collector?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the air flow, filter area and temperature, and our team will respond with pricing and matching baghouse dust collectors.</p>
+        <p>Send us the air flow, filter area and temperature, and our team will respond with pricing and matching baghouse dust collectors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/dust-collector/bag-house" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Baghouse Inventory</a>
@@ -2460,6 +2538,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1531,8 +1590,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1560,93 +1619,90 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Centrifugal vs <span>Reciprocating and Rotary Compressors</span></h2>
-            <p>International Process Plants stocks centrifugal, reciprocating and rotary compressors, and the three differ in how they raise pressure: a centrifugal compressor accelerates a continuous stream of gas, while reciprocating and rotary compressors trap a volume of gas and squeeze it.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Centrifugal</th>
-                    <th>Reciprocating</th>
-                    <th>Rotary</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Compression Principle</strong></td>
-                    <td class="highlight">Dynamic: an impeller adds velocity and a diffuser converts it into pressure</td>
-                    <td>Positive displacement: a piston compresses gas in a cylinder, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/reciprocating/">used reciprocating compressors</a></td><td>Positive displacement: turning rotors compress gas in shrinking pockets, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/rotary/">used rotary compressors</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Flow</strong></td>
-                    <td class="highlight">Continuous stream, suited to large volumes</td>
-                    <td>Pulsed by each piston stroke</td><td>Steady stream at low to medium volumes</td>
-                </tr>
-                <tr>
-                    <td><strong>Flow Limits</strong></td>
-                    <td class="highlight">Surge at low flow, choke at high flow</td>
-                    <td>Cylinder size, stroke and speed</td><td>Rotor size and speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Effect of Gas Density</strong></td>
-                    <td class="highlight">Pressure ratio changes with molecular weight, inlet temperature and speed</td>
-                    <td>Pressure ratio changes little with molecular weight</td><td>Pressure ratio changes little with molecular weight</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Centrifugal Compressors</h2>
-            <p>International Process Plants lists the radially split Dresser-Rand Datum D18R6B and the geared Sundyne LMC-313. Impeller count, casing split and rotor layout define the main types.</p>
+            <h2>What Types of Centrifugal <span>Compressors</span> Do We Offer?</h2>
+            <p>The types of centrifugal compressors we offer are multistage, integrally geared, barrel, single-stage and horizontally split machines. Impeller count separates single-stage from multistage designs, the casing joint separates barrel from horizontally split designs, and a gear with pinion shafts defines the integrally geared layout.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Centrifugal Compressor Type</th>
-                    <th>Construction</th>
-                    <th>What the Design Allows</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Single-Stage Compressor</strong></td>
-                    <td class="highlight">One impeller, overhung on the shaft end</td>
-                    <td>A compact machine for a moderate pressure ratio</td>
-                </tr>
-                <tr>
-                    <td><strong>Multistage Centrifugal Compressor</strong></td>
-                    <td class="highlight">Two or more impellers on one shaft between two bearings</td>
-                    <td>Higher discharge pressure from one casing</td>
-                </tr>
-                <tr>
-                    <td><strong>Integrally Geared Compressor</strong></td>
-                    <td class="highlight">Impellers on pinion shafts around a bull gear</td>
-                    <td>A separate speed for each pinion, with cooling between stages</td>
-                </tr>
-                <tr>
-                    <td><strong>Horizontally Split Compressor</strong></td>
-                    <td class="highlight">Casing divided along the shaft centerline</td>
-                    <td>Rotor access with the lower half still on its piping</td>
-                </tr>
-                <tr>
-                    <td><strong>Barrel Compressor</strong></td>
-                    <td class="highlight">Radially split cylinder closed by end covers</td>
-                    <td>High pressure service without a long horizontal joint</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-multistage" aria-controls="type-multistage" aria-selected="true" class="active">Multistage Centrifugal Compressor</button>
+            <button type="button" role="tab" id="tab-type-integrally-geared" aria-controls="type-integrally-geared" aria-selected="false" tabindex="-1">Integrally Geared Compressor</button>
+            <button type="button" role="tab" id="tab-type-barrel" aria-controls="type-barrel" aria-selected="false" tabindex="-1">Barrel Compressor</button>
+            <button type="button" role="tab" id="tab-type-single-stage" aria-controls="type-single-stage" aria-selected="false" tabindex="-1">Single-Stage Compressor</button>
+            <button type="button" role="tab" id="tab-type-horizontally-split" aria-controls="type-horizontally-split" aria-selected="false" tabindex="-1">Horizontally Split Compressor</button>
+        </div>
+        <div class="ty-panel active" id="type-multistage" role="tabpanel" aria-labelledby="tab-type-multistage">
+            <div class="ty-photo"><img src="/assets/types/compressor-centrifugal/multistage.webp" alt="Used Clark-Dresser 553-B7 multistage centrifugal compressor with seven impellers on a steel base" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multistage Centrifugal Compressor</h3>
+                <details class="ty-more">
+                    <summary>A multistage centrifugal compressor mounts two or more impellers on one shaft between two bearings. Gas leaves one impeller, slows in a diffuser and enters the next, so a single casing reaches a higher discharge pressure.</summary>
+                    <div class="ty-rest">
+                        <p>Multistage casings on our list include:</p>
+                        <ul><li>Clark-Dresser 553-B7 with seven impellers, rated 9,574 CFM at 503 psi</li><li>Dresser-Rand 2BC-8 with eight impellers, discharging at 914 psi</li><li>Clark 2BF-7 with seven impellers in a forged carbon steel case</li><li>Clark 4M8-7 with seven impellers, rated 11,763 CFM</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/centrifugal/210369" target="_blank" rel="noopener">View the Clark-Dresser 553-B7</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-integrally-geared" role="tabpanel" aria-labelledby="tab-type-integrally-geared">
+            <div class="ty-photo"><img src="/assets/types/compressor-centrifugal/integrally-geared.webp" alt="Used Sundyne LMC-313 centrifugal compressor with an integral gearbox and an electric motor on a pallet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Integrally Geared Compressor</h3>
+                <details class="ty-more">
+                    <summary>An integrally geared compressor builds the speed-increasing gear into the machine. Impellers sit on pinion shafts driven by a larger bull gear, so each pinion turns at its own speed and gas passes through a cooler between stages.</summary>
+                    <div class="ty-rest">
+                        <p>The Sundyne LMC-313 listing records:</p>
+                        <ul><li>Integral Sundyne gearbox in a vertical layout</li><li>Impeller speed of 22,831 rpm</li><li>Flow of 1,254 CFM (2,131 m³/h)</li><li>75 HP Louis Allis motor for 230/460 V at 60 Hz</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/centrifugal/92812" target="_blank" rel="noopener">View the Sundyne LMC-313</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-barrel" role="tabpanel" aria-labelledby="tab-type-barrel">
+            <div class="ty-photo"><img src="/assets/types/compressor-centrifugal/barrel.svg" alt="Cutaway drawing of a barrel compressor with a one-piece cylinder, bolted end covers and a rotor with five impellers" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Barrel Compressor</h3>
+                <details class="ty-more">
+                    <summary>A barrel compressor slides its rotor into a radially split cylinder and closes the ends with covers. The casing has no long horizontal joint to seal against high pressure. Our radially split machine is an unused Dresser-Rand Datum D18R6B.</summary>
+                    <div class="ty-rest">
+                        <p>The Datum D18R6B record states:</p>
+                        <ul><li>Radially split case with six impellers</li><li>Back-to-back rotor design</li><li>Double dry gas seals on a gas skid</li><li>7,500 HP motor with a Lufkin gear reducer</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/compressor/centrifugal/212987" target="_blank" rel="noopener">View the Datum D18R6B</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-stage" role="tabpanel" aria-labelledby="tab-type-single-stage">
+            <div class="ty-photo"><img src="/assets/types/compressor-centrifugal/single-stage.svg" alt="Cutaway drawing of a single-stage centrifugal compressor with one overhung impeller inside a volute casing" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single-Stage Compressor</h3>
+                <details class="ty-more">
+                    <summary>A single-stage compressor raises the gas pressure with one impeller, overhung on the end of the shaft. Gas enters along the shaft axis and leaves through a volute, which keeps the machine compact at a moderate pressure ratio. We source single-stage compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Send these details for a single-stage machine:</p>
+                        <ul><li>Gas composition or molecular weight</li><li>Inlet flow and suction pressure</li><li>Discharge pressure</li><li>Driver type and supply voltage</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-horizontally-split" role="tabpanel" aria-labelledby="tab-type-horizontally-split">
+            <div class="ty-photo"><img src="/assets/types/compressor-centrifugal/horizontally-split.svg" alt="Cutaway drawing of a horizontally split compressor with the upper casing half lifted off the rotor" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Horizontally Split Compressor</h3>
+                <details class="ty-more">
+                    <summary>A horizontally split compressor divides its casing along the shaft centerline. Lifting the upper half exposes the rotor while the lower half stays on its piping. We source horizontally split compressors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A request for a horizontally split casing names:</p>
+                        <ul><li>Nozzle orientation, up or down</li><li>Number of sections and sidestreams</li><li>Inlet flow, temperature and pressure</li><li>Seal type for the process gas</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1654,56 +1710,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Centrifugal Compressor</h2>
-            <p>International Process Plants itemizes the casing, seals, lube system and driver supplied with a centrifugal compressor. Auxiliary systems weigh as much in the purchase as the compressor casing.</p>
+            <h2>What Are the Components of a Centrifugal <span>Compressor</span>?</h2>
+            <p>The components of a centrifugal compressor are the casing, impellers, diffuser, shaft seals, lube oil system, coolers, and the driver with its gearbox. Impellers and diffusers raise the pressure, and the seals, oil and cooling systems keep the rotor turning. Auxiliary systems weigh as much in a purchase as the casing itself.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Casing</strong></td>
-                    <td class="highlight">Contains the gas pressure around the rotor</td>
-                    <td>Radially split process gas casings</td>
-                </tr>
-                <tr>
-                    <td><strong>Impellers</strong></td>
-                    <td class="highlight">Accelerate the gas outward from the shaft</td>
-                    <td>Rotors with 5, 6, 7 and 8 impellers</td>
-                </tr>
-                <tr>
-                    <td><strong>Diffuser</strong></td>
-                    <td class="highlight">Slows the gas and converts its speed into pressure</td>
-                    <td>Matched to each impeller</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Seals</strong></td>
-                    <td class="highlight">Hold the process gas inside the casing</td>
-                    <td>Double dry gas seals and seal oil systems</td>
-                </tr>
-                <tr>
-                    <td><strong>Lube Oil System</strong></td>
-                    <td class="highlight">Feeds the bearings and gears</td>
-                    <td>Lube oil skids</td>
-                </tr>
-                <tr>
-                    <td><strong>Intercooler and Aftercooler</strong></td>
-                    <td class="highlight">Remove the heat of compression between and after stages</td>
-                    <td>Packaged Centac air compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Driver and Gearbox</strong></td>
-                    <td class="highlight">Turn the rotor at its rated speed</td>
-                    <td>Speeds from 2,986 rpm to 22,831 rpm</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Centrifugal Compressor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Casing</h3>
+                    <p>The casing contains the gas pressure around the rotor and carries the suction and discharge nozzles. The Datum D18R6B on our list has a radially split process gas casing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Impellers</h3>
+                    <p>The impellers accelerate the gas outward from the shaft. Listed rotors carry 5, 6, 7 or 8 impellers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></div>
+                    <h3>Diffuser</h3>
+                    <p>The diffuser slows the gas and converts its speed into pressure. Each diffuser is matched to the impeller that feeds it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Shaft Seals</h3>
+                    <p>The shaft seals hold the process gas inside the casing. Inventory records name double dry gas seals, ring oil seals and labyrinth seals.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Lube Oil System</h3>
+                    <p>The lube oil system feeds the bearings and gears. A lube oil skid accompanies the DeLaval PV52, and three machines of one Clark and Dresser-Rand train share a common system.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Intercooler and Aftercooler</h3>
+                    <p>The intercooler and aftercooler remove the heat of compression between and after the stages. Packaged Centac II air compressors arrive with both.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Driver and Gearbox</h3>
+                    <p>The driver and gearbox turn the rotor at its rated speed. Rated speeds in stock run from 2,986 rpm to 22,831 rpm.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1711,46 +1763,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Centrifugal Compressor Materials of Construction</h2>
-            <p>International Process Plants provides the gas and inlet temperature on process compressor listings, because both limit the material. High tip speed governs the impeller, and pressure and temperature govern the casing.</p>
+            <h2>What Materials Are Centrifugal <span>Compressors</span> Made Of?</h2>
+            <p>Centrifugal compressors are made of alloy steel, stainless steel or titanium in the impellers, and cast iron, cast steel or fabricated steel in the casing. Tip speed governs the impeller material, while pressure, gas and inlet temperature govern the casing. Shafts use forged alloy steel, and labyrinth seals use aluminum or polymer.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Typical Material</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Impellers</strong></td>
-                    <td class="highlight">Alloy steel, precipitation hardened stainless steel or titanium</td>
-                    <td>High strength against centrifugal stress</td>
-                </tr>
-                <tr>
-                    <td><strong>Casing</strong></td>
-                    <td class="highlight">Cast iron, cast steel or fabricated steel</td>
-                    <td>Pressure strength, with steel for flammable gases and higher pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Low Temperature Casing</strong></td>
-                    <td class="highlight">Nickel alloy steel</td>
-                    <td>Toughness at cryogenic inlet temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft</strong></td>
-                    <td class="highlight">Forged alloy steel</td>
-                    <td>Strength and balance at high speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Labyrinth Seals</strong></td>
-                    <td class="highlight">Aluminum or engineered polymer</td>
-                    <td>A soft edge that protects the shaft on contact</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Centrifugal Compressors Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Impellers</h3>
+                    <p>Alloy steel, precipitation hardened stainless steel and titanium resist the centrifugal stress of high tip speed in an impeller.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Casing</h3>
+                    <p>Cast iron, cast steel and fabricated steel contain the pressure of the gas. Steel casings serve flammable gases and higher pressure, and the listed Clark 2BF-7 has a forged carbon steel case.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Low Temperature Casing</h3>
+                    <p>Nickel alloy steel keeps its toughness at a cryogenic inlet temperature. Inlet temperature on the compressor listing shows when this grade matters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Shaft</h3>
+                    <p>Forged alloy steel holds the strength and balance that a compressor shaft needs at high speed.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Labyrinth Seals</h3>
+                    <p>Aluminum and engineered polymer form the soft edge of a labyrinth seal, which protects the shaft on contact. The Clark 4M9-7 is recorded with labyrinth seals.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1758,46 +1806,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="gases">
     <div class="container">
         <div class="section-header">
-            <h2>Gases Compressed in Centrifugal Compressors</h2>
-            <p>International Process Plants names the service gas where the compressor listing records it. Molecular weight and inlet temperature shape the impeller count and the seal system.</p>
+            <h2>Which Gases Do Centrifugal <span>Compressors</span> Compress?</h2>
+            <p>The gases that centrifugal compressors compress include air, ethylene, propylene, refrigerants and hydrogen-rich gas. Molecular weight sets how much pressure each impeller adds, and inlet temperature and flammability shape the casing and the seal system. Our listings name the service gas wherever the record states it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Gas</th>
-                    <th>Property That Shapes the Compressor</th>
-                    <th>Listed Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air</strong></td>
-                    <td class="highlight">Molecular weight of 29 and oil free delivery</td>
-                    <td>Centac packaged air compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Ethylene</strong></td>
-                    <td class="highlight">Flammable, and cold at the refrigeration inlet</td>
-                    <td>Inlet at -101 °C (-149 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Propylene</strong></td>
-                    <td class="highlight">Flammable and heavier than air, so few impellers reach pressure</td>
-                    <td>Inlet at -37.2 °C (-35 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Refrigerant</strong></td>
-                    <td class="highlight">High molecular weight in a closed cycle</td>
-                    <td>Centrifugal refrigeration compressors</td>
-                </tr>
-                <tr>
-                    <td><strong>Hydrogen-Rich Gas</strong></td>
-                    <td class="highlight">Low molecular weight, so pressure rise per impeller is small</td>
-                    <td>Sourced to the gas analysis</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Gases Do Centrifugal Compressors Compress?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Air</h3>
+                    <p>Air has a molecular weight of 29 and needs oil free delivery. Centac packaged machines in our inventory compress plant air.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Ethylene</h3>
+                    <p>Ethylene is flammable and arrives cold at a refrigeration inlet. The Thomassen-Elliott 29M9-8 records an ethylene inlet at -101 °C (-149 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Propylene</h3>
+                    <p>Propylene is flammable and heavier than air, so few impellers reach the discharge pressure. The 46M7 propylene machines take gas at -37.2 °C (-35 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Refrigerant</h3>
+                    <p>Refrigerant circulates in a closed cycle and has a high molecular weight. Centrifugal refrigeration compressors appear in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Hydrogen-Rich Gas</h3>
+                    <p>Hydrogen-rich gas has a low molecular weight, so each impeller adds a small pressure rise. We source these machines to the gas analysis.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1805,61 +1849,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Centrifugal Compressors</h2>
-            <p>International Process Plants lists centrifugal compressors for plant air, process gas and refrigeration, and separate documents cover the machine, its oil and seal systems, its instruments and its performance test. The plant engineer decides which documents govern a given installation, and this table claims no compliance for any listed compressor.</p>
+            <h2>Which Codes and Standards Govern Centrifugal <span>Compressors</span>?</h2>
+            <p>The codes and standards that govern centrifugal compressors are API 617, API 672, API 614, API 692, API 670, ASME PTC 10, ASME Section VIII and OSHA 29 CFR 1910.119. Separate documents cover the machine, its oil and seal systems, its instruments and its performance test. The plant engineer selects the ones an installation needs.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Process gas casings, such as the Thomassen-Elliott 60M8ISO and the Dresser-Rand Datum D18R6B</strong></td>
-                    <td class="highlight">API Standard 617: axial and centrifugal compressors and expander-compressors</td>
-                    <td>Minimum requirements for compressors that handle air or gas in petroleum, chemical and gas industry services</td>
-                </tr>
-                <tr>
-                    <td><strong>Packaged air compressors with intercoolers and motor on one skid, such as the Centac C140-MX3-2SH</strong></td>
-                    <td class="highlight">API Standard 672: packaged, integrally geared centrifugal air compressors</td>
-                    <td>Requirements for packaged air compressors in petroleum, chemical and gas industry services</td>
-                </tr>
-                <tr>
-                    <td><strong>Lube oil skids and seal oil systems, such as those listed with the DeLaval PV52</strong></td>
-                    <td class="highlight">API Standard 614: lubrication, shaft-sealing and oil-control systems</td>
-                    <td>Minimum requirements for lubrication systems, oil seal systems and dry gas seal support systems</td>
-                </tr>
-                <tr>
-                    <td><strong>Double dry gas seals and seal gas system on the Datum D18R6B</strong></td>
-                    <td class="highlight">API Standard 692: dry gas sealing systems</td>
-                    <td>Dry gas seals and their support systems for compressors and expanders</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibration and temperature detection on the Datum D18R6B</strong></td>
-                    <td class="highlight">API Standard 670: machinery protection systems</td>
-                    <td>Measurement of shaft vibration, casing vibration and shaft axial position</td>
-                </tr>
-                <tr>
-                    <td><strong>Rated flow, pressure and power, such as 42,400 CFM at 15.7 psia</strong></td>
-                    <td class="highlight">ASME PTC 10: axial and centrifugal compressors</td>
-                    <td>Test arrangement, instruments and calculation of compressor performance</td>
-                </tr>
-                <tr>
-                    <td><strong>Flammable gases named in the listings, such as ethylene and propylene</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.119: process safety management</td>
-                    <td>Processes that hold 10,000 lb or more of a Category 1 flammable gas in one location</td>
-                </tr>
-                <tr>
-                    <td><strong>Air receivers, such as the 600 gallon receiver listed with the Centac II</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Construction of pressure vessels operating above 15 psig</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Centrifugal Compressors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>API Standard 617: Process Gas Compressors</h3>
+                    <p>API Standard 617 sets minimum requirements for axial and centrifugal compressors and expander-compressors in petroleum, chemical and gas industry services. Process gas casings such as the Thomassen-Elliott 60M8ISO and the Dresser-Rand Datum D18R6B belong to this machine class.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>API Standard 672: Packaged Air Compressors</h3>
+                    <p>API Standard 672 defines the requirements for packaged, integrally geared centrifugal air compressors in petroleum, chemical and gas industry services. The Centac C140-MX3-2SH places its intercoolers and motor on one skid.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>API Standards 614 and 692: Oil and Seal Systems</h3>
+                    <p>API Standard 614 covers lubrication, oil seal and seal support systems, such as the lube oil skid and seal oil tanks listed with the DeLaval PV52. API Standard 692 covers dry gas seals and their support systems, such as the double dry gas seals on the Datum D18R6B.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>API Standard 670: Machinery Protection</h3>
+                    <p>API Standard 670 covers the measurement of shaft vibration, casing vibration and shaft axial position. The Datum D18R6B includes instrumentation for vibration and temperature detection.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>ASME PTC 10: Performance Testing</h3>
+                    <p>ASME PTC 10 defines the test arrangement, instruments and calculation of compressor performance. A rating such as 42,400 CFM at 15.7 psia is the kind of figure the test verifies.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.119: Process Safety</h3>
+                    <p>OSHA 29 CFR 1910.119 covers processes that hold 10,000 lb or more of a Category 1 flammable gas in one location. Ethylene and propylene, both named in our listings, are flammable gases.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ASME Section VIII, Division 1: Pressure Vessels</h3>
+                    <p>ASME Section VIII, Division 1 governs the construction of pressure vessels that operate above 15 psig. Air receivers fall in its scope, such as the 600 gallon receiver listed with the Centac II.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1867,8 +1902,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Centrifugal Compressors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver centrifugal compressors ready for production. Compressor buyers compare packaged air machines, single process casings and matched multi-casing trains in one inventory.</p>
+            <h2>Why Buy Used Centrifugal <span>Compressors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used centrifugal compressors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1916,8 +1951,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Centrifugal Compressor</span> Works</h2>
-            <p>Buying a used centrifugal compressor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a Used Centrifugal <span>Compressor</span> Work?</h2>
+            <p>Purchasing a used centrifugal compressor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1952,7 +1987,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Centrifugal Compressor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Centrifugal Compressor?</h2>
         <p>Send International Process Plants the gas, inlet flow, suction pressure, discharge pressure and driver requirements. Our team will match the specifications against centrifugal compressors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1962,8 +1997,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Centrifugal Compressors</span></h2>
-            <p>International Process Plants supplies used centrifugal compressors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy Used Centrifugal <span>Compressors</span>?</h2>
+            <p>The industries that buy used centrifugal compressors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1981,12 +2016,55 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Do Centrifugal <span>Compressors</span> Differ from Reciprocating and Rotary Compressors?</h2>
+            <p>Centrifugal compressors differ from reciprocating and rotary compressors in how they raise pressure. A centrifugal compressor accelerates a continuous stream of gas and converts the speed into pressure, while reciprocating and rotary compressors trap a volume of gas and squeeze it. Flow pattern, flow limits and sensitivity to gas density follow from that principle.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Centrifugal</th>
+                    <th>Reciprocating</th>
+                    <th>Rotary</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Compression Principle</strong></td>
+                    <td class="highlight">Dynamic: an impeller adds velocity and a diffuser converts it into pressure</td>
+                    <td>Positive displacement: a piston compresses gas in a cylinder, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/reciprocating/">used reciprocating compressors</a></td><td>Positive displacement: turning rotors compress gas in shrinking pockets, as in our <a href="https://internationalprocessplants.com/process-equipment/compressor/rotary/">used rotary compressors</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Flow</strong></td>
+                    <td class="highlight">Continuous stream, suited to large volumes</td>
+                    <td>Pulsed by each piston stroke</td><td>Steady stream at low to medium volumes</td>
+                </tr>
+                <tr>
+                    <td><strong>Flow Limits</strong></td>
+                    <td class="highlight">Surge at low flow, choke at high flow</td>
+                    <td>Cylinder size, stroke and speed</td><td>Rotor size and speed</td>
+                </tr>
+                <tr>
+                    <td><strong>Effect of Gas Density</strong></td>
+                    <td class="highlight">Pressure ratio changes with molecular weight, inlet temperature and speed</td>
+                    <td>Pressure ratio changes little with molecular weight</td><td>Pressure ratio changes little with molecular weight</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Centrifugal Compressors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used centrifugal compressor with a new OEM build below on cost, delivery, inlet flow, discharge pressure and compressor types.</p>
+            <h2>How Do Used Centrifugal <span>Compressors</span> Compare with New Ones?</h2>
+            <p>Used centrifugal compressors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the inlet flow, discharge pressure and compressor types already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2042,8 +2120,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Centrifugal Compressors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used centrifugal compressors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About Used Centrifugal <span>Compressors</span>?</h2>
+            <p>Buyers ask about used centrifugal compressor stock, savings, condition, delivery, surge, sizing, drivers and governing codes. The answers below draw on the listed Centac, Thomassen-Elliott, Clark, Dresser-Rand and FS-Elliott machines.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2114,7 +2192,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Centrifugal Compressor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the gas, inlet flow, suction pressure, discharge pressure and driver, and our team will respond with pricing and matching centrifugal compressors.</p>
+        <p>Send us the gas, inlet flow, suction pressure, discharge pressure and driver, and our team will respond with pricing and matching centrifugal compressors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/compressor/centrifugal" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Centrifugal Compressor Inventory</a>
@@ -2467,6 +2545,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1305,6 +1305,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1459,8 +1518,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1488,102 +1547,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Knife Edge vs <span>Impact Edge Comminuting</span></h2>
-            <p>International Process Plants lists comminutors as powder milling equipment whose blades carry two working edges, and the leading edge sets the cut and the particle size distribution. With the knife edge forward, the blades slice the feed into granules; with the impact edge forward, the blunt faces shatter it into finer particles, and the screen at the discharge sets the top size in either mode.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Knife Edge Forward</th>
-                    <th>Impact Edge Forward</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Action on the Feed</strong></td>
-                    <td class="highlight">Sharp edges slice and cut the material</td>
-                    <td>Blunt faces strike and shatter the material</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Duty</strong></td>
-                    <td class="highlight">Sizing, chopping and granulating</td>
-                    <td>Pulverizing and pureeing</td>
-                </tr>
-                <tr>
-                    <td><strong>Product</strong></td>
-                    <td class="highlight">Coarser granules with minimal fines</td>
-                    <td>Fine powders from aggressive shattering</td>
-                </tr>
-                <tr>
-                    <td><strong>Size Control</strong></td>
-                    <td class="highlight">Screen opening and rotor speed</td>
-                    <td>Screen opening and rotor speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Edge Selection</strong></td>
-                    <td class="highlight">Rotor direction or rotor assembly set with the knife edge leading</td>
-                    <td>Rotor reversed, or the assembly flipped, so the impact edge leads</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Comminuting Mills</h2>
-            <p>International Process Plants lists the Fitzpatrick DAS06, a comminuting mill with fixed knife blades. Cutting, impact, shear and compression are the forces that separate the types of comminuting mills.</p>
+            <h2>What Are the Types of Comminuting Mills?</h2>
+            <p>The types of comminuting mills are knife mills, hammer mills, cone mills, pin mills, ball mills and roller mills. Each type reduces solids through a different force: cutting, impact, shear or compression. The Fitzpatrick DAS06 in our inventory is a knife mill, and we source the other types to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Comminuting Mill Type</th>
-                    <th>Grinding Element</th>
-                    <th>Size Reduction Force</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Knife Mill</strong></td>
-                    <td class="highlight">Blades with the sharp edge forward</td>
-                    <td>Cuts fibrous or elastic feed</td>
-                </tr>
-                <tr>
-                    <td><strong>Hammer Mill</strong></td>
-                    <td class="highlight">Blunt hammers or bars above a screen</td>
-                    <td>Strikes the feed until it passes the screen</td>
-                </tr>
-                <tr>
-                    <td><strong>Cone Mill</strong></td>
-                    <td class="highlight">Impeller turning inside a conical screen</td>
-                    <td>Shears soft material against the screen with little heat</td>
-                </tr>
-                <tr>
-                    <td><strong>Pin Mill</strong></td>
-                    <td class="highlight">Intermeshing pins on facing discs</td>
-                    <td>Impact at high speed without a screen</td>
-                </tr>
-                <tr>
-                    <td><strong>Ball Mill</strong></td>
-                    <td class="highlight">Steel or ceramic balls in a turning shell</td>
-                    <td>Impact and attrition between the balls</td>
-                </tr>
-                <tr>
-                    <td><strong>Roller Mill</strong></td>
-                    <td class="highlight">Rolls turning toward each other</td>
-                    <td>Compresses the feed at a set gap</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-knife-mill" aria-controls="type-knife-mill" aria-selected="true" class="active">Knife Mill</button>
+            <button type="button" role="tab" id="tab-type-hammer-mill" aria-controls="type-hammer-mill" aria-selected="false" tabindex="-1">Hammer Mill</button>
+            <button type="button" role="tab" id="tab-type-cone-mill" aria-controls="type-cone-mill" aria-selected="false" tabindex="-1">Cone Mill</button>
+            <button type="button" role="tab" id="tab-type-pin-mill" aria-controls="type-pin-mill" aria-selected="false" tabindex="-1">Pin Mill</button>
+            <button type="button" role="tab" id="tab-type-ball-mill" aria-controls="type-ball-mill" aria-selected="false" tabindex="-1">Ball Mill</button>
+            <button type="button" role="tab" id="tab-type-roller-mill" aria-controls="type-roller-mill" aria-selected="false" tabindex="-1">Roller Mill</button>
+        </div>
+        <div class="ty-panel active" id="type-knife-mill" role="tabpanel" aria-labelledby="tab-type-knife-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/knife-mill.webp" alt="Used Fitzpatrick DAS06 knife blade comminutor in stainless steel 304 with yellow belt guards and a motor on a stand" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Knife Mill</h3>
+                <details class="ty-more">
+                    <summary>A knife mill runs its blades with the sharp edge forward and cuts fibrous or elastic feed. The cut pieces leave through a screen that sets their top size. We stock the Fitzpatrick DAS06, a comminutor with fixed knife blades.</summary>
+                    <div class="ty-rest">
+                        <p>The Fitzpatrick DAS06 listing records:</p>
+                        <ul><li>Stainless steel 304 construction</li><li>6 fixed knife blades</li><li>Screen with 6.35 mm (0.25 in) openings</li><li>Belt drive from a 7.46 kW (10 HP) Sterling motor at 1,730 rpm</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/pulverizer/comminutor/220787" target="_blank" rel="noopener">View the Fitzpatrick DAS06</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-hammer-mill" role="tabpanel" aria-labelledby="tab-type-hammer-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/hammer-mill.svg" alt="Cutaway drawing of a hammer mill with blunt hammers on a rotor above a half-round screen" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Hammer Mill</h3>
+                <details class="ty-more">
+                    <summary>A hammer mill strikes the feed with blunt hammers or bars until the pieces pass the screen. Impact does the work, so brittle solids fracture on each blow. We source hammer mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A hammer mill request names:</p>
+                        <ul><li>Feed size and target particle size</li><li>Hourly throughput</li><li>Screen opening</li><li>Motor power and voltage</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-cone-mill" role="tabpanel" aria-labelledby="tab-type-cone-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/cone-mill.svg" alt="Cutaway drawing of a cone mill with an impeller turning inside a conical screen" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Cone Mill</h3>
+                <details class="ty-more">
+                    <summary>A cone mill turns an impeller inside a conical screen and shears soft material against it. The gentle action generates little heat, and the product leaves around the full screen. We source cone mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>These details describe a cone mill:</p>
+                        <ul><li>Batch size or continuous rate</li><li>Screen hole size and shape</li><li>Impeller speed range</li><li>Contact surface finish</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-pin-mill" role="tabpanel" aria-labelledby="tab-type-pin-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/pin-mill.svg" alt="Cutaway drawing of a pin mill with intermeshing pins on a fixed disc and a rotating disc" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Pin Mill</h3>
+                <details class="ty-more">
+                    <summary>A pin mill feeds material into the center of two facing discs with intermeshing pins. The pins strike each particle at high speed as it travels outward, and the mill runs without a screen. We source pin mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Buyers specify a pin mill with:</p>
+                        <ul><li>Particle size limit of the product</li><li>Disc diameter and tip speed</li><li>Feed moisture and fat content</li><li>Pin and disc material</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-ball-mill" role="tabpanel" aria-labelledby="tab-type-ball-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/ball-mill.svg" alt="Cutaway drawing of a ball mill shell lifting and cascading steel balls" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Ball Mill</h3>
+                <details class="ty-more">
+                    <summary>A ball mill tumbles steel or ceramic balls inside a turning shell. The balls rise with the shell, cascade and grind the feed by impact and attrition. We source ball mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A ball mill search starts from:</p>
+                        <ul><li>Shell volume or batch weight</li><li>Wet or dry grinding</li><li>Ball and liner material</li><li>Final particle size</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-roller-mill" role="tabpanel" aria-labelledby="tab-type-roller-mill">
+            <div class="ty-photo"><img src="/assets/types/pulverizer-comminutor/roller-mill.svg" alt="Cutaway drawing of a roller mill with two rolls turning toward each other above the product stream" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Roller Mill</h3>
+                <details class="ty-more">
+                    <summary>A roller mill draws the feed between rolls that turn toward each other. The set gap compresses each particle and limits its size. We source roller mills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Four values narrow a roller mill search:</p>
+                        <ul><li>Roll diameter and length</li><li>Number of roll pairs</li><li>Gap range</li><li>Smooth or corrugated roll surface</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1591,51 +1653,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a FitzMill Comminutor</h2>
-            <p>International Process Plants lists the FitzMill blade set, screen and feed throat of a comminutor. Swapping the blades or the screen changes the product without changing the machine.</p>
+            <h2>What Are the Components of a FitzMill <span>Comminutor</span>?</h2>
+            <p>The components of a FitzMill comminutor are the rotor, blades, screen, feed throat, feed screw, drive and stand. The blades and screen are interchangeable, so one machine produces coarse granules or fine powder after a swap of either part. Examples below come from the Fitzpatrick DAS06 and the FitzMill DA06.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rotor</strong></td>
-                    <td class="highlight">Carries the blades at the set speed</td>
-                    <td>Belt drive from a 1,730 rpm motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Blades</strong></td>
-                    <td class="highlight">Cut with a knife edge or strike with an impact edge</td>
-                    <td>6 fixed knife blades</td>
-                </tr>
-                <tr>
-                    <td><strong>Screen</strong></td>
-                    <td class="highlight">Holds the material until it passes the opening</td>
-                    <td>6.35 mm (0.25 in) screen</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Throat</strong></td>
-                    <td class="highlight">Controls the material entering the chamber</td>
-                    <td>305 x 305 mm (12 x 12 in) throat</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Screw</strong></td>
-                    <td class="highlight">Meters the material at a steady rate</td>
-                    <td>Screw feed on a Reeves variable speed drive</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive and Stand</strong></td>
-                    <td class="highlight">Turn the rotor and support the mill</td>
-                    <td>7.46 kW (10 HP) motors and a portable cart</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a FitzMill Comminutor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Rotor</h3>
+                    <p>The rotor carries the blades at a set speed. A belt drive from a 1,730 rpm motor turns the rotor on the Fitzpatrick DAS06.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cut"></i></div>
+                    <h3>Blades</h3>
+                    <p>The blades cut with a knife edge or strike with an impact edge. The DAS06 in stock holds 6 fixed knife blades.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>Screen</h3>
+                    <p>The screen retains the material until each particle passes the opening. Our DAS06 listing records a 6.35 mm (0.25 in) screen.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Feed Throat</h3>
+                    <p>The feed throat controls the material that enters the chamber. The FitzMill DA06 has a 305 x 305 mm (12 x 12 in) throat.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-angle-double-right"></i></div>
+                    <h3>Feed Screw</h3>
+                    <p>The feed screw meters material into the chamber at a steady rate. An XV Reeves variable speed drive turns the screw on the DA06.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>Drive and Stand</h3>
+                    <p>The drive turns the rotor, and the stand supports the mill at working height. The listed comminutors have 7.46 kW (10 HP) motors, and the DA06 rides on a cart with casters.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1643,46 +1701,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Comminutor Materials of Construction</h2>
-            <p>International Process Plants lists stainless steel comminutors, including stainless steel 304. Every surface that touches the powder affects purity, so finish and gasket material matter with the alloy.</p>
+            <h2>What Materials of Construction Do <span>Comminutors</span> Use?</h2>
+            <p>The materials of construction that comminutors use are stainless steel 304 and 316, hardened stainless steel or tungsten carbide at the blades, and silicone or PTFE in the seals. Every surface that touches the powder affects purity, so surface finish and gasket material matter alongside the alloy.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Mill Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Chamber, throat and stand</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316</strong></td>
-                    <td class="highlight">Product contact parts</td>
-                    <td>Added resistance to chlorides and acids</td>
-                </tr>
-                <tr>
-                    <td><strong>Hardened Stainless Steel</strong></td>
-                    <td class="highlight">Blades</td>
-                    <td>Edge retention with corrosion resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Tungsten Carbide</strong></td>
-                    <td class="highlight">Blade edges for abrasive powder</td>
-                    <td>High wear resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicone or PTFE</strong></td>
-                    <td class="highlight">Gaskets and seals</td>
-                    <td>Clean, heat resistant sealing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials of Construction Do Comminutors Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 combines corrosion resistance with cleanable surfaces in the chamber, throat and stand. The Fitzpatrick DAS06 we list is stainless steel 304.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel 316</h3>
+                    <p>Stainless steel 316 adds resistance to chlorides and acids. Product contact parts take this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cut"></i></div>
+                    <h3>Hardened Stainless Steel</h3>
+                    <p>Hardened stainless steel holds a blade edge and resists corrosion at the same time. The blades use this material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-gem"></i></div>
+                    <h3>Tungsten Carbide</h3>
+                    <p>Tungsten carbide protects blade edges against abrasive powder. The material has high wear resistance.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Silicone or PTFE</h3>
+                    <p>Silicone or PTFE seals the mill with clean, heat resistant gaskets. The gaskets close the joints between the chamber, throat and screen frame.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1690,51 +1744,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="screens">
     <div class="container">
         <div class="section-header">
-            <h2>Comminutor Blade and Screen Options</h2>
-            <p>International Process Plants notes the blade and screen supplied with a comminutor where the listing records them. Blade edge, screen shape and rotor speed work together to set the particle size.</p>
+            <h2>Which Blade and Screen Options Does a <span>Comminutor</span> Take?</h2>
+            <p>The blade and screen options a comminutor takes are knife edge and impact edge blades with round hole, square hole, rasping or woven mesh screens. Blade edge, screen shape and rotor speed work together to set the particle size. Our listings note the blade and screen supplied where the record states them.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Option</th>
-                    <th>Design</th>
-                    <th>Effect on the Product</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Knife Edge Blade</strong></td>
-                    <td class="highlight">Sharp leading edge</td>
-                    <td>Cuts cleanly with fewer fines</td>
-                </tr>
-                <tr>
-                    <td><strong>Impact Edge Blade</strong></td>
-                    <td class="highlight">Blunt leading edge</td>
-                    <td>Shatters brittle material into finer powder</td>
-                </tr>
-                <tr>
-                    <td><strong>Round Hole Screen</strong></td>
-                    <td class="highlight">Drilled or punched round openings</td>
-                    <td>Strong screen with a regular particle size</td>
-                </tr>
-                <tr>
-                    <td><strong>Square Hole Screen</strong></td>
-                    <td class="highlight">Square openings</td>
-                    <td>Higher open area and throughput</td>
-                </tr>
-                <tr>
-                    <td><strong>Rasping Screen</strong></td>
-                    <td class="highlight">Raised, grater-like openings</td>
-                    <td>Adds a shearing action on tough material</td>
-                </tr>
-                <tr>
-                    <td><strong>Woven Mesh Screen</strong></td>
-                    <td class="highlight">Fine wire openings</td>
-                    <td>Fine product at a lower rate</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Blade and Screen Options Does a Comminutor Take?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cut"></i></div>
+                    <h3>Knife Edge Blade</h3>
+                    <p>The knife edge blade leads with a sharp edge that cuts cleanly. The product contains fewer fines.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hammer"></i></div>
+                    <h3>Impact Edge Blade</h3>
+                    <p>The impact edge blade leads with a blunt face. Brittle material shatters into finer powder on contact.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle"></i></div>
+                    <h3>Round Hole Screen</h3>
+                    <p>The round hole screen has drilled or punched openings. It combines strength with a regular particle size.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th-large"></i></div>
+                    <h3>Square Hole Screen</h3>
+                    <p>The square hole screen has a higher open area than a round hole screen. The added area raises throughput.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-horizontal"></i></div>
+                    <h3>Rasping Screen</h3>
+                    <p>The rasping screen has raised openings that resemble a grater. Its edges add a shearing action on tough material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-border-all"></i></div>
+                    <h3>Woven Mesh Screen</h3>
+                    <p>The woven mesh screen has fine wire openings. It delivers a finer product at a lower rate.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1742,51 +1792,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Comminutors</h2>
-            <p>International Process Plants maps each attribute on these comminutor listings to the rule that governs it, while the end use, the local code official and a dust hazard analysis written for the buyer's own process set the final requirements. The class of the hazardous location decides whether an explosion-proof station meets the electrical rules for a given mill.</p>
+            <h2>Which Codes and Standards Cover <span>Comminutors</span>?</h2>
+            <p>The codes and standards that cover comminutors are NFPA 660, the National Electrical Code (NFPA 70), OSHA 29 CFR 1910.147, 1910.212 and 1910.219, and 21 CFR 211.65 and 211.67 for drug products. The end use, the local code official and a dust hazard analysis of the buyer's own process set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Rule</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Size reduction of combustible material</strong></td>
-                    <td class="highlight">NFPA 660 (2025), Chapter 7: dust hazard analysis</td>
-                    <td>A documented dust hazard analysis covering new and existing processes, revisited every 5 years</td>
-                </tr>
-                <tr>
-                    <td><strong>GE explosion-proof start and stop station and starters on the FitzMill DA06</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Articles 500, 501 and 502; 29 CFR 1910.307</td>
-                    <td>Equipment identified for the class, division and group of the location: explosionproof enclosures protect Class I (gas and vapor) locations, and Class II (combustible dust) locations call for dust-ignitionproof equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>7.46 kW (10 HP) motors at 460 V and 60 Hz</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 430: motors</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means sized for each motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt drive on the Fitzpatrick DAS06</strong></td>
-                    <td class="highlight">29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on belts and pulleys within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotating blades and the feed screw</strong></td>
-                    <td class="highlight">29 CFR 1910.212(a)(1) and 29 CFR 1910.147</td>
-                    <td>Guarding against point-of-operation, ingoing nip-point and rotating-part hazards, and lockout of energy sources before screens or blades are changed</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless steel 304 product contact</strong></td>
-                    <td class="highlight">21 CFR 211.65 and 211.67</td>
-                    <td>Drug-contact surfaces that are not reactive, additive or absorptive so as to alter drug quality, and written cleaning and maintenance procedures</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Comminutors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NFPA 660, Chapter 7: Dust Hazard Analysis</h3>
+                    <p>NFPA 660 (2025), Chapter 7 requires a documented dust hazard analysis where a comminutor reduces combustible material. The analysis covers new and existing processes and is revisited every 5 years.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NEC Articles 500 to 502: Hazardous Locations</h3>
+                    <p>NEC Articles 500, 501 and 502, with 29 CFR 1910.307, require electrical equipment identified for the class, division and group of the location. Explosionproof enclosures protect Class I gas locations, and Class II dust locations call for dust-ignitionproof equipment. The FitzMill DA06 includes a GE explosion-proof start and stop station.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NEC Article 430: Motor Circuits</h3>
+                    <p>NEC Article 430 sizes the branch-circuit conductors, overload protection and disconnecting means for each motor. The rule covers the 7.46 kW (10 HP) motors on the listed Fitzpatrick mills.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>29 CFR 1910.219: Belt Drive Guards</h3>
+                    <p>OSHA 29 CFR 1910.219 requires guards on belts and pulleys that run 7 ft (2.1 m) or less above the floor or platform. The rule reaches the belt drive on the Fitzpatrick DAS06.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>29 CFR 1910.212 and 1910.147: Guarding and Lockout</h3>
+                    <p>OSHA 29 CFR 1910.212(a)(1) covers guarding of rotating blades, nip points and the feed screw. 29 CFR 1910.147 requires lockout of energy sources before anyone changes a blade or screen.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>21 CFR 211.65 and 211.67: Drug Contact Surfaces</h3>
+                    <p>21 CFR 211.65 requires drug contact surfaces that are not reactive, additive or absorptive, and 211.67 requires written cleaning and maintenance procedures. Both rules apply to stainless steel 304 product contact parts in drug manufacturing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1794,8 +1840,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Comminutors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver comminutors ready for production. Buyers of a used comminutor gain six benefits from that footing: lower capital cost, units ready to ship, named Fitzpatrick equipment, published listing specifications, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Comminutors</span> from International Process Plants?</h2>
+            <p>The reasons to buy used comminutors from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1844,8 +1890,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Comminutor</span> Works</h2>
-            <p>Buying a used comminutor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Comminutor</span> Work?</h2>
+            <p>Purchasing a used comminutor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1880,7 +1926,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Comminutor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Comminutor?</h2>
         <p>Send International Process Plants the particle size, screen size and motor power requirements. Our team will match the specifications against comminutors currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1890,8 +1936,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Comminutors</span></h2>
-            <p>International Process Plants supplies used comminutors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Comminutors</span>?</h2>
+            <p>The industries that buy used comminutors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1909,12 +1955,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Knife Edge and Impact Edge Comminuting?</h2>
+            <p>The difference between knife edge and impact edge comminuting is the blade face that leads. A leading knife edge slices the feed into granules, while a leading impact edge shatters it into finer powder. The screen at the discharge sets the top particle size in either mode.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Knife Edge Forward</th>
+                    <th>Impact Edge Forward</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Action on the Feed</strong></td>
+                    <td class="highlight">Sharp edges slice and cut the material</td>
+                    <td>Blunt faces strike and shatter the material</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Duty</strong></td>
+                    <td class="highlight">Sizing, chopping and granulating</td>
+                    <td>Pulverizing and pureeing</td>
+                </tr>
+                <tr>
+                    <td><strong>Product</strong></td>
+                    <td class="highlight">Coarser granules with minimal fines</td>
+                    <td>Fine powders from aggressive shattering</td>
+                </tr>
+                <tr>
+                    <td><strong>Size Control</strong></td>
+                    <td class="highlight">Screen opening and rotor speed</td>
+                    <td>Screen opening and rotor speed</td>
+                </tr>
+                <tr>
+                    <td><strong>Edge Selection</strong></td>
+                    <td class="highlight">Rotor direction or rotor assembly set with the knife edge leading</td>
+                    <td>Rotor reversed, or the assembly flipped, so the impact edge leads</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Comminutors vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used comminutor with a new OEM build below on cost, delivery, motors, feed and mounting, and materials.</p>
+            <h2>How Do <span>Used Comminutors</span> Compare with New Ones?</h2>
+            <p>Used comminutors cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the motors, feed and mounting and materials already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1970,8 +2063,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Comminutors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used comminutors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Comminutors</span>?</h2>
+            <p>Buyers ask about used comminutor inventory, savings, condition, delivery, operating principle and FitzMill terminology. The answers below cover the listed Fitzpatrick DAS06 and the portable FitzMill DA06.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2034,7 +2127,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Comminutor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the particle size, screen size and motor power, and our team will respond with pricing and matching comminutors.</p>
+        <p>Send us the particle size, screen size and motor power, and our team will respond with pricing and matching comminutors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/pulverizer/comminutor" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Comminutor Inventory</a>
@@ -2387,6 +2480,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

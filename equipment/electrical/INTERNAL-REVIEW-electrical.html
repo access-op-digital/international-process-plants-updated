@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1579,8 +1638,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1608,113 +1667,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Types of <span>Industrial Electrical Equipment Compared by Function</span></h2>
-            <p>International Process Plants stocks six types of industrial electrical equipment, and the function each one performs on electrical power separates them. Motors and heaters convert electrical power into work or heat, transformers change its voltage, drives change its frequency, and control systems and metal detectors turn electrical signals into process decisions.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Equipment Type</th>
-                    <th>Electrical Function</th>
-                    <th>Ratings That Define a Match</th>
-                    <th>In Our Inventory</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Electric motors</strong></td>
-                    <td class="highlight">Convert electrical power into shaft rotation</td>
-                    <td>Power, speed, voltage, frequency, frame size, enclosure</td><td>0.37 kW (0.496 HP) Loher to 671 kW (900 HP) Westinghouse Lifeline D HSDP, including a motor from a chiller, a machine type listed among our <a href="https://internationalprocessplants.com/process-equipment/chiller/">used chillers</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Transformers</strong></td>
-                    <td class="highlight">Step the supply voltage up or down between two windings</td>
-                    <td>kVA, primary and secondary voltage, phase, frequency, impedance</td><td>Delta Power Systems GSU, Areva UTHA and Rico-Werk ESO 50-55/140</td>
-                </tr>
-                <tr>
-                    <td><strong>Drives</strong></td>
-                    <td class="highlight">Vary the frequency fed to a motor to set its speed</td>
-                    <td>Motor power, supply voltage, output frequency range</td><td>Toshiba transistorized drive, 3.75 kW (5.03 HP), 460 V, 30 to 120 Hz</td>
-                </tr>
-                <tr>
-                    <td><strong>Control systems</strong></td>
-                    <td class="highlight">Read process signals and command motors, valves and heaters</td>
-                    <td>Controller family, operator station, connected drives</td><td>Neomatrix control system with a Rexroth/Indramat 500 series drive, Siemens S7 controls</td>
-                </tr>
-                <tr>
-                    <td><strong>Metal detectors</strong></td>
-                    <td class="highlight">Sense metal in a product stream through a change in an electromagnetic field</td>
-                    <td>Aperture size, product type, reject signal</td><td>Stearns Aperture #300-2125 and Safeline Signature PowerPhase</td>
-                </tr>
-                <tr>
-                    <td><strong>Flange heaters</strong></td>
-                    <td class="highlight">Convert electrical power into process heat through immersed elements</td>
-                    <td>Surface load, operating temperature, flange size</td><td>Scheltex ExH3F-U18000300, 3.0 W/cm² at 160 °C (320 °F), DN125/PN16 flange</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Power Distribution and Control Equipment</h2>
-            <p>International Process Plants compares its stocked electrical equipment above, and the types below complete a plant power system. Distribution, protection and control equipment sit between the incoming supply and each load.</p>
+            <h2>What Types of Power Distribution and Control Equipment Complete a Plant Power System?</h2>
+            <p>The types of power distribution and control equipment that complete a plant power system are switchgear, motor control centers, motor starters, panelboards, busway, circuit breakers and programmable logic controllers. Each type occupies its own position between the incoming supply and the load. We source all seven to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Equipment Type</th>
-                    <th>Position in the System</th>
-                    <th>Electrical Function</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Switchgear</strong></td>
-                    <td class="highlight">Between the transformer and the plant feeders</td>
-                    <td>Switches, isolates and protects main circuits</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor Control Center</strong></td>
-                    <td class="highlight">Between the switchgear and a group of motors</td>
-                    <td>Houses motor starters on one common bus</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor Starter</strong></td>
-                    <td class="highlight">Ahead of one motor</td>
-                    <td>Starts, stops and protects the motor from overload</td>
-                </tr>
-                <tr>
-                    <td><strong>Panelboard</strong></td>
-                    <td class="highlight">Ahead of small branch circuits</td>
-                    <td>Splits one feeder into protected branches</td>
-                </tr>
-                <tr>
-                    <td><strong>Busway and Bus Plugs</strong></td>
-                    <td class="highlight">Between the switchgear and the machines along a building</td>
-                    <td>Carries current on enclosed busbars, and each bus plug taps power for one machine</td>
-                </tr>
-                <tr>
-                    <td><strong>Circuit Breaker</strong></td>
-                    <td class="highlight">In each protected circuit</td>
-                    <td>Opens the circuit on overload or short circuit</td>
-                </tr>
-                <tr>
-                    <td><strong>Programmable Logic Controller</strong></td>
-                    <td class="highlight">Between the sensors and the starters or drives</td>
-                    <td>Runs the control program and commands each output</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-switchgear" aria-controls="type-switchgear" aria-selected="true" class="active">Switchgear</button>
+            <button type="button" role="tab" id="tab-type-motor-control-center" aria-controls="type-motor-control-center" aria-selected="false" tabindex="-1">Motor Control Center</button>
+            <button type="button" role="tab" id="tab-type-motor-starter" aria-controls="type-motor-starter" aria-selected="false" tabindex="-1">Motor Starter</button>
+            <button type="button" role="tab" id="tab-type-panelboard" aria-controls="type-panelboard" aria-selected="false" tabindex="-1">Panelboard</button>
+            <button type="button" role="tab" id="tab-type-busway" aria-controls="type-busway" aria-selected="false" tabindex="-1">Busway and Bus Plugs</button>
+            <button type="button" role="tab" id="tab-type-circuit-breaker" aria-controls="type-circuit-breaker" aria-selected="false" tabindex="-1">Circuit Breaker</button>
+            <button type="button" role="tab" id="tab-type-programmable-logic-controller" aria-controls="type-programmable-logic-controller" aria-selected="false" tabindex="-1">Programmable Logic Controller</button>
+        </div>
+        <div class="ty-panel active" id="type-switchgear" role="tabpanel" aria-labelledby="tab-type-switchgear">
+            <div class="ty-photo"><img src="/assets/types/electrical/switchgear.svg" alt="Diagram of a switchgear lineup with a main breaker, busbars and three feeder breakers" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Switchgear</h3>
+                <details class="ty-more">
+                    <summary>Switchgear receives power from the transformer and divides it among the plant feeders. A main breaker energizes the busbars, and each feeder breaker switches, isolates and protects one main circuit. We source switchgear to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Send these details for a switchgear search:</p>
+                        <ul><li>System voltage and frequency</li><li>Main bus current</li><li>Available fault current</li><li>Number of feeder breakers and enclosure type</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-motor-control-center" role="tabpanel" aria-labelledby="tab-type-motor-control-center">
+            <div class="ty-photo"><img src="/assets/types/electrical/motor-control-center.svg" alt="Diagram of a motor control center with a common bus, stacked starter units and three motors" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Motor Control Center</h3>
+                <details class="ty-more">
+                    <summary>A motor control center houses the starters for a group of motors on one common bus. It stands between the switchgear and those motors, and each starter unit fills its own compartment. We source motor control centers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A matching motor control center depends on:</p>
+                        <ul><li>Motor count and the power of each motor</li><li>Supply voltage and phase</li><li>Bus current and short-circuit rating</li><li>Starter or drive type per unit</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-motor-starter" role="tabpanel" aria-labelledby="tab-type-motor-starter">
+            <div class="ty-photo"><img src="/assets/types/electrical/motor-starter.svg" alt="Diagram of a motor starter with a contactor, coil and overload relay in series with a motor" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Motor Starter</h3>
+                <details class="ty-more">
+                    <summary>A motor starter starts, stops and protects a single motor. Its contactor closes when the coil is energized, and its overload relay opens the control circuit when the motor draws excess current. We source motor starters to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Our team matches a motor starter to:</p>
+                        <ul><li>Motor power and full-load current</li><li>Line voltage and control voltage</li><li>Full voltage, reversing or reduced voltage starting</li><li>Enclosure type</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-panelboard" role="tabpanel" aria-labelledby="tab-type-panelboard">
+            <div class="ty-photo"><img src="/assets/types/electrical/panelboard.svg" alt="Diagram of a panelboard with one feeder, a main breaker and two columns of branch breakers" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Panelboard</h3>
+                <details class="ty-more">
+                    <summary>A panelboard splits one feeder into protected branch circuits. The feeder lands on a main breaker, a central bus carries the current down the panel, and a small breaker guards each branch. We source panelboards to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The request for a panelboard lists:</p>
+                        <ul><li>Feeder voltage and phase</li><li>Main breaker current</li><li>Number and rating of the branch circuits</li><li>Indoor or outdoor location</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-busway" role="tabpanel" aria-labelledby="tab-type-busway">
+            <div class="ty-photo"><img src="/assets/types/electrical/busway.svg" alt="Diagram of an overhead busway with enclosed busbars and two bus plugs that feed machines" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Busway and Bus Plugs</h3>
+                <details class="ty-more">
+                    <summary>A busway carries current on enclosed busbars along a building, from the switchgear to the machines. Each bus plug attaches to the duct and taps power for one machine, so a new machine connects without a new feeder cable. We source busway to specification.</summary>
+                    <div class="ty-rest">
+                        <p>To quote a busway run, we need:</p>
+                        <ul><li>Current and voltage of the run</li><li>Length, elbows and hanging height</li><li>Number of bus plugs and the load on each</li><li>Maker of the existing busway</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-circuit-breaker" role="tabpanel" aria-labelledby="tab-type-circuit-breaker">
+            <div class="ty-photo"><img src="/assets/types/electrical/circuit-breaker.svg" alt="Cutaway drawing of a circuit breaker with parting contacts, an arc chute and a trip unit" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Circuit Breaker</h3>
+                <details class="ty-more">
+                    <summary>A circuit breaker opens its circuit on an overload or a short circuit. The trip unit senses the current and releases the moving contact, and the arc chute cools the arc that forms as the contacts part. We source circuit breakers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Nameplate data that identifies a circuit breaker:</p>
+                        <ul><li>Maker, model and frame</li><li>Continuous current and trip setting</li><li>Rated voltage and number of poles</li><li>Interrupting rating</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-programmable-logic-controller" role="tabpanel" aria-labelledby="tab-type-programmable-logic-controller">
+            <div class="ty-photo"><img src="/assets/types/electrical/programmable-logic-controller.svg" alt="Diagram of a programmable logic controller rack with a power supply, CPU, input module and output module" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Programmable Logic Controller</h3>
+                <details class="ty-more">
+                    <summary>A programmable logic controller runs the control program and commands each output. It reads the sensors through input modules and drives starters, valves or drives through output modules. We source controllers to specification and list a Siemens S7 control system.</summary>
+                    <div class="ty-rest">
+                        <p>Our search for a controller starts from:</p>
+                        <ul><li>Controller family and CPU model</li><li>Count of input and output points</li><li>Operator station and network type</li><li>Software and program files that come with the unit</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/electrical/starter-and-switch-gear/222969" target="_blank" rel="noopener">View the Siemens S7 Control System</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1722,46 +1788,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="enclosures">
     <div class="container">
         <div class="section-header">
-            <h2>Enclosure Types of Industrial Electrical Equipment</h2>
-            <p>International Process Plants shows the enclosure marking on the electrical listings that document it. The marking states what the housing keeps out, or what it keeps in.</p>
+            <h2>What Enclosure Types Does Industrial Electrical Equipment Use?</h2>
+            <p>The enclosure types industrial electrical equipment uses are TEFC, IP 54, IP 55, explosion proof, and flameproof or increased safety housings. The marking states what the housing keeps out or what it holds in, and our listings show it wherever the record includes one.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Enclosure Marking</th>
-                    <th>Protection</th>
-                    <th>Listed Equipment</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>TEFC</strong></td>
-                    <td class="highlight">Totally enclosed, with an external fan that cools the frame</td>
-                    <td>Totally enclosed fan cooled motors</td>
-                </tr>
-                <tr>
-                    <td><strong>IP 54</strong></td>
-                    <td class="highlight">Limits dust entry and resists splashing water</td>
-                    <td>Motors marked IP 54</td>
-                </tr>
-                <tr>
-                    <td><strong>IP 55</strong></td>
-                    <td class="highlight">Limits dust entry and resists water jets</td>
-                    <td>Motors marked IP 55</td>
-                </tr>
-                <tr>
-                    <td><strong>Explosion Proof</strong></td>
-                    <td class="highlight">Contains an internal explosion inside the housing</td>
-                    <td>Class I, Group C and Group D motors</td>
-                </tr>
-                <tr>
-                    <td><strong>EEx d and EEx e</strong></td>
-                    <td class="highlight">Flameproof housing (d) and increased safety terminals (e)</td>
-                    <td>Motors marked EEx de IIC T3 and T4</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Enclosure Types Does Industrial Electrical Equipment Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>TEFC</h3>
+                    <p>A TEFC enclosure seals the motor frame and cools it with an external fan. The letters stand for totally enclosed fan cooled, and our TEFC motors include an 18.6 kW (25 HP) and a 93.2 kW (125 HP) unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>IP 54</h3>
+                    <p>An IP 54 enclosure limits dust entry and resists splashing water. The marking appears on a 37 kW (49.6 HP) SEW-Eurodrive motor and a 75 kW (101 HP) Siemens motor in our inventory.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>IP 55</h3>
+                    <p>An IP 55 enclosure limits dust entry and withstands water jets. VEM, AEG and ABB motors carry this marking among our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Explosion Proof</h3>
+                    <p>An explosion proof enclosure contains an internal explosion inside the housing. General Electric, Reliance and Louis Allis motors on the page state Class I with Group C or Group D.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>EEx d and EEx e</h3>
+                    <p>An EEx d housing is flameproof, and EEx e terminals add increased safety against sparks. Motors marked EEx de IIC T3 and T4 combine both methods in one unit.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1769,46 +1831,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="ratings">
     <div class="container">
         <div class="section-header">
-            <h2>Key Ratings of Industrial Electrical Equipment</h2>
-            <p>International Process Plants lists voltage, frequency and power with its electrical equipment. Voltage, frequency and power set the electrical fit, and insulation class and duty set the thermal fit.</p>
+            <h2>What Are the Key Ratings of Industrial Electrical Equipment?</h2>
+            <p>The key ratings of industrial electrical equipment are voltage, frequency, power, phase and insulation class. Voltage, frequency and phase decide whether a unit fits the plant supply. Power and insulation class decide how much load the unit carries without overheating.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Rating</th>
-                    <th>What It Defines</th>
-                    <th>Listed Values</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Voltage</strong></td>
-                    <td class="highlight">The supply the windings or controls are built for</td>
-                    <td>230/460 V, 500 V, 2,300 V and 6,600 V</td>
-                </tr>
-                <tr>
-                    <td><strong>Frequency</strong></td>
-                    <td class="highlight">The supply cycle that sets AC motor speed</td>
-                    <td>50 Hz and 60 Hz</td>
-                </tr>
-                <tr>
-                    <td><strong>Power</strong></td>
-                    <td class="highlight">The rated shaft output of a motor</td>
-                    <td>0.37 kW (0.496 HP) to 671 kW (900 HP)</td>
-                </tr>
-                <tr>
-                    <td><strong>Phase</strong></td>
-                    <td class="highlight">The number of supply conductors that carry the load</td>
-                    <td>3-phase transformers</td>
-                </tr>
-                <tr>
-                    <td><strong>Insulation Class</strong></td>
-                    <td class="highlight">The temperature limit of the winding insulation</td>
-                    <td>Class F, rated 155 °C (311 °F)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Key Ratings of Industrial Electrical Equipment?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Voltage</h3>
+                    <p>Voltage states the supply that the windings or controls are built for. Stocked motors cover 230/460 V, 500 V, 2,300 V and 6,600 V.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wave-square"></i></div>
+                    <h3>Frequency</h3>
+                    <p>Frequency sets the speed of an AC motor through the supply cycle. The inventory holds 50 Hz and 60 Hz equipment.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Power</h3>
+                    <p>Power defines the rated shaft output of a motor. Listed motors run from 0.37 kW (0.496 HP) to 671 kW (900 HP).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Phase</h3>
+                    <p>Phase counts the supply conductors that carry the load. The Delta Power Systems and Areva transformers are 3-phase units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Insulation Class</h3>
+                    <p>Insulation class fixes the temperature limit of the winding insulation. Class F, rated 155 °C (311 °F), appears on Siemens and Louis Allis motor listings.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1816,46 +1874,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Construction Materials of Industrial Electrical Equipment</h2>
-            <p>International Process Plants lists carbon steel and cast iron frames among its electrical equipment. Frame, conductor, core and insulation each use a material chosen for one job.</p>
+            <h2>What Construction Materials Does Industrial Electrical Equipment Use?</h2>
+            <p>The construction materials industrial electrical equipment uses are carbon steel, cast iron, copper, aluminum and silicon steel laminations. Steel and iron form the frames and cabinets, copper and aluminum carry the current, and laminated silicon steel carries the magnetic field.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Motor frames, tanks and cabinets</td>
-                    <td>Mechanical strength at low weight</td>
-                </tr>
-                <tr>
-                    <td><strong>Cast Iron</strong></td>
-                    <td class="highlight">Motor frames and end shields</td>
-                    <td>Rigidity and vibration damping</td>
-                </tr>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Windings, busbars and terminals</td>
-                    <td>High electrical conductivity in a compact winding</td>
-                </tr>
-                <tr>
-                    <td><strong>Aluminum</strong></td>
-                    <td class="highlight">Windings, as on the Areva UTHA transformer</td>
-                    <td>Lower weight than copper, with a larger conductor for the same current</td>
-                </tr>
-                <tr>
-                    <td><strong>Silicon Steel Laminations</strong></td>
-                    <td class="highlight">Stator, rotor and transformer cores</td>
-                    <td>Low magnetic losses</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Construction Materials Does Industrial Electrical Equipment Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel combines mechanical strength with low weight in motor frames, tanks and cabinets. Baldor, Reliance and Toshiba motors in stock list it as their material.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Cast Iron</h3>
+                    <p>Cast iron adds rigidity and damps vibration in motor frames and end shields. The heavier frame holds the shaft and the bearings in line under load.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper carries high current in a compact winding. Windings, busbars and terminals use this metal.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Aluminum</h3>
+                    <p>Aluminum weighs less than copper and needs a larger conductor for the same current. The Areva UTHA transformer in our inventory has aluminum windings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-magnet"></i></div>
+                    <h3>Silicon Steel Laminations</h3>
+                    <p>Silicon steel laminations keep magnetic losses low in stator, rotor and transformer cores. Thin insulated sheets, stacked together, limit the stray currents that heat a solid core.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1863,56 +1917,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Electrical Equipment</h2>
-            <p>International Process Plants pairs the electrical ratings on these listings with the code that governs each one, and the local electrical inspector decides the final requirements for an installation. Equipment type, voltage and area classification determine which articles apply.</p>
+            <h2>Which Codes and Standards Apply to Industrial Electrical Equipment?</h2>
+            <p>The industrial electrical equipment codes and standards that apply are NFPA 70 Articles 409, 430, 450 and 500, OSHA 29 CFR 1910.307, IEC 60034-1, IEC 60076-1 and 40 CFR Part 761. Equipment type, voltage and area classification select the articles, and the local electrical inspector decides the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Motors from 0.37 kW (0.496 HP) to 671 kW (900 HP)</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection, a controller and a disconnecting means matched to the motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Transformers such as the 60 Hz Delta Power Systems GSU</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 450: transformers and transformer vaults</td>
-                    <td>Overcurrent protection sized to the transformer, and ventilation that carries away its full-load losses</td>
-                </tr>
-                <tr>
-                    <td><strong>Control systems such as the Neomatrix unit and the Siemens S7 controls</strong></td>
-                    <td class="highlight">NFPA 70 (NEC) Article 409: industrial control panels</td>
-                    <td>Supply conductors, overcurrent protection and a disconnecting means for panels operating at 1,000 V or less</td>
-                </tr>
-                <tr>
-                    <td><strong>Class I, Group D motors from General Electric and Reliance</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.307 and NFPA 70 (NEC) Article 500: hazardous (classified) locations</td>
-                    <td>Equipment approved for the class of location and for the specific gas, vapor or dust present</td>
-                </tr>
-                <tr>
-                    <td><strong>50 Hz motors such as the 6,600 V GEC Alstom pair</strong></td>
-                    <td class="highlight">IEC 60034-1: rotating electrical machines, rating and performance</td>
-                    <td>A supply that matches the rated voltage and frequency on the nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>50 Hz power transformers such as the Areva UTHA</strong></td>
-                    <td class="highlight">IEC 60076-1: power transformers, general</td>
-                    <td>A primary voltage, tap position and connection group that match the plant network</td>
-                </tr>
-                <tr>
-                    <td><strong>Transformer fluid sampled free of PCBs on the Delta Power Systems GSU</strong></td>
-                    <td class="highlight">40 CFR Part 761: EPA rules for polychlorinated biphenyls (PCBs)</td>
-                    <td>Fluid test records, since a concentration below 50 ppm classes a transformer as non-PCB</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Electrical Equipment?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>NFPA 70 Article 430: Motors and Controllers</h3>
+                    <p>NFPA 70 (NEC) Article 430 covers motors, motor circuits and controllers. It matches the branch-circuit conductors, overload protection, controller and disconnecting means to each motor, from the 0.37 kW (0.496 HP) Loher to the 671 kW (900 HP) Westinghouse in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 Article 450: Transformers</h3>
+                    <p>NFPA 70 (NEC) Article 450 covers transformers and transformer vaults. A unit such as the 60 Hz Delta Power Systems GSU needs overcurrent protection sized to its rating, plus ventilation that carries away its full-load losses.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>NFPA 70 Article 409: Control Panels</h3>
+                    <p>NFPA 70 (NEC) Article 409 covers industrial control panels operating at 1,000 V or less. Supply conductors, overcurrent protection and a disconnecting means come under the article, which reaches control systems such as the Neomatrix unit and the Siemens S7 controls.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 1910.307 and NEC Article 500: Hazardous Locations</h3>
+                    <p>OSHA 29 CFR 1910.307 and NFPA 70 (NEC) Article 500 govern hazardous (classified) locations. Both call for equipment approved for the class of location and the specific gas, vapor or dust present. The Class I, Group D motors from General Electric and Reliance carry that rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>IEC 60034-1: Motor Rating and Performance</h3>
+                    <p>IEC 60034-1 sets the rating and performance rules that rotating electrical machines follow. A 50 Hz motor, such as each of the 6,600 V GEC Alstom pair, needs a supply that matches the rated voltage and frequency on its nameplate.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>IEC 60076-1: Power Transformers</h3>
+                    <p>IEC 60076-1 sets the general requirements for power transformers on 50 Hz networks. The primary voltage, tap position and connection group of a unit such as the Areva UTHA have to match the plant network.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>40 CFR Part 761: PCBs in Transformer Fluid</h3>
+                    <p>40 CFR Part 761 holds the EPA rules for polychlorinated biphenyls (PCBs). A concentration below 50 ppm classes a transformer as non-PCB, so fluid test records belong in the file. The fluid of the Delta Power Systems GSU was sampled free of PCBs.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1920,8 +1970,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Industrial Electrical Equipment</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver motors, transformers, metal detectors, drives and controls ready for production. Electrical and maintenance engineers secure Siemens, General Electric, Areva and Stearns units with the power, voltage and frequency printed on the listing, 50 Hz and 60 Hz builds in one inventory, and a graded condition on every unit.</p>
+            <h2>Why Buy <span>Used Industrial Electrical Units</span> from International Process Plants?</h2>
+            <p>The reasons to buy used industrial electrical units from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1970,8 +2020,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing Used Industrial Electrical <span>Equipment Works</span></h2>
-            <p>Buying used industrial electrical equipment from International Process Plants takes five steps, starting with the power and voltage requirements and ending with delivery to the plant.</p>
+            <h2>How Does Purchasing a <span>Used Industrial Electrical Unit</span> Work?</h2>
+            <p>Purchasing a used industrial electrical unit works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -2006,7 +2056,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need Industrial Electrical Equipment? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Industrial Electrical Unit?</h2>
         <p>Send International Process Plants the equipment type, power rating and voltage requirements. Our team will match the specifications against industrial electrical equipment currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -2016,8 +2066,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Industrial Electrical Equipment</span></h2>
-            <p>International Process Plants supplies used industrial electrical units to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Industrial Electrical Units</span>?</h2>
+            <p>The industries that buy used industrial electrical units are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -2035,12 +2085,65 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>How Do the Types of Industrial Electrical Equipment Compare by Function?</h2>
+            <p>The types of industrial electrical equipment compare by function in three groups. Motors and heaters convert electrical power into work or heat, transformers and drives change its voltage or frequency, and control systems and metal detectors turn electrical signals into process decisions. We stock all six types in the table.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Equipment Type</th>
+                    <th>Electrical Function</th>
+                    <th>Ratings That Define a Match</th>
+                    <th>In Our Inventory</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Electric motors</strong></td>
+                    <td class="highlight">Convert electrical power into shaft rotation</td>
+                    <td>Power, speed, voltage, frequency, frame size, enclosure</td><td>0.37 kW (0.496 HP) Loher to 671 kW (900 HP) Westinghouse Lifeline D HSDP, including a motor from a chiller, a machine type listed among our <a href="https://internationalprocessplants.com/process-equipment/chiller/">used chillers</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Transformers</strong></td>
+                    <td class="highlight">Step the supply voltage up or down between two windings</td>
+                    <td>kVA, primary and secondary voltage, phase, frequency, impedance</td><td>Delta Power Systems GSU, Areva UTHA and Rico-Werk ESO 50-55/140</td>
+                </tr>
+                <tr>
+                    <td><strong>Drives</strong></td>
+                    <td class="highlight">Vary the frequency fed to a motor to set its speed</td>
+                    <td>Motor power, supply voltage, output frequency range</td><td>Toshiba transistorized drive, 3.75 kW (5.03 HP), 460 V, 30 to 120 Hz</td>
+                </tr>
+                <tr>
+                    <td><strong>Control systems</strong></td>
+                    <td class="highlight">Read process signals and command motors, valves and heaters</td>
+                    <td>Controller family, operator station, connected drives</td><td>Neomatrix control system with a Rexroth/Indramat 500 series drive, Siemens S7 controls</td>
+                </tr>
+                <tr>
+                    <td><strong>Metal detectors</strong></td>
+                    <td class="highlight">Sense metal in a product stream through a change in an electromagnetic field</td>
+                    <td>Aperture size, product type, reject signal</td><td>Stearns Aperture #300-2125 and Safeline Signature PowerPhase</td>
+                </tr>
+                <tr>
+                    <td><strong>Flange heaters</strong></td>
+                    <td class="highlight">Convert electrical power into process heat through immersed elements</td>
+                    <td>Surface load, operating temperature, flange size</td><td>Scheltex ExH3F-U18000300, 3.0 W/cm² at 160 °C (320 °F), DN125/PN16 flange</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Industrial Electrical Equipment vs <span>Buying New</span></h2>
-            <p>International Process Plants compares used electrical equipment with a new OEM build below on cost, delivery, equipment types, motor power and transformer rating.</p>
+            <h2>How Do <span>Used Industrial Electrical Units</span> Compare with New Ones?</h2>
+            <p>Used industrial electrical units cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the equipment types, motor power and transformer rating already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2096,8 +2199,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Industrial Electrical Equipment</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used industrial electrical equipment from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Industrial Electrical Units</span>?</h2>
+            <p>Buyers ask about the types, savings, condition and delivery of used industrial electrical units, then about metal detectors, explosion proof ratings, 50 Hz and 60 Hz supply, transformer ratings and codes. Each answer refers to motors, transformers, drives, controls or metal detectors in stock.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2152,7 +2255,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">What ratings do the transformers in stock carry? <i class="fas fa-chevron-down"></i></button>
-                    <div class="faq-answer">The transformers International Process Plants stocks carry ratings of 2,500 to 3,900 kVA on the Delta Power Systems GSU and 2,500 kVA on the Areva UTHA. The Delta unit is a pad mounted, liquid filled 60 Hz transformer with a 12,470Y/7,200 V high-voltage winding, a 480 V delta low-voltage winding, 5.45% impedance and fluid sampled free of PCBs. The Areva unit is a 50 Hz transformer with primary taps from 19,000 V to 21,000 V, a 410 V secondary, Dyn11 connection and ONAN (oil natural, air natural) cooling. The unused Rico-Werk ESO 50-55/140 lists a 500 V, 16 A primary at 50 Hz, on a baseplate with 4 wheels.</div>
+                    <div class="faq-answer">The transformers International Process Plants stocks carry ratings of 2,500 to 3,900 kVA on the Delta Power Systems GSU and 2,500 kVA on the Areva UTHA. The Delta unit is a liquid filled 60 Hz transformer with a 12,470Y/7,200 V high-voltage winding, a 480 V delta low-voltage winding, 5.45% impedance and fluid sampled free of PCBs. The Areva unit is a 50 Hz transformer with primary taps from 19,000 V to 21,000 V, a 410 V secondary, Dyn11 connection and ONAN (oil natural, air natural) cooling. The unused Rico-Werk ESO 50-55/140 lists a 500 V, 16 A primary at 50 Hz, on a baseplate with 4 wheels.</div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">Which codes apply to industrial electrical equipment? <i class="fas fa-chevron-down"></i></button>
@@ -2168,7 +2271,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy Used Industrial Electrical Equipment?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the equipment type, power rating and voltage, and our team will respond with pricing and matching electrical equipment.</p>
+        <p>Send us the equipment type, power rating and voltage, and our team will respond with pricing and matching electrical equipment. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/electrical" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Electrical Equipment Inventory</a>
@@ -2521,6 +2624,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

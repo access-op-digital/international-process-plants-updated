@@ -1277,6 +1277,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1410,8 +1469,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <!-- ===== SOURCING (no units listed on IMS) ===== -->
 <section class="rf-wrap" id="sourcing" style="padding: 48px 0;">
 <div class="container">
-<div class="section-header"><h2>Nitrogen Generators Sourced <span>to Specification</span></h2></div>
-<section class="rf"><div class="empty-state"><p>International Process Plants sources used nitrogen generators to specification and adds each unit to the listing as it arrives. Our sourcing team searches the global used equipment market for the separation technology, nitrogen purity, flow rate and delivery pressure a plant specifies, and returns candidate units with data sheets and photographs. A plant can match PSA and membrane nitrogen generator systems to its compressed air supply by starting a sourcing request, and our process equipment pages list the systems in inventory today.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/gas-generator/nitrogen" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Nitrogen Generators</a></div></div></section>
+<div class="section-header"><h2>How Do We Source <span>Used Nitrogen Generators</span> to Specification?</h2></div>
+<section class="rf"><div class="empty-state"><p>We source used nitrogen generators to specification by searching the global used equipment market for the separation technology, nitrogen purity, flow rate and delivery pressure a plant names. Candidate PSA and membrane nitrogen generator systems come back with data sheets and photographs, and the plant matches them to its compressed air supply. Each unit joins the listing as it arrives.</p><div class="acts"><a class="btn btn-primary" href="https://internationalprocessplants.com/contact/"><i class="fas fa-magnifying-glass"></i> Request a Sourcing Search</a><a class="btn btn-ghost" href="https://internationalprocessplants.com/process-equipment/"><i class="fas fa-industry"></i> Browse Used Process Equipment</a><a class="btn btn-ghost" href="https://ims.internationalprocessplants.com/inventory/search/equipment/gas-generator/nitrogen" target="_blank" rel="noopener"><i class="fas fa-search"></i> Search Nitrogen Generators</a></div></div></section>
 </div>
 </section>
 
@@ -1429,8 +1488,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1458,97 +1517,75 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>PSA vs <span>Membrane Nitrogen Generators</span></h2>
-            <p>International Process Plants sources both separation technologies to specification, and the way each one pulls oxygen out of compressed air separates them. A PSA nitrogen generator traps oxygen on carbon molecular sieve inside two adsorber towers that alternate between adsorption and regeneration, while a membrane nitrogen generator passes the air through bundles of hollow fibers whose walls let oxygen, water vapor and carbon dioxide permeate faster than nitrogen.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>PSA Nitrogen Generator</th>
-                    <th>Membrane Nitrogen Generator</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Separation Principle</strong></td>
-                    <td class="highlight">Pressure swing adsorption: carbon molecular sieve adsorbs oxygen under pressure and releases it on depressurization</td>
-                    <td>Membrane permeation: oxygen and moisture pass through the fiber walls while nitrogen travels down the fiber bore</td>
-                </tr>
-                <tr>
-                    <td><strong>Purity Range</strong></td>
-                    <td class="highlight">High purity, up to 99.999% nitrogen</td>
-                    <td>Lower purity, 95% to 99.5% nitrogen</td>
-                </tr>
-                <tr>
-                    <td><strong>Moving Parts</strong></td>
-                    <td class="highlight">Switching valves cycle the two adsorber towers</td>
-                    <td>No cycling valves; continuous steady flow</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Air</strong></td>
-                    <td class="highlight">Filtered, dried compressed air</td>
-                    <td>Filtered compressed air, often heated to a set membrane temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Reject Stream</strong></td>
-                    <td class="highlight">Oxygen-rich exhaust during each regeneration step</td>
-                    <td>Continuous oxygen-rich permeate</td>
-                </tr>
-                <tr>
-                    <td><strong>Storage on the Skid</strong></td>
-                    <td class="highlight">Air receiver and nitrogen buffer tank, the pressure vessels also listed among our <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
-                    <td>Nitrogen buffer tank downstream of the membrane modules</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Nitrogen Generators</h2>
-            <p>International Process Plants sources PSA and membrane nitrogen generators, the two main on-site types. The way each unit separates oxygen from compressed air defines the types of nitrogen generators.</p>
+            <h2>What Are the Types of <span>Nitrogen Generators</span>?</h2>
+            <p>The types of nitrogen generators are PSA, membrane, VSA and cryogenic. The way each one separates oxygen from compressed air defines the type: a sieve bed, a fiber wall, a bed under vacuum or a cold distillation column. PSA and membrane units are the two main on-site types, and we source all four to specification.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Nitrogen Generator Type</th>
-                    <th>Separation Medium</th>
-                    <th>Operating Cycle</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>PSA Nitrogen Generator</strong></td>
-                    <td class="highlight">Carbon molecular sieve in twin towers</td>
-                    <td>One tower adsorbs oxygen while the other regenerates</td>
-                </tr>
-                <tr>
-                    <td><strong>Membrane Nitrogen Generator</strong></td>
-                    <td class="highlight">Bundles of hollow fibers</td>
-                    <td>Oxygen and water vapor pass through the fiber walls continuously</td>
-                </tr>
-                <tr>
-                    <td><strong>VSA Nitrogen Generator</strong></td>
-                    <td class="highlight">Molecular sieve regenerated under vacuum</td>
-                    <td>Works at a lower feed pressure and adds a vacuum pump</td>
-                </tr>
-                <tr>
-                    <td><strong>Cryogenic Nitrogen Plant</strong></td>
-                    <td class="highlight">Distillation column for liquefied air</td>
-                    <td>Separates nitrogen by boiling point, as a gas or a liquid</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-psa" aria-controls="type-psa" aria-selected="true" class="active">PSA Nitrogen Generator</button>
+            <button type="button" role="tab" id="tab-type-membrane" aria-controls="type-membrane" aria-selected="false" tabindex="-1">Membrane Nitrogen Generator</button>
+            <button type="button" role="tab" id="tab-type-vsa" aria-controls="type-vsa" aria-selected="false" tabindex="-1">VSA Nitrogen Generator</button>
+            <button type="button" role="tab" id="tab-type-cryogenic" aria-controls="type-cryogenic" aria-selected="false" tabindex="-1">Cryogenic Nitrogen Plant</button>
+        </div>
+        <div class="ty-panel active" id="type-psa" role="tabpanel" aria-labelledby="tab-type-psa">
+            <div class="ty-photo"><img src="/assets/types/gas-generator-nitrogen/psa.svg" alt="Diagram of a PSA nitrogen generator with two molecular sieve towers, switching valves and a nitrogen receiver" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>PSA Nitrogen Generator</h3>
+                <details class="ty-more">
+                    <summary>A PSA nitrogen generator adsorbs oxygen on carbon molecular sieve in twin towers. One tower works under pressure while the other vents its oxygen, and the valves then swap their roles. Purity reaches up to 99.999% nitrogen. We source PSA generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A PSA search begins with:</p>
+                        <ul><li>Nitrogen purity or allowed residual oxygen</li><li>Peak and average flow rate</li><li>Delivery pressure</li><li>Compressed air available at the site</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-membrane" role="tabpanel" aria-labelledby="tab-type-membrane">
+            <div class="ty-photo"><img src="/assets/types/gas-generator-nitrogen/membrane.svg" alt="Cutaway drawing of a membrane nitrogen generator module with hollow fibers inside a shell" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Membrane Nitrogen Generator</h3>
+                <details class="ty-more">
+                    <summary>A membrane nitrogen generator sends compressed air down bundles of hollow fibers. Oxygen and water vapor pass through the fiber walls continuously, and nitrogen leaves the far end at 95% to 99.5% purity. No valves cycle. We source membrane generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Module selection depends on:</p>
+                        <ul><li>Flow at the required purity</li><li>Feed air pressure and temperature</li><li>Space for the module rack</li><li>Air heater voltage</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-vsa" role="tabpanel" aria-labelledby="tab-type-vsa">
+            <div class="ty-photo"><img src="/assets/types/gas-generator-nitrogen/vsa.svg" alt="Diagram of a VSA nitrogen generator with an air blower, two sieve beds and a vacuum pump" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>VSA Nitrogen Generator</h3>
+                <details class="ty-more">
+                    <summary>A VSA nitrogen generator regenerates its molecular sieve under vacuum. The feed air enters at a lower pressure than in a PSA unit, and a vacuum pump pulls the oxygen out of the resting bed. We source VSA generators to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Buyers describe a VSA duty by:</p>
+                        <ul><li>Nitrogen flow and purity</li><li>Pressure needed after the unit</li><li>Electrical supply for the blower and vacuum pump</li><li>Indoor or outdoor installation</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-cryogenic" role="tabpanel" aria-labelledby="tab-type-cryogenic">
+            <div class="ty-photo"><img src="/assets/types/gas-generator-nitrogen/cryogenic.svg" alt="Diagram of a cryogenic nitrogen plant with a compressor, heat exchanger and distillation column" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Cryogenic Nitrogen Plant</h3>
+                <details class="ty-more">
+                    <summary>A cryogenic nitrogen plant liquefies air and separates it by boiling point in a distillation column. Nitrogen rises to the top while oxygen-rich liquid collects at the base, so the product leaves as a gas or a liquid. We source cryogenic plants to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Scope to settle for a cryogenic plant:</p>
+                        <ul><li>Daily output as gas, liquid or both</li><li>Purity of each product</li><li>Storage tank volume</li><li>Plot size and column height limit</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1556,56 +1593,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Nitrogen Generator</h2>
-            <p>International Process Plants sources complete nitrogen generator packages, so the component list helps a plant compare one skid with another. Air treatment ahead of the separator protects everything downstream.</p>
+            <h2>What Are the Components of a <span>Nitrogen Generator</span>?</h2>
+            <p>The components of a nitrogen generator are the air compressor, dryer and filters, carbon bed, separator, switching valves, nitrogen receiver and oxygen analyzer. Air treatment comes ahead of the separator and protects everything downstream, so a comparison of two skids starts there.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Design Options</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Air Compressor</strong></td>
-                    <td class="highlight">Supplies the feed air</td>
-                    <td>Skid mounted or shared plant air</td>
-                </tr>
-                <tr>
-                    <td><strong>Dryer and Filters</strong></td>
-                    <td class="highlight">Remove water, oil and particles</td>
-                    <td>Refrigerated or desiccant dryer with coalescing filters</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Bed</strong></td>
-                    <td class="highlight">Adsorbs the remaining oil vapor</td>
-                    <td>Activated carbon tower</td>
-                </tr>
-                <tr>
-                    <td><strong>Separator</strong></td>
-                    <td class="highlight">Splits nitrogen from oxygen</td>
-                    <td>PSA towers or hollow fiber membranes</td>
-                </tr>
-                <tr>
-                    <td><strong>Switching Valves</strong></td>
-                    <td class="highlight">Alternate the PSA towers between adsorption and release</td>
-                    <td>Pneumatic valve group</td>
-                </tr>
-                <tr>
-                    <td><strong>Nitrogen Receiver</strong></td>
-                    <td class="highlight">Smooths flow and pressure</td>
-                    <td>Buffer tank sized to the demand</td>
-                </tr>
-                <tr>
-                    <td><strong>Oxygen Analyzer</strong></td>
-                    <td class="highlight">Confirms purity and diverts off-spec gas</td>
-                    <td>Continuous analyzer with alarm</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Nitrogen Generator?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Air Compressor</h3>
+                    <p>The air compressor supplies the feed air at pressure. Some generators carry their own on the skid, and others draw on shared plant air.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Dryer and Filters</h3>
+                    <p>The dryer and filters remove water, oil and particles before the air reaches the separator. A refrigerated or desiccant dryer works with coalescing filters at this stage.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Carbon Bed</h3>
+                    <p>The carbon bed adsorbs the oil vapor that filters let through. It takes the form of an activated carbon tower.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Separator</h3>
+                    <p>The separator splits nitrogen from oxygen. PSA towers or hollow fiber membranes perform the split, and the choice defines the type of generator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-random"></i></div>
+                    <h3>Switching Valves</h3>
+                    <p>The switching valves alternate the PSA towers between adsorption and release. They work as a pneumatic valve group that cycles for as long as the unit runs, so their condition matters on a used generator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Nitrogen Receiver</h3>
+                    <p>The nitrogen receiver smooths the flow and pressure of the product gas. This buffer tank is sized to the demand of the plant.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Oxygen Analyzer</h3>
+                    <p>The oxygen analyzer confirms the purity and diverts gas that is off specification. A continuous analyzer adds an alarm.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1613,46 +1646,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Nitrogen Generator Separation and Vessel Materials</h2>
-            <p>International Process Plants sources PSA and membrane nitrogen generators, and the separation media differs between them. Media ages with use and contamination, while a protected steel vessel lasts longer.</p>
+            <h2>What Separation and Vessel Materials Does a <span>Nitrogen Generator</span> Use?</h2>
+            <p>The separation and vessel materials a nitrogen generator uses are carbon molecular sieve, hollow fiber polymer, activated carbon, carbon steel and stainless steel. The separation media ages with use and contamination, while a protected steel vessel lasts longer. A review of a used unit therefore checks the media and the vessel separately.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Generator Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Molecular Sieve</strong></td>
-                    <td class="highlight">PSA adsorbent</td>
-                    <td>Adsorbs oxygen faster than nitrogen under pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Hollow Fiber Polymer</strong></td>
-                    <td class="highlight">Membrane module</td>
-                    <td>Passes oxygen and water vapor faster than nitrogen</td>
-                </tr>
-                <tr>
-                    <td><strong>Activated Carbon</strong></td>
-                    <td class="highlight">Oil vapor filter</td>
-                    <td>Large surface area that captures hydrocarbons</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">PSA towers and receivers</td>
-                    <td>Pressure strength for dry gas</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Piping and valves for high purity</td>
-                    <td>Corrosion resistance and clean internal surfaces</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Separation and Vessel Materials Does a Nitrogen Generator Use?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>Carbon Molecular Sieve</h3>
+                    <p>Carbon molecular sieve adsorbs oxygen faster than nitrogen under pressure. It fills the towers of a PSA generator as the adsorbent.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Hollow Fiber Polymer</h3>
+                    <p>Hollow fiber polymer passes oxygen and water vapor through its wall faster than nitrogen. A membrane module packs bundles of these fibers into one shell.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Activated Carbon</h3>
+                    <p>Activated carbon captures hydrocarbons on a large surface area. The oil vapor filter ahead of the separator contains it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies the pressure strength for PSA towers and receivers. Dry gas inside the vessel keeps corrosion low.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and keeps its internal surfaces clean. Piping and valves for high purity nitrogen use this metal.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1660,46 +1689,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="air">
     <div class="container">
         <div class="section-header">
-            <h2>Feed Air Contaminants and Nitrogen Generators</h2>
-            <p>International Process Plants asks buyers to state the nitrogen flow, purity and pressure with an inquiry. Feed air quality belongs in the same review, because contamination shortens the life of the media.</p>
+            <h2>Which Feed Air Contaminants Affect <span>Nitrogen Generators</span>?</h2>
+            <p>The feed air contaminants that affect nitrogen generators are liquid water, oil aerosol, oil vapor and particles, and high air temperature adds to their effect. Each one shortens the life of the sieve or the membrane, so an inquiry covers feed air quality along with the nitrogen flow, purity and pressure.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Contaminant</th>
-                    <th>Effect on the Generator</th>
-                    <th>Treatment Step</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Liquid Water</strong></td>
-                    <td class="highlight">Damages carbon molecular sieve and wets the membranes</td>
-                    <td>Water separator and dryer</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Aerosol</strong></td>
-                    <td class="highlight">Coats the sieve pores and membrane fibers</td>
-                    <td>Coalescing filter</td>
-                </tr>
-                <tr>
-                    <td><strong>Oil Vapor</strong></td>
-                    <td class="highlight">Passes through a coalescing filter and builds up in the media</td>
-                    <td>Activated carbon tower</td>
-                </tr>
-                <tr>
-                    <td><strong>Particles</strong></td>
-                    <td class="highlight">Plug filters, valves and fibers</td>
-                    <td>Particulate filter</td>
-                </tr>
-                <tr>
-                    <td><strong>High Air Temperature</strong></td>
-                    <td class="highlight">Lowers adsorption capacity and dryer performance</td>
-                    <td>Aftercooler</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Feed Air Contaminants Affect Nitrogen Generators?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Liquid Water</h3>
+                    <p>Liquid water damages carbon molecular sieve and wets the membranes. A water separator and a dryer take it out of the feed air.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-spray-can"></i></div>
+                    <h3>Oil Aerosol</h3>
+                    <p>Oil aerosol coats the pores of the sieve and the walls of the fibers. A coalescing filter collects the fine droplets.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+                    <h3>Oil Vapor</h3>
+                    <p>Oil vapor passes through a coalescing filter and builds up in the media. An activated carbon tower adsorbs it ahead of the separator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Particles</h3>
+                    <p>Particles plug filters, valves and fibers. A particulate filter stops dust from the intake and rust from the air piping.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>High Air Temperature</h3>
+                    <p>High air temperature lowers the adsorption capacity of the sieve and the performance of the dryer. An aftercooler brings the compressed air down before treatment.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1707,51 +1732,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Nitrogen Generators</h2>
-            <p>International Process Plants pairs each pressure part, utility and room condition of a nitrogen generator package with its governing code, and the final requirements for each installed unit come from the site, its purchase specification and the code authority where it runs. The adsorber towers and receivers count as pressure vessels, so vessel codes carry the heaviest weight in a sourcing review.</p>
+            <h2>Which Codes and Standards Apply to Industrial <span>Nitrogen Generators</span>?</h2>
+            <p>The industrial nitrogen generator codes and standards that apply are ASME Section VIII, PED 2014/68/EU, ISO 8573-1, ASME B31.3, and OSHA 29 CFR 1910.169 and 1910.134. The towers and receivers count as pressure vessels, so vessel codes carry the heaviest weight. The site and its code authority set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component or Condition</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Adsorber towers, air receivers and nitrogen buffer tanks</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Vessel design, fabrication, inspection and pressure testing, with a nameplate stating the maximum allowable working pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Packages placed on the European market</strong></td>
-                    <td class="highlight">Pressure Equipment Directive 2014/68/EU</td>
-                    <td>Conformity assessment and CE marking of pressure equipment above the directive's thresholds</td>
-                </tr>
-                <tr>
-                    <td><strong>Compressed air feeding the generator</strong></td>
-                    <td class="highlight">ISO 8573-1: compressed air purity classes</td>
-                    <td>Particle, water and oil classes for the feed air, which the generator maker specifies to protect the sieve or membrane</td>
-                </tr>
-                <tr>
-                    <td><strong>Air receivers in general industry</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.169: air receivers</td>
-                    <td>A drain valve, a pressure gauge and a spring-loaded safety valve on each receiver</td>
-                </tr>
-                <tr>
-                    <td><strong>Nitrogen and air piping on the skid and to the plant</strong></td>
-                    <td class="highlight">ASME B31.3: process piping</td>
-                    <td>Piping designed, welded and leak tested for the stated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Rooms housing the generator and its vents</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.134 oxygen-deficient atmosphere definition</td>
-                    <td>Ventilation and oxygen monitoring where released nitrogen can drop the room oxygen level below 19.5% by volume</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Industrial Nitrogen Generators?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME Section VIII: Towers and Receivers</h3>
+                    <p>ASME Boiler and Pressure Vessel Code, Section VIII, Division 1 covers adsorber towers, air receivers and nitrogen buffer tanks. It addresses vessel design, fabrication, inspection and pressure testing, and the nameplate states the maximum allowable working pressure.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-globe-europe"></i></div>
+                    <h3>PED 2014/68/EU: European Packages</h3>
+                    <p>The European Pressure Equipment Directive covers packages placed on the European market. Pressure equipment above its thresholds needs a conformity assessment and CE marking.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>ISO 8573-1: Feed Air Purity</h3>
+                    <p>ISO 8573-1 sorts compressed air into purity classes for particles, water and oil. The generator maker specifies the feed air class that protects the sieve or membrane.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>OSHA 29 CFR 1910.169: Air Receivers</h3>
+                    <p>OSHA 29 CFR 1910.169 covers air receivers in general industry. Each receiver needs a drain valve, a pressure gauge and a spring-loaded safety valve.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ASME B31.3: Process Piping</h3>
+                    <p>ASME B31.3 covers the nitrogen and air piping on the skid and into the plant. The lines are designed, welded and leak tested for the stated pressure and temperature.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.134: Oxygen Deficiency</h3>
+                    <p>OSHA 29 CFR 1910.134 defines an oxygen-deficient atmosphere as below 19.5% oxygen by volume. Rooms that house the generator and its vents need ventilation and oxygen monitoring where released nitrogen can reach that level.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1759,8 +1780,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Nitrogen Generators</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to source used nitrogen generators to specification. That base turns a sourcing request into six purchase strengths, from a lower capital outlay and a shorter wait to OEM choice, purity matching, local offices and documented condition.</p>
+            <h2>Why Buy <span>Used Nitrogen Generators</span> from International Process Plants?</h2>
+            <p>The reasons to buy used nitrogen generators from International Process Plants are a lower capital outlay, a shorter wait, OEM choice, purity matching, local offices and documented condition. Our sourcing team draws on over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries and an equipment inventory of 15,000 process systems and major pieces.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1808,8 +1829,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Nitrogen Generator</span> Works</h2>
-            <p>Buying a used nitrogen generator from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Nitrogen Generator</span> Work?</h2>
+            <p>Purchasing a used nitrogen generator works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1844,7 +1865,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Nitrogen Generator? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Nitrogen Generator?</h2>
         <p>Send International Process Plants the nitrogen purity, flow rate and delivery pressure requirements. Our sourcing team will search the global used equipment market for matching nitrogen generators and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1854,8 +1875,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Nitrogen Generators</span></h2>
-            <p>International Process Plants supplies used nitrogen generators to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Nitrogen Generators</span>?</h2>
+            <p>The industries that buy used nitrogen generators are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1873,12 +1894,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between PSA and Membrane <span>Nitrogen Generators</span>?</h2>
+            <p>The difference between PSA and membrane nitrogen generators is the way each one pulls oxygen out of compressed air. A PSA unit traps oxygen on carbon molecular sieve inside two towers that alternate between adsorption and regeneration. A membrane unit passes the air through hollow fibers whose walls let oxygen, water vapor and carbon dioxide permeate faster than nitrogen.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>PSA Nitrogen Generator</th>
+                    <th>Membrane Nitrogen Generator</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Separation Principle</strong></td>
+                    <td class="highlight">Pressure swing adsorption: carbon molecular sieve adsorbs oxygen under pressure and releases it on depressurization</td>
+                    <td>Membrane permeation: oxygen and moisture pass through the fiber walls while nitrogen travels down the fiber bore</td>
+                </tr>
+                <tr>
+                    <td><strong>Purity Range</strong></td>
+                    <td class="highlight">High purity, up to 99.999% nitrogen</td>
+                    <td>Lower purity, 95% to 99.5% nitrogen</td>
+                </tr>
+                <tr>
+                    <td><strong>Moving Parts</strong></td>
+                    <td class="highlight">Switching valves cycle the two adsorber towers</td>
+                    <td>No cycling valves; continuous steady flow</td>
+                </tr>
+                <tr>
+                    <td><strong>Feed Air</strong></td>
+                    <td class="highlight">Filtered, dried compressed air</td>
+                    <td>Filtered compressed air, often heated to a set membrane temperature</td>
+                </tr>
+                <tr>
+                    <td><strong>Reject Stream</strong></td>
+                    <td class="highlight">Oxygen-rich exhaust during each regeneration step</td>
+                    <td>Continuous oxygen-rich permeate</td>
+                </tr>
+                <tr>
+                    <td><strong>Storage on the Skid</strong></td>
+                    <td class="highlight">Air receiver and nitrogen buffer tank, the pressure vessels also listed among our <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
+                    <td>Nitrogen buffer tank downstream of the membrane modules</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Nitrogen Generators vs <span>Buying New</span></h2>
-            <p>Buying used nitrogen generators from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The table sets a sourced used nitrogen generator against a new OEM package across key factors.</p>
+            <h2>How Do <span>Used Nitrogen Generators</span> Compare with New Ones?</h2>
+            <p>Used nitrogen generators cut the capital outlay by up to 50% and the lead time by up to 90% against new ones. A sourced unit is matched to the requested technology, purity, flow and pressure and arrives from wherever our team locates it, while a new OEM package is built to specification at the full list price.</p>
         </div>
 
         <table class="comparison-table">
@@ -1924,8 +1997,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Nitrogen Generators</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used nitrogen generators from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Nitrogen Generators</span>?</h2>
+            <p>Buyers ask about used nitrogen generators and how we source them, what they cost, how they work, which purity they reach and how they are sized. Nitrogen blanketing, compressed air quality and the codes for the installation also have their own answers.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -1996,7 +2069,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Nitrogen Generator?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the nitrogen purity, flow rate and delivery pressure, and our team will respond with candidate units and pricing.</p>
+        <p>Send us the nitrogen purity, flow rate and delivery pressure, and our team will respond with candidate units and pricing. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/gas-generator/nitrogen" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Nitrogen Generator Inventory</a>
@@ -2349,6 +2422,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1299,6 +1299,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1452,8 +1511,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1481,107 +1540,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Hot Gas Expanders vs <span>Combustion Gas Turbines</span></h2>
-            <p>International Process Plants lists a hot gas expander in its gas turbine stock, and the heat source separates a hot gas expander from a combustion gas turbine. A combustion gas turbine compresses air, burns fuel in its own combustor and spends part of its turbine work on its own compressor. A hot gas expander takes gas the process has already compressed and heated, so the gas expands through the turbine stages and the full shaft output drives an external machine such as a compressor.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Hot Gas Expander</th>
-                    <th>Combustion Gas Turbine</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Heat Source</strong></td>
-                    <td class="highlight">Hot process gas, such as tail gas reheated upstream in heat exchangers like our <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/">used heat exchangers</a></td>
-                    <td>A combustor burning natural gas or liquid fuel</td>
-                </tr>
-                <tr>
-                    <td><strong>Thermodynamic Cycle</strong></td>
-                    <td class="highlight">Expansion only, with compression and heating done elsewhere in the process</td>
-                    <td>Brayton cycle: compression, combustion and expansion in one machine</td>
-                </tr>
-                <tr>
-                    <td><strong>Compressor Section</strong></td>
-                    <td class="highlight">None; the shaft drives a separate compressor</td>
-                    <td>Built-in axial or centrifugal compressor on the turbine shaft</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Output</strong></td>
-                    <td class="highlight">The full expansion work goes to the driven machine</td>
-                    <td>Net output after the turbine drives its own compressor</td>
-                </tr>
-                <tr>
-                    <td><strong>Gas Conditions in Stock</strong></td>
-                    <td class="highlight">8.96 bar (130 psi) at 621 °C (1,150 °F) inlet, 1.03 bar (15 psi) exhaust, on the GHH GTHR7/130</td>
-                    <td>Sourced to specification</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Gas Turbines</h2>
-            <p>International Process Plants lists a hot gas expander, a machine that recovers power from process gas without a combustor. Design origin, shaft layout and cycle divide the types of combustion gas turbines.</p>
+            <h2>What Are the Types of <span>Gas Turbines</span>?</h2>
+            <p>The types of gas turbines are aeroderivative, heavy duty, single shaft, two shaft, simple cycle and combined cycle machines, plus the hot gas expander that we hold in stock. Design origin, shaft layout and cycle divide the combustion types, while an expander recovers power from process gas without a combustor.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Gas Turbine Type</th>
-                    <th>Design</th>
-                    <th>Operating Trait</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Aeroderivative Gas Turbine</strong></td>
-                    <td class="highlight">Aircraft engine core adapted for land service</td>
-                    <td>Low weight and a fast start</td>
-                </tr>
-                <tr>
-                    <td><strong>Heavy Duty Gas Turbine</strong></td>
-                    <td class="highlight">Thick casings and large rotors</td>
-                    <td>Built for long continuous runs</td>
-                </tr>
-                <tr>
-                    <td><strong>Single Shaft Gas Turbine</strong></td>
-                    <td class="highlight">Compressor, turbine and load on one shaft</td>
-                    <td>Holds a constant speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Two Shaft Gas Turbine</strong></td>
-                    <td class="highlight">Separate power turbine behind the gas generator</td>
-                    <td>Varies the load speed apart from the gas generator</td>
-                </tr>
-                <tr>
-                    <td><strong>Simple Cycle Gas Turbine</strong></td>
-                    <td class="highlight">Exhaust released to the stack</td>
-                    <td>Runs without a steam system</td>
-                </tr>
-                <tr>
-                    <td><strong>Combined Cycle Gas Turbine</strong></td>
-                    <td class="highlight">Exhaust routed to a heat recovery boiler</td>
-                    <td>Adds steam turbine power from the same fuel</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot Gas Expander</strong></td>
-                    <td class="highlight">Turbine stage without a compressor or combustor</td>
-                    <td>Converts process gas pressure and heat into shaft power</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-hot-gas-expander" aria-controls="type-hot-gas-expander" aria-selected="true" class="active">Hot Gas Expander</button>
+            <button type="button" role="tab" id="tab-type-aeroderivative" aria-controls="type-aeroderivative" aria-selected="false" tabindex="-1">Aeroderivative Gas Turbine</button>
+            <button type="button" role="tab" id="tab-type-heavy-duty" aria-controls="type-heavy-duty" aria-selected="false" tabindex="-1">Heavy Duty Gas Turbine</button>
+            <button type="button" role="tab" id="tab-type-single-shaft" aria-controls="type-single-shaft" aria-selected="false" tabindex="-1">Single Shaft Gas Turbine</button>
+            <button type="button" role="tab" id="tab-type-two-shaft" aria-controls="type-two-shaft" aria-selected="false" tabindex="-1">Two Shaft Gas Turbine</button>
+            <button type="button" role="tab" id="tab-type-simple-cycle" aria-controls="type-simple-cycle" aria-selected="false" tabindex="-1">Simple Cycle Gas Turbine</button>
+            <button type="button" role="tab" id="tab-type-combined-cycle" aria-controls="type-combined-cycle" aria-selected="false" tabindex="-1">Combined Cycle Gas Turbine</button>
+        </div>
+        <div class="ty-panel active" id="type-hot-gas-expander" role="tabpanel" aria-labelledby="tab-type-hot-gas-expander">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/hot-gas-expander.webp" alt="Used GHH GTHR7/130 hot gas expander turbine with one nozzle facing up and one facing down" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Hot Gas Expander</h3>
+                <details class="ty-more">
+                    <summary>A hot gas expander is a turbine stage without a compressor or combustor. It converts the pressure and heat of process gas into shaft power for another machine. We stock the GHH GTHR7/130, a carbon steel expander designed for nitric acid tail gas.</summary>
+                    <div class="ty-rest">
+                        <p>The GHH GTHR7/130 listing records:</p>
+                        <ul><li>Shaft power of 16,152 kW (21,660 HP)</li><li>Speed of 5,733 to 6,020 rpm</li><li>Inlet gas at 8.96 bar (130 psi) and 621 °C (1,150 °F)</li><li>Exhaust at 1.03 bar (15 psi)</li><li>Compressor as the driven machine</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/turbine/gas/216227" target="_blank" rel="noopener">View the GHH GTHR7/130</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-aeroderivative" role="tabpanel" aria-labelledby="tab-type-aeroderivative">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/aeroderivative.svg" alt="Cutaway drawing of an aeroderivative gas turbine with an aircraft engine core and a separate power turbine" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Aeroderivative Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>An aeroderivative gas turbine adapts an aircraft engine core for land service. The light core starts fast and feeds hot gas to the turbine that drives the load. We source aeroderivative gas turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An aeroderivative search needs:</p>
+                        <ul><li>Shaft power or generator output</li><li>Fuel type and supply pressure</li><li>Weight and floor space limits</li><li>Starts expected per week</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-heavy-duty" role="tabpanel" aria-labelledby="tab-type-heavy-duty">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/heavy-duty.svg" alt="Cutaway drawing of a heavy duty gas turbine with a thick casing and a large rotor on a base frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Heavy Duty Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>A heavy duty gas turbine pairs thick casings with a large rotor. The mass of the machine supports long continuous runs at steady load. We source heavy duty gas turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Data for a heavy duty machine:</p>
+                        <ul><li>Continuous power rating</li><li>Driven machine and its speed</li><li>Fuel gas or liquid fuel analysis</li><li>Lifting and foundation limits</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-shaft" role="tabpanel" aria-labelledby="tab-type-single-shaft">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/single-shaft.svg" alt="Cutaway drawing of a single shaft gas turbine with compressor, turbine and load on one shaft" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Shaft Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>A single shaft gas turbine mounts the compressor, the turbine and the load on one shaft. All three turn together, so the machine holds a constant speed. We source single shaft gas turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Matching a single shaft unit takes:</p>
+                        <ul><li>Generator frequency or driven speed</li><li>Power at site temperature and altitude</li><li>Gearbox requirement</li><li>Fuel type</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-two-shaft" role="tabpanel" aria-labelledby="tab-type-two-shaft">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/two-shaft.svg" alt="Cutaway drawing of a two shaft gas turbine with a gas generator and a separate power turbine" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Two Shaft Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>A two shaft gas turbine places a separate power turbine behind the gas generator. Hot gas alone links the two rotors, so the load speed varies apart from the gas generator speed. We source two shaft gas turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Points that settle a two shaft selection:</p>
+                        <ul><li>Speed range of the driven pump or compressor</li><li>Torque at start</li><li>Shaft power across the load range</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-simple-cycle" role="tabpanel" aria-labelledby="tab-type-simple-cycle">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/simple-cycle.svg" alt="Diagram of a simple cycle gas turbine with a generator, an air inlet and an exhaust stack" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Simple Cycle Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>A simple cycle gas turbine releases its exhaust to the stack. The plant runs without a steam system, and the exhaust carries its remaining heat away. We source simple cycle gas turbines to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Simple cycle requests list:</p>
+                        <ul><li>Power output and fuel</li><li>Emission and noise limits</li><li>Inlet filter and stack scope</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-combined-cycle" role="tabpanel" aria-labelledby="tab-type-combined-cycle">
+            <div class="ty-photo"><img src="/assets/types/turbine-gas/combined-cycle.svg" alt="Diagram of a combined cycle gas turbine with a heat recovery boiler, a steam turbine and a condenser" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Combined Cycle Gas Turbine</h3>
+                <details class="ty-more">
+                    <summary>A combined cycle gas turbine routes its exhaust to a heat recovery boiler. The boiler raises steam, and a steam turbine adds power from the same fuel. We source combined cycle gas turbine equipment to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The combined cycle scope covers:</p>
+                        <ul><li>Gas turbine exhaust flow and temperature</li><li>Steam pressure levels</li><li>Steam turbine output</li><li>Cooling water for the condenser</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1589,56 +1661,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Gas Turbine and Hot Gas Expander</h2>
-            <p>International Process Plants lists a hot gas expander, which shares its turbine section with a combustion gas turbine. A combustion unit adds a compressor and combustor ahead of that section.</p>
+            <h2>What Are the Components of a <span>Gas Turbine</span> and Hot Gas Expander?</h2>
+            <p>The components of a gas turbine and hot gas expander are the inlet casing, nozzles, rotor and blades, bearings, seals, lube system and overspeed trip. A combustion gas turbine adds an air compressor and a combustor ahead of the turbine section that both machines share.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Present In</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inlet Casing</strong></td>
-                    <td class="highlight">Guides hot gas to the nozzles</td>
-                    <td>Expanders and gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzles or Stator Vanes</strong></td>
-                    <td class="highlight">Accelerate and direct the gas onto the blades</td>
-                    <td>Expanders and gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotor and Blades</strong></td>
-                    <td class="highlight">Convert gas energy into shaft power</td>
-                    <td>Expanders and gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Air Compressor</strong></td>
-                    <td class="highlight">Raises the pressure of the combustion air</td>
-                    <td>Combustion gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Combustor</strong></td>
-                    <td class="highlight">Burns the fuel in the compressed air</td>
-                    <td>Combustion gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Bearings, Seals and Lube System</strong></td>
-                    <td class="highlight">Support the rotor and hold the gas in the casing</td>
-                    <td>Expanders and gas turbines</td>
-                </tr>
-                <tr>
-                    <td><strong>Overspeed Trip</strong></td>
-                    <td class="highlight">Stops the machine above its speed limit</td>
-                    <td>Expander in stock trips at 6,622 rpm</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Gas Turbine and Hot Gas Expander?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Inlet Casing</h3>
+                    <p>The inlet casing guides hot gas to the nozzles. Expanders and combustion gas turbines both have one, and the GHH unit in stock receives gas through a 610 mm (24 in) nozzle.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Nozzles or Stator Vanes</h3>
+                    <p>The nozzles, or stator vanes, accelerate the gas and direct it onto the blades. Each fixed row sets the angle at which the gas meets the next moving row.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Rotor and Blades</h3>
+                    <p>The rotor and blades convert gas energy into shaft power. Our listed expander turns its rotor at 5,733 to 6,020 rpm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Air Compressor</h3>
+                    <p>The air compressor raises the pressure of the combustion air. Combustion gas turbines carry it on the turbine shaft, and an expander has none.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Combustor</h3>
+                    <p>The combustor burns the fuel in the compressed air. Only combustion gas turbines contain this section, because an expander receives gas that is already hot.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Bearings, Seals and Lube System</h3>
+                    <p>The bearings support the rotor, the seals hold the gas in the casing, and the lube system feeds oil to both. Every turbine design relies on this group.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Overspeed Trip</h3>
+                    <p>The overspeed trip stops the machine above its speed limit. The expander in stock trips at 6,622 rpm.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1646,51 +1714,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Gas Turbine and Expander Materials</h2>
-            <p>International Process Plants reports a maximum temperature of 714 °C (1,318 °F) on its listed hot gas expander. Metal temperature and stress peak together at the blades, which is where the strongest alloys go.</p>
+            <h2>What Materials Are <span>Gas Turbines</span> and Expanders Made Of?</h2>
+            <p>Gas turbines and expanders are made of nickel-based and cobalt-based alloys, high strength alloy steel, austenitic stainless steel and 12% chromium stainless steel, with protective coatings on the hot parts. Metal temperature and stress peak together at the blades, so the strongest alloys go there.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Typical Material</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Blades</strong></td>
-                    <td class="highlight">Nickel-based superalloy</td>
-                    <td>Creep and oxidation resistance at high temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzles and Vanes</strong></td>
-                    <td class="highlight">Nickel-based or cobalt-based alloy</td>
-                    <td>Heat and thermal shock resistance</td>
-                </tr>
-                <tr>
-                    <td><strong>Turbine Disc</strong></td>
-                    <td class="highlight">Nickel-based alloy or high strength alloy steel</td>
-                    <td>Strength under centrifugal load</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot Casing</strong></td>
-                    <td class="highlight">Austenitic stainless steel</td>
-                    <td>Oxidation resistance and strength when hot</td>
-                </tr>
-                <tr>
-                    <td><strong>Compressor Blades</strong></td>
-                    <td class="highlight">12% chromium stainless steel</td>
-                    <td>Fatigue and corrosion resistance in air</td>
-                </tr>
-                <tr>
-                    <td><strong>Coatings</strong></td>
-                    <td class="highlight">Aluminide, MCrAlY or ceramic layers</td>
-                    <td>A barrier against oxidation, erosion and heat</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Gas Turbines and Expanders Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fan"></i></div>
+                    <h3>Blades: Nickel-Based Superalloy</h3>
+                    <p>Nickel-based superalloy blades resist creep and oxidation at high temperature. The listed expander carries a maximum operating temperature of 714 °C (1,318 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Nozzles and Vanes: Nickel or Cobalt Alloy</h3>
+                    <p>Nickel-based and cobalt-based alloys tolerate heat and thermal shock. Nozzles and vanes meet the hot gas before any other blade row does.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Turbine Disc: Nickel Alloy or Alloy Steel</h3>
+                    <p>Nickel-based alloy and high strength alloy steel hold their strength under centrifugal load. The turbine disc carries that load from every blade on its rim.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Hot Casing: Austenitic Stainless Steel</h3>
+                    <p>Austenitic stainless steel keeps its strength and resists oxidation when hot. Casings around the hot section use this steel family.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Compressor Blades: 12% Chromium Stainless Steel</h3>
+                    <p>Stainless steel with 12% chromium resists fatigue and corrosion in air. Compressor blades run in the cool end of a combustion gas turbine.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-paint-roller"></i></div>
+                    <h3>Coatings: Aluminide, MCrAlY or Ceramic</h3>
+                    <p>Aluminide, MCrAlY and ceramic coatings form a barrier against oxidation, erosion and heat. They cover the parts that face the hot gas.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1698,46 +1762,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="conditions">
     <div class="container">
         <div class="section-header">
-            <h2>Gas Conditions That Define an Expander</h2>
-            <p>International Process Plants publishes inlet, exhaust and speed data for its hot gas expander. The plant compares these values with its own gas stream before it reviews the mechanical details.</p>
+            <h2>Which Gas Conditions Define a Hot Gas Expander?</h2>
+            <p>The gas conditions that define a hot gas expander are inlet pressure, inlet temperature and exhaust pressure, together with shaft speed and shaft power. The plant compares these five values with its own gas stream before it reviews the mechanical details of the machine.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Gas Condition</th>
-                    <th>What It Controls</th>
-                    <th>Listed Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inlet Pressure</strong></td>
-                    <td class="highlight">Energy available and casing rating</td>
-                    <td>8.96 bar (130 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet Temperature</strong></td>
-                    <td class="highlight">Blade alloy and power output</td>
-                    <td>621 °C (1,150 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Exhaust Pressure</strong></td>
-                    <td class="highlight">Expansion ratio across the machine</td>
-                    <td>1.03 bar (15 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Speed</strong></td>
-                    <td class="highlight">Match with the driven compressor or generator</td>
-                    <td>5,733 to 6,020 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Shaft Power</strong></td>
-                    <td class="highlight">Size of the driven machine</td>
-                    <td>16,152 kW (21,660 HP)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Gas Conditions Define a Hot Gas Expander?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Inlet Pressure</h3>
+                    <p>Inlet pressure determines the energy available and the casing rating. Our GHH GTHR7/130 takes gas at 8.96 bar (130 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-full"></i></div>
+                    <h3>Inlet Temperature</h3>
+                    <p>Inlet temperature governs the blade alloy and the power output. The listed value is 621 °C (1,150 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-out-alt"></i></div>
+                    <h3>Exhaust Pressure</h3>
+                    <p>Exhaust pressure fixes the expansion ratio across the machine. The expander in stock discharges at 1.03 bar (15 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Shaft Speed</h3>
+                    <p>Shaft speed has to match the driven compressor or generator. The listing states 5,733 to 6,020 rpm.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Shaft Power</h3>
+                    <p>Shaft power limits the size of the driven machine. The rating of the listed unit is 16,152 kW (21,660 HP).</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1745,51 +1805,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Gas Turbines</h2>
-            <p>International Process Plants matches every listed gas turbine attribute to its governing code or standard, and the purchase specification, the end use and the local code official set the final requirements. A hot gas expander and a combustion gas turbine share the rotating-machinery standards, while API 616 applies to the combustion design alone.</p>
+            <h2>Which Codes and Standards Cover <span>Gas Turbines</span>?</h2>
+            <p>The codes and standards that cover gas turbines are API Standards 616, 617, 670 and 614, ASME B31.3, 29 CFR 1910.219 and 29 CFR 1910.147. Expanders and combustion turbines share the rotating-machinery standards, while API 616 applies to the combustion design alone. The purchase specification and the local code official set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Combustion gas turbines in petroleum, chemical and gas service</strong></td>
-                    <td class="highlight">API Standard 616: gas turbines for the petroleum, chemical and gas industry services</td>
-                    <td>Minimum requirements for open, simple and regenerative cycle combustion gas turbines in mechanical drive and generator drive duty</td>
-                </tr>
-                <tr>
-                    <td><strong>Equipment driven: compressor, on the GHH GTHR7/130</strong></td>
-                    <td class="highlight">API Standard 617: axial and centrifugal compressors and expander-compressors</td>
-                    <td>Design, materials, inspection and testing requirements for the compressor train the turbine drives</td>
-                </tr>
-                <tr>
-                    <td><strong>Trip speed of 6,622 rpm against a 6,020 rpm maximum continuous speed</strong></td>
-                    <td class="highlight">API Standard 670: machinery protection systems</td>
-                    <td>Overspeed detection plus vibration and axial position monitoring that trip the machine before the rotor reaches an unsafe speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Bearings and seals running at 5,733 to 6,020 rpm</strong></td>
-                    <td class="highlight">API Standard 614: lubrication, shaft-sealing and oil-control systems</td>
-                    <td>Oil reservoirs, pumps, coolers and filters sized and arranged for the turbine and its driven machine</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet gas at 8.96 bar (130 psi) and 621 °C (1,150 °F) through 610 mm (24 in) nozzles</strong></td>
-                    <td class="highlight">ASME B31.3: process piping</td>
-                    <td>Inlet and exhaust gas piping designed, welded and tested for the stated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Exposed shafts and couplings</strong></td>
-                    <td class="highlight">29 CFR 1910.219 and 29 CFR 1910.147</td>
-                    <td>Guards on shafting and couplings within 7 ft (2.1 m) of the floor or working platform, and lockout of gas and electrical energy before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Cover Gas Turbines?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>API Standard 616: Combustion Gas Turbines</h3>
+                    <p>API Standard 616 sets minimum requirements for open, simple and regenerative cycle combustion gas turbines in petroleum, chemical and gas service. It covers mechanical drive and generator drive duty.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>API Standard 617: Driven Compressors</h3>
+                    <p>API Standard 617 covers axial and centrifugal compressors and expander-compressors. Its design, materials, inspection and testing requirements apply to the compressor train the GHH GTHR7/130 drives.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>API Standard 670: Machinery Protection</h3>
+                    <p>API Standard 670 covers overspeed detection plus vibration and axial position monitoring. These systems trip the machine before the rotor reaches an unsafe speed, as with the 6,622 rpm setting against a 6,020 rpm maximum continuous speed.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>API Standard 614: Lube and Seal Oil</h3>
+                    <p>API Standard 614 covers lubrication, shaft-sealing and oil-control systems. Oil reservoirs, pumps, coolers and filters are sized and arranged for the turbine and its driven machine.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ASME B31.3: Process Gas Piping</h3>
+                    <p>ASME B31.3 governs the design, welding and testing of inlet and exhaust gas piping. The listed inlet gas reaches 8.96 bar (130 psi) and 621 °C (1,150 °F) through 610 mm (24 in) nozzles.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.219 and 1910.147: Guards and Lockout</h3>
+                    <p>29 CFR 1910.219 requires guards where shafting and couplings run at or below 7 ft (2.1 m) above the working level. 29 CFR 1910.147 requires lockout of gas and electrical energy before servicing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1797,8 +1853,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Gas Turbines</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver gas turbines ready for production.</p>
+            <h2>Why Buy <span>Used Gas Turbines</span> from International Process Plants?</h2>
+            <p>The reasons to buy used gas turbines from International Process Plants are a capital cost up to 50% below new, a unit already in stock, published gas conditions, a named make and model, local offices and graded condition. Nearly 150 colleagues in 15 countries handle inspection, data and freight for the turbine.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1846,8 +1902,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Gas Turbine</span> Works</h2>
-            <p>Buying a used gas turbine from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Gas Turbine</span> Work?</h2>
+            <p>Purchasing a used gas turbine works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1882,7 +1938,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Gas Turbine? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Gas Turbine?</h2>
         <p>Send International Process Plants the shaft power, gas conditions and driven machine requirements. Our team will match the specifications against gas turbines currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1892,8 +1948,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Gas Turbines</span></h2>
-            <p>International Process Plants supplies used gas turbines to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Gas Turbines</span>?</h2>
+            <p>The industries that buy used gas turbines are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1911,12 +1967,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Hot Gas Expander and a Combustion <span>Gas Turbine</span>?</h2>
+            <p>The difference between a hot gas expander and a combustion gas turbine is the heat source. A combustion gas turbine compresses air, burns fuel in its own combustor and spends part of its work on its own compressor. A hot gas expander takes gas the process has already compressed and heated, so the full shaft output drives an external machine.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Hot Gas Expander</th>
+                    <th>Combustion Gas Turbine</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Heat Source</strong></td>
+                    <td class="highlight">Hot process gas, such as tail gas reheated upstream in heat exchangers like our <a href="https://internationalprocessplants.com/process-equipment/heat-exchanger/">used heat exchangers</a></td>
+                    <td>A combustor burning natural gas or liquid fuel</td>
+                </tr>
+                <tr>
+                    <td><strong>Thermodynamic Cycle</strong></td>
+                    <td class="highlight">Expansion only, with compression and heating done elsewhere in the process</td>
+                    <td>Brayton cycle: compression, combustion and expansion in one machine</td>
+                </tr>
+                <tr>
+                    <td><strong>Compressor Section</strong></td>
+                    <td class="highlight">None; the shaft drives a separate compressor</td>
+                    <td>Built-in axial or centrifugal compressor on the turbine shaft</td>
+                </tr>
+                <tr>
+                    <td><strong>Shaft Output</strong></td>
+                    <td class="highlight">The full expansion work goes to the driven machine</td>
+                    <td>Net output after the turbine drives its own compressor</td>
+                </tr>
+                <tr>
+                    <td><strong>Gas Conditions in Stock</strong></td>
+                    <td class="highlight">8.96 bar (130 psi) at 621 °C (1,150 °F) inlet, 1.03 bar (15 psi) exhaust, on the GHH GTHR7/130</td>
+                    <td>Sourced to specification</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Gas Turbines vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used gas turbine with a new OEM build below on cost, delivery, power rating, turbine design and inlet gas.</p>
+            <h2>How Do <span>Used Gas Turbines</span> Compare with New Ones?</h2>
+            <p>Used gas turbines cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the power rating, turbine design and inlet gas already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -1972,8 +2075,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Gas Turbines</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used gas turbines from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Gas Turbines</span>?</h2>
+            <p>Buyers ask about used gas turbines by stock, savings, condition, delivery, working principle, efficiency and standards. The answers below include the full specifications of the GHH GTHR7/130 hot gas expander in stock.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2032,7 +2135,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Gas Turbine?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the shaft power, gas conditions and driven machine, and our team will respond with pricing and matching gas turbines.</p>
+        <p>Send us the shaft power, gas conditions and driven machine, and our team will respond with pricing and matching gas turbines. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/turbine/gas" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Gas Turbine Inventory</a>
@@ -2385,6 +2488,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

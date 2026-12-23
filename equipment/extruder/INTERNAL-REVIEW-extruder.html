@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1527,8 +1586,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1556,107 +1615,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Single Screw vs <span>Twin Screw Extruders</span></h2>
-            <p>International Process Plants stocks both screw designs, and the screw count in the barrel separates them: a single screw extruder conveys and melts feed with one screw turning in a barrel, while a twin screw extruder turns two screws side by side for stronger mixing and compounding. Twin screw designs run co-rotating or counter rotating twin screw sets, and both extruders push material through a die, so the choice turns on whether the process melts and shapes one material or mixes polymer, filler and additive feeds into a compound.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Single Screw Extruder</th>
-                    <th>Twin Screw Extruder</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Screws</strong></td>
-                    <td class="highlight">One screw in the barrel, such as the 60 mm (2.36 in) x 1.8 m (5.9 ft) screw on the Axon PXR-60D</td>
-                    <td>Two screws side by side, such as the 57.8 mm (2.28 in) screws on the Werner & Pfleiderer ZSK58 F96</td>
-                </tr>
-                <tr>
-                    <td><strong>Conveying</strong></td>
-                    <td class="highlight">Friction between the material, the screw and the barrel wall drags the melt forward</td>
-                    <td>The flights of the two screws carry material forward in step with screw speed</td>
-                </tr>
-                <tr>
-                    <td><strong>Mixing</strong></td>
-                    <td class="highlight">Melting and pumping with limited mixing, suited to forming sheet, film and laces</td>
-                    <td>Intensive distributive and dispersive mixing for compounding fillers and additives</td>
-                </tr>
-                <tr>
-                    <td><strong>Feeding</strong></td>
-                    <td class="highlight">Feed hopper above the feed throat, as on the Reifenhauser RH381-1-70</td>
-                    <td>Metered feeders, as with the 2 Rospen screw feeders on the APV MP 2065 system</td>
-                </tr>
-                <tr>
-                    <td><strong>L/D Ratio in Stock</strong></td>
-                    <td class="highlight">24:1 on the Betol 4024 to 30:1 on the Axon PXR-60D and Reifenhauser RH381-1-70</td>
-                    <td>20:1 on the ZSK83 to 36.9:1 on the ZSK58 F96</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Duty</strong></td>
-                    <td class="highlight">75 kg/h of polypropylene on the Reifenhauser line, 60 kg/h of 800 mm (31.5 in) plastic sheet on the Bone Brothers line</td>
-                    <td>960 Nm torque per shaft on the ZSK58 F96, sheet die head and chilled drum roll cooler on the APV system</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Extruders</h2>
-            <p>International Process Plants stocks single screw and twin screw extruders from Axon, Reifenhauser and Werner &amp; Pfleiderer. Screw count, screw rotation and barrel shape define the main types of extruders.</p>
+            <h2>What Are the Main Types of <span>Extruders</span>?</h2>
+            <p>The main types of extruders are single screw, co-rotating twin screw, counter-rotating twin screw, conical twin screw, multi-screw and ram extruders. Screw count, direction of rotation and barrel shape separate them. Our stock covers single screw and twin screw machines, plus Ko-Kneaders and plodders.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Extruder Type</th>
-                    <th>Screw Design</th>
-                    <th>Conveying and Mixing</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Single Screw Extruder</strong></td>
-                    <td class="highlight">One screw in a heated barrel</td>
-                    <td>Friction against the barrel wall conveys and melts the feed</td>
-                </tr>
-                <tr>
-                    <td><strong>Co-Rotating Twin Screw Extruder</strong></td>
-                    <td class="highlight">Two intermeshing screws turning the same way</td>
-                    <td>Transfers melt between the screws for strong mixing</td>
-                </tr>
-                <tr>
-                    <td><strong>Counter-Rotating Twin Screw Extruder</strong></td>
-                    <td class="highlight">Two screws turning in opposite directions</td>
-                    <td>Closed chambers push the melt forward at a steady rate</td>
-                </tr>
-                <tr>
-                    <td><strong>Conical Twin Screw Extruder</strong></td>
-                    <td class="highlight">Tapered screws, wide at the feed end</td>
-                    <td>Compresses the feed as the screw diameter narrows</td>
-                </tr>
-                <tr>
-                    <td><strong>Multi-Screw Extruder</strong></td>
-                    <td class="highlight">Three or more screws, as in a planetary design</td>
-                    <td>Spreads the melt over a large surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Ram Extruder</strong></td>
-                    <td class="highlight">Hydraulic plunger in place of a screw</td>
-                    <td>Pushes a charge through the die in strokes</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-single-screw" aria-controls="type-single-screw" aria-selected="true" class="active">Single Screw Extruder</button>
+            <button type="button" role="tab" id="tab-type-co-rotating" aria-controls="type-co-rotating" aria-selected="false" tabindex="-1">Co-Rotating Twin Screw Extruder</button>
+            <button type="button" role="tab" id="tab-type-counter-rotating" aria-controls="type-counter-rotating" aria-selected="false" tabindex="-1">Counter-Rotating Twin Screw Extruder</button>
+            <button type="button" role="tab" id="tab-type-conical" aria-controls="type-conical" aria-selected="false" tabindex="-1">Conical Twin Screw Extruder</button>
+            <button type="button" role="tab" id="tab-type-multi-screw" aria-controls="type-multi-screw" aria-selected="false" tabindex="-1">Multi-Screw Extruder</button>
+            <button type="button" role="tab" id="tab-type-ram" aria-controls="type-ram" aria-selected="false" tabindex="-1">Ram Extruder</button>
+        </div>
+        <div class="ty-panel active" id="type-single-screw" role="tabpanel" aria-labelledby="tab-type-single-screw">
+            <div class="ty-photo"><img src="/assets/types/extruder/single-screw.webp" alt="Used Reifenhauser RH381-1-70 single screw extruder with a long heated barrel and control cabinet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single Screw Extruder</h3>
+                <details class="ty-more">
+                    <summary>A single screw extruder turns one screw inside a heated barrel. Friction against the barrel wall drags the feed forward and melts it on the way to the die. We stock single screw machines from Axon, Reifenhauser, Bone Brothers and Betol.</summary>
+                    <div class="ty-rest">
+                        <p>Single screw extruders on our list include:</p>
+                        <ul><li>Reifenhauser RH381-1-70 with a 30:1 L/D ratio, rated 75 kg/h of polypropylene</li><li>Axon PXR-60D with a 60 mm (2.36 in) screw and 5 heating zones</li><li>Bone Brothers 63 mm (2.48 in) sheet line with a 3-roll calender</li><li>Unused Betol 4024 film line with a 24:1 L/D ratio</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="single">View Single Screw Extruders in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-co-rotating" role="tabpanel" aria-labelledby="tab-type-co-rotating">
+            <div class="ty-photo"><img src="/assets/types/extruder/co-rotating.svg" alt="Cutaway drawing of a co-rotating twin screw extruder with two intermeshing screws turning the same way in a figure-eight barrel" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Co-Rotating Twin Screw Extruder</h3>
+                <details class="ty-more">
+                    <summary>A co-rotating twin screw extruder turns two intermeshing screws in the same direction. Each screw wipes the other and passes melt across the gap, which mixes the compound at every turn. Our twin screw stock includes two Werner &amp; Pfleiderer ZSK machines.</summary>
+                    <div class="ty-rest">
+                        <p>The twin screw listings record:</p>
+                        <ul><li>ZSK58 F96 with a 36.9:1 L/D ratio and 960 Nm of torque per shaft</li><li>ZSK83 with an 83 mm (3.27 in) screw diameter and 8 heating zones</li><li>APV MP 2065 twin screw Ko-Kneader system with a sheet die head</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="twin">View Twin Screw Extruders in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-counter-rotating" role="tabpanel" aria-labelledby="tab-type-counter-rotating">
+            <div class="ty-photo"><img src="/assets/types/extruder/counter-rotating.webp" alt="Used Weber and Seelander SVZ70R laboratory plodder with two side-by-side screw bores below a feed hopper" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Counter-Rotating Twin Screw Extruder</h3>
+                <details class="ty-more">
+                    <summary>A counter-rotating twin screw extruder turns its two screws in opposite directions. The flights form closed chambers that push the material forward at a steady rate. We stock the Weber and Seelander SVZ70R, a laboratory plodder with counter rotating screws side by side.</summary>
+                    <div class="ty-rest">
+                        <p>The SVZ70R listing states:</p>
+                        <ul><li>Stainless steel 316 construction</li><li>70 mm (2.76 in) screw diameter</li><li>Rated 70 kg/h of soap</li><li>Double jacket for cooling, with spare barrel and screws</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/extruder/705279" target="_blank" rel="noopener">View the Weber and Seelander SVZ70R</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-conical" role="tabpanel" aria-labelledby="tab-type-conical">
+            <div class="ty-photo"><img src="/assets/types/extruder/conical.svg" alt="Cutaway drawing of a conical twin screw extruder with two screws that narrow toward the die" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Conical Twin Screw Extruder</h3>
+                <details class="ty-more">
+                    <summary>A conical twin screw extruder runs two tapered screws that are wide at the feed end and narrow at the die. The shrinking diameter compresses the feed as it travels. We source conical twin screw extruders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Our sourcing team works from these conical screw details:</p>
+                        <ul><li>Screw diameter at the feed end and at the die</li><li>Feed material and bulk density</li><li>Hourly throughput</li><li>Die and downstream equipment</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-multi-screw" role="tabpanel" aria-labelledby="tab-type-multi-screw">
+            <div class="ty-photo"><img src="/assets/types/extruder/multi-screw.svg" alt="Cutaway drawing of a planetary multi-screw extruder with small screws around a central screw" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multi-Screw Extruder</h3>
+                <details class="ty-more">
+                    <summary>A multi-screw extruder turns three or more screws in one barrel. In the planetary design, small screws roll between a central screw and a toothed barrel and spread the melt over a large surface. We source multi-screw extruders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A multi-screw request starts with:</p>
+                        <ul><li>Number and layout of the screws</li><li>Formulation, with its filler and additive content</li><li>Venting or devolatilizing needs</li><li>Barrel heating and cooling medium</li><li>Electrical supply</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-ram" role="tabpanel" aria-labelledby="tab-type-ram">
+            <div class="ty-photo"><img src="/assets/types/extruder/ram.svg" alt="Cutaway drawing of a ram extruder with a hydraulic plunger pushing a charge through a die" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Ram Extruder</h3>
+                <details class="ty-more">
+                    <summary>A ram extruder replaces the screw with a hydraulic plunger. The plunger pushes each charge through the die in one stroke, then draws back for the next fill. We source ram extruders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Buyers of a ram extruder tell us:</p>
+                        <ul><li>Profile shape and size</li><li>Ram force or working pressure</li><li>Stroke length and charge volume</li><li>Heated or unheated die</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1664,61 +1721,57 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Extruder</h2>
-            <p>International Process Plants catalogs the screw, die, feeder and heating zones of an extruder with its motor power. These components set the pressure, temperature and shape of the product.</p>
+            <h2>What Are the Components of an Industrial <span>Extruder</span>?</h2>
+            <p>The components of an industrial extruder are the screw, barrel, die head, screen pack, screen changer, feeder, temperature zones, gearbox and motor. The screw and barrel build pressure in the feed, the zones hold its temperature, and the die sets the product shape.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Screw</strong></td>
-                    <td class="highlight">Conveys, compresses and mixes the feed</td>
-                    <td>L/D ratios from 3:1 to 36.9:1</td>
-                </tr>
-                <tr>
-                    <td><strong>Barrel</strong></td>
-                    <td class="highlight">Contains the material and carries the heating and cooling zones</td>
-                    <td>Stainless steel 304, carbon steel and aluminum barrels</td>
-                </tr>
-                <tr>
-                    <td><strong>Die Head</strong></td>
-                    <td class="highlight">Shapes the material as it leaves the barrel</td>
-                    <td>Pellet, sheet and lace dies</td>
-                </tr>
-                <tr>
-                    <td><strong>Screen Pack and Breaker Plate</strong></td>
-                    <td class="highlight">Filter the melt and build back pressure ahead of the die</td>
-                    <td>Specified with the die</td>
-                </tr>
-                <tr>
-                    <td><strong>Screen Changer</strong></td>
-                    <td class="highlight">Swaps a clogged screen pack for a clean one</td>
-                    <td>Specified with the throughput</td>
-                </tr>
-                <tr>
-                    <td><strong>Feeder</strong></td>
-                    <td class="highlight">Meters the raw material into the barrel</td>
-                    <td>Rospen screw feeders and a hopper with roll feeder</td>
-                </tr>
-                <tr>
-                    <td><strong>Heating and Cooling Zones</strong></td>
-                    <td class="highlight">Hold a temperature profile along the barrel</td>
-                    <td>One to eight heating zones, electric or steam</td>
-                </tr>
-                <tr>
-                    <td><strong>Gearbox and Motor</strong></td>
-                    <td class="highlight">Turn the screw at low speed and high torque</td>
-                    <td>Motors such as 30 kW (40.2 HP) and 112 kW (150 HP)</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Extruder?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cog"></i></div>
+                    <h3>Screw</h3>
+                    <p>The screw conveys, compresses and mixes the feed as it turns. Screw length to diameter, the L/D ratio, runs from 3:1 on the Bepex RE-12 Extructor to 36.9:1 on the Werner &amp; Pfleiderer ZSK58 F96.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Barrel</h3>
+                    <p>The barrel contains the material under pressure and carries the heating and cooling zones. Stainless steel 304 forms the Bepex RE-12 barrel, and carbon steel forms the Francis Shaw barrel.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shapes"></i></div>
+                    <h3>Die Head</h3>
+                    <p>The die head shapes the material as it leaves the barrel. Listed die heads produce pellets, sheet and laces.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Screen Pack and Breaker Plate</h3>
+                    <p>The screen pack filters the melt, and the breaker plate behind it supports the mesh. Together they build back pressure ahead of the die.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Screen Changer</h3>
+                    <p>The screen changer swaps a clogged screen pack for a clean one. A slide or rotating plate carries the fresh screen into the melt stream.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sort-amount-down"></i></div>
+                    <h3>Feeder</h3>
+                    <p>The feeder meters raw material into the barrel at a set rate. Two Rospen screw feeders serve the APV MP 2065, and a hopper with a roll feeder serves the Henry Simon plodder.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Heating and Cooling Zones</h3>
+                    <p>The heating and cooling zones hold a temperature profile along the barrel. Listed machines carry one to eight heating zones, with electric or steam heat.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Gearbox and Motor</h3>
+                    <p>The gearbox turns motor speed into low screw speed at high torque. Drive motors in stock include 30 kW (40.2 HP) on the Axon PXR-60D and 112 kW (150 HP) on both ZSK extruders.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1726,46 +1779,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Extruder Screw and Barrel Materials</h2>
-            <p>International Process Plants includes the barrel or screw material on extruder listings that document it. Abrasive fillers wear the metal and reactive additives corrode it, so the surface matters more than the core.</p>
+            <h2>What Materials Are <span>Extruder</span> Screws and Barrels Made Of?</h2>
+            <p>Extruder screws and barrels are made of nitrided steel, bimetallic linings, tool steel, stainless steel and carbon steel. Abrasive fillers wear the metal and reactive additives corrode it, so the working surface matters more than the core.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Extruder Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Nitrided Steel</strong></td>
-                    <td class="highlight">Screws and barrels</td>
-                    <td>A hard, thin surface layer for unfilled materials</td>
-                </tr>
-                <tr>
-                    <td><strong>Bimetallic Lining</strong></td>
-                    <td class="highlight">Barrel bores and screw flights</td>
-                    <td>A thick, wear resistant alloy bonded to a steel core</td>
-                </tr>
-                <tr>
-                    <td><strong>Tool Steel</strong></td>
-                    <td class="highlight">Screw elements and kneading blocks</td>
-                    <td>Hardness through the section under abrasive filler</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Barrels and contact parts</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Screws, frames and bases</td>
-                    <td>Strength for non-corrosive, low wear materials</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Extruder Screws and Barrels Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Nitrided Steel</h3>
+                    <p>Nitrided steel carries a hard, thin surface layer on screws and barrels. The layer resists wear from unfilled materials.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Bimetallic Lining</h3>
+                    <p>A bimetallic lining bonds a thick, wear resistant alloy to a steel core. The Sterling extruder in stock records a Xaloy 306 lined barrel.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
+                    <h3>Tool Steel</h3>
+                    <p>Tool steel keeps its hardness through the full section. Screw elements and kneading blocks in this steel withstand abrasive filler.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel resists corrosion and leaves cleanable contact surfaces. Our listings state grade 316 on the Reifenhauser RH381-1-70 and grade 304 on the Bepex RE-12.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel supplies strength for screws, frames and bases that meet non-corrosive, low wear materials. The Axon PXR-60D and Bone Brothers machines list carbon steel screws.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1773,46 +1822,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Materials Processed in Extruders</h2>
-            <p>International Process Plants identifies extruders by screw design, and the plant matches the design to its own formulation. Viscosity, filler content and heat sensitivity control how a material behaves in the barrel.</p>
+            <h2>Which Materials Are Processed in <span>Extruders</span>?</h2>
+            <p>The materials processed in extruders are thermoplastics, filled compounds, elastomers and rubber, soap and heat-sensitive materials. Viscosity, filler content and heat sensitivity control the behavior of each one in the barrel, and the plant matches the screw design to its own formulation.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material Processed</th>
-                    <th>Behavior in the Barrel</th>
-                    <th>Machine Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Thermoplastics</strong></td>
-                    <td class="highlight">Melt under heat and shear, then flow through the die</td>
-                    <td>Heating zones and a melt filter</td>
-                </tr>
-                <tr>
-                    <td><strong>Filled Compounds</strong></td>
-                    <td class="highlight">Raise viscosity and wear the screw flights</td>
-                    <td>Kneading elements and hardened surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Elastomers and Rubber</strong></td>
-                    <td class="highlight">Heat up fast under shear and can cure in the barrel</td>
-                    <td>Barrel cooling and a short L/D ratio</td>
-                </tr>
-                <tr>
-                    <td><strong>Soap</strong></td>
-                    <td class="highlight">Compacts into a dense bar without melting</td>
-                    <td>Plodder screw with a cooled jacket</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat-Sensitive Materials</strong></td>
-                    <td class="highlight">Degrade with long residence time</td>
-                    <td>Self-wiping screws and close temperature control</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Materials Are Processed in Extruders?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Thermoplastics</h3>
+                    <p>Thermoplastics melt under heat and shear, then flow through the die. Heating zones set the melt temperature, and a melt filter catches solids ahead of the die.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Filled Compounds</h3>
+                    <p>Filled compounds raise the melt viscosity and wear the screw flights. Kneading elements disperse the filler, and hardened surfaces slow the wear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Elastomers and Rubber</h3>
+                    <p>Elastomers and rubber heat up fast under shear and can cure in the barrel. Barrel cooling and a short L/D ratio limit that heat.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cube"></i></div>
+                    <h3>Soap</h3>
+                    <p>Soap compacts into a dense bar without melting. A plodder screw presses it forward while a cooled jacket holds the temperature down.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Heat-Sensitive Materials</h3>
+                    <p>Heat-sensitive materials degrade when they stay in a hot barrel too long. Self-wiping screws clear the walls, and close temperature control protects the melt.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1820,51 +1865,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Extruders</h2>
-            <p>International Process Plants maps every motor, drive, heating and control attribute on these extruders to its governing rule, and the buyer's electrical inspector and safety program decide how each rule applies on site. The motor ratings, barrel heating and guarding details on each listing decide which electrical and machine safety rules apply.</p>
+            <h2>Which Codes and Standards Apply to <span>Extruders</span>?</h2>
+            <p>Codes and standards that apply to extruders include NFPA 70, IEC 60034-1, UL 508A, EN 1114-1 and two OSHA rules, 29 CFR 1910.219 and 1910.147. Motor ratings, barrel heating and guarding details decide which rules cover a machine, and the buyer's electrical inspector and safety program settle the site requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Drive motors such as the 112 kW (150 HP) motors on the Werner & Pfleiderer ZSK83 and ZSK58 F96</strong></td>
-                    <td class="highlight">NFPA 70, National Electrical Code, Article 430: motors, motor circuits and controllers</td>
-                    <td>Branch-circuit conductors, overload protection and a disconnecting means sized from the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Motors rated 3 phase, 50 Hz on the Buss TCS-70-16D and Axon PXR-60D</strong></td>
-                    <td class="highlight">IEC 60034-1: rotating electrical machines, rating and performance</td>
-                    <td>A plant supply that matches the rated voltage and frequency on the motor nameplate</td>
-                </tr>
-                <tr>
-                    <td><strong>Control panels on the Reifenhauser RH381-1-70 line and the Eurotherm temperature control panel on the Sterling extruder</strong></td>
-                    <td class="highlight">NFPA 70 Article 409 and UL 508A: industrial control panels</td>
-                    <td>A control panel built and marked with its short-circuit current rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed openings, screws, die heads and heated barrels on the plastics extruders, such as the Axon PXR-60D</strong></td>
-                    <td class="highlight">EN 1114-1: rubber and plastics machines, safety requirements for extruders</td>
-                    <td>Guards at the feed opening and die area, and protection from hot barrel and die surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt drives on the Sterling extruder and the Buss TCS-70-16D</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.219: mechanical power-transmission apparatus</td>
-                    <td>Guards on belts, pulleys, gears and shafting within 7 ft (2.1 m) of the floor or working platform</td>
-                </tr>
-                <tr>
-                    <td><strong>Electric and steam heated barrels, such as the 2-zone steam heated Welex 17518:1-COX</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147: control of hazardous energy</td>
-                    <td>Lockout of electrical and thermal energy, with heated barrels isolated, before servicing</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Extruders?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>NFPA 70 Article 430: Drive Motors</h3>
+                    <p>NFPA 70, the National Electrical Code, covers motors, motor circuits and controllers in Article 430. The 112 kW (150 HP) motors on the Werner &amp; Pfleiderer ZSK83 and ZSK58 F96 need branch-circuit conductors, overload protection and a disconnecting means sized from the motor nameplate.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>IEC 60034-1: Motor Rating</h3>
+                    <p>IEC 60034-1 defines rating and performance for rotating electrical machines. The Buss TCS-70-16D and Axon PXR-60D carry 3 phase, 50 Hz motors, so the plant supply must match the rated voltage and frequency on each nameplate.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>NFPA 70 Article 409 and UL 508A: Control Panels</h3>
+                    <p>NFPA 70 Article 409 and UL 508A cover industrial control panels. Panels such as those on the Reifenhauser RH381-1-70 line and the Eurotherm temperature panel on the Sterling extruder are built and marked with a short-circuit current rating.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>EN 1114-1: Extruder Machine Safety</h3>
+                    <p>EN 1114-1 sets the safety requirements for rubber and plastics extruders. The standard calls for guards at the feed opening and die area of machines such as the Axon PXR-60D, and for protection from hot barrel and die surfaces.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cogs"></i></div>
+                    <h3>OSHA 29 CFR 1910.219: Belt and Gear Guards</h3>
+                    <p>OSHA 29 CFR 1910.219 requires guards on belts, pulleys, gears and shafting that run 7 ft (2.1 m) or less above a floor or platform. The belt drives on the Sterling extruder and the Buss TCS-70-16D fall under this rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Lockout</h3>
+                    <p>OSHA 29 CFR 1910.147 sets the lockout rule for extruder servicing. Crews lock out electrical and thermal energy and isolate the heated barrel, whether it runs on electric heaters or on steam like the 2-zone Welex 17518:1-COX.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1872,8 +1913,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Extruders</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver twin screw and single screw extruders, Ko-Kneaders and plodders ready for production. Compounders and sheet, film and soap producers secure Werner & Pfleiderer, Axon and Buss machines with screw diameters from 20 mm (0.787 in) to 305 mm (12 in), L/D ratios and drive ratings on each listing, and graded condition on every unit.</p>
+            <h2>Why Buy <span>Used Extruders</span> from International Process Plants?</h2>
+            <p>The reasons to buy used extruders from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1922,8 +1963,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Extruder</span> Works</h2>
-            <p>Buying a used extruder from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Extruder</span> Work?</h2>
+            <p>Purchasing a used extruder works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1958,7 +1999,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need an Extruder? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Extruder?</h2>
         <p>Send International Process Plants the feed material, throughput and screw design requirements. Our team will match the specifications against extruders currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1968,8 +2009,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Extruders</span></h2>
-            <p>International Process Plants supplies used extruders to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Extruders</span>?</h2>
+            <p>The industries that buy used extruders are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1987,12 +2028,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Single Screw and Twin Screw <span>Extruders</span>?</h2>
+            <p>The difference between single screw and twin screw extruders is the screw count: one screw or two in the barrel. A single screw extruder melts and pumps one material by friction against the barrel wall. A twin screw extruder turns two screws side by side, co-rotating or counter-rotating, and mixes polymer, filler and additive feeds into a compound.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Single Screw Extruder</th>
+                    <th>Twin Screw Extruder</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Screws</strong></td>
+                    <td class="highlight">One screw in the barrel, such as the 60 mm (2.36 in) x 1.8 m (5.9 ft) screw on the Axon PXR-60D</td>
+                    <td>Two screws side by side, such as the 57.8 mm (2.28 in) screws on the Werner & Pfleiderer ZSK58 F96</td>
+                </tr>
+                <tr>
+                    <td><strong>Conveying</strong></td>
+                    <td class="highlight">Friction between the material, the screw and the barrel wall drags the melt forward</td>
+                    <td>The flights of the two screws carry material forward in step with screw speed</td>
+                </tr>
+                <tr>
+                    <td><strong>Mixing</strong></td>
+                    <td class="highlight">Melting and pumping with limited mixing, suited to forming sheet, film and laces</td>
+                    <td>Intensive distributive and dispersive mixing for compounding fillers and additives</td>
+                </tr>
+                <tr>
+                    <td><strong>Feeding</strong></td>
+                    <td class="highlight">Feed hopper above the feed throat, as on the Reifenhauser RH381-1-70</td>
+                    <td>Metered feeders, as with the 2 Rospen screw feeders on the APV MP 2065 system</td>
+                </tr>
+                <tr>
+                    <td><strong>L/D Ratio in Stock</strong></td>
+                    <td class="highlight">24:1 on the Betol 4024 to 30:1 on the Axon PXR-60D and Reifenhauser RH381-1-70</td>
+                    <td>20:1 on the ZSK83 to 36.9:1 on the ZSK58 F96</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Duty</strong></td>
+                    <td class="highlight">75 kg/h of polypropylene on the Reifenhauser line, 60 kg/h of 800 mm (31.5 in) plastic sheet on the Bone Brothers line</td>
+                    <td>960 Nm torque per shaft on the ZSK58 F96, sheet die head and chilled drum roll cooler on the APV system</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Extruders vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used extruder with a new OEM build below on cost, delivery, screw designs, screw diameter and L/D ratio.</p>
+            <h2>How Do <span>Used Extruders</span> Compare with New Ones?</h2>
+            <p>Used extruders cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the screw designs, screw diameter and L/D ratio already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2048,8 +2141,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Extruders</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used extruders from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Extruders</span>?</h2>
+            <p>Buyers ask about used extruder inventory, savings, condition, delivery, L/D ratio, soap plodders and electrical codes. The answers below draw on the listed Werner &amp; Pfleiderer, Axon, Reifenhauser, Buss and Mazzoni machines.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2120,7 +2213,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Extruder?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the feed material, throughput and screw design, and our team will respond with pricing and matching extruders.</p>
+        <p>Send us the feed material, throughput and screw design, and our team will respond with pricing and matching extruders. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/extruder" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Extruder Inventory</a>
@@ -2473,6 +2566,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

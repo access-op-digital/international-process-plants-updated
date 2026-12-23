@@ -1293,6 +1293,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1446,8 +1505,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1475,108 +1534,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Flat vs Troughed vs <span>Chevron and Cleated Belt Conveyors</span></h2>
-            <p>International Process Plants lists a portable Easikit conveyor whose photos show a chevron belt, and sources flat and troughed belt conveyors to specification. The belt surface and its support separate the three designs: a flat belt carries packages, a troughed belt holds loose bulk material in a cupped section, and a chevron or cleated belt grips the load on an incline.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Flat Belt Conveyor</th>
-                    <th>Troughed Belt Conveyor</th>
-                    <th>Chevron or Cleated Belt Conveyor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Belt Support</strong></td>
-                    <td class="highlight">Flat rollers or a slider bed</td>
-                    <td>Troughing idlers that turn the belt edges up, commonly at 20, 35 or 45 degrees</td><td>Flat or troughed support under a belt with raised ribs or cleats</td>
-                </tr>
-                <tr>
-                    <td><strong>Typical Load</strong></td>
-                    <td class="highlight">Cartons, bags, totes and parts</td>
-                    <td>Loose bulk solids such as aggregates, coal and grain</td><td>Loose bulk solids and small parts on an incline</td>
-                </tr>
-                <tr>
-                    <td><strong>Capacity in Bulk Service</strong></td>
-                    <td class="highlight">Lower, because loose material spreads to the belt edges</td>
-                    <td>Higher, because the trough holds a deeper bed</td><td>Varies with rib or cleat height, spacing and incline</td>
-                </tr>
-                <tr>
-                    <td><strong>Incline</strong></td>
-                    <td class="highlight">Level runs and gentle slopes</td>
-                    <td>Commonly up to 18 to 20 degrees for bulk materials</td><td>Steeper than a smooth belt, commonly up to 30 degrees on chevron belts</td>
-                </tr>
-                <tr>
-                    <td><strong>Points to Check</strong></td>
-                    <td class="highlight">Belt tracking, slider bed and side guides</td>
-                    <td>Idlers, pulley lagging, skirtboards and belt splice</td><td>Rib or cleat wear, return-side support and splice</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Belt Conveyors</h2>
-            <p>International Process Plants lists the Easikit portable inclined conveyor and sources the other belt conveyor designs. Belt surface and frame layout define the types of belt conveyors.</p>
+            <h2>What Types of <span>Belt Conveyors</span> Do We Offer?</h2>
+            <p>The types of belt conveyors we offer are portable, flat, troughed, chevron, cleated, modular and accumulation conveyors. The Easikit portable inclined conveyor is in stock, and we source the other designs to specification. Belt surface and frame layout separate one type from the next.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Belt Conveyor Type</th>
-                    <th>Belt and Frame Design</th>
-                    <th>Carrying Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Flat Belt Conveyor</strong></td>
-                    <td class="highlight">Smooth belt over a slider bed or rollers</td>
-                    <td>Carries unit loads on a level surface</td>
-                </tr>
-                <tr>
-                    <td><strong>Troughed Belt Conveyor</strong></td>
-                    <td class="highlight">Angled idlers fold the belt into a trough</td>
-                    <td>Holds loose material at the center of the belt</td>
-                </tr>
-                <tr>
-                    <td><strong>Chevron Belt Conveyor</strong></td>
-                    <td class="highlight">Raised V pattern molded into the cover</td>
-                    <td>Grips loose material on an incline</td>
-                </tr>
-                <tr>
-                    <td><strong>Cleated Belt Conveyor</strong></td>
-                    <td class="highlight">Upright ribs across the belt</td>
-                    <td>Carries material in pockets up a steeper incline</td>
-                </tr>
-                <tr>
-                    <td><strong>Modular Belt Conveyor</strong></td>
-                    <td class="highlight">Hinged plastic links driven by sprockets</td>
-                    <td>Turns corners and washes down in place</td>
-                </tr>
-                <tr>
-                    <td><strong>Accumulation Conveyor</strong></td>
-                    <td class="highlight">Separate belt zones that stop and start on their own</td>
-                    <td>Holds unit loads in a queue on a production line</td>
-                </tr>
-                <tr>
-                    <td><strong>Portable Belt Conveyor</strong></td>
-                    <td class="highlight">Wheeled frame with adjustable height</td>
-                    <td>Moves between loading points</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-portable" aria-controls="type-portable" aria-selected="true" class="active">Portable Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-flat" aria-controls="type-flat" aria-selected="false" tabindex="-1">Flat Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-troughed" aria-controls="type-troughed" aria-selected="false" tabindex="-1">Troughed Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-chevron" aria-controls="type-chevron" aria-selected="false" tabindex="-1">Chevron Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-cleated" aria-controls="type-cleated" aria-selected="false" tabindex="-1">Cleated Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-modular" aria-controls="type-modular" aria-selected="false" tabindex="-1">Modular Belt Conveyor</button>
+            <button type="button" role="tab" id="tab-type-accumulation" aria-controls="type-accumulation" aria-selected="false" tabindex="-1">Accumulation Conveyor</button>
+        </div>
+        <div class="ty-panel active" id="type-portable" role="tabpanel" aria-labelledby="tab-type-portable">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/portable.webp" alt="Used Easikit portable inclined belt conveyor on a red wheeled frame with a gearbox motor at the head end" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Portable Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A portable belt conveyor stands on a wheeled frame with adjustable height and moves between loading points. The operator sets the machine beside the pile or the vehicle and starts it on the frame. We stock the Easikit portable inclined conveyor.</summary>
+                    <div class="ty-rest">
+                        <p>The Easikit conveyor in stock has:</p>
+                        <ul><li>400 mm (15.7 in) wide rubber belt</li><li>1.5 kW (2.01 HP) motor through a gearbox</li><li>Built-on on/off switch</li><li>Inclined frame mounted on wheels</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="portable">View Portable Conveyors in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-flat" role="tabpanel" aria-labelledby="tab-type-flat">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/flat.svg" alt="Cutaway drawing of a flat belt conveyor with a smooth belt running over a slider bed between two pulleys" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Flat Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A flat belt conveyor runs a smooth belt over a slider bed or rollers. Cartons, bags and totes ride on the level surface without tipping. We source flat belt conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A flat conveyor is sized from:</p>
+                        <ul><li>Load dimensions and weight</li><li>Belt width and conveyor length</li><li>Loads per minute</li><li>Side guides and floor height</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-troughed" role="tabpanel" aria-labelledby="tab-type-troughed">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/troughed.svg" alt="Cutaway drawing of a troughed belt conveyor in cross-section with a center idler, two wing idlers and a bed of bulk material" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Troughed Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A troughed belt conveyor folds its belt into a trough with angled idlers. Loose material settles at the center of the belt in a deep bed, away from the edges. We source troughed belt conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Troughed conveyor capacity depends on:</p>
+                        <ul><li>Bulk density and lump size</li><li>Tonnes per hour</li><li>Belt width and idler angle</li><li>Conveyor length and lift</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-chevron" role="tabpanel" aria-labelledby="tab-type-chevron">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/chevron.svg" alt="Diagram of a chevron belt conveyor with raised V ribs holding bulk material on an incline" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Chevron Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A chevron belt conveyor carries a raised V pattern molded into the belt cover. The ribs grip loose material on an incline and stop it from sliding back. We source chevron belt conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The chevron pattern follows:</p>
+                        <ul><li>Incline angle</li><li>Particle shape and moisture</li><li>Rib height and spacing</li><li>Support on the return side</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-cleated" role="tabpanel" aria-labelledby="tab-type-cleated">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/cleated.svg" alt="Cutaway drawing of a cleated belt conveyor lifting bulk material in pockets between upright cleats" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Cleated Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A cleated belt conveyor adds upright ribs across the belt. Each rib forms a pocket, and the pockets lift the material up a steeper incline than a smooth belt allows. We source cleated belt conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Pocket size and spacing come from:</p>
+                        <ul><li>Throughput and bulk density</li><li>Lift height and floor space</li><li>Cleat height the discharge clears</li><li>Part or lump dimensions</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-modular" role="tabpanel" aria-labelledby="tab-type-modular">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/modular.svg" alt="Cutaway drawing of a modular belt conveyor with hinged plastic links driven by sprockets" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Modular Belt Conveyor</h3>
+                <details class="ty-more">
+                    <summary>A modular belt conveyor joins plastic links with hinge pins and drives them with sprockets. The linked belt turns corners and washes down in place. We source modular belt conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A modular belt request names:</p>
+                        <ul><li>Straight or curved path</li><li>Open or closed belt surface</li><li>Washdown method and temperature</li><li>Belt width and load per meter</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-accumulation" role="tabpanel" aria-labelledby="tab-type-accumulation">
+            <div class="ty-photo"><img src="/assets/types/conveyor-belt/accumulation.svg" alt="Diagram of an accumulation conveyor with three belt zones, sensors and separate drives that hold unit loads in a queue" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Accumulation Conveyor</h3>
+                <details class="ty-more">
+                    <summary>An accumulation conveyor divides the line into belt zones that stop and start on their own. A stopped zone holds its load while the zone behind it fills, so unit loads wait in a queue on the production line. We source accumulation conveyors to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Zone planning uses:</p>
+                        <ul><li>Number of loads in the queue</li><li>Load length and weight</li><li>Line speed before and after the queue</li><li>Sensor and control voltage</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1584,61 +1655,57 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Belt Conveyor Components</h2>
-            <p>International Process Plants lists the belt, drive and mounting details of a belt conveyor. Belt conveyor parts form two groups: the parts that move the belt and the parts that support it.</p>
+            <h2>What Are the Components of a <span>Belt Conveyor</span>?</h2>
+            <p>The components of a belt conveyor are the belt, head pulley, tail pulley, idlers or slider bed, take-up, drive, variable speed drive and frame. These belt conveyor parts form two groups: the parts that move the belt and the parts that support it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Belt</strong></td>
-                    <td class="highlight">Carries the material</td>
-                    <td>400 mm (15.7 in) wide rubber belt</td>
-                </tr>
-                <tr>
-                    <td><strong>Head Pulley</strong></td>
-                    <td class="highlight">Drives the belt at the discharge end</td>
-                    <td>Driven through a gearbox</td>
-                </tr>
-                <tr>
-                    <td><strong>Tail Pulley</strong></td>
-                    <td class="highlight">Turns the belt at the loading end</td>
-                    <td>Specified with the belt width</td>
-                </tr>
-                <tr>
-                    <td><strong>Idlers or Slider Bed</strong></td>
-                    <td class="highlight">Support the belt between the pulleys</td>
-                    <td>Specified for the load</td>
-                </tr>
-                <tr>
-                    <td><strong>Take-Up</strong></td>
-                    <td class="highlight">Keeps the belt under tension</td>
-                    <td>Specified for the belt length</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Supplies the pulling force</td>
-                    <td>1.5 kW (2.01 HP) motor at 1,400 rpm</td>
-                </tr>
-                <tr>
-                    <td><strong>Variable Speed Drive</strong></td>
-                    <td class="highlight">Changes the belt speed to match the feed</td>
-                    <td>Specified with the motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Frame</strong></td>
-                    <td class="highlight">Holds the conveyor at the working angle</td>
-                    <td>Inclined, portable frame on wheels</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Belt Conveyor?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Belt</h3>
+                    <p>The belt carries the material from the loading point to the discharge. A rubber belt 400 mm (15.7 in) wide runs on the Easikit conveyor in our inventory.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Head Pulley</h3>
+                    <p>The head pulley drives the belt at the discharge end. The listed Easikit unit turns it through a gearbox.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-undo"></i></div>
+                    <h3>Tail Pulley</h3>
+                    <p>The tail pulley turns the belt at the loading end and sends it back to the carrying side. Its face spans the full belt width.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Idlers or Slider Bed</h3>
+                    <p>Idlers or a slider bed support the belt between the two pulleys. Idlers roll under the belt, and a slider bed is a flat plate that the belt glides over.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Take-Up</h3>
+                    <p>The take-up keeps the belt under tension. A tight belt grips the drive pulley and runs without slip.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive supplies the pulling force on the belt. A 1.5 kW (2.01 HP) motor at 1,400 rpm powers the conveyor we list.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Variable Speed Drive</h3>
+                    <p>A variable speed drive changes the belt speed to match the incoming feed. The setting controls the depth of material on the belt.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
+                    <h3>Frame</h3>
+                    <p>The frame holds the conveyor at its working angle. Our Easikit conveyor has an inclined, portable frame on wheels.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1646,46 +1713,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Conveyor Belt Materials: Rubber, PVC and Polyurethane</h2>
-            <p>International Process Plants lists an inclined conveyor with a rubber belt. The cover touches the material, and a fabric or steel carcass inside the belt carries the tension.</p>
+            <h2>What Materials Are Conveyor Belts Made Of?</h2>
+            <p>Conveyor belts are made of rubber, PVC, polyurethane (PU) or modular plastic, and a polyester or nylon carcass carries the tension inside the belt. The cover touches the material, so its grip, wear resistance and temperature limits decide the choice.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Belt Material</th>
-                    <th>Material Property</th>
-                    <th>Limit</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Rubber</strong></td>
-                    <td class="highlight">High grip, impact strength and abrasion resistance</td>
-                    <td>Oil and heat need special compounds</td>
-                </tr>
-                <tr>
-                    <td><strong>PVC</strong></td>
-                    <td class="highlight">Low weight with moisture and oil resistance</td>
-                    <td>Stiffens in the cold and softens with heat</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyurethane</strong></td>
-                    <td class="highlight">Cut and abrasion resistance with a clean surface</td>
-                    <td>Higher cost and thinner covers</td>
-                </tr>
-                <tr>
-                    <td><strong>Modular Plastic</strong></td>
-                    <td class="highlight">Hinged links that wash and repair by section</td>
-                    <td>Gaps between links let fine powder through</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyester or Nylon Carcass</strong></td>
-                    <td class="highlight">Tensile strength inside the belt</td>
-                    <td>Strength rating sets the conveyor length</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Conveyor Belts Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle"></i></div>
+                    <h3>Rubber</h3>
+                    <p>Rubber combines high grip, impact strength and abrasion resistance. Oil and heat call for special compounds. The listed Easikit conveyor carries a rubber belt.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>PVC</h3>
+                    <p>PVC keeps a belt light and resists moisture and oil. The material stiffens in the cold and softens with heat, so temperature sets its limit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Polyurethane</h3>
+                    <p>Polyurethane, or PU, resists cuts and abrasion and leaves a clean surface. Its covers are thinner than rubber and cost more.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-th"></i></div>
+                    <h3>Modular Plastic</h3>
+                    <p>Modular plastic belts join hinged links that wash in place and swap out by section. The gaps between the links pass fine powder.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyester or Nylon Carcass</h3>
+                    <p>A polyester or nylon carcass supplies the tensile strength inside the belt. The strength rating of the carcass sets the conveyor length.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1693,46 +1756,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Bulk Material Properties in Belt Conveying</h2>
-            <p>International Process Plants provides belt width, motor power and incline for comparison with the conveyed material. The plant's engineer confirms belt speed and loading from the material data.</p>
+            <h2>Which Bulk Material Properties Affect Belt Conveying?</h2>
+            <p>The bulk material properties that affect belt conveying are lump size, angle of repose, dust, stickiness and abrasion. Each one changes the belt width, the incline angle or the belt cover, and the plant's engineer confirms belt speed and loading from the material data.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material Property</th>
-                    <th>Effect on the Conveyor</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Lump Size</strong></td>
-                    <td class="highlight">Large lumps roll or spill from a narrow belt</td>
-                    <td>Wider belt with a deeper trough</td>
-                </tr>
-                <tr>
-                    <td><strong>Low Angle of Repose</strong></td>
-                    <td class="highlight">Slides back on an incline</td>
-                    <td>Lower angle, or chevron and cleated belts</td>
-                </tr>
-                <tr>
-                    <td><strong>Dusty</strong></td>
-                    <td class="highlight">Escapes at transfer points</td>
-                    <td>Covers, skirts and dust extraction</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky</strong></td>
-                    <td class="highlight">Clings to the return belt</td>
-                    <td>Belt scrapers</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears the top cover</td>
-                    <td>Thicker cover and lower belt speed</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Bulk Material Properties Affect Belt Conveying?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Lump Size</h3>
+                    <p>Lump size decides how wide the belt must be, because large lumps roll or spill from a narrow one. A wider belt with a deeper trough contains them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    <h3>Low Angle of Repose</h3>
+                    <p>Material with a low angle of repose slides back on an incline. A lower incline angle, or a chevron or cleated belt, holds it in place.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Dust</h3>
+                    <p>Dusty material escapes at the transfer points of a conveyor. Covers, skirts and dust extraction contain it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Stickiness</h3>
+                    <p>Sticky material clings to the return belt after the discharge. Belt scrapers clear the cover before the belt runs back.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Abrasion</h3>
+                    <p>Abrasive material wears the top cover of the belt. A thicker cover and a lower belt speed extend its service life.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1740,51 +1799,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Belt Conveyors</h2>
-            <p>International Process Plants matches the listed attributes of the belt conveyor to the rule or standard that covers them, and the plant's engineer confirms the installation on site. ASME B20.1 addresses conveyors by name, including portable ones, while OSHA rules cover guarding, stopping and lockout.</p>
+            <h2>Which Codes and Standards Apply to <span>Belt Conveyors</span>?</h2>
+            <p>Belt conveyors follow codes and standards from ASME, OSHA, NFPA and CEMA. ASME B20.1 addresses conveyors by name, including portable ones, the OSHA rules cover guarding, stopping and lockout, and the plant's engineer confirms how each code applies to the installation on site.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Conveyor Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Portable, inclined belt conveyor</strong></td>
-                    <td class="highlight">ASME B20.1: safety standard for conveyors and related equipment</td>
-                    <td>Design, construction, installation, maintenance, inspection and operation of conveyors in permanent, temporary or portable use</td>
-                </tr>
-                <tr>
-                    <td><strong>Belt, pulleys and gearbox drive</strong></td>
-                    <td class="highlight">29 CFR 1910.212: general requirements for all machines (OSHA)</td>
-                    <td>Machine guarding against hazards such as ingoing nip points and rotating parts</td>
-                </tr>
-                <tr>
-                    <td><strong>Electric motor during servicing</strong></td>
-                    <td class="highlight">29 CFR 1910.147: control of hazardous energy (OSHA)</td>
-                    <td>Lockout or tagout before servicing where unexpected start-up could injure employees</td>
-                </tr>
-                <tr>
-                    <td><strong>On/off switch on a construction site</strong></td>
-                    <td class="highlight">29 CFR 1926.555: conveyors (OSHA construction rule)</td>
-                    <td>A means of stopping the motor at the operator's station and an audible warning before start-up</td>
-                </tr>
-                <tr>
-                    <td><strong>1.5 kW (2.01 HP) motor, 230/400 V, 50 Hz</strong></td>
-                    <td class="highlight">NFPA 70 (National Electrical Code), Article 430</td>
-                    <td>Motor branch circuits, overload protection, controllers and disconnecting means</td>
-                </tr>
-                <tr>
-                    <td><strong>Idlers on a sourced troughed conveyor</strong></td>
-                    <td class="highlight">CEMA 502: bulk material belt conveyor troughing and return idlers</td>
-                    <td>Dimensions, load ratings and selection of troughing and return idlers</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Belt Conveyors?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME B20.1: Conveyor Safety</h3>
+                    <p>ASME B20.1 is the safety standard for conveyors and related equipment. It covers design, construction, installation, maintenance, inspection and operation in permanent, temporary or portable use, and that scope includes a portable, inclined belt conveyor.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.212: Belt and Pulley Guards</h3>
+                    <p>29 CFR 1910.212 sets the OSHA machine guarding requirements for ingoing nip points and rotating parts. On a belt conveyor the rule reaches the belt, the pulleys and the gearbox drive.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>29 CFR 1910.147: Lockout or Tagout</h3>
+                    <p>29 CFR 1910.147 controls hazardous energy where an unexpected start could injure employees. The electric motor of the conveyor is locked or tagged out before servicing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bell"></i></div>
+                    <h3>29 CFR 1926.555: Conveyors on Construction Sites</h3>
+                    <p>29 CFR 1926.555 requires a means of stopping the motor at the operator's station and an audible warning before start-up. The on/off switch on the conveyor frame falls under this construction rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NFPA 70, Article 430: Conveyor Motor</h3>
+                    <p>NFPA 70, the National Electrical Code, covers motor branch circuits, overload protection, controllers and disconnecting means in Article 430. The Easikit motor is rated 1.5 kW (2.01 HP) at 230/400 V and 50 Hz.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler"></i></div>
+                    <h3>CEMA 502: Troughing and Return Idlers</h3>
+                    <p>CEMA 502 defines the dimensions, load ratings and selection of troughing and return idlers for bulk material belt conveyors. The standard concerns the idlers on a sourced troughed conveyor.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1792,8 +1847,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Belt Conveyors</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver belt conveyors ready for production. Materials handling teams compare six points: a smaller conveyor budget, a unit on hand, a named Easikit build, published belt and motor data, offices in 15 countries and graded condition.</p>
+            <h2>Why Buy <span>Used Belt Conveyors</span> from International Process Plants?</h2>
+            <p>Plants buy used belt conveyors from International Process Plants to spend less capital, receive a conveyor that is already built and check a named Easikit unit against its published belt and motor data. Offices in 15 countries arrange inspection and freight, and a condition grade with photographs supports the decision.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1841,8 +1896,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Belt Conveyor</span> Works</h2>
-            <p>Buying a used belt conveyor from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Belt Conveyor</span> Work?</h2>
+            <p>Purchasing a used belt conveyor works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1877,7 +1932,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Belt Conveyor? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Belt Conveyor?</h2>
         <p>Send International Process Plants the material, throughput, belt width and conveyor length. Our team will compare the requirement with the Easikit conveyor in stock, search the global market for other belt conveyors and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1887,8 +1942,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Belt Conveyors</span></h2>
-            <p>International Process Plants supplies used belt conveyors to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Belt Conveyors</span>?</h2>
+            <p>The industries that buy used belt conveyors are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1906,12 +1961,60 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Flat, Troughed, Chevron and Cleated <span>Belt Conveyors</span>?</h2>
+            <p>The difference between flat, troughed, chevron and cleated belt conveyors is the belt surface and its support. A flat belt carries packages, a troughed belt holds loose bulk material in a cupped section, and a chevron or cleated belt grips the load on an incline with raised ribs.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Flat Belt Conveyor</th>
+                    <th>Troughed Belt Conveyor</th>
+                    <th>Chevron or Cleated Belt Conveyor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Belt Support</strong></td>
+                    <td class="highlight">Flat rollers or a slider bed</td>
+                    <td>Troughing idlers that turn the belt edges up, commonly at 20, 35 or 45 degrees</td><td>Flat or troughed support under a belt with raised ribs or cleats</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Load</strong></td>
+                    <td class="highlight">Cartons, bags, totes and parts</td>
+                    <td>Loose bulk solids such as aggregates, coal and grain</td><td>Loose bulk solids and small parts on an incline</td>
+                </tr>
+                <tr>
+                    <td><strong>Capacity in Bulk Service</strong></td>
+                    <td class="highlight">Lower, because loose material spreads to the belt edges</td>
+                    <td>Higher, because the trough holds a deeper bed</td><td>Varies with rib or cleat height, spacing and incline</td>
+                </tr>
+                <tr>
+                    <td><strong>Incline</strong></td>
+                    <td class="highlight">Level runs and gentle slopes</td>
+                    <td>Commonly up to 18 to 20 degrees for bulk materials</td><td>Steeper than a smooth belt, commonly up to 30 degrees on chevron belts</td>
+                </tr>
+                <tr>
+                    <td><strong>Points to Check</strong></td>
+                    <td class="highlight">Belt tracking, slider bed and side guides</td>
+                    <td>Idlers, pulley lagging, skirtboards and belt splice</td><td>Rib or cleat wear, return-side support and splice</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Belt Conveyors vs <span>Buying New</span></h2>
-            <p>Buying a used belt conveyor from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The rows below compare our Easikit conveyor with a factory-ordered one on cost, delivery, belt width, drive and mounting.</p>
+            <h2>How Do <span>Used Belt Conveyors</span> Compare with New Ones?</h2>
+            <p>Used belt conveyors compare with new ones on cost, delivery, belt width, drive and mounting. The capital saving on a used conveyor is up to 50%, and the Easikit unit in our stock ships without a fabrication wait. A new conveyor carries the full list price and is built to the plant's own dimensions.</p>
         </div>
 
         <table class="comparison-table">
@@ -1967,8 +2070,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Belt Conveyors</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used belt conveyors from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Belt Conveyors</span>?</h2>
+            <p>Buyers ask about used belt conveyor stock, savings, condition, delivery, sourcing, working principle, incline, capacity and safety standards. The answers below use the listed Easikit portable conveyor as the example.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2039,7 +2142,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Belt Conveyor?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the material, throughput, belt width and conveyor length, and our team will respond with pricing and matching belt conveyors.</p>
+        <p>Send us the material, throughput, belt width and conveyor length, and our team will respond with pricing and matching belt conveyors. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/conveyor/belt" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Belt Conveyor Inventory</a>
@@ -2392,6 +2495,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

@@ -1347,6 +1347,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1887,8 +1946,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1916,102 +1975,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Oval vs <span>Round Glass-Lined Manway Covers</span></h2>
-            <p>International Process Plants stocks oval and round glass-lined manway covers, and the opening shape sets the cover sizes, the DIN 28153-1 opening class and the hinge and lifting hardware. Oval covers hold over three in five listings and swing on Pfaudler two hole and single hole hinges, while round covers run from 305 mm (12 in) to 762 mm (30 in) and add davit brackets, lifting handles and spring assist hinges on the 610 mm (24 in) sizes.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Oval Glass-Lined Manway Covers</th>
-                    <th>Round Glass-Lined Manway Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Opening Shape</strong></td>
-                    <td class="highlight">An oval opening sized by its short and long axes</td>
-                    <td>A circular opening sized by diameter</td>
-                </tr>
-                <tr>
-                    <td><strong>Sizes in Stock</strong></td>
-                    <td class="highlight">229 x 305 mm (9 x 12 in), 305 x 406 mm (12 x 16 in) and 356 x 457 mm (14 x 18 in)</td>
-                    <td>305 mm (12 in) to 762 mm (30 in), led by 457 mm (18 in), 610 mm (24 in) and 508 mm (20 in), plus receiver covers to 1,143 mm (45 in) OD</td>
-                </tr>
-                <tr>
-                    <td><strong>DIN 28153-1 Opening</strong></td>
-                    <td class="highlight">DN 350 x 450 for the 14 x 18 in covers</td>
-                    <td>DN 500 and DN 600 for the 20 in and 24 in covers</td>
-                </tr>
-                <tr>
-                    <td><strong>Hinge Types Listed</strong></td>
-                    <td class="highlight">Pfaudler two hole, Pfaudler single hole, De Dietrich and Pro-Ring hinges</td>
-                    <td>Pfaudler two hole and single hole, De Dietrich and Pro-Ring hinges, plus davit brackets and spring assist hinges</td>
-                </tr>
-                <tr>
-                    <td><strong>Sight Glass and Nozzles</strong></td>
-                    <td class="highlight">Flush pads and raised center nozzles for sight glass assemblies</td>
-                    <td>Raised center nozzles for sight glass assemblies, with handholes and drive nozzles on receiver covers</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Glass-Lined Manway Covers</h2>
-            <p>International Process Plants carries glass-lined manway covers in oval and round shapes, some with a raised center nozzle for a sight glass assembly. Opening hardware separates the types again, from hinges to davits.</p>
+            <h2>What Types of <span>Glass-Lined Manway Covers</span> Are Available?</h2>
+            <p>The types of glass-lined manway covers available are oval, round, sight glass, nozzled, hinged and davit covers. Opening shape separates oval from round covers, the fittings on the plate define sight glass and nozzled covers, and the opening hardware sets hinged and davit covers apart. We stock all six, and one cover can combine several of these designs.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Cover Type</th>
-                    <th>Design</th>
-                    <th>What It Changes</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Oval Manway Cover</strong></td>
-                    <td class="highlight">Oval plate matched to an oval manway ring</td>
-                    <td>Passes a person through a smaller opening in the head</td>
-                </tr>
-                <tr>
-                    <td><strong>Round Manway Cover</strong></td>
-                    <td class="highlight">Circular plate, from handhole size to receiver covers</td>
-                    <td>Spreads the gasket load evenly around the seal</td>
-                </tr>
-                <tr>
-                    <td><strong>Sight Glass Cover</strong></td>
-                    <td class="highlight">Glass-lined cover with a viewing port</td>
-                    <td>Shows the vessel contents with the cover closed</td>
-                </tr>
-                <tr>
-                    <td><strong>Nozzled Cover</strong></td>
-                    <td class="highlight">Glass-lined cover with one or more nozzles</td>
-                    <td>Adds a charging or instrument connection</td>
-                </tr>
-                <tr>
-                    <td><strong>Hinged Cover</strong></td>
-                    <td class="highlight">Cover carried on a hinge, with spring assist on some designs</td>
-                    <td>Swings open without lifting gear</td>
-                </tr>
-                <tr>
-                    <td><strong>Davit Cover</strong></td>
-                    <td class="highlight">Cover hung from a davit arm</td>
-                    <td>Lifts and swings a heavy cover clear of the opening</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-oval" aria-controls="type-oval" aria-selected="true" class="active">Oval Manway Cover</button>
+            <button type="button" role="tab" id="tab-type-round" aria-controls="type-round" aria-selected="false" tabindex="-1">Round Manway Cover</button>
+            <button type="button" role="tab" id="tab-type-sight-glass" aria-controls="type-sight-glass" aria-selected="false" tabindex="-1">Sight Glass Cover</button>
+            <button type="button" role="tab" id="tab-type-nozzled" aria-controls="type-nozzled" aria-selected="false" tabindex="-1">Nozzled Cover</button>
+            <button type="button" role="tab" id="tab-type-hinged" aria-controls="type-hinged" aria-selected="false" tabindex="-1">Hinged Cover</button>
+            <button type="button" role="tab" id="tab-type-davit" aria-controls="type-davit" aria-selected="false" tabindex="-1">Davit Cover</button>
+        </div>
+        <div class="ty-panel active" id="type-oval" role="tabpanel" aria-labelledby="tab-type-oval">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/oval.webp" alt="Used 12 x 16 in oval glass-lined manway cover with a two hole hinge and a sight glass pad" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Oval Manway Cover</h3>
+                <details class="ty-more">
+                    <summary>An oval manway cover matches an oval manway ring and passes a person through a smaller opening in the vessel head. Its size is stated by the short and long axes. We stock oval covers in three standard sizes, and 12 x 16 in leads the inventory.</summary>
+                    <div class="ty-rest">
+                        <p>Oval cover sizes in stock are:</p>
+                        <ul><li>229 x 305 mm (9 x 12 in)</li><li>305 x 406 mm (12 x 16 in)</li><li>356 x 457 mm (14 x 18 in)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="size" data-v="o1216">View 12 x 16 in Oval Covers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-round" role="tabpanel" aria-labelledby="tab-type-round">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/round.webp" alt="Used Pfaudler 18 in round glass-lined manway cover showing the blue glass lining and two hinge arms" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Round Manway Cover</h3>
+                <details class="ty-more">
+                    <summary>A round manway cover closes a circular opening and spreads the gasket load evenly around the seal. The range starts at handhole size and extends to receiver covers. We stock round covers from Pfaudler, De Dietrich and 3V Tech.</summary>
+                    <div class="ty-rest">
+                        <p>Round covers on our list include:</p>
+                        <ul><li>457 mm (18 in), the leading round size</li><li>508 mm (20 in) and 610 mm (24 in) covers</li><li>Pfaudler receiver covers up to 1,143 mm (45 in) OD</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="size" data-v="r18">View 18 in Round Covers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-sight-glass" role="tabpanel" aria-labelledby="tab-type-sight-glass">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/sight-glass.webp" alt="Used Pfaudler oval glass-lined manway cover with a sight glass assembly in its center" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Sight Glass Cover</h3>
+                <details class="ty-more">
+                    <summary>A sight glass cover carries a viewing port, so operators see the vessel contents with the cover closed. A flush pad, a recessed pad or a raised center nozzle holds the glass. Over half of our listed covers record a sight glass or a pad for one.</summary>
+                    <div class="ty-rest">
+                        <p>Sight glass details on the listings cover:</p>
+                        <ul><li>Pad sizes from 50.8 mm (2 in) to 203 mm (8 in)</li><li>102 mm (4 in) pads on over a quarter of the covers</li><li>3V Tech 610 mm (24 in) covers with a sight glass assembly</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="sight" data-v="yes">View Covers with a Sight Glass or Pad</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-nozzled" role="tabpanel" aria-labelledby="tab-type-nozzled">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/nozzled.webp" alt="Unused 14 x 18 in glass-lined manway cover with two 4 in nozzles" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Nozzled Cover</h3>
+                <details class="ty-more">
+                    <summary>A nozzled cover adds one or more glass-lined nozzles to the plate. Each nozzle opens a charging or instrument connection without a new opening in the vessel head. We stock an unused 14 x 18 in cover with two 4 in nozzles.</summary>
+                    <div class="ty-rest">
+                        <p>More nozzled covers in stock:</p>
+                        <ul><li>508 mm (20 in) round cover with three nozzles</li><li>Ceramic Coatings 762 mm (30 in) cover with four 3 in nozzles and a drive nozzle</li><li>3V Tech 610 mm (24 in) cover with a 4 in raised center nozzle</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/glass-lined-parts/manway-cover/232382" target="_blank" rel="noopener">View the 14 x 18 in Two-Nozzle Cover</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-hinged" role="tabpanel" aria-labelledby="tab-type-hinged">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/hinged.webp" alt="Used Pfaudler 12 x 16 in glass-lined manway cover with two hinge arms and a handle" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Hinged Cover</h3>
+                <details class="ty-more">
+                    <summary>A hinged cover swings open on arms fixed to the manway, with no lifting gear. Spring assist on some designs balances part of the cover weight. We stock hinged covers for Pfaudler, De Dietrich and Pro-Ring manways, and the Pfaudler two hole hinge leads the list.</summary>
+                    <div class="ty-rest">
+                        <p>Hinge types recorded in our inventory:</p>
+                        <ul><li>Pfaudler two hole and single hole</li><li>De Dietrich</li><li>Pro-Ring standard single hole and spring assist</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="hinge" data-v="p2">View Pfaudler Two Hole Hinge Covers</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-davit" role="tabpanel" aria-labelledby="tab-type-davit">
+            <div class="ty-photo"><img src="/assets/types/glass-lined-manway-cover/davit.svg" alt="Cutaway drawing of a davit cover hanging from a davit arm above a manway neck" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Davit Cover</h3>
+                <details class="ty-more">
+                    <summary>A davit cover hangs from an arm that lifts the plate and swings it clear of the opening. The arm carries the full weight of a large round cover. We stock a new Pfaudler 610 mm (24 in) cover with a davit hinge in its top center.</summary>
+                    <div class="ty-rest">
+                        <p>Other covers with davit hardware:</p>
+                        <ul><li>Re-glassed 610 mm (24 in) cover with two handles and a center davit bracket</li><li>610 mm (24 in) blind cover with a davit arm</li><li>Hastelloy 699 mm (27.5 in) cover with a davit hook</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/glass-lined-parts/manway-cover/213733" target="_blank" rel="noopener">View the New Pfaudler Davit Cover</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -2019,51 +2081,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Glass-Lined Manway Cover</h2>
-            <p>International Process Plants describes each glass-lined manway cover by its opening size, hinge type and sight glass, because those three details decide whether a cover fits an existing vessel. Six components form the sealed manway assembly.</p>
+            <h2>What Are the Components of a <span>Glass-Lined Manway Cover</span>?</h2>
+            <p>The components of a glass-lined manway cover are the cover plate, gasket, clamps, hinge, sight glass and protection ring. Opening size, hinge type and sight glass decide whether a cover fits an existing vessel, so our listings describe each cover by those three details.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Design Detail</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cover</strong></td>
-                    <td class="highlight">Closes the manway and carries the glass lining on the wetted side</td>
-                    <td>Oval covers such as 305 x 406 mm (12 x 16 in) and round covers such as 457 mm (18 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Gasket</strong></td>
-                    <td class="highlight">Seals the glassed faces with a chemically inert surface and a compressible core</td>
-                    <td>Specified with the cover size</td>
-                </tr>
-                <tr>
-                    <td><strong>Clamps</strong></td>
-                    <td class="highlight">Spread the closing load evenly around the glassed flange</td>
-                    <td>Specified with the vessel nozzle</td>
-                </tr>
-                <tr>
-                    <td><strong>Hinge</strong></td>
-                    <td class="highlight">Carries the cover weight and swings it clear of the opening</td>
-                    <td>Pfaudler single hole, Pfaudler two hole, De Dietrich and Pro-Ring types</td>
-                </tr>
-                <tr>
-                    <td><strong>Sight Glass</strong></td>
-                    <td class="highlight">Shows the vessel contents through a pad in the cover</td>
-                    <td>Pads from 50.8 mm (2 in) to 203 mm (8 in), with 102 mm (4 in) the leading size</td>
-                </tr>
-                <tr>
-                    <td><strong>Protection Ring</strong></td>
-                    <td class="highlight">Shields the glass on the manway neck from impact during charging</td>
-                    <td>Pro-Ring standard and spring assist hinges</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Glass-Lined Manway Cover?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle"></i></div>
+                    <h3>Cover</h3>
+                    <p>The cover closes the manway and carries the glass lining on its wetted side. Our listings include 305 x 406 mm (12 x 16 in) oval plates and 457 mm (18 in) round plates.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>Gasket</h3>
+                    <p>The gasket seals the two glassed faces. An inert surface meets the process, and a compressible core takes up the small gaps between the faces.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Clamps</h3>
+                    <p>The clamps spread the closing load evenly around the glassed flange. Even loading protects the glass from local stress.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>Hinge</h3>
+                    <p>The hinge carries the cover weight and swings the plate clear of the opening. Listed hinges are Pfaudler single hole, Pfaudler two hole, De Dietrich and Pro-Ring types.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-eye"></i></div>
+                    <h3>Sight Glass</h3>
+                    <p>The sight glass shows the vessel contents through a pad in the cover. Pads in stock run from 50.8 mm (2 in) to 203 mm (8 in), and 102 mm (4 in) is the leading size.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Protection Ring</h3>
+                    <p>The protection ring shields the glass on the manway neck from impact during charging. Covers with standard and spring assist Pro-Ring hinges work with this ring.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -2071,46 +2129,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Materials of Construction for Glass-Lined Manway Covers</h2>
-            <p>International Process Plants lists manway covers in glass-lined steel, Hastelloy and stainless steel. Glass-lined covers join two materials: the steel carries the pressure, and the fused glass faces the process.</p>
+            <h2>What Materials Are <span>Glass-Lined Manway Covers</span> Made Of?</h2>
+            <p>Glass-lined manway covers are made of carbon steel with a borosilicate glass enamel fused to the wetted side, and they seal on a PTFE gasket envelope. The steel carries the pressure, and the glass faces the process. Our stock also includes unlined covers in Hastelloy and stainless steel.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Part of the Cover</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Cover body under the lining</td>
-                    <td>Carries the design pressure and the clamp load</td>
-                </tr>
-                <tr>
-                    <td><strong>Borosilicate Glass Enamel</strong></td>
-                    <td class="highlight">Wetted side of the cover</td>
-                    <td>Fused to the steel at high temperature as a smooth, corrosion resistant barrier</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE</strong></td>
-                    <td class="highlight">Gasket envelope</td>
-                    <td>Inert to strong acids, alkalis and solvents, and soft enough to protect the glass</td>
-                </tr>
-                <tr>
-                    <td><strong>Hastelloy</strong></td>
-                    <td class="highlight">Unlined alloy covers</td>
-                    <td>Resists corrosive chemicals without a glass lining</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">Unlined covers</td>
-                    <td>Withstands impact, with less acid resistance than glass</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Glass-Lined Manway Covers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel forms the cover body under the lining. It carries the design pressure and the clamp load.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Borosilicate Glass Enamel</h3>
+                    <p>Borosilicate glass enamel fuses to the steel at high temperature. The result is a smooth, corrosion resistant barrier on the wetted side of the cover.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>PTFE</h3>
+                    <p>PTFE forms the gasket envelope and stays inert to strong acids, alkalis and solvents. Its soft surface protects the glass under clamp load.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Hastelloy</h3>
+                    <p>Hastelloy resists corrosive chemicals without a glass lining. Our Hastelloy manway covers include a unit with a 6 in 150 lb nozzle.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel withstands impact, with less acid resistance than glass. One unlined Pfaudler cover in our stock uses this alloy.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -2118,46 +2172,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Chemical Resistance of Glass-Lined Manway Covers</h2>
-            <p>International Process Plants supplies glass-lined covers for vessels that hold corrosive media, where the lining chemistry sets the working limits. The plant's process engineers confirm the resistance for their own concentration and temperature.</p>
+            <h2>Which Chemicals Does a <span>Glass-Lined Manway Cover</span> Resist?</h2>
+            <p>The chemicals that a glass-lined manway cover resists are strong mineral acids, organic acids and solvents, with moderate resistance to alkalis. Hot concentrated phosphoric acid and fluorides attack the glass. The plant's process engineers confirm the resistance for their own concentration and temperature.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Process Medium</th>
-                    <th>Behavior of the Glass Lining</th>
-                    <th>Limit</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Strong Mineral Acids</strong></td>
-                    <td class="highlight">High resistance to hydrochloric, sulfuric and nitric acid</td>
-                    <td>Temperature rating of the cover</td>
-                </tr>
-                <tr>
-                    <td><strong>Organic Acids and Solvents</strong></td>
-                    <td class="highlight">High resistance across a wide temperature range</td>
-                    <td>Gasket and temperature rating</td>
-                </tr>
-                <tr>
-                    <td><strong>Alkalis</strong></td>
-                    <td class="highlight">Moderate resistance that falls as pH and temperature rise</td>
-                    <td>Limits on both pH and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot Concentrated Phosphoric Acid</strong></td>
-                    <td class="highlight">Attacks the glass at high temperature</td>
-                    <td>Restricted concentration and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Hydrofluoric Acid and Fluorides</strong></td>
-                    <td class="highlight">Rapid attack on the silica in the glass</td>
-                    <td>Excluded from glass-lined equipment</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Chemicals Does a Glass-Lined Manway Cover Resist?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Strong Mineral Acids</h3>
+                    <p>Strong mineral acids such as hydrochloric, sulfuric and nitric acid leave the glass lining intact. The temperature rating of the cover sets the limit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Organic Acids and Solvents</h3>
+                    <p>Organic acids and solvents meet high resistance across a wide temperature range. The gasket and the temperature rating set the limit here.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Alkalis</h3>
+                    <p>Alkalis wear the glass faster as pH and temperature rise. Moderate resistance calls for limits on both values.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Hot Concentrated Phosphoric Acid</h3>
+                    <p>Hot concentrated phosphoric acid attacks the glass at high temperature. Plants restrict both its concentration and its temperature.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Hydrofluoric Acid and Fluorides</h3>
+                    <p>Hydrofluoric acid and fluorides dissolve the silica in the glass at a rapid rate. Glass-lined equipment excludes these chemicals.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -2165,51 +2215,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Glass-Lined Manway Covers</h2>
-            <p>International Process Plants matches each listed manway cover attribute to the code or standard that governs it; the purchase specification, the vessel's code stamp and the local authority decide what a given installation needs. Opening size, pressure rating, glass lining, sight glass and nozzle flanges each bring their own standard.</p>
+            <h2>Which Codes and Standards Apply to <span>Glass-Lined Manway Covers</span>?</h2>
+            <p>Glass-lined manway covers answer to codes and standards that apply by attribute: DIN 28153-1 for the opening, ASME Section VIII for pressure, ISO 28721-1 for the glass, DIN 7080 for the sight glass and ASME B16.5 for nozzle flanges. The purchase specification, the vessel's code stamp and the local authority decide what one installation needs.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Opening size on the 356 x 457 mm (14 x 18 in) oval and 508 mm (20 in) and 610 mm (24 in) round covers</strong></td>
-                    <td class="highlight">DIN 28153-1: covers for DN 350 x 450, DN 500 and DN 600 openings in glass-lined apparatus</td>
-                    <td>Cover size and connecting dimensions matched to the manway flange of the receiving vessel</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure and temperature ratings, from 1.7 bar (25 psi) at 177 °C (350 °F) to 30 bar (435 psi) and full vacuum at 200 °C (392 °F)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Cover, bolting and gasket rated at or above the vessel's maximum allowable working pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Glass lining graded Full Fire Polish (FF) and Very Clean (VC) on re-glassed covers</strong></td>
-                    <td class="highlight">ISO 28721-1: glass-lined apparatus for process plants, quality requirements</td>
-                    <td>Glass lining quality and acceptance tests named in the purchase specification</td>
-                </tr>
-                <tr>
-                    <td><strong>Sight glass pads from 50.8 mm (2 in) to 203 mm (8 in) and sight glass assemblies</strong></td>
-                    <td class="highlight">DIN 7080: circular borosilicate sight glass discs</td>
-                    <td>Discs rated for the vessel pressure on one side and for temperatures up to 280 °C (536 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Flanged nozzles, such as the 6 in 150 lb nozzle on the Hastelloy cover</strong></td>
-                    <td class="highlight">ASME B16.5: pipe flanges and flanged fittings</td>
-                    <td>Mating flanges of the same pressure class and facing</td>
-                </tr>
-                <tr>
-                    <td><strong>Vessel entry through an opened manway</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.146: permit-required confined spaces</td>
-                    <td>An entry permit, atmospheric testing and an attendant before any person enters the vessel</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Glass-Lined Manway Covers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler"></i></div>
+                    <h3>DIN 28153-1: Opening Sizes</h3>
+                    <p>DIN 28153-1 defines covers for DN 350 x 450, DN 500 and DN 600 openings in glass-lined apparatus. Our 356 x 457 mm (14 x 18 in) oval and 508 mm (20 in) and 610 mm (24 in) round covers relate to those openings, and the buyer matches the connecting dimensions to the vessel's manway flange.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII, Division 1: Pressure Rating</h3>
+                    <p>ASME Section VIII, Division 1 calls for a cover, bolting and gasket rated at or above the vessel's maximum allowable working pressure and temperature. Listed ratings run from 1.7 bar (25 psi) at 177 °C (350 °F) to 30 bar (435 psi) and full vacuum at 200 °C (392 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ISO 28721-1: Glass Lining Quality</h3>
+                    <p>ISO 28721-1 sets quality requirements for glass-lined apparatus in process plants. The purchase specification names the acceptance tests, and our re-glassed covers record Full Fire Polish (FF) and Very Clean (VC) grades.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-eye"></i></div>
+                    <h3>DIN 7080: Sight Glass Discs</h3>
+                    <p>DIN 7080 covers circular borosilicate sight glass discs that take vessel pressure on one side at temperatures up to 280 °C (536 °F). Sight glass assemblies on covers with 50.8 mm (2 in) to 203 mm (8 in) pads use discs of this kind.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-link"></i></div>
+                    <h3>ASME B16.5: Nozzle Flanges</h3>
+                    <p>ASME B16.5 sets the dimensions of pipe flanges and flanged fittings. A flanged nozzle, such as the 6 in 150 lb nozzle on our Hastelloy cover, needs a mating flange of the same pressure class and facing.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.146: Vessel Entry</h3>
+                    <p>OSHA 29 CFR 1910.146 governs entry into permit-required confined spaces. An opened manway leads into one, so the rule requires an entry permit, atmospheric testing and an attendant before any person enters the vessel.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -2217,8 +2263,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Glass-Lined Manway Covers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver glass-lined manway covers ready for production. For a maintenance team replacing a glass-lined manway cover, that depth yields six advantages: lower capital cost, covers ready to ship, makers from Pfaudler to De Dietrich, published opening sizes and hinge types, offices in 15 countries and graded glass condition.</p>
+            <h2>Why Buy <span>Used Glass-Lined Manway Covers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used glass-lined manway covers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -2267,8 +2313,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Glass-Lined Manway Cover</span> Works</h2>
-            <p>Buying a used glass-lined manway cover from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Glass-Lined Manway Cover</span> Work?</h2>
+            <p>Purchasing a used glass-lined manway cover works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -2303,7 +2349,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Glass-Lined Manway Cover? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Glass-Lined Manway Cover?</h2>
         <p>Send International Process Plants the opening size, vessel maker and hinge type requirements. Our team will match the specifications against glass-lined manway covers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -2313,8 +2359,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Glass-Lined Manway Covers</span></h2>
-            <p>International Process Plants supplies used glass-lined manway covers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Glass-Lined Manway Covers</span>?</h2>
+            <p>The industries that buy used glass-lined manway covers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -2332,12 +2378,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Oval and Round <span>Glass-Lined Manway Covers</span>?</h2>
+            <p>The difference between oval and round glass-lined manway covers is the opening shape, which also sets the cover size, the DIN 28153-1 opening class and the hinge hardware. Oval covers lead our listings. Round covers run from 305 mm (12 in) to 762 mm (30 in) and add davit brackets, lifting handles and spring assist hinges on the 610 mm (24 in) size.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Oval Glass-Lined Manway Covers</th>
+                    <th>Round Glass-Lined Manway Covers</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Opening Shape</strong></td>
+                    <td class="highlight">An oval opening sized by its short and long axes</td>
+                    <td>A circular opening sized by diameter</td>
+                </tr>
+                <tr>
+                    <td><strong>Sizes in Stock</strong></td>
+                    <td class="highlight">229 x 305 mm (9 x 12 in), 305 x 406 mm (12 x 16 in) and 356 x 457 mm (14 x 18 in)</td>
+                    <td>305 mm (12 in) to 762 mm (30 in), led by 457 mm (18 in), 610 mm (24 in) and 508 mm (20 in), plus receiver covers to 1,143 mm (45 in) OD</td>
+                </tr>
+                <tr>
+                    <td><strong>DIN 28153-1 Opening</strong></td>
+                    <td class="highlight">DN 350 x 450 for the 14 x 18 in covers</td>
+                    <td>DN 500 and DN 600 for the 20 in and 24 in covers</td>
+                </tr>
+                <tr>
+                    <td><strong>Hinge Types Listed</strong></td>
+                    <td class="highlight">Pfaudler two hole, Pfaudler single hole, De Dietrich and Pro-Ring hinges</td>
+                    <td>Pfaudler two hole and single hole, De Dietrich and Pro-Ring hinges, plus davit brackets and spring assist hinges</td>
+                </tr>
+                <tr>
+                    <td><strong>Sight Glass and Nozzles</strong></td>
+                    <td class="highlight">Flush pads and raised center nozzles for sight glass assemblies</td>
+                    <td>Raised center nozzles for sight glass assemblies, with handholes and drive nozzles on receiver covers</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Glass-Lined Manway Covers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used glass-lined manway cover with a new OEM build below on cost, delivery, opening sizes, glass condition and hinge types.</p>
+            <h2>How Do <span>Used Glass-Lined Manway Covers</span> Compare with New Ones?</h2>
+            <p>Used glass-lined manway covers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the opening sizes, glass condition and hinge types already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2393,8 +2486,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Glass-Lined Manway Covers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used glass-lined manway covers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Glass-Lined Manway Covers</span>?</h2>
+            <p>Buyers ask about used glass-lined manway cover sizes, hinge types, sight glass options, re-glassed condition, savings and delivery. The answers below cover the Pfaudler, De Dietrich, 3V Tech, HLE Glascote, Ceramic Coatings and Beite covers on our list.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2461,7 +2554,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Glass-Lined Manway Cover?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the opening size, vessel maker and hinge type, and our team will respond with pricing and matching glass-lined manway covers.</p>
+        <p>Send us the opening size, vessel maker and hinge type, and our team will respond with pricing and matching glass-lined manway covers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/glass-lined-parts/manway-cover" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Manway Cover Inventory</a>
@@ -2814,6 +2907,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

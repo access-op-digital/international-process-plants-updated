@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1534,8 +1593,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1563,103 +1622,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Storage Bin vs Hopper vs <span>Tote Bin</span></h2>
-            <p>International Process Plants stocks all three vessel types, and the difference between a bin and a hopper is storage volume against discharge. A storage bin holds bulk solids in a tall fixed shell, and the name silo covers its largest versions. A hopper is the converging vessel, or the converging lower section of a bin, that funnels material to an outlet. A tote bin is a portable bin that a forklift moves between filling, storage and discharge.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Storage Bin</th>
-                    <th>Hopper</th>
-                    <th>Tote Bin</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Main Duty</strong></td>
-                    <td class="highlight">Holds bulk solids inventory for the plant</td>
-                    <td>Feeds a process step at a controlled rate, or buffers it as a surge hopper</td><td>Carries batches between process steps</td>
-                </tr>
-                <tr>
-                    <td><strong>Mounting</strong></td>
-                    <td class="highlight">Fixed on legs, lugs or a skirt</td>
-                    <td>Fixed on lugs, legs or a frame above the equipment it feeds</td><td>Portable, lifted by forklift</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Capacity</strong></td>
-                    <td class="highlight">12.7 m³ (450 ft³) to 304 m³ (10,736 ft³)</td>
-                    <td>0.1 m³ (3.53 ft³) to 6.8 m³ (240 ft³)</td><td>1 m³ (35.3 ft³) to 2 m³ (70.6 ft³)</td>
-                </tr>
-                <tr>
-                    <td><strong>Discharge</strong></td>
-                    <td class="highlight">Conical bottom, live bottom or bottom feeder</td>
-                    <td>Gate valve, rotary valve, live bottom or screw</td><td>Conical bottom with a discharge valve, or a flat bottom outlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Liquid Storage</strong></td>
-                    <td class="highlight">Handled in <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
-                    <td>Not a hopper duty</td><td>Possible in IBCs marked for liquids, such as UN 31A</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Bins and Hoppers</h2>
-            <p>International Process Plants has storage bins, product hoppers and tote bins in this category. Outlet shape and flow pattern divide bins and hoppers further, because both control how solids leave the vessel.</p>
+            <h2>What Types of Industrial <span>Bins</span> and Hoppers Do We Offer?</h2>
+            <p>The types of industrial bins and hoppers we offer from stock are conical hoppers, live bottom bins and tote bins. We source wedge hoppers, mass flow bins and funnel flow bins to specification. Outlet shape and flow pattern separate the types, because both control how solids leave the vessel.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Bin or Hopper Type</th>
-                    <th>Design</th>
-                    <th>Discharge Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Conical Hopper</strong></td>
-                    <td class="highlight">Round vessel narrowing to one outlet</td>
-                    <td>Converges from all sides toward the center</td>
-                </tr>
-                <tr>
-                    <td><strong>Wedge Hopper</strong></td>
-                    <td class="highlight">Two sloping walls above a slot outlet</td>
-                    <td>Flows at shallower wall angles than a cone</td>
-                </tr>
-                <tr>
-                    <td><strong>Mass Flow Bin</strong></td>
-                    <td class="highlight">Steep, smooth hopper walls</td>
-                    <td>All material moves whenever solids discharge</td>
-                </tr>
-                <tr>
-                    <td><strong>Funnel Flow Bin</strong></td>
-                    <td class="highlight">Shallow or rough hopper walls</td>
-                    <td>A central channel moves while solids at the wall stay still</td>
-                </tr>
-                <tr>
-                    <td><strong>Live Bottom Bin</strong></td>
-                    <td class="highlight">Screws or a vibrating section across the outlet</td>
-                    <td>Mechanical action draws solids from the full outlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Tote Bin</strong></td>
-                    <td class="highlight">Portable container with a valve or slide gate</td>
-                    <td>Moves between process steps and discharges at a docking station</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-conical" aria-controls="type-conical" aria-selected="true" class="active">Conical Hopper</button>
+            <button type="button" role="tab" id="tab-type-live-bottom" aria-controls="type-live-bottom" aria-selected="false" tabindex="-1">Live Bottom Bin</button>
+            <button type="button" role="tab" id="tab-type-tote" aria-controls="type-tote" aria-selected="false" tabindex="-1">Tote Bin</button>
+            <button type="button" role="tab" id="tab-type-wedge" aria-controls="type-wedge" aria-selected="false" tabindex="-1">Wedge Hopper</button>
+            <button type="button" role="tab" id="tab-type-mass-flow" aria-controls="type-mass-flow" aria-selected="false" tabindex="-1">Mass Flow Bin</button>
+            <button type="button" role="tab" id="tab-type-funnel-flow" aria-controls="type-funnel-flow" aria-selected="false" tabindex="-1">Funnel Flow Bin</button>
+        </div>
+        <div class="ty-panel active" id="type-conical" role="tabpanel" aria-labelledby="tab-type-conical">
+            <div class="ty-photo"><img src="/assets/types/bin/conical.webp" alt="Unused stainless steel 304 vertical bin with a welded cone bottom and support lugs, lying on its side outdoors" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Conical Hopper</h3>
+                <details class="ty-more">
+                    <summary>A conical hopper narrows from a round shell to one outlet. Solids converge from all sides toward the center and leave through a single valve or flange. We stock an unused stainless steel 304 vertical bin with a welded cone bottom.</summary>
+                    <div class="ty-rest">
+                        <p>The unused cone bottom bin offers:</p>
+                        <ul><li>6.8 m³ (240 ft³) capacity</li><li>1,524 mm (60 in) cone length</li><li>298 mm (11.8 in) discharge opening</li><li>Bolted flat top with a manway, on support lugs</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/bin/248288" target="_blank" rel="noopener">View the 6.8 m³ Conical Bin</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-live-bottom" role="tabpanel" aria-labelledby="tab-type-live-bottom">
+            <div class="ty-photo"><img src="/assets/types/bin/live-bottom.webp" alt="Used Metalfab stainless steel 316 live bottom hopper with a steep cone hanging in a white support frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Live Bottom Bin</h3>
+                <details class="ty-more">
+                    <summary>A live bottom bin draws solids from its full outlet with screws or a vibrating section. The mechanical action keeps material moving where gravity alone leaves an arch. We stock live bottom units from Metalfab and a larger stainless steel 304 bin.</summary>
+                    <div class="ty-rest">
+                        <p>Live bottom units on hand are:</p>
+                        <ul><li>Metalfab hopper in stainless steel 316, 1.84 m³ (65 ft³), 3 HP motion generator</li><li>Metalfab bins in stainless steel 304, 5.66 m³ (200 ft³)</li><li>Stainless steel 304 bin of 12.7 m³ (450 ft³) with a 15 HP drive</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/bin/246783" target="_blank" rel="noopener">View the Metalfab Hopper</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-tote" role="tabpanel" aria-labelledby="tab-type-tote">
+            <div class="ty-photo"><img src="/assets/types/bin/tote.webp" alt="Used stainless steel 304 product tote bins with cone bottoms in blue forklift frames on a storage rack" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Tote Bin</h3>
+                <details class="ty-more">
+                    <summary>A tote bin is a portable container with a valve or slide gate at the bottom. A forklift carries it between process steps, and it empties at a docking station. We stock tote bins and IBCs in stainless steel and carbon steel.</summary>
+                    <div class="ty-rest">
+                        <p>Portable bins in our listings include:</p>
+                        <ul><li>Product tote bins in stainless steel 304, 1 m³ (35.3 ft³)</li><li>IBC hoppers in stainless steel 316 with a 250 mm (9.84 in) bottom valve</li><li>Youngs Industrial carbon steel hoppers, 2 m³ (70.6 ft³)</li><li>Metalcraft TranStore IBC, 1.33 m³ (47 ft³), marked UN 31A</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="tote">View Tote Bins in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-wedge" role="tabpanel" aria-labelledby="tab-type-wedge">
+            <div class="ty-photo"><img src="/assets/types/bin/wedge.svg" alt="Cutaway drawing of a wedge hopper with two sloping walls above a long slot outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Wedge Hopper</h3>
+                <details class="ty-more">
+                    <summary>A wedge hopper brings two sloping walls together above a slot outlet. Solids flow at shallower wall angles than in a cone, because they converge from two sides only. We source wedge hoppers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The geometry of a wedge hopper needs:</p>
+                        <ul><li>Slot length and width</li><li>Wall friction data for the solid</li><li>Feeder type below the slot</li><li>Capacity and headroom</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-mass-flow" role="tabpanel" aria-labelledby="tab-type-mass-flow">
+            <div class="ty-photo"><img src="/assets/types/bin/mass-flow.svg" alt="Cutaway drawing of a mass flow bin with steep walls and all of the solids moving toward the outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Mass Flow Bin</h3>
+                <details class="ty-more">
+                    <summary>A mass flow bin has steep, smooth hopper walls that solids slide along. All of the material moves whenever any of it discharges, so the oldest solids leave before the newest. We source mass flow bins to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Flow testing for a mass flow bin supplies:</p>
+                        <ul><li>Hopper wall angle from the friction test</li><li>Minimum outlet size against arching</li><li>Wall material and surface finish</li><li>Bulk density under load</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-funnel-flow" role="tabpanel" aria-labelledby="tab-type-funnel-flow">
+            <div class="ty-photo"><img src="/assets/types/bin/funnel-flow.svg" alt="Cutaway drawing of a funnel flow bin with a moving central channel and still solids along the shallow cone wall" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Funnel Flow Bin</h3>
+                <details class="ty-more">
+                    <summary>A funnel flow bin has shallow or rough hopper walls. A central channel moves toward the outlet while the solids at the wall stay still, and the lower cone keeps the overall height down. We source funnel flow bins to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Buyers of a funnel flow bin state:</p>
+                        <ul><li>Storage volume and height limit</li><li>Shelf life of the stored solid</li><li>Particle size and abrasion</li><li>Outlet valve or feeder connection</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1667,51 +1728,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Bin or Hopper</h2>
-            <p>International Process Plants specifies bins and hoppers by shell size, cone length, discharge and support type. These parts control how much a bin holds and how the solids leave it.</p>
+            <h2>What Are the Components of an Industrial <span>Bin</span> or Hopper?</h2>
+            <p>The components of an industrial bin or hopper are the shell, cone, top head, discharge, flow aid and support. The shell and cone decide how much the vessel holds, and the discharge and flow aid decide how evenly the solids leave it.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Shell</strong></td>
-                    <td class="highlight">Holds the stored volume above the cone</td>
-                    <td>Widths from 470 mm (18.5 in) to 6,000 mm (236 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Cone</strong></td>
-                    <td class="highlight">Converges the solids toward the outlet</td>
-                    <td>Cone lengths from 400 mm (15.7 in) to 5,000 mm (197 in)</td>
-                </tr>
-                <tr>
-                    <td><strong>Top Head</strong></td>
-                    <td class="highlight">Closes the bin and carries the fill connections</td>
-                    <td>Flat, dished and open tops</td>
-                </tr>
-                <tr>
-                    <td><strong>Discharge</strong></td>
-                    <td class="highlight">Meters or isolates the outlet flow</td>
-                    <td>Gate valves, screw discharge conveyors and flanged outlets</td>
-                </tr>
-                <tr>
-                    <td><strong>Flow Aid</strong></td>
-                    <td class="highlight">Breaks up arches and keeps cohesive solids moving</td>
-                    <td>Live bottoms, agitators and air hammers</td>
-                </tr>
-                <tr>
-                    <td><strong>Support</strong></td>
-                    <td class="highlight">Carries the loaded weight to the structure</td>
-                    <td>Legs and lugs</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Bin or Hopper?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Shell</h3>
+                    <p>The shell holds the stored volume above the cone. Shell widths in our listings run from 470 mm (18.5 in) on a small stainless steel bin to 6,000 mm (236 in) on an insulated storage bin.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Cone</h3>
+                    <p>The cone converges the solids toward the outlet. Listed cone lengths start at 400 mm (15.7 in) and reach 5,000 mm (197 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle"></i></div>
+                    <h3>Top Head</h3>
+                    <p>The top head closes the bin and carries the fill connections. Flat, dished and open tops are all present in our inventory.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sign-out-alt"></i></div>
+                    <h3>Discharge</h3>
+                    <p>The discharge meters or isolates the flow at the outlet. Our bins and hoppers include manual gate valves, screw discharge conveyors and flanged outlets.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Flow Aid</h3>
+                    <p>The flow aid breaks arches and keeps cohesive solids moving. Listed examples are live bottoms, gate type agitators and a set of three air hammers on a 45.3 m³ (1,600 ft³) bin.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Support</h3>
+                    <p>The support transfers the loaded weight to the structure. Legs carry bins from the floor, and lugs hang a hopper in a steel frame.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1719,41 +1776,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Bin and Hopper Materials of Construction</h2>
-            <p>International Process Plants lists bins in stainless steel and carbon steel. The wall material decides corrosion resistance, product purity and the friction between the wall and the solids.</p>
+            <h2>What Materials of Construction Are <span>Bins</span> and Hoppers Made Of?</h2>
+            <p>Bins and hoppers are made of stainless steel 304, 316, 316L and 321 or carbon steel as materials of construction. The wall material decides corrosion resistance, product purity and the friction between the wall and the solids.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Material Property</th>
-                    <th>Listed Use</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 304</strong></td>
-                    <td class="highlight">Corrosion resistance and a clean, smooth wall</td>
-                    <td>The leading bin material in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316 and 316L</strong></td>
-                    <td class="highlight">Added resistance to chlorides and acids</td>
-                    <td>Process hoppers and tote bins</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 321</strong></td>
-                    <td class="highlight">Titanium stabilized, for welded parts at raised temperature</td>
-                    <td>Stainless steel 321 bins</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">High strength for large, dry storage volumes</td>
-                    <td>Storage bins and pressure rated bins</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials of Construction Are Bins and Hoppers Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304</h3>
+                    <p>Stainless steel 304 combines corrosion resistance with a clean, smooth wall. This grade is the leading bin material in our listings, from K-Tron weigh hoppers to Metalfab live bottom bins.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Stainless Steel 316 and 316L</h3>
+                    <p>Stainless steel 316 and 316L add resistance to chlorides and acids. The DEC hopper in 316L and the IBC hoppers in 316 represent these grades in our stock.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Stainless Steel 321</h3>
+                    <p>Stainless steel 321 is titanium stabilized for welded parts at raised temperature. Our listed 321 bins carry a rating of 0.9 bar (13.1 psi) at 250 °C (482 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel delivers high strength for large, dry storage volumes. Our largest storage bins, at 304 m³ (10,736 ft³), are insulated carbon steel vessels.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1761,46 +1814,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="solids">
     <div class="container">
         <div class="section-header">
-            <h2>Bulk Solid Properties That Shape Bin Design</h2>
-            <p>International Process Plants supplies bins with the cone, discharge and flow aid details that solids handling depends on. The plant's process engineers confirm the flow design from tests on their own material.</p>
+            <h2>Which Bulk Solid Properties Shape <span>Bin</span> and Hopper Design?</h2>
+            <p>The bulk solid properties that shape bin and hopper design are cohesion, free flow, abrasion, moisture uptake and aeration. These flow properties set the cone angle, the outlet size and the need for a flow aid, and the plant's process engineers confirm them with tests on their own material.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Bulk Solid Property</th>
-                    <th>Behavior in the Bin</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Cohesive</strong></td>
-                    <td class="highlight">Forms arches over the outlet and stable ratholes</td>
-                    <td>Steep cone, wide outlet or live bottom</td>
-                </tr>
-                <tr>
-                    <td><strong>Free Flowing</strong></td>
-                    <td class="highlight">Discharges evenly by gravity</td>
-                    <td>Standard cone with a gate or rotary valve</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears the wall and the cone</td>
-                    <td>Thicker wall or replaceable liner</td>
-                </tr>
-                <tr>
-                    <td><strong>Moisture Absorbing</strong></td>
-                    <td class="highlight">Cakes on contact with humid air</td>
-                    <td>Closed top head and dry gas blanket</td>
-                </tr>
-                <tr>
-                    <td><strong>Fine and Aerated</strong></td>
-                    <td class="highlight">Flows like a liquid and floods the outlet</td>
-                    <td>Positive shutoff valve or screw discharge</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Bulk Solid Properties Shape Bin and Hopper Design?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Cohesive Solids</h3>
+                    <p>Cohesive solids form arches over the outlet and stable ratholes above it. A steep cone, a wide outlet or a live bottom restores the flow.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-water"></i></div>
+                    <h3>Free Flowing Solids</h3>
+                    <p>Free flowing solids discharge evenly by gravity. A standard cone with a gate valve or rotary valve controls them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Abrasive Solids</h3>
+                    <p>Abrasive solids wear the wall and the cone of a bin as they slide. A thicker wall or a replaceable liner absorbs the wear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Moisture Absorbing Solids</h3>
+                    <p>Moisture absorbing solids cake on contact with humid air. A closed top head and a dry gas blanket keep the contents dry.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Fine and Aerated Solids</h3>
+                    <p>Fine and aerated solids flow like a liquid and flood the outlet. A positive shutoff valve or a screw discharge contains them.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1808,61 +1857,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Bins and Hoppers</h2>
-            <p>International Process Plants matches each code below to the listed attribute it governs, and the stored material, the installation and the local authority set the final requirements. Combustible powders, internal pressure and worker entry are the three conditions that bring these rules into force on a bin.</p>
+            <h2>Which Codes and Standards Apply to <span>Bins</span> and Hoppers?</h2>
+            <p>Bins and hoppers follow codes and standards from ASME, the European Union, the US DOT, NFPA and OSHA. Internal pressure, combustible powders and worker entry are the three conditions that bring these rules into force, and the stored material and the local authority set the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Full vacuum and 45 or 90 psig ratings on the Cryochem and RV Industries bins</strong></td>
-                    <td class="highlight">ASME BPVC Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection, testing and certification of vessels above 15 psig (1.03 barg) internal or external pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>PED group 2, category 1, module A on the DEC hopper</strong></td>
-                    <td class="highlight">Pressure Equipment Directive 2014/68/EU</td>
-                    <td>Pressure equipment above 0.5 bar (7.25 psi) in the European Union; module A is internal production control by the manufacturer</td>
-                </tr>
-                <tr>
-                    <td><strong>UN 31A on the Metalcraft TranStore</strong></td>
-                    <td class="highlight">49 CFR 178.705 and 49 CFR 180.352</td>
-                    <td>Construction of metal IBCs for liquids, with leakproofness test and external inspection every 2.5 years</td>
-                </tr>
-                <tr>
-                    <td><strong>DOT 57 on the Hoover tote bin</strong></td>
-                    <td class="highlight">49 CFR 173.32 and 49 CFR 180.605</td>
-                    <td>Continued use of portable tanks built before October 1, 1996, with periodic inspection and test every 2.5 years</td>
-                </tr>
-                <tr>
-                    <td><strong>Bins and hoppers that store combustible powders</strong></td>
-                    <td class="highlight">NFPA 660</td>
-                    <td>Fire, flash fire and explosion hazards of combustible dusts and particulate solids</td>
-                </tr>
-                <tr>
-                    <td><strong>Manways and open tops</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.146</td>
-                    <td>Permit-required confined spaces, with storage bins and hoppers named as examples</td>
-                </tr>
-                <tr>
-                    <td><strong>Cage ladder on the Imperial Steel Tank Company bin</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.28</td>
-                    <td>Fall arrest or ladder safety system on fixed ladders over 24 ft (7.3 m) installed since November 19, 2018</td>
-                </tr>
-                <tr>
-                    <td><strong>Live bottoms, agitators and screw discharges</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.147</td>
-                    <td>Lockout of drive energy during servicing and maintenance</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Bins and Hoppers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME BPVC Section VIII, Division 1: Pressure Rated Bins</h3>
+                    <p>ASME BPVC Section VIII, Division 1 covers design, fabrication, inspection, testing and certification of vessels above 15 psig (1.03 barg) internal or external pressure. It concerns the full vacuum and 45 or 90 psig ratings on the Cryochem and RV Industries bins.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>Directive 2014/68/EU: European Pressure Equipment</h3>
+                    <p>Pressure Equipment Directive 2014/68/EU applies in the European Union once the pressure of the equipment exceeds 0.5 bar (7.25 psi). The DEC hopper lists PED group 2, category 1, module A, and module A means internal production control by the manufacturer.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-truck"></i></div>
+                    <h3>49 CFR 178.705 and 173.32: IBCs and Portable Tanks</h3>
+                    <p>49 CFR 178.705 sets the construction of metal IBCs for liquids such as the Metalcraft TranStore marked UN 31A, and 49 CFR 180.352 adds a leakproofness test and external inspection every 2.5 years. The DOT 57 Hoover tote bin follows 49 CFR 173.32 and 180.605, which cover portable tanks built before October 1, 1996.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>NFPA 660: Combustible Powders</h3>
+                    <p>NFPA 660 addresses the fire, flash fire and explosion hazards of combustible dusts and particulate solids. Bins and hoppers that store combustible powders come within its scope.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
+                    <h3>OSHA 29 CFR 1910.146: Confined Space Entry</h3>
+                    <p>OSHA 29 CFR 1910.146 regulates permit-required confined spaces and names storage bins and hoppers as examples. Manways and open tops are the entry points it concerns.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.28: Fixed Ladders</h3>
+                    <p>OSHA 29 CFR 1910.28 requires fall arrest or a ladder safety system on fixed ladders over 24 ft (7.3 m) installed since November 19, 2018. The Imperial Steel Tank Company bin in our stock has a cage ladder.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>OSHA 29 CFR 1910.147: Drive Lockout</h3>
+                    <p>OSHA 29 CFR 1910.147 requires lockout of drive energy during servicing and maintenance. Live bottoms, agitators and screw discharges on a bin all have such drives.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1870,8 +1910,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Bins</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver bins and hoppers for bulk solids plants. Six results follow for a plant adding bulk storage: lower vessel spend, fabricated bins in stock, recognized makers, published capacities, regional offices and a graded condition.</p>
+            <h2>Why Buy <span>Used Bins</span> from International Process Plants?</h2>
+            <p>The reasons to buy used bins from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1919,8 +1959,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Bin</span> Works</h2>
-            <p>Buying a used bin from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Bin</span> Work?</h2>
+            <p>Purchasing a used bin works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1955,7 +1995,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Bin or Hopper? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Bin?</h2>
         <p>Send International Process Plants the bulk solid, capacity and discharge requirements. Our team will match the specifications against bins currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1965,8 +2005,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Bins</span></h2>
-            <p>International Process Plants supplies used bins to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Bins</span>?</h2>
+            <p>The industries that buy used bins are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1984,12 +2024,60 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Storage <span>Bin</span>, a Hopper and a Tote Bin?</h2>
+            <p>The difference between a storage bin, a hopper and a tote bin is storage volume against discharge and mobility. A storage bin holds bulk solids in a tall fixed shell, a hopper converges and funnels material to an outlet, and a tote bin is a portable container that a forklift moves between filling, storage and discharge.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Storage Bin</th>
+                    <th>Hopper</th>
+                    <th>Tote Bin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Main Duty</strong></td>
+                    <td class="highlight">Holds bulk solids inventory for the plant</td>
+                    <td>Feeds a process step at a controlled rate, or buffers it as a surge hopper</td><td>Carries batches between process steps</td>
+                </tr>
+                <tr>
+                    <td><strong>Mounting</strong></td>
+                    <td class="highlight">Fixed on legs, lugs or a skirt</td>
+                    <td>Fixed on lugs, legs or a frame above the equipment it feeds</td><td>Portable, lifted by forklift</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Capacity</strong></td>
+                    <td class="highlight">12.7 m³ (450 ft³) to 304 m³ (10,736 ft³)</td>
+                    <td>0.1 m³ (3.53 ft³) to 6.8 m³ (240 ft³)</td><td>1 m³ (35.3 ft³) to 2 m³ (70.6 ft³)</td>
+                </tr>
+                <tr>
+                    <td><strong>Discharge</strong></td>
+                    <td class="highlight">Conical bottom, live bottom or bottom feeder</td>
+                    <td>Gate valve, rotary valve, live bottom or screw</td><td>Conical bottom with a discharge valve, or a flat bottom outlet</td>
+                </tr>
+                <tr>
+                    <td><strong>Liquid Storage</strong></td>
+                    <td class="highlight">Handled in <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
+                    <td>Not a hopper duty</td><td>Possible in IBCs marked for liquids, such as UN 31A</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Bins vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used bin with a new OEM build below on cost, delivery, capacity, discharge and material.</p>
+            <h2>How Do <span>Used Bins</span> Compare with New Ones?</h2>
+            <p>Used bins cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the capacity, discharge and material already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2045,8 +2133,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Bins</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used bins from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Bins</span>?</h2>
+            <p>Buyers ask about used bin stock, cost, condition, delivery, flow patterns, bridging, live bottoms, IBC totes, pressure ratings and codes. The answers below draw on the DEC, Metalfab, K-Tron, Metalcraft and RV Industries units in our listings.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2117,7 +2205,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Bin?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the bulk solid, capacity and discharge, and our team will respond with pricing and matching bins.</p>
+        <p>Send us the bulk solid, capacity and discharge, and our team will respond with pricing and matching bins. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/bin" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Bin Inventory</a>
@@ -2470,6 +2558,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

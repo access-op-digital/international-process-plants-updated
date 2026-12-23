@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1512,8 +1571,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1541,107 +1600,105 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Multiple-Effect WFI Stills vs <span>Pure Steam Generators</span></h2>
-            <p>International Process Plants stocks both pharmaceutical distillation designs, and the product each one delivers separates them: a multiple-effect still condenses its pure vapor into liquid water for injection, while a pure steam generator delivers the vapor itself as pure steam at pressure. Both designs boil treated feed water with plant steam and strip droplets from the vapor, so the choice turns on whether the plant's WFI system draws water from a storage loop or pure steam from a distribution header.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Multiple-Effect WFI Still</th>
-                    <th>Pure Steam Generator</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Product</strong></td>
-                    <td class="highlight">Liquid water for injection, collected from a distillate condenser</td>
-                    <td>Pure steam, whose condensate meets the USP Pure Steam monograph</td>
-                </tr>
-                <tr>
-                    <td><strong>Column Design</strong></td>
-                    <td class="highlight">Several column effects in series, each heated by the vapor from the one before</td>
-                    <td>One evaporator column with a vapor separator</td>
-                </tr>
-                <tr>
-                    <td><strong>Evaporation</strong></td>
-                    <td class="highlight">Falling film columns on the STERIS Finn-Aqua 1500-H-5, the principle behind our <a href="https://internationalprocessplants.com/process-equipment/evaporator/rising-falling-film/">used rising and falling film evaporators</a></td>
-                    <td>Falling film on the STERIS Finn-Aqua 3000-G and an external shell and tube evaporator on the Paul Mueller P7140</td>
-                </tr>
-                <tr>
-                    <td><strong>Final Condenser</strong></td>
-                    <td class="highlight">Cooling water condenses the last effect's vapor into WFI</td>
-                    <td>None, since the product leaves the unit as steam</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Water</strong></td>
-                    <td class="highlight">DI, RO or USP purified water on the STERIS Finn-Aqua 1000-S-5</td>
-                    <td>Treated feed water, preheated and degassed on the Spirax Sarco CSM-C300</td>
-                </tr>
-                <tr>
-                    <td><strong>Output in Stock</strong></td>
-                    <td class="highlight">2,271 L/h (10 GPM) on the STERIS Finn-Aqua 1000-S-5 and 2,200 L/day on the Zetterstroms-Molkom</td>
-                    <td>176 lb/h (80 kg/h) on the Santasalo-Sohlberg 2000H1 to 4,700 lb/h (2,132 kg/h) on the STERIS Finn-Aqua 3000-G</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Pharmaceutical Water Stills</h2>
-            <p>International Process Plants lists STERIS Finn-Aqua and Zetterstroms-Molkom stills beside pure steam generators. Heat recovery separates the main types of WFI stills, which are multiple-effect and vapor compression designs.</p>
+            <h2>What Types of Pharmaceutical Water <span>Stills</span> Do We Offer?</h2>
+            <p>The types of pharmaceutical water stills we offer from stock are multiple-effect stills, falling film stills and pure steam generators. We source vapor compression, single-effect and thermosiphon stills to specification. Heat recovery separates multiple-effect from vapor compression units, and the evaporator layout defines the others.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Still Type</th>
-                    <th>Heat Recovery</th>
-                    <th>Operating Principle</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Multiple-Effect Still</strong></td>
-                    <td class="highlight">Steam from each column heats the next one</td>
-                    <td>Columns run at stepped pressures and reuse the same heat</td>
-                </tr>
-                <tr>
-                    <td><strong>Vapor Compression Still</strong></td>
-                    <td class="highlight">A compressor raises the vapor pressure and temperature</td>
-                    <td>Compressed vapor condenses and boils its own feed water</td>
-                </tr>
-                <tr>
-                    <td><strong>Single-Effect Still</strong></td>
-                    <td class="highlight">No reuse between columns</td>
-                    <td>One column evaporates and condenses the full output</td>
-                </tr>
-                <tr>
-                    <td><strong>Falling Film Still</strong></td>
-                    <td class="highlight">Follows the column arrangement, single or multiple-effect</td>
-                    <td>Feed water runs down heated tubes as a thin film</td>
-                </tr>
-                <tr>
-                    <td><strong>Thermosiphon Still</strong></td>
-                    <td class="highlight">Follows the column arrangement, as in a falling film unit</td>
-                    <td>Natural circulation lifts the boiling water through the tubes</td>
-                </tr>
-                <tr>
-                    <td><strong>Pure Steam Generator</strong></td>
-                    <td class="highlight">No condenser on the product side</td>
-                    <td>Delivers clean steam in place of condensed water</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-multiple-effect" aria-controls="type-multiple-effect" aria-selected="true" class="active">Multiple-Effect Still</button>
+            <button type="button" role="tab" id="tab-type-vapor-compression" aria-controls="type-vapor-compression" aria-selected="false" tabindex="-1">Vapor Compression Still</button>
+            <button type="button" role="tab" id="tab-type-single-effect" aria-controls="type-single-effect" aria-selected="false" tabindex="-1">Single-Effect Still</button>
+            <button type="button" role="tab" id="tab-type-falling-film" aria-controls="type-falling-film" aria-selected="false" tabindex="-1">Falling Film Still</button>
+            <button type="button" role="tab" id="tab-type-thermosiphon" aria-controls="type-thermosiphon" aria-selected="false" tabindex="-1">Thermosiphon Still</button>
+            <button type="button" role="tab" id="tab-type-pure-steam" aria-controls="type-pure-steam" aria-selected="false" tabindex="-1">Pure Steam Generator</button>
+        </div>
+        <div class="ty-panel active" id="type-multiple-effect" role="tabpanel" aria-labelledby="tab-type-multiple-effect">
+            <div class="ty-photo"><img src="/assets/types/still/multiple-effect.webp" alt="Used Zetterstroms-Molkom multiple-effect WFI still with stainless steel 316L columns in a steel frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Multiple-Effect Still</h3>
+                <details class="ty-more">
+                    <summary>A multiple-effect still heats each column with the vapor from the one before it. The columns run at stepped pressures and reuse the same heat. We stock multiple-effect stills from STERIS Finn-Aqua and Zetterstroms-Molkom.</summary>
+                    <div class="ty-rest">
+                        <p>Multiple-effect stills in stock include:</p>
+                        <ul><li>STERIS Finn-Aqua 1000-S-5 with five effects, rated 2,271 L/h (10 GPM)</li><li>STERIS Finn-Aqua 1500-H-5, rated 8 bar (116 psi) at 175 °C (347 °F)</li><li>Zetterstroms-Molkom five-column still in stainless steel 316L</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="wfi">View WFI Stills in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-vapor-compression" role="tabpanel" aria-labelledby="tab-type-vapor-compression">
+            <div class="ty-photo"><img src="/assets/types/still/vapor-compression.svg" alt="Cutaway drawing of a vapor compression still with a compressor feeding vapor back to the evaporator tubes" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vapor Compression Still</h3>
+                <details class="ty-more">
+                    <summary>A vapor compression still raises the pressure and temperature of its own vapor with a compressor. The compressed vapor condenses on the tubes and boils fresh feed water on the other side. We source vapor compression stills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A sourcing request for a vapor compression still covers:</p>
+                        <ul><li>Distillate output and water grade</li><li>Feed water type</li><li>Electrical supply for the compressor</li><li>Product contact material and finish</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-single-effect" role="tabpanel" aria-labelledby="tab-type-single-effect">
+            <div class="ty-photo"><img src="/assets/types/still/single-effect.svg" alt="Cutaway drawing of a single-effect still with one boiling vessel and one condenser" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Single-Effect Still</h3>
+                <details class="ty-more">
+                    <summary>A single-effect still evaporates and condenses its full output in one column. The design carries fewer parts than a multiple-effect still and reuses no heat between columns. We source single-effect stills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A sourcing request for a single-effect still covers:</p>
+                        <ul><li>Hourly or daily distillate output</li><li>Steam or electric heating</li><li>Cooling water supply</li><li>Material of construction</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-falling-film" role="tabpanel" aria-labelledby="tab-type-falling-film">
+            <div class="ty-photo"><img src="/assets/types/still/falling-film.webp" alt="Used STERIS Finn-Aqua 1500-H-5 falling film still with vertical columns in a blue frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Falling Film Still</h3>
+                <details class="ty-more">
+                    <summary>A falling film still sends feed water down the inside of heated tubes as a thin film. The film boils fast and holds a small water volume. We stock the STERIS Finn-Aqua 1500-H-5, a multiple-effect still with falling film columns.</summary>
+                    <div class="ty-rest">
+                        <p>The Finn-Aqua 1500-H-5 listing records:</p>
+                        <ul><li>Austenitic stainless steel construction</li><li>Rating of 8 bar (116 psi) at 175 °C (347 °F)</li><li>Hilge centrifugal pump in stainless steel 316L</li><li>Condenser included</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/still/222624" target="_blank" rel="noopener">View the Finn-Aqua 1500-H-5</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-thermosiphon" role="tabpanel" aria-labelledby="tab-type-thermosiphon">
+            <div class="ty-photo"><img src="/assets/types/still/thermosiphon.svg" alt="Cutaway drawing of a thermosiphon still with boiling water rising through heated tubes into a separator" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Thermosiphon Still</h3>
+                <details class="ty-more">
+                    <summary>A thermosiphon still lifts boiling water through its tubes by natural circulation. Steam bubbles lower the density inside the tubes, and cooler water returns through a downcomer. We source thermosiphon stills to specification.</summary>
+                    <div class="ty-rest">
+                        <p>A sourcing request for a thermosiphon still covers:</p>
+                        <ul><li>Distillate or pure steam output</li><li>Plant steam pressure</li><li>Available ceiling height</li><li>Product contact material and finish</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-pure-steam" role="tabpanel" aria-labelledby="tab-type-pure-steam">
+            <div class="ty-photo"><img src="/assets/types/still/pure-steam.webp" alt="Used Paul Mueller P7140 pure steam generator with a control panel on a skid frame" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Pure Steam Generator</h3>
+                <details class="ty-more">
+                    <summary>A pure steam generator delivers clean steam in place of condensed water, so it carries no condenser on the product side. A separator strips droplets from the vapor before it leaves. We stock units from Paul Mueller, Spirax Sarco, STERIS Finn-Aqua and Santasalo-Sohlberg.</summary>
+                    <div class="ty-rest">
+                        <p>Pure steam generators in stock include:</p>
+                        <ul><li>Paul Mueller P7140 in stainless steel 316, rated 1,200 lb/h (544 kg/h)</li><li>STERIS Finn-Aqua 3000-G, rated 4,700 lb/h (2,132 kg/h)</li><li>Santasalo-Sohlberg 2000H1, rated 176 lb/h (80 kg/h)</li><li>Spirax Sarco CSM-C300 in stainless steel 316L</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="type" data-v="steam">View Pure Steam Generators in Stock</button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1649,61 +1706,57 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Pharmaceutical Water Still</h2>
-            <p>International Process Plants details the columns, heating medium and controls on its still listings. Evaporation, separation and condensation each take place in a dedicated component.</p>
+            <h2>What Are the Components of a Pharmaceutical Water <span>Still</span>?</h2>
+            <p>The components of a pharmaceutical water still are the evaporator, droplet separator, condenser, heat exchanger, feed pump, column, valves and controls. Evaporation, separation and condensation each take place in a dedicated part, and the skid holds the assembly on one frame.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Evaporator</strong></td>
-                    <td class="highlight">Boils the feed water with plant steam or electric heat</td>
-                    <td>Tube bundles rated 8 bar (116 psi) at 175 °C (347 °F)</td>
-                </tr>
-                <tr>
-                    <td><strong>Droplet Separator</strong></td>
-                    <td class="highlight">Removes droplets that carry endotoxins from the steam</td>
-                    <td>Specified by the still maker</td>
-                </tr>
-                <tr>
-                    <td><strong>Condenser</strong></td>
-                    <td class="highlight">Turns pure steam into distilled water</td>
-                    <td>Stills with an integrated condenser</td>
-                </tr>
-                <tr>
-                    <td><strong>Heat Exchanger</strong></td>
-                    <td class="highlight">Moves heat from steam or distillate into the feed water</td>
-                    <td>Finn-Aqua unit with 120 straight tubes per exchanger</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Pump</strong></td>
-                    <td class="highlight">Delivers purified water at pressure</td>
-                    <td>Stainless steel 316 Fristam feed water pump</td>
-                </tr>
-                <tr>
-                    <td><strong>Column</strong></td>
-                    <td class="highlight">Houses evaporation and separation in one vessel</td>
-                    <td>Column stills and multiple effect units</td>
-                </tr>
-                <tr>
-                    <td><strong>Valves</strong></td>
-                    <td class="highlight">Regulate the feed, steam and distillate lines</td>
-                    <td>Santasalo-Sohlberg stills with pumps, valves and collection pots</td>
-                </tr>
-                <tr>
-                    <td><strong>Controls and Skid</strong></td>
-                    <td class="highlight">Monitor quality and hold the assembly on one frame</td>
-                    <td>Skid mounted systems with process controls</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Pharmaceutical Water Still?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Evaporator</h3>
+                    <p>The evaporator boils the feed water with plant steam or electric heat. Tube bundles on our listed stills carry ratings of 8 bar (116 psi) at 175 °C (347 °F).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <h3>Droplet Separator</h3>
+                    <p>The droplet separator removes the droplets that carry endotoxins out of the steam. Each still maker specifies its own separator design.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                    <h3>Condenser</h3>
+                    <p>The condenser turns pure steam into distilled water. Several of our stills include an integrated condenser.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Heat Exchanger</h3>
+                    <p>The heat exchanger moves heat from steam or distillate into the incoming feed water. One listed Finn-Aqua unit holds 120 straight tubes per exchanger.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Feed Pump</h3>
+                    <p>The feed pump delivers purified water to the evaporator at pressure. A Fristam pump in stainless steel 316 supplies the feed water on one listed unit.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines-vertical"></i></div>
+                    <h3>Column</h3>
+                    <p>The column houses evaporation and separation in one vessel. Our inventory includes column stills and multiple-effect units.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Valves</h3>
+                    <p>The valves regulate the feed, steam and distillate lines. Santasalo-Sohlberg stills in stock include pumps, valves and collection pots.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Controls and Skid</h3>
+                    <p>The controls monitor water quality, and the skid holds the assembly on one frame. We list skid mounted systems with process controls.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1711,46 +1764,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Pharmaceutical Still Materials of Construction</h2>
-            <p>International Process Plants lists stainless steel 316 and 316L stills, plus a glass-lined unit. Pure steam strips metal ions from weak surfaces, so alloy grade and finish protect water quality.</p>
+            <h2>What Materials Are Pharmaceutical <span>Stills</span> Made Of?</h2>
+            <p>Pharmaceutical stills are made of stainless steel 316L and 316, with stainless steel 321 and glass-lined steel on chemical distillation units and PTFE or EPDM in the seals. Pure steam strips metal ions from weak surfaces, so alloy grade and finish protect water quality.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Still Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 316L</strong></td>
-                    <td class="highlight">Product contact surfaces, tubes and piping</td>
-                    <td>Low carbon content that protects welds from corrosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 316</strong></td>
-                    <td class="highlight">Shells, heads and tubes</td>
-                    <td>Molybdenum content that resists chloride pitting</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel 321</strong></td>
-                    <td class="highlight">Vessels at raised temperature</td>
-                    <td>Titanium stabilized against weld corrosion</td>
-                </tr>
-                <tr>
-                    <td><strong>Glass-Lined Steel</strong></td>
-                    <td class="highlight">Pot stills and vessels</td>
-                    <td>An inert surface for acidic mixtures</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE and EPDM</strong></td>
-                    <td class="highlight">Gaskets and diaphragms</td>
-                    <td>Heat resistance and low extractables</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Pharmaceutical Stills Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 316L</h3>
+                    <p>Stainless steel 316L protects welds from corrosion through its low carbon content. Product contact surfaces, tubes and piping use this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Stainless Steel 316</h3>
+                    <p>Stainless steel 316 resists chloride pitting through its molybdenum content. Shells, heads and tubes use this grade on our water stills.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Stainless Steel 321</h3>
+                    <p>Stainless steel 321 contains titanium that stabilizes the metal against weld corrosion. Vessels that run at raised temperature use this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Glass-Lined Steel</h3>
+                    <p>Glass-lined steel presents an inert surface to acidic mixtures. Pot stills and vessels use this lining.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ring"></i></div>
+                    <h3>PTFE and EPDM</h3>
+                    <p>PTFE and EPDM combine heat resistance with low extractables. Gaskets and diaphragms use both polymers.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1758,46 +1807,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Feed Water Quality for Pharmaceutical Stills</h2>
-            <p>International Process Plants includes the feed water type on still listings that document it, such as DI, RO or USP water. Pretreatment protects the tubes, because evaporation concentrates every impurity left in the feed.</p>
+            <h2>Which Feed Water Properties Affect a Pharmaceutical <span>Still</span>?</h2>
+            <p>The feed water properties that affect a pharmaceutical still are hardness, chloride, silica, chlorine and volatile gases. Evaporation concentrates every impurity left in the feed, so pretreatment protects the tubes and the distillate.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Feed Water Property</th>
-                    <th>Effect on the Still</th>
-                    <th>Pretreatment Step</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Hardness</strong></td>
-                    <td class="highlight">Leaves scale on the hot tubes</td>
-                    <td>Softening or reverse osmosis</td>
-                </tr>
-                <tr>
-                    <td><strong>Chloride</strong></td>
-                    <td class="highlight">Causes pitting and stress corrosion in stainless steel</td>
-                    <td>Reverse osmosis or deionization</td>
-                </tr>
-                <tr>
-                    <td><strong>Silica</strong></td>
-                    <td class="highlight">Forms a hard film that lowers heat transfer</td>
-                    <td>Reverse osmosis and mixed bed deionization</td>
-                </tr>
-                <tr>
-                    <td><strong>Chlorine</strong></td>
-                    <td class="highlight">Attacks stainless steel and carries over with steam</td>
-                    <td>Activated carbon or sulfite dosing</td>
-                </tr>
-                <tr>
-                    <td><strong>Volatile Gases</strong></td>
-                    <td class="highlight">Carry over and raise the conductivity of the distillate</td>
-                    <td>Degassing or pH adjustment</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Feed Water Properties Affect a Pharmaceutical Still?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Hardness</h3>
+                    <p>Hardness leaves scale on the hot tubes of a still. Softening or reverse osmosis removes the calcium and magnesium before the feed enters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-vial"></i></div>
+                    <h3>Chloride</h3>
+                    <p>Chloride causes pitting and stress corrosion in stainless steel. Reverse osmosis or deionization lowers the chloride level in the feed.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-icicles"></i></div>
+                    <h3>Silica</h3>
+                    <p>Silica forms a hard film that lowers heat transfer through the tubes. Reverse osmosis and mixed bed deionization reduce it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-flask"></i></div>
+                    <h3>Chlorine</h3>
+                    <p>Chlorine attacks stainless steel and carries over with the steam. Activated carbon or sulfite dosing neutralizes it upstream.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Volatile Gases</h3>
+                    <p>Volatile gases carry over with the vapor and raise the conductivity of the distillate. Degassing or pH adjustment removes them from the feed.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1805,56 +1850,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for WFI Stills and Pure Steam Generators</h2>
-            <p>International Process Plants ties each attribute listed on these stills and pure steam generators to the rule that governs it, while the drug product, the purchase specification and the plant's quality unit decide the final requirements. The water grade a unit produces decides which pharmacopeia monograph applies to its output.</p>
+            <h2>Which Codes and Standards Apply to WFI <span>Stills</span> and Pure Steam Generators?</h2>
+            <p>The codes and standards that apply to WFI stills and pure steam generators are the USP monographs, EN 285, ASME BPE, 21 CFR 211.65, ASME Section VIII and OSHA 29 CFR 1910.119. The water grade decides which monograph covers the output, and the plant's quality unit sets the final requirements.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Asks of the Installation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>WFI output from the STERIS Finn-Aqua and Zetterstroms-Molkom stills</strong></td>
-                    <td class="highlight">USP monograph Water for Injection, with USP &lt;643&gt; Total Organic Carbon, &lt;645&gt; Water Conductivity and &lt;85&gt; Bacterial Endotoxins Test</td>
-                    <td>Distillate tested against the monograph limits, including 0.25 USP Endotoxin Units per mL</td>
-                </tr>
-                <tr>
-                    <td><strong>Pyrogen-free pure steam from the Paul Mueller P7140, STERIS Finn-Aqua 3000-G and Santasalo-Sohlberg 2000H1</strong></td>
-                    <td class="highlight">USP monograph Pure Steam</td>
-                    <td>Steam condensate sampled and tested against the monograph's requirements</td>
-                </tr>
-                <tr>
-                    <td><strong>Sterilizer-grade clean steam from the Spirax Sarco CSM-C300</strong></td>
-                    <td class="highlight">EN 285: large steam sterilizers</td>
-                    <td>Steam quality tests for non-condensable gases, dryness and superheat at the sterilizer supply</td>
-                </tr>
-                <tr>
-                    <td><strong>316L product-contact surfaces polished to 20 Ra max on the Paul Mueller P7140</strong></td>
-                    <td class="highlight">ASME BPE: bioprocessing equipment</td>
-                    <td>Surface finish designations, materials and hygienic design for product-contact surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Product surfaces in sanitary 316 and 316L stainless steel</strong></td>
-                    <td class="highlight">21 CFR 211.65: equipment construction</td>
-                    <td>Surfaces that contact components or drug products must not be reactive, additive or absorptive</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure ratings such as the Paul Mueller evaporator at 10.3 bar (150 psi) and 186 °C (366 °F) and the Doring &amp; Baumer still at 15 bar (218 psi)</strong></td>
-                    <td class="highlight">ASME Boiler and Pressure Vessel Code, Section VIII, Division 1</td>
-                    <td>Design, fabrication, inspection and pressure relief for the rated pressure and temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Solvent column systems such as the butyl acetate system 4200/4300</strong></td>
-                    <td class="highlight">OSHA 29 CFR 1910.119: process safety management</td>
-                    <td>A process safety program where a process holds 10,000 lb (4,536 kg) or more of a flammable liquid or gas</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to WFI Stills and Pure Steam Generators?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>USP Water for Injection: WFI Output</h3>
+                    <p>The USP monograph Water for Injection sets the limits for distillate from the STERIS Finn-Aqua and Zetterstroms-Molkom stills. USP &lt;643&gt; covers total organic carbon, &lt;645&gt; covers water conductivity and &lt;85&gt; covers bacterial endotoxins, with a limit of 0.25 USP Endotoxin Units per mL.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>USP Pure Steam: Steam Condensate</h3>
+                    <p>The USP monograph Pure Steam governs pyrogen-free steam from the Paul Mueller P7140, the STERIS Finn-Aqua 3000-G and the Santasalo-Sohlberg 2000H1. The plant samples the steam condensate and tests it against the monograph.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>EN 285: Sterilizer Steam Quality</h3>
+                    <p>EN 285 defines the steam quality tests for large steam sterilizers. Clean steam from the Spirax Sarco CSM-C300 is tested for non-condensable gases, dryness and superheat at the sterilizer supply.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASME BPE: Product Contact Surfaces</h3>
+                    <p>ASME BPE defines surface finish designations, materials and hygienic design for bioprocessing equipment. The Paul Mueller P7140 lists 316L product contact surfaces polished to 20 Ra max.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>21 CFR 211.65: Equipment Construction</h3>
+                    <p>21 CFR 211.65 protects drug products by requiring contact surfaces that are not reactive, additive or absorptive. The rule covers the sanitary 316 and 316L stainless steel surfaces on these stills.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME Section VIII: Pressure Ratings</h3>
+                    <p>ASME Section VIII, Division 1 governs design, fabrication, inspection and pressure relief for the rated pressure and temperature. Listed ratings include 10.3 bar (150 psi) at 186 °C (366 °F) on the Paul Mueller evaporator and 15 bar (218 psi) on the Doring &amp; Baumer still.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>OSHA 29 CFR 1910.119: Process Safety</h3>
+                    <p>OSHA 29 CFR 1910.119 requires a process safety program where a process holds 10,000 lb (4,536 kg) or more of a flammable liquid or gas. Solvent column systems such as the butyl acetate system 4200/4300 can reach that threshold.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1862,8 +1903,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Stills</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver stills ready for production.</p>
+            <h2>Why Buy <span>Used Stills</span> from International Process Plants?</h2>
+            <p>The reasons to buy used stills from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1912,8 +1953,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Still</span> Works</h2>
-            <p>Buying a used still from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Still</span> Work?</h2>
+            <p>Purchasing a used still works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1948,7 +1989,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Still? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Still?</h2>
         <p>Send International Process Plants the still type, output and feed water requirements. Our team will match the specifications against stills currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1958,8 +1999,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Stills</span></h2>
-            <p>International Process Plants supplies used stills to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Stills</span>?</h2>
+            <p>The industries that buy used stills are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1977,12 +2018,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between a Multiple-Effect WFI <span>Still</span> and a Pure Steam Generator?</h2>
+            <p>The difference between a multiple-effect WFI still and a pure steam generator is the product each one delivers. A multiple-effect still condenses pure vapor into liquid water for injection, while a pure steam generator delivers the vapor itself as steam at pressure. The choice depends on whether the plant's WFI system draws water from a storage loop or pure steam from a header.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Multiple-Effect WFI Still</th>
+                    <th>Pure Steam Generator</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Product</strong></td>
+                    <td class="highlight">Liquid water for injection, collected from a distillate condenser</td>
+                    <td>Pure steam, whose condensate meets the USP Pure Steam monograph</td>
+                </tr>
+                <tr>
+                    <td><strong>Column Design</strong></td>
+                    <td class="highlight">Several column effects in series, each heated by the vapor from the one before</td>
+                    <td>One evaporator column with a vapor separator</td>
+                </tr>
+                <tr>
+                    <td><strong>Evaporation</strong></td>
+                    <td class="highlight">Falling film columns on the STERIS Finn-Aqua 1500-H-5, the principle behind our <a href="https://internationalprocessplants.com/process-equipment/evaporator/rising-falling-film/">used rising and falling film evaporators</a></td>
+                    <td>Falling film on the STERIS Finn-Aqua 3000-G and an external shell and tube evaporator on the Paul Mueller P7140</td>
+                </tr>
+                <tr>
+                    <td><strong>Final Condenser</strong></td>
+                    <td class="highlight">Cooling water condenses the last effect's vapor into WFI</td>
+                    <td>None, since the product leaves the unit as steam</td>
+                </tr>
+                <tr>
+                    <td><strong>Feed Water</strong></td>
+                    <td class="highlight">DI, RO or USP purified water on the STERIS Finn-Aqua 1000-S-5</td>
+                    <td>Treated feed water, preheated and degassed on the Spirax Sarco CSM-C300</td>
+                </tr>
+                <tr>
+                    <td><strong>Output in Stock</strong></td>
+                    <td class="highlight">2,271 L/h (10 GPM) on the STERIS Finn-Aqua 1000-S-5 and 2,200 L/day on the Zetterstroms-Molkom</td>
+                    <td>176 lb/h (80 kg/h) on the Santasalo-Sohlberg 2000H1 to 4,700 lb/h (2,132 kg/h) on the STERIS Finn-Aqua 3000-G</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Stills vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used still with a new OEM build below on cost, delivery, still types, output ratings and rated pressure.</p>
+            <h2>How Do <span>Used Stills</span> Compare with New Ones?</h2>
+            <p>Used stills cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the still types, output ratings and rated pressure already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2038,8 +2131,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Stills</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used stills from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Stills</span>?</h2>
+            <p>Buyers ask about used still inventory, savings, condition, delivery, operating principle and governing standards. The answers below cover the listed STERIS Finn-Aqua, Santasalo-Sohlberg, Paul Mueller and Spirax Sarco units.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2106,7 +2199,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Still?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the still type, output and feed water, and our team will respond with pricing and matching stills.</p>
+        <p>Send us the still type, output and feed water, and our team will respond with pricing and matching stills. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/still" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Still Inventory</a>
@@ -2459,6 +2552,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

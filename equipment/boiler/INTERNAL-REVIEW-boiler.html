@@ -1341,6 +1341,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1529,8 +1588,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1558,107 +1617,106 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Firetube vs <span>Water Tube Boilers</span></h2>
-            <p>International Process Plants stocks firetube and water tube boilers, and the difference lies in what flows through the tubes: a firetube boiler sends hot combustion gas through tubes set in a water-filled shell, while a water tube boiler sends water through tubes set in the path of the hot gas.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Firetube Boiler</th>
-                    <th>Water Tube Boiler</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Inside the Tubes</strong></td>
-                    <td class="highlight">Hot combustion gas, with water on the outside</td>
-                    <td>Water and steam, with hot combustion gas on the outside</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure Boundary</strong></td>
-                    <td class="highlight">One large shell holds the water and the steam space</td>
-                    <td>Small diameter tubes and a steam drum hold the pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Volume</strong></td>
-                    <td class="highlight">A large stored volume that buffers short swings in steam demand</td>
-                    <td>A small volume that heats up faster from cold</td>
-                </tr>
-                <tr>
-                    <td><strong>Pressure Range</strong></td>
-                    <td class="highlight">Low and medium pressure, because shell thickness grows with diameter and pressure</td>
-                    <td>Medium and high pressure</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Steam Capacities</strong></td>
-                    <td class="highlight">1,095 kg/h (2,415 lb/h) Cleaver-Brooks CFH-700 to 6,886 kg/h (15,180 lb/h) Cleaver-Brooks CB200X</td>
-                    <td>6,804 kg/h (15,000 lb/h) Cleaver-Brooks D-34-R.H to 19,958 kg/h (44,000 lb/h) Ansaldo Volund</td>
-                </tr>
-                <tr>
-                    <td><strong>Listed Pressures</strong></td>
-                    <td class="highlight">1.03 bar (15 psi) Burnham to 13.8 bar (200 psi) Cleaver-Brooks CB200X</td>
-                    <td>13 bar (189 psi) Clayton to 91 bar (1,320 psi) Ansaldo Volund</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Industrial Boilers</h2>
-            <p>International Process Plants lists firetube, water tube, electric and hot oil boilers. The path of water and heat separates the types of steam boilers, and the heat source separates the rest.</p>
+            <h2>What Types of Industrial <span>Boilers</span> Do We Offer?</h2>
+            <p>The types of industrial boilers we offer from stock are fire tube, water tube, electric steam, hot oil and skid-built package boilers. Waste heat boilers are sourced to specification. The path of water and heat separates the types of steam boilers, and the heat source separates the rest.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Boiler Type</th>
-                    <th>Design</th>
-                    <th>Output and Behavior</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Fire Tube Boiler</strong></td>
-                    <td class="highlight">Combustion gas inside tubes surrounded by water</td>
-                    <td>Large water volume evens out load swings</td>
-                </tr>
-                <tr>
-                    <td><strong>Water Tube Boiler</strong></td>
-                    <td class="highlight">Water inside tubes heated from outside</td>
-                    <td>Reaches higher pressures and allows superheat</td>
-                </tr>
-                <tr>
-                    <td><strong>Electric Steam Boiler</strong></td>
-                    <td class="highlight">Immersed elements, as on the 34 kW Chromalox CHPES</td>
-                    <td>Makes steam without a burner or a stack</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot Oil Boiler</strong></td>
-                    <td class="highlight">Thermal fluid pumped through a fired coil</td>
-                    <td>Delivers heat at low pressure and makes no steam</td>
-                </tr>
-                <tr>
-                    <td><strong>Package Boiler</strong></td>
-                    <td class="highlight">Boiler, burner and controls assembled on one base</td>
-                    <td>Ships as a unit and connects at the site</td>
-                </tr>
-                <tr>
-                    <td><strong>Waste Heat Boiler</strong></td>
-                    <td class="highlight">Tubes heated by a hot exhaust stream</td>
-                    <td>Recovers heat without its own fuel, as in our <a href="https://internationalprocessplants.com/process-equipment/boiler/hrsg/">used heat recovery steam generators</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-fire-tube" aria-controls="type-fire-tube" aria-selected="true" class="active">Fire Tube Boiler</button>
+            <button type="button" role="tab" id="tab-type-water-tube" aria-controls="type-water-tube" aria-selected="false" tabindex="-1">Water Tube Boiler</button>
+            <button type="button" role="tab" id="tab-type-electric" aria-controls="type-electric" aria-selected="false" tabindex="-1">Electric Steam Boiler</button>
+            <button type="button" role="tab" id="tab-type-hot-oil" aria-controls="type-hot-oil" aria-selected="false" tabindex="-1">Hot Oil Boiler</button>
+            <button type="button" role="tab" id="tab-type-package" aria-controls="type-package" aria-selected="false" tabindex="-1">Package Boiler</button>
+            <button type="button" role="tab" id="tab-type-waste-heat" aria-controls="type-waste-heat" aria-selected="false" tabindex="-1">Waste Heat Boiler</button>
+        </div>
+        <div class="ty-panel active" id="type-fire-tube" role="tabpanel" aria-labelledby="tab-type-fire-tube">
+            <div class="ty-photo"><img src="/assets/types/boiler/fire-tube.webp" alt="Used Cleaver-Brooks CB200X-440-200ST fire tube boiler with a blue shell and gas train on steel skids" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Fire Tube Boiler</h3>
+                <details class="ty-more">
+                    <summary>A fire tube boiler passes combustion gas through tubes surrounded by water. The large water volume in the shell evens out swings in steam load. Our firetube boilers come from Cleaver-Brooks, Burnham, Beel, Bosch, Kewanee and Babcock Wanson.</summary>
+                    <div class="ty-rest">
+                        <p>Listed fire tube boilers include:</p>
+                        <ul><li>Cleaver-Brooks CB200X-440-200ST at 6,886 kg/h (15,180 lb/h) and 13.8 bar (200 psi)</li><li>Unused Bosch UL-S at 6,000 kg/h (13,228 lb/h) and 10 bar (145 psi)</li><li>Burnham LN3L-150-50-G-BNM three pass boiler at 1.03 bar (15 psi)</li><li>Beel Minister 3-pass wet back boiler with economizer</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="fire">View Fire Tube Boilers in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-water-tube" role="tabpanel" aria-labelledby="tab-type-water-tube">
+            <div class="ty-photo"><img src="/assets/types/boiler/water-tube.svg" alt="Cutaway drawing of a water tube boiler with a steam drum, a lower drum and water tubes around the furnace" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Water Tube Boiler</h3>
+                <details class="ty-more">
+                    <summary>A water tube boiler carries water inside tubes that the furnace heats from outside. Small tubes and a steam drum hold the pressure, so the design reaches higher pressures and allows superheat. We stock water tube boilers from Ansaldo Volund, Cleaver-Brooks and Clayton.</summary>
+                    <div class="ty-rest">
+                        <p>The water tube listings cover:</p>
+                        <ul><li>Ansaldo Volund boilers at 19,958 kg/h (44,000 lb/h) and 91 bar (1,320 psi)</li><li>Cleaver-Brooks D-34-R.H at 6,804 kg/h (15,000 lb/h) and 44.8 bar (650 psi)</li><li>Clayton EG-604-2 ST at 9,394 kg/h (20,710 lb/h) and 13 bar (189 psi)</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="design" data-v="water">View Water Tube Boilers in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-electric" role="tabpanel" aria-labelledby="tab-type-electric">
+            <div class="ty-photo"><img src="/assets/types/boiler/electric.webp" alt="Used Chromalox CHPES electric steam boiler in a green cabinet with side controls" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Electric Steam Boiler</h3>
+                <details class="ty-more">
+                    <summary>An electric steam boiler heats water with immersed elements, so it needs no burner and no stack. Power input sets the steam rate. We stock the Chromalox CHPES-036ASF10-483, a 34 kW unit with a low water cutoff.</summary>
+                    <div class="ty-rest">
+                        <p>Data on the Chromalox CHPES listing:</p>
+                        <ul><li>Steam capacity of 46.5 kg/h (103 lb/h)</li><li>Pressure of 16.2 bar (235 psi)</li><li>Supply of 208, 240 or 480 volts</li><li>Water feed controls, sight glass, drain and blowdown valves</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/steam/235918" target="_blank" rel="noopener">View the Chromalox CHPES</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-hot-oil" role="tabpanel" aria-labelledby="tab-type-hot-oil">
+            <div class="ty-photo"><img src="/assets/types/boiler/hot-oil.webp" alt="Used First Thermal Systems hot oil boiler with a horizontal cylindrical shell and control panels" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Hot Oil Boiler</h3>
+                <details class="ty-more">
+                    <summary>A hot oil boiler pumps thermal fluid through a heated coil or past electric elements and returns it to the process loop. The liquid reaches high temperature at low pressure and makes no steam. Our stock covers fired and electric hot oil units.</summary>
+                    <div class="ty-rest">
+                        <p>Hot oil units on the page include:</p>
+                        <ul><li>First Thermal Systems 200-4-2-HHC at 343 °C (650 °F), 3.24 MMBtu/h (950 kW)</li><li>Unused Euroboilers TH/AR-V1500 at 350 °C (662 °F), 1,744 kW</li><li>Fulton FT-0640N electric heater at 343 °C (650 °F)</li><li>H.E.A.T. SL550-360-WC-483 with two 180 kW heaters</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="btype" data-v="oil">View Hot Oil Boilers in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-package" role="tabpanel" aria-labelledby="tab-type-package">
+            <div class="ty-photo"><img src="/assets/types/boiler/package.webp" alt="Used Clayton EG-604-2 ST steam generator with its vertical shell and control cabinet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Package Boiler</h3>
+                <details class="ty-more">
+                    <summary>A package boiler arrives with boiler, burner and controls assembled on one base. The site connects fuel, water, power, steam and flue lines to the finished unit. We stock the Clayton EG-604-2 ST, a steam generator built with its fans and burner on a carbon steel skid.</summary>
+                    <div class="ty-rest">
+                        <p>The Clayton EG-604-2 ST record states:</p>
+                        <ul><li>Steam capacity of 9,394 kg/h (20,710 lb/h)</li><li>Pressure of 13 bar (189 psi) at 195 °C (383 °F)</li><li>Heating surface of 112 m² (1,210 ft²)</li><li>Natural gas burner</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://ims.internationalprocessplants.com/inventory/equipment/detail/boiler/steam/247056" target="_blank" rel="noopener">View the Clayton EG-604-2 ST</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-waste-heat" role="tabpanel" aria-labelledby="tab-type-waste-heat">
+            <div class="ty-photo"><img src="/assets/types/boiler/waste-heat.svg" alt="Cutaway drawing of a waste heat boiler with hot exhaust gas passing through tubes in a water-filled shell" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Waste Heat Boiler</h3>
+                <details class="ty-more">
+                    <summary>A waste heat boiler takes its heat from a hot exhaust stream and burns no fuel of its own. The gas cools as it crosses the tubes, and the water on the other side turns to steam. We source waste heat boilers to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Details that define a waste heat boiler request:</p>
+                        <ul><li>Exhaust gas flow and temperature</li><li>Dust or corrosive compounds in the gas</li><li>Steam pressure and steam rate</li><li>Allowable gas pressure drop</li></ul>
+                        <p>Turbine exhaust units appear on our page of <a href="https://internationalprocessplants.com/process-equipment/boiler/hrsg/">used heat recovery steam generators</a>.</p>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1666,56 +1724,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of an Industrial Boiler</h2>
-            <p>International Process Plants shows the burner, economizer and feedwater equipment supplied with a used boiler. These accessories decide how much equipment a boiler house still needs.</p>
+            <h2>What Are the Components of an Industrial <span>Boiler</span>?</h2>
+            <p>The components of an industrial boiler are the burner, furnace and tubes, steam drum or shell, economizer, deaerator, feedwater pumps, controls and safety valve. The accessories supplied with a used boiler decide how much equipment the boiler house still needs.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Burner</strong></td>
-                    <td class="highlight">Mixes fuel and air and fires the furnace</td>
-                    <td>Saacke, Hamworthy Combustion, Cleaver-Brooks and Riello burners</td>
-                </tr>
-                <tr>
-                    <td><strong>Furnace and Tubes</strong></td>
-                    <td class="highlight">Transfer combustion heat to the water or thermal fluid</td>
-                    <td>Heating surfaces from 69.7 m² (750 ft²) to 450 m² (4,844 ft²)</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam Drum or Shell</strong></td>
-                    <td class="highlight">Separates steam from water at the operating pressure</td>
-                    <td>Pressures such as 10.3 bar (150 psi) and 91 bar (1,320 psi)</td>
-                </tr>
-                <tr>
-                    <td><strong>Economizer</strong></td>
-                    <td class="highlight">Preheats feedwater with heat from the flue gas</td>
-                    <td>Boilers with built-in economizers</td>
-                </tr>
-                <tr>
-                    <td><strong>Deaerator</strong></td>
-                    <td class="highlight">Strips oxygen from the feedwater</td>
-                    <td>Spraymaster and duplex deaerator systems</td>
-                </tr>
-                <tr>
-                    <td><strong>Feedwater Pumps</strong></td>
-                    <td class="highlight">Hold the water level against boiler pressure</td>
-                    <td>Packages with two feedwater pumps</td>
-                </tr>
-                <tr>
-                    <td><strong>Controls and Safety Valve</strong></td>
-                    <td class="highlight">Hold the pressure and protect the boiler from excess pressure</td>
-                    <td>Four zone control panel on an electric unit</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of an Industrial Boiler?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Burner</h3>
+                    <p>The burner mixes fuel with air and fires the furnace. Listed burner makers include Saacke, Hamworthy Combustion, Cleaver-Brooks and Riello.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Furnace and Tubes</h3>
+                    <p>The furnace and tubes transfer combustion heat to the water or thermal fluid. Heating surfaces in our listings run from 69.7 m² (750 ft²) to 450 m² (4,844 ft²).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    <h3>Steam Drum or Shell</h3>
+                    <p>The steam drum or shell separates steam from water at the operating pressure. Listed boilers carry pressures such as 10.3 bar (150 psi) and 91 bar (1,320 psi).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Economizer</h3>
+                    <p>The economizer preheats feedwater with heat from the flue gas. The Bosch UL-S and the Beel Minister boilers in stock include one.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                    <h3>Deaerator</h3>
+                    <p>The deaerator strips oxygen from the feedwater before it reaches the boiler. We stock a Cleaver-Brooks Spraymaster and a BFS Industries duplex system.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Feedwater Pumps</h3>
+                    <p>Feedwater pumps hold the water level against boiler pressure. Each Beel Minister package lists two of them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Controls and Safety Valve</h3>
+                    <p>The controls hold the steam pressure, and the safety valve protects the boiler from excess pressure. One Chromalox electric unit carries a four zone control panel.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1723,46 +1777,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Boiler Tube and Shell Materials</h2>
-            <p>International Process Plants confirms carbon steel construction on the boilers whose records name a material. Metal temperature sets the tube grade, because carbon steel weakens as it gets hotter.</p>
+            <h2>What Materials Are <span>Boiler</span> Tubes and Shells Made Of?</h2>
+            <p>Boiler tubes and shells are made of carbon steel, chromium-molybdenum steel, stainless steel and copper, with refractory lining the uncooled furnace walls. Metal temperature sets the tube grade, because carbon steel weakens as it heats. The boilers in our stock that name a material are carbon steel.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Boiler Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Shells, drums, water walls and economizer tubes</td>
-                    <td>Strength and weldability at moderate metal temperature</td>
-                </tr>
-                <tr>
-                    <td><strong>Chromium-Molybdenum Steel</strong></td>
-                    <td class="highlight">Superheater tubes and headers</td>
-                    <td>Creep and oxidation resistance above the carbon steel range</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless Steel</strong></td>
-                    <td class="highlight">High temperature superheater tubes</td>
-                    <td>Oxidation resistance at the highest tube temperatures</td>
-                </tr>
-                <tr>
-                    <td><strong>Copper</strong></td>
-                    <td class="highlight">Tubes in small hot water boilers</td>
-                    <td>High thermal conductivity, as in the copper tube boiler in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Refractory</strong></td>
-                    <td class="highlight">Furnace lining, burner throat and doors</td>
-                    <td>Insulation and heat resistance where water does not cool the wall</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Boiler Tubes and Shells Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel combines strength and weldability at moderate metal temperature. Shells, drums, water walls and economizer tubes use this grade.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Chromium-Molybdenum Steel</h3>
+                    <p>Chromium-molybdenum steel resists creep and oxidation above the carbon steel range. Superheater tubes and headers call for these alloys.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel</h3>
+                    <p>Stainless steel withstands oxidation at the highest tube temperatures. Designers place it in high temperature superheater tubes.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-circle-notch"></i></div>
+                    <h3>Copper</h3>
+                    <p>Copper conducts heat rapidly through a thin tube wall. Small hot water boilers rely on copper tubes, and one copper tube boiler appears in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                    <h3>Refractory</h3>
+                    <p>Refractory insulates the furnace where water does not cool the wall. Linings, burner throats and doors contain this heat-resistant material.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1770,41 +1820,37 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="fuels">
     <div class="container">
         <div class="section-header">
-            <h2>Industrial Boiler Fuel Types</h2>
-            <p>International Process Plants identifies the fuel each boiler was set up to burn. A change of fuel affects the burner, gas train, fuel storage and emission permit.</p>
+            <h2>What Fuel Types Do Industrial <span>Boilers</span> Burn?</h2>
+            <p>The fuel types industrial boilers burn are natural gas, light oil or gas oil, and biomass, while electric boilers heat water with powered elements. A change of fuel affects the burner, gas train, fuel storage and emission permit, so the listed energy source belongs in the early comparison.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Fuel or Energy Source</th>
-                    <th>Combustion Behavior</th>
-                    <th>Listed Boilers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Natural Gas</strong></td>
-                    <td class="highlight">Burns clean with little soot and needs no fuel storage on site</td>
-                    <td>The leading boiler fuel in our listings</td>
-                </tr>
-                <tr>
-                    <td><strong>Light Oil or Gas Oil</strong></td>
-                    <td class="highlight">Stores on site and burns with more soot than gas</td>
-                    <td>Dual fuel gas and oil boilers</td>
-                </tr>
-                <tr>
-                    <td><strong>Electricity</strong></td>
-                    <td class="highlight">Produces no flue gas at the boiler</td>
-                    <td>Electric thermal fluid heaters</td>
-                </tr>
-                <tr>
-                    <td><strong>Biomass</strong></td>
-                    <td class="highlight">Varies in moisture and leaves ash to remove</td>
-                    <td>Sourced on request</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Fuel Types Do Industrial Boilers Burn?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                    <h3>Natural Gas</h3>
+                    <p>Natural gas burns clean with little soot and needs no fuel storage on site. It is the leading boiler fuel in our listings.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>Light Oil or Gas Oil</h3>
+                    <p>Light oil and gas oil store on site and burn with more soot than gas. Our dual fuel boilers fire natural gas and oil.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Electricity</h3>
+                    <p>Electricity heats the fluid through resistance elements and produces no flue gas at the boiler. We list an electric steam boiler and several electric thermal fluid heaters.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+                    <h3>Biomass</h3>
+                    <p>Biomass varies in moisture and leaves ash to remove. We source boilers for this fuel on request.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1812,61 +1858,52 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Industrial Boilers</h2>
-            <p>International Process Plants lists boilers built for the United States and for Europe, and separate documents govern boiler construction, burner safety, in-service inspection and emissions. The state or national boiler authority and the plant engineer decide which of them apply to an installation.</p>
+            <h2>Which Codes and Standards Govern Industrial <span>Boilers</span>?</h2>
+            <p>The codes and standards that govern industrial boilers are ASME BPVC Sections I and IV, ASME CSD-1, NFPA 85, NFPA 87, NB-23, 40 CFR Part 63 and the European Pressure Equipment Directive. The state or national boiler authority and the plant engineer decide which of them apply to an installation.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Steam pressure above 15 psi, such as 150 psi on the Kewanee H3S100-G06</strong></td>
-                    <td class="highlight">ASME BPVC Section I: power boilers</td>
-                    <td>Construction of boilers that generate steam at pressures exceeding 15 psig</td>
-                </tr>
-                <tr>
-                    <td><strong>Steam at 15 psi, such as the Burnham LN3L-150-50-G-BNM, and hot water boilers</strong></td>
-                    <td class="highlight">ASME BPVC Section IV: heating boilers</td>
-                    <td>Construction of steam heating boilers for operation up to 15 psi and of hot water heating boilers</td>
-                </tr>
-                <tr>
-                    <td><strong>Burner fuel input below 12.5 million BTU/h, such as 6.28 million BTU/h on the Burnham units</strong></td>
-                    <td class="highlight">ASME CSD-1: controls and safety devices for automatically fired boilers</td>
-                    <td>Assembly, installation, maintenance and operation of boiler controls and safety devices</td>
-                </tr>
-                <tr>
-                    <td><strong>Burner fuel input of 12.5 million BTU/h or more, such as 13.1 MW (44.7 million BTU/h) on the Ansaldo Volund units</strong></td>
-                    <td class="highlight">NFPA 85: Boiler and Combustion Systems Hazards Code</td>
-                    <td>Combustion safety for single burner and multiple burner boilers in that size range</td>
-                </tr>
-                <tr>
-                    <td><strong>Hot oil boilers, such as the Fulton and Euroboilers units</strong></td>
-                    <td class="highlight">NFPA 87: Standard for Fluid Heaters</td>
-                    <td>Fire and explosion safety for fluid heaters and related equipment</td>
-                </tr>
-                <tr>
-                    <td><strong>Used boilers returning to service</strong></td>
-                    <td class="highlight">NB-23: National Board Inspection Code</td>
-                    <td>Installation and in-service inspection of boilers and pressure vessels</td>
-                </tr>
-                <tr>
-                    <td><strong>Combustion emissions from boilers and process heaters</strong></td>
-                    <td class="highlight">40 CFR Part 63 Subparts DDDDD and JJJJJJ</td>
-                    <td>Hazardous air pollutants at major and area sources; gas-fired boilers are exempt from Subpart JJJJJJ</td>
-                </tr>
-                <tr>
-                    <td><strong>CE marking on the HKB Ketelbouw and Clayton boilers</strong></td>
-                    <td class="highlight">Pressure Equipment Directive 2014/68/EU</td>
-                    <td>Design and conformity of pressure equipment above 0.5 bar (7.25 psi) in the European Union</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Govern Industrial Boilers?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>ASME BPVC Section I: Power Boilers</h3>
+                    <p>ASME BPVC Section I governs the construction of boilers that generate steam at pressures exceeding 15 psig. The Kewanee H3S100-G06, listed at 150 psi, belongs to this range.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>ASME BPVC Section IV: Heating Boilers</h3>
+                    <p>ASME BPVC Section IV governs the construction of steam heating boilers for operation up to 15 psi and of hot water heating boilers. The Burnham LN3L-150-50-G-BNM is listed at 15 psi.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>ASME CSD-1: Controls and Safety Devices</h3>
+                    <p>ASME CSD-1 covers the assembly, installation, maintenance and operation of controls on automatically fired boilers below 12.5 million BTU/h of fuel input. The Burnham units list 6.28 million BTU/h.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-fire-extinguisher"></i></div>
+                    <h3>NFPA 85: Boiler Combustion Hazards</h3>
+                    <p>NFPA 85 sets combustion safety for single burner and multiple burner boilers with a fuel input of 12.5 million BTU/h or more. The Ansaldo Volund boilers list 13.1 MW (44.7 million BTU/h).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-oil-can"></i></div>
+                    <h3>NFPA 87: Fluid Heaters</h3>
+                    <p>NFPA 87 addresses fire and explosion safety for fluid heaters and related equipment. Hot oil boilers such as the Fulton and Euroboilers units follow this standard.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>NB-23: Boiler Inspection</h3>
+                    <p>NB-23, the National Board Inspection Code, covers installation and in-service inspection of boilers and pressure vessels. Used boilers returning to service follow it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>40 CFR Part 63 and 2014/68/EU: Emissions and CE Marking</h3>
+                    <p>40 CFR Part 63 Subparts DDDDD and JJJJJJ limit hazardous air pollutants at major and area sources, and gas-fired boilers are exempt from Subpart JJJJJJ. The Pressure Equipment Directive 2014/68/EU covers design and conformity above 0.5 bar (7.25 psi) in the European Union, as on the CE marked HKB Ketelbouw and Clayton boilers.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1874,8 +1911,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Boilers</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver industrial boilers ready for production. Boiler buyers secure steam generation, hot oil heating and feedwater deaeration in one inventory, with every unit filed under its own type.</p>
+            <h2>Why Buy <span>Used Boilers</span> from International Process Plants?</h2>
+            <p>The reasons to buy used boilers from International Process Plants are lower capital cost, in-stock availability, a choice of OEMs, a wide range of specifications, local offices and graded condition. Over 46 years of process equipment expertise, nearly 150 colleagues and an inventory of 15,000 process systems and major equipment pieces support each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1923,8 +1960,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Boiler</span> Works</h2>
-            <p>Buying a used boiler from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Boiler</span> Work?</h2>
+            <p>Purchasing a used boiler works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1959,7 +1996,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Boiler? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Boiler?</h2>
         <p>Send International Process Plants the steam capacity, pressure, fuel and voltage requirements. Our team will match the specifications against boilers currently in stock and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1969,8 +2006,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Boilers</span></h2>
-            <p>International Process Plants supplies used boilers to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Boilers</span>?</h2>
+            <p>The industries that buy used boilers are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1988,12 +2025,64 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Firetube and Water Tube <span>Boilers</span>?</h2>
+            <p>The difference between firetube and water tube boilers is what flows through the tubes. A firetube boiler sends hot combustion gas through tubes set in a water-filled shell, while a water tube boiler sends water through tubes set in the path of the hot gas. We stock both designs.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Firetube Boiler</th>
+                    <th>Water Tube Boiler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Inside the Tubes</strong></td>
+                    <td class="highlight">Hot combustion gas, with water on the outside</td>
+                    <td>Water and steam, with hot combustion gas on the outside</td>
+                </tr>
+                <tr>
+                    <td><strong>Pressure Boundary</strong></td>
+                    <td class="highlight">One large shell holds the water and the steam space</td>
+                    <td>Small diameter tubes and a steam drum hold the pressure</td>
+                </tr>
+                <tr>
+                    <td><strong>Water Volume</strong></td>
+                    <td class="highlight">A large stored volume that buffers short swings in steam demand</td>
+                    <td>A small volume that heats up faster from cold</td>
+                </tr>
+                <tr>
+                    <td><strong>Pressure Range</strong></td>
+                    <td class="highlight">Low and medium pressure, because shell thickness grows with diameter and pressure</td>
+                    <td>Medium and high pressure</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Steam Capacities</strong></td>
+                    <td class="highlight">1,095 kg/h (2,415 lb/h) Cleaver-Brooks CFH-700 to 6,886 kg/h (15,180 lb/h) Cleaver-Brooks CB200X</td>
+                    <td>6,804 kg/h (15,000 lb/h) Cleaver-Brooks D-34-R.H to 19,958 kg/h (44,000 lb/h) Ansaldo Volund</td>
+                </tr>
+                <tr>
+                    <td><strong>Listed Pressures</strong></td>
+                    <td class="highlight">1.03 bar (15 psi) Burnham to 13.8 bar (200 psi) Cleaver-Brooks CB200X</td>
+                    <td>13 bar (189 psi) Clayton to 91 bar (1,320 psi) Ansaldo Volund</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Boilers vs <span>Buying New</span></h2>
-            <p>International Process Plants compares a used boiler with a new OEM build below on cost, delivery, steam capacity, boiler types and energy source.</p>
+            <h2>How Do <span>Used Boilers</span> Compare with New Ones?</h2>
+            <p>Used boilers cost up to 50% less than new ones and ship from stock, while new OEM builds carry the full list price and a fabrication wait. Used units come in the steam capacity, boiler types and energy source already listed, and new units are built to specification.</p>
         </div>
 
         <table class="comparison-table">
@@ -2049,8 +2138,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Boilers</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used boilers from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Boilers</span>?</h2>
+            <p>Buyers ask about used boilers by stock, savings, condition, delivery, boiler horsepower, deaerators and governing codes. The answers below name listed steam and hot oil units from Cleaver-Brooks, Ansaldo Volund, Burnham, Bosch, Chromalox and Fulton.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2121,7 +2210,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Boiler?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the steam capacity, pressure, fuel and voltage, and our team will respond with pricing and matching boilers.</p>
+        <p>Send us the steam capacity, pressure, fuel and voltage, and our team will respond with pricing and matching boilers. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/boiler" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Boiler Inventory</a>
@@ -2474,6 +2563,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 

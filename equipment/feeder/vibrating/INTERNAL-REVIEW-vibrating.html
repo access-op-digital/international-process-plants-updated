@@ -1299,6 +1299,65 @@
 .product-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rf-wrap { background: var(--bg-alt, #f4f7f9); }
 
+/* ===== types tabs ===== */
+#equipment-types .ty-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 44px; max-width: 1080px; }
+#equipment-types .ty-nav button { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: #183947; background: #fff; border: 1px solid #1a8fc4;
+  border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+#equipment-types .ty-nav button:hover { background: #eaf4fa; }
+#equipment-types .ty-nav button.active { background: #183947; border-color: #183947; color: #fff; }
+#equipment-types .ty-nav button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+#equipment-types .ty-panel { display: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+#equipment-types .ty-panel.active { display: grid; }
+#equipment-types .ty-photo { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff3; }
+#equipment-types .ty-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#equipment-types .ty-text h3 { font-size: 28px; font-weight: 700; line-height: 1.25; color: #183947; margin: 0 0 12px; }
+#equipment-types .ty-text p, #equipment-types .ty-text li, #equipment-types .ty-more summary { font-size: 16px; line-height: 1.7; color: #2f3e46; }
+#equipment-types .ty-more summary { display: block; cursor: pointer; list-style: none; }
+#equipment-types .ty-more summary::-webkit-details-marker { display: none; }
+#equipment-types .ty-more summary::after { content: "\25BC"; font-size: 13px; color: #183947; margin-left: 8px; }
+#equipment-types .ty-more[open] summary::after { content: "\25B2"; }
+#equipment-types .ty-more summary:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 4px; }
+#equipment-types .ty-rest p { margin: 16px 0 8px; }
+#equipment-types .ty-rest ul { margin: 0; padding-left: 24px; list-style: disc; }
+#equipment-types .ty-rest li { margin: 0 0 4px; }
+#equipment-types .ty-cta { margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 900px) {
+  #equipment-types .ty-nav { gap: 8px; margin-bottom: 28px; }
+  #equipment-types .ty-nav button { font-size: 14px; padding: 10px 15px; }
+  #equipment-types .ty-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #equipment-types .ty-text h3 { font-size: 24px; }
+}
+
+/* ===== card slider ===== */
+.section-header h2 { text-wrap: balance; }
+.cs { position: relative; }
+.cs-track { --per: 3; display: flex; gap: 24px; margin: 0 -8px; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; }
+.cs-track::-webkit-scrollbar { display: none; }
+.cs-track:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; border-radius: 14px; }
+.cs-2 .cs-track { --per: 2; }
+.cs-card { box-sizing: border-box; flex: 0 0 calc((100% - (var(--per) - 1) * 24px) / var(--per)); scroll-snap-align: start; background: #fff; border: 1px solid #d8e3ea; border-radius: 14px;
+  padding: 30px 32px 32px; box-shadow: 0 6px 18px rgba(24, 57, 71, .07); }
+.cs-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #e8f3f9; color: #1a8fc4; font-size: 22px; margin-bottom: 18px; }
+.cs-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+.cs-card p { font-size: 16px; line-height: 1.65; color: #2f3e46; margin: 0; }
+.cs-card p + p { margin-top: 12px; }
+.cs-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #183947; color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 57, 71, .25); transition: background .15s, opacity .15s; }
+.cs-btn:hover { background: #1a8fc4; }
+.cs-btn:focus-visible, .cs-dots button:focus-visible { outline: 3px solid #1a8fc4; outline-offset: 2px; }
+.cs-btn[disabled] { opacity: 0; pointer-events: none; }
+.cs-prev { left: -24px; } .cs-next { right: -24px; }
+.cs-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; min-height: 24px; }
+.cs-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 5px; background: #b9cad4; transition: width .15s, background .15s; }
+.cs-dots button[aria-current=true]::before { width: 22px; background: #183947; }
+@media (max-width: 1024px) { .cs-track, .cs-2 .cs-track { --per: 2; } .cs-prev { left: -22px; } .cs-next { right: -22px; } }
+@media (max-width: 700px) {
+  .cs-track, .cs-2 .cs-track { --per: 1; gap: 14px; }
+  .cs-card { flex-basis: 90%; padding: 24px 22px 26px; }
+  .cs-btn { top: auto; bottom: 0; margin: 0; transform: none; } .cs-dots { min-height: 46px; align-items: center; padding: 0 50px; gap: 0; } .cs-prev { left: 0; } .cs-next { right: 0; }
+}
+
 /* ===== Final listings-first layout (next-40) ===== */
 :root, .rf { --text: #000; --text-light: #000; --body: #000; --ink: #000; --muted: #000; }  /* all copy black (user, 2026-12-11) */
 .section-header h2, .type-card h3, .product-card h3, .advantage-card h3, .faq-question, .process-step h4, .comparison-table .highlight, .rf .headline, section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) h4, section:not(.hero) h2 span { color: #000; }
@@ -1452,8 +1511,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What Process Manufacturers Say About <span>Buying from International Process Plants</span></h2>
-            <p>Process manufacturers describe buying from International Process Plants in four video interviews recorded at the SOCMA 2024 show in Nashville. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global discuss our customer commitment, communication and long-term business relationships.</p>
+            <h2>What Do Process Manufacturers Say About Buying from <span>International Process Plants</span>?</h2>
+            <p>Process manufacturers say that International Process Plants understands their business, communicates well and responds quickly. Joel Salzman of ChemDesign Products rates the company 10 out of 10. Customers from Chemicals Incorporated, ChemDesign Products, Seatex and Hoyer Global recorded these four video interviews at the SOCMA 2024 show in Nashville.</p>
         </div>
         <ul class="video-reviews">
             <li class="video-card">
@@ -1481,107 +1540,120 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
-<!-- ===== COMPARISON ===== -->
-<section id="comparison">
-    <div class="container">
-        <div class="section-header">
-            <h2>Motor Driven vs <span>Electromagnetic Vibrating Feeders</span></h2>
-            <p>International Process Plants lists a motor driven unit in its vibrating feeder stock, and the source of the vibration separates a motor driven feeder from an electromagnetic feeder. A motor driven vibrating feeder, also called an electromechanical feeder, turns motor rotation into vibration through unbalanced weights or a mechanical exciter. An electromagnetic vibrating feeder pulses a magnet against a spring-mounted armature, so the tray vibrates without a rotating motor.</p>
-        </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Factor</th>
-                    <th>Motor Driven Vibrating Feeder</th>
-                    <th>Electromagnetic Vibrating Feeder</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Vibration Source</strong></td>
-                    <td class="highlight">An electric motor turning unbalanced weights or a mechanical exciter</td>
-                    <td>An electromagnet pulsing against an armature and springs</td>
-                </tr>
-                <tr>
-                    <td><strong>Tray Motion</strong></td>
-                    <td class="highlight">Larger amplitude at a lower frequency</td>
-                    <td>Smaller amplitude at a high frequency tied to the power supply</td>
-                </tr>
-                <tr>
-                    <td><strong>Feed Rate Control</strong></td>
-                    <td class="highlight">Motor speed and the setting of the unbalanced weights</td>
-                    <td>Voltage input, which changes the stroke length while the feeder runs</td>
-                </tr>
-                <tr>
-                    <td><strong>Rotating Parts</strong></td>
-                    <td class="highlight">Motor shaft, bearings and weights</td>
-                    <td>None in the drive</td>
-                </tr>
-                <tr>
-                    <td><strong>Material Supply</strong></td>
-                    <td class="highlight">A hopper, bin or storage vessel such as our <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
-                    <td>A hopper, bin or storage vessel</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- ===== CORE ATTRIBUTE ===== -->
+<!-- ===== TYPES (tabs) ===== -->
 <section id="equipment-types">
     <div class="container">
         <div class="section-header">
-            <h2>Types of Vibratory Feeders</h2>
-            <p>International Process Plants lists the Eriez EMF 2-248, a motor driven vibrating feeder. Drive and tray shape are the two ways to divide the types of vibratory feeders.</p>
+            <h2>What Types of Vibratory Feeders Do We Offer?</h2>
+            <p>The types of vibratory feeders we offer are electromechanical, electromagnetic, pan, trough, tube, grizzly and bowl feeders. A motor driven Eriez EMF 2-248 is in stock, and the other designs are sourced to specification. The drive names two of the types, and the tray shape names the rest.</p>
         </div>
-
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Vibratory Feeder Type</th>
-                    <th>Drive or Tray Design</th>
-                    <th>Material Movement</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Electromagnetic Feeder</strong></td>
-                    <td class="highlight">Pulsed magnet against tuned springs</td>
-                    <td>Changes feed rate at once with the control setting</td>
-                </tr>
-                <tr>
-                    <td><strong>Electromechanical Feeder</strong></td>
-                    <td class="highlight">Motor with unbalanced weights</td>
-                    <td>Moves the tray in a longer, slower stroke</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibratory Pan Feeder</strong></td>
-                    <td class="highlight">Wide, flat vibratory tray</td>
-                    <td>Spreads bulk material in a thin bed</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibrating Trough Feeder</strong></td>
-                    <td class="highlight">Deep channel with side walls</td>
-                    <td>Carries a thicker bed in a linear path</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibratory Tube Feeder</strong></td>
-                    <td class="highlight">Closed tube with flanged ends</td>
-                    <td>Contains dust along the full length</td>
-                </tr>
-                <tr>
-                    <td><strong>Grizzly Feeder</strong></td>
-                    <td class="highlight">Spaced bars at the discharge end</td>
-                    <td>Drops fines through while lumps move on</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibratory Bowl Feeder</strong></td>
-                    <td class="highlight">Spiral track inside a round bowl</td>
-                    <td>Orients small parts and feeds them in single file</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="ty-nav" role="tablist" aria-label="Equipment types">
+            <button type="button" role="tab" id="tab-type-electromechanical" aria-controls="type-electromechanical" aria-selected="true" class="active">Electromechanical Feeder</button>
+            <button type="button" role="tab" id="tab-type-electromagnetic" aria-controls="type-electromagnetic" aria-selected="false" tabindex="-1">Electromagnetic Feeder</button>
+            <button type="button" role="tab" id="tab-type-pan" aria-controls="type-pan" aria-selected="false" tabindex="-1">Vibratory Pan Feeder</button>
+            <button type="button" role="tab" id="tab-type-trough" aria-controls="type-trough" aria-selected="false" tabindex="-1">Vibrating Trough Feeder</button>
+            <button type="button" role="tab" id="tab-type-tube" aria-controls="type-tube" aria-selected="false" tabindex="-1">Vibratory Tube Feeder</button>
+            <button type="button" role="tab" id="tab-type-grizzly" aria-controls="type-grizzly" aria-selected="false" tabindex="-1">Grizzly Feeder</button>
+            <button type="button" role="tab" id="tab-type-bowl" aria-controls="type-bowl" aria-selected="false" tabindex="-1">Vibratory Bowl Feeder</button>
+        </div>
+        <div class="ty-panel active" id="type-electromechanical" role="tabpanel" aria-labelledby="tab-type-electromechanical">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/electromechanical.svg" alt="Cutaway drawing of an electromechanical vibratory feeder with a motor turning an unbalanced weight under the tray" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Electromechanical Feeder</h3>
+                <details class="ty-more">
+                    <summary>An electromechanical feeder turns an unbalanced weight with a motor and shakes the tray in a longer, slower stroke. Motor speed and the weight setting control the feed rate. We stock the Eriez Magnetics EMF 2-248, a motor driven unit.</summary>
+                    <div class="ty-rest">
+                        <p>The Eriez EMF 2-248 listing states:</p>
+                        <ul><li>Stainless steel 316 construction</li><li>1,829 mm (72 in) long, 610 mm (24 in) wide and 203 mm (8 in) deep</li><li>1.49 kW (2 HP) motor, 1,800 rpm, 460 V, 60 Hz</li><li>203 mm (8 in) inlet and 254 mm (10 in) outlet</li></ul>
+                    </div>
+                </details>
+                <button type="button" class="btn-primary ty-cta" data-g="drive" data-v="motor">View Motor Driven Feeders in Stock</button>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-electromagnetic" role="tabpanel" aria-labelledby="tab-type-electromagnetic">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/electromagnetic.svg" alt="Cutaway drawing of an electromagnetic vibratory feeder with a pulsed magnet below an armature on the tray" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Electromagnetic Feeder</h3>
+                <details class="ty-more">
+                    <summary>An electromagnetic feeder pulses a magnet against tuned springs and carries no rotating parts in its drive. The feed rate changes at once with the control setting, because the voltage sets the stroke length. We source electromagnetic feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Four inputs select an electromagnetic feeder:</p>
+                        <ul><li>Feed rate range and control signal</li><li>Tray length and width</li><li>Supply voltage and frequency</li><li>Material temperature and moisture</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-pan" role="tabpanel" aria-labelledby="tab-type-pan">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/pan.svg" alt="Diagram of a vibratory pan feeder with a wide, flat tray and a thin bed of bulk material" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vibratory Pan Feeder</h3>
+                <details class="ty-more">
+                    <summary>A vibratory pan feeder spreads bulk material in a thin bed across a wide, flat tray. The even layer reaches the discharge edge at full width. We source pan feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>The pan size comes from:</p>
+                        <ul><li>Discharge width the next machine needs</li><li>Bed depth and particle size</li><li>Tray material and liner</li><li>Floor or suspended mounting</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-trough" role="tabpanel" aria-labelledby="tab-type-trough">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/trough.svg" alt="Diagram of a vibrating trough feeder with deep side walls and a thick bed of bulk material" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vibrating Trough Feeder</h3>
+                <details class="ty-more">
+                    <summary>A vibrating trough feeder guides a thicker bed between deep side walls. The narrow channel holds the solids in a linear path from the hopper to the discharge. We source trough feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>An offer for a trough feeder requires:</p>
+                        <ul><li>Channel width, depth and length</li><li>Bulk density and hourly tonnage</li><li>Hopper outlet size above the trough</li><li>Liner choice for abrasive solids</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-tube" role="tabpanel" aria-labelledby="tab-type-tube">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/tube.svg" alt="Cutaway drawing of a vibratory tube feeder with a closed tube, flanged ends, a top inlet and a bottom outlet" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vibratory Tube Feeder</h3>
+                <details class="ty-more">
+                    <summary>A vibratory tube feeder encloses the material in a tube with flanged ends. The closed path contains dust along the full length, from the inlet connection to the outlet. We source tube feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Tube feeder enquiries list:</p>
+                        <ul><li>Tube diameter and length</li><li>Flange size and flexible connection type</li><li>Dust or gas inside the tube</li><li>Contact material and finish</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-grizzly" role="tabpanel" aria-labelledby="tab-type-grizzly">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/grizzly.svg" alt="Diagram of a grizzly feeder with spaced bars that drop fines while lumps move to the discharge" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Grizzly Feeder</h3>
+                <details class="ty-more">
+                    <summary>A grizzly feeder ends in a section of spaced bars. Fines drop through the gaps while lumps ride over the bars to the discharge, so one machine feeds and separates. We source grizzly feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Bar layout and tray strength follow:</p>
+                        <ul><li>Largest lump size in the feed</li><li>Gap wanted between the bars</li><li>Share of fines in the material</li><li>Impact load from the hopper</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
+        <div class="ty-panel" id="type-bowl" role="tabpanel" aria-labelledby="tab-type-bowl">
+            <div class="ty-photo"><img src="/assets/types/feeder-vibrating/bowl.svg" alt="Diagram of a vibratory bowl feeder from above with parts moving in single file along a spiral track" width="960" height="720" loading="lazy"></div>
+            <div class="ty-text">
+                <h3>Vibratory Bowl Feeder</h3>
+                <details class="ty-more">
+                    <summary>A vibratory bowl feeder moves small parts up a spiral track inside a round bowl. The track orients the parts and delivers them in single file at the outlet. We source bowl feeders to specification.</summary>
+                    <div class="ty-rest">
+                        <p>Tooling for a bowl feeder needs:</p>
+                        <ul><li>Part drawing or sample parts</li><li>Orientation wanted at the outlet</li><li>Parts per minute</li><li>Bowl diameter and rotation direction</li></ul>
+                    </div>
+                </details>
+                <a class="btn-primary ty-cta" href="https://internationalprocessplants.com/contact/" target="_blank" rel="noopener">Request a Quote</a>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1589,51 +1661,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="key-features">
     <div class="container">
         <div class="section-header">
-            <h2>Components of a Vibrating Feeder</h2>
-            <p>International Process Plants lists an Eriez motor driven vibrating feeder with its tray and inlet size. Springs and drive are tuned together, so the tray moves the material in small, repeated throws.</p>
+            <h2>What Are the Components of a <span>Vibrating Feeder</span>?</h2>
+            <p>The components of a vibrating feeder are the tray or trough, drive, springs, isolation mounts, inlet, outlet and controller. The springs and the drive are tuned together, so the tray moves the material forward in small, repeated throws.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Component</th>
-                    <th>Function</th>
-                    <th>Listed Examples</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Tray or Trough</strong></td>
-                    <td class="highlight">Carries the material from inlet to outlet</td>
-                    <td>1,829 x 610 mm (72 x 24 in) stainless steel 316 tray</td>
-                </tr>
-                <tr>
-                    <td><strong>Drive</strong></td>
-                    <td class="highlight">Creates the vibration</td>
-                    <td>1.49 kW (2 HP), 1,800 rpm motor</td>
-                </tr>
-                <tr>
-                    <td><strong>Springs</strong></td>
-                    <td class="highlight">Store and release the energy of each stroke</td>
-                    <td>Specified with the tray weight</td>
-                </tr>
-                <tr>
-                    <td><strong>Isolation Mounts</strong></td>
-                    <td class="highlight">Keep the vibration out of the structure</td>
-                    <td>Specified for floor or suspended mounting</td>
-                </tr>
-                <tr>
-                    <td><strong>Inlet and Outlet</strong></td>
-                    <td class="highlight">Connect the feeder to the hopper and process</td>
-                    <td>203 mm (8 in) inlet and 254 mm (10 in) outlet</td>
-                </tr>
-                <tr>
-                    <td><strong>Controller</strong></td>
-                    <td class="highlight">Sets the feed rate through amplitude or frequency</td>
-                    <td>Specified with the drive type</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Are the Components of a Vibrating Feeder?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-grip-lines"></i></div>
+                    <h3>Tray or Trough</h3>
+                    <p>The tray or trough carries the material from the inlet to the outlet. The Eriez EMF 2-248 lists a stainless steel 316 tray of 1,829 x 610 mm (72 x 24 in).</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Drive</h3>
+                    <p>The drive creates the vibration that moves the tray. A 1.49 kW (2 HP) motor at 1,800 rpm drives the feeder in our stock, and its listing records a motion generator.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Springs</h3>
+                    <p>The springs store energy on one half of each stroke and release it on the other. Their stiffness is matched to the weight of the tray and to the drive.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Isolation Mounts</h3>
+                    <p>Isolation mounts keep the vibration out of the building structure. They stand under a floor mounted feeder or hold a suspended one from above.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Inlet and Outlet</h3>
+                    <p>The inlet and outlet connect the feeder to the hopper and to the next machine. The listed Eriez unit has a 203 mm (8 in) inlet and a 254 mm (10 in) outlet.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Controller</h3>
+                    <p>The controller sets the feed rate by changing the amplitude or the frequency of the vibration. An electromagnetic drive takes a voltage signal, and a motor drive takes a speed signal.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1641,46 +1709,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="construction-materials">
     <div class="container">
         <div class="section-header">
-            <h2>Vibrating Feeder Tray and Liner Materials</h2>
-            <p>International Process Plants lists a stainless steel 316 tray on its vibrating feeder. The liner takes the wear and controls friction, while the tray underneath carries the load.</p>
+            <h2>What Materials Are <span>Vibrating Feeder</span> Trays and Liners Made Of?</h2>
+            <p>Vibrating feeder trays are made of stainless steel 304 and 316 or carbon steel, and the liners are made of polyurethane, PTFE, UHMW polyethylene or abrasion resistant steel. The liner takes the wear and controls friction, while the tray underneath carries the load.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Feeder Part</th>
-                    <th>Material Property</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Stainless Steel 304 and 316</strong></td>
-                    <td class="highlight">Trays and covers</td>
-                    <td>Corrosion resistance and cleanable surfaces</td>
-                </tr>
-                <tr>
-                    <td><strong>Carbon Steel</strong></td>
-                    <td class="highlight">Trays and bases</td>
-                    <td>Strength for dry, heavy solids</td>
-                </tr>
-                <tr>
-                    <td><strong>Polyurethane</strong></td>
-                    <td class="highlight">Tray liner</td>
-                    <td>Abrasion resistance with less noise</td>
-                </tr>
-                <tr>
-                    <td><strong>PTFE or UHMW Polyethylene</strong></td>
-                    <td class="highlight">Tray liner</td>
-                    <td>Low friction for materials that cling</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasion Resistant Steel</strong></td>
-                    <td class="highlight">Tray liner</td>
-                    <td>Hardness against coarse, sharp solids</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="What Materials Are Vibrating Feeder Trays and Liners Made Of?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Stainless Steel 304 and 316</h3>
+                    <p>Stainless steel 304 and 316 keep trays and covers free of corrosion and simple to clean. The Eriez feeder we stock is built in grade 316.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                    <h3>Carbon Steel</h3>
+                    <p>Carbon steel provides the strength that dry, heavy solids demand. Feeder trays and bases are fabricated from it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                    <h3>Polyurethane</h3>
+                    <p>Polyurethane lines the tray with an abrasion resistant layer. The softer surface also lowers the noise of the solids landing on it.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>PTFE or UHMW Polyethylene</h3>
+                    <p>PTFE and UHMW polyethylene liners present a low friction surface. Materials that cling to bare metal slide along these polymers.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Abrasion Resistant Steel</h3>
+                    <p>Abrasion resistant steel liners oppose coarse, sharp solids with a hard face. The liner protects the structural tray below it.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1688,46 +1752,42 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="media">
     <div class="container">
         <div class="section-header">
-            <h2>Bulk Material Behavior on Vibrating Feeders</h2>
-            <p>International Process Plants shows tray width, depth and drive power on the listing. The plant confirms the feed rate with a test, because bulk materials respond differently to vibration.</p>
+            <h2>How Do Bulk Materials Behave on a <span>Vibrating Feeder</span>?</h2>
+            <p>Bulk materials behave on a vibrating feeder according to particle size, moisture, hardness and strength. Granular solids hop forward evenly, fine powder traps air, sticky solids cling, abrasive solids wear the tray and fragile pieces travel unbroken. A test on the plant's own material confirms the feed rate.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Material Behavior</th>
-                    <th>Effect on the Tray</th>
-                    <th>Design Feature That Responds</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Granular and Free Flowing</strong></td>
-                    <td class="highlight">Moves in even hops at a steady depth</td>
-                    <td>Standard flat tray</td>
-                </tr>
-                <tr>
-                    <td><strong>Fine Powder</strong></td>
-                    <td class="highlight">Traps air and moves slowly</td>
-                    <td>Lower frequency with a longer stroke</td>
-                </tr>
-                <tr>
-                    <td><strong>Sticky or Moist</strong></td>
-                    <td class="highlight">Clings to the tray surface</td>
-                    <td>Low friction liner or steeper angle</td>
-                </tr>
-                <tr>
-                    <td><strong>Abrasive</strong></td>
-                    <td class="highlight">Wears the tray along the flow path</td>
-                    <td>Polyurethane or hard steel liner</td>
-                </tr>
-                <tr>
-                    <td><strong>Fragile</strong></td>
-                    <td class="highlight">Moves without screws or blades to break it</td>
-                    <td>Low amplitude setting</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-3">
+            <div class="cs-track" tabindex="0" role="group" aria-label="How Do Bulk Materials Behave on a Vibrating Feeder?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-braille"></i></div>
+                    <h3>Granular and Free Flowing Solids</h3>
+                    <p>Granular and free flowing solids move in even hops at a steady depth. A standard flat tray carries them.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+                    <h3>Fine Powder</h3>
+                    <p>Fine powder traps air between its particles and moves slowly along the tray. A lower frequency with a longer stroke releases that air.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-tint"></i></div>
+                    <h3>Sticky or Moist Solids</h3>
+                    <p>Sticky or moist solids cling to the tray surface. A low friction liner or a steeper tray angle keeps them moving.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                    <h3>Abrasive Solids</h3>
+                    <p>Abrasive solids wear the tray along the flow path. Polyurethane or hard steel liners absorb that wear.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Fragile Solids</h3>
+                    <p>Fragile solids travel on the tray without contact from screws or blades. A low amplitude setting softens each landing.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1735,51 +1795,47 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="standards">
     <div class="container">
         <div class="section-header">
-            <h2>Codes and Standards for Vibrating Feeders</h2>
-            <p>International Process Plants ties each listed vibrating feeder attribute to the standard that governs it, and the purchase specification and the local code official set the final requirements. ISO 1049 addresses vibrating feeders by name, while the electrical, material and safety rules follow from the motor, the stainless steel 316 build and the moving tray.</p>
+            <h2>Which Codes and Standards Apply to <span>Vibrating Feeders</span>?</h2>
+            <p>Vibrating feeders follow codes and standards such as ISO 1049, NFPA 70 Article 430, ASTM A240/A240M and OSHA 29 CFR 1910.212, 1910.147 and 1910.95. ISO 1049 addresses vibrating feeders by name, and the others follow from the motor, the stainless steel 316 build and the moving tray.</p>
         </div>
 
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Listed Attribute</th>
-                    <th>Governing Code or Standard</th>
-                    <th>What It Covers</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Length of 1,829 mm (72 in), width of 610 mm (24 in) and depth of 203 mm (8 in)</strong></td>
-                    <td class="highlight">ISO 1049: vibrating conveyors and feeders with rectangular or trapezoidal trough</td>
-                    <td>Basic characteristics of vibrating feeders for loose bulk materials</td>
-                </tr>
-                <tr>
-                    <td><strong>Eriez motor, 1.49 kW (2 HP), 460 V, 60 Hz</strong></td>
-                    <td class="highlight">NFPA 70 (National Electrical Code), Article 430</td>
-                    <td>Motor branch circuits, overload protection, controllers and disconnecting means</td>
-                </tr>
-                <tr>
-                    <td><strong>Stainless steel 316 construction</strong></td>
-                    <td class="highlight">ASTM A240/A240M</td>
-                    <td>Composition and mechanical properties of stainless steel plate, sheet and strip, including type 316 (UNS S31600)</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor and moving tray</strong></td>
-                    <td class="highlight">29 CFR 1910.212</td>
-                    <td>Machine guarding that protects operators from rotating parts and nip points</td>
-                </tr>
-                <tr>
-                    <td><strong>Motor drive and stored spring energy</strong></td>
-                    <td class="highlight">29 CFR 1910.147</td>
-                    <td>Lockout of hazardous energy before servicing</td>
-                </tr>
-                <tr>
-                    <td><strong>Vibration noise at the operator position</strong></td>
-                    <td class="highlight">29 CFR 1910.95</td>
-                    <td>A hearing conservation program at noise exposures of 85 dBA or higher over 8 hours</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cs cs-2">
+            <div class="cs-track" tabindex="0" role="group" aria-label="Which Codes and Standards Apply to Vibrating Feeders?">
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-ruler"></i></div>
+                    <h3>ISO 1049: Vibrating Feeder Characteristics</h3>
+                    <p>ISO 1049 defines the basic characteristics of vibrating conveyors and feeders with a rectangular or trapezoidal trough for loose bulk materials. The dimensions it concerns on our Eriez unit are 1,829 mm (72 in) in length, 610 mm (24 in) in width and 203 mm (8 in) in depth.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-plug"></i></div>
+                    <h3>NFPA 70, Article 430: Motor Circuit</h3>
+                    <p>NFPA 70, the National Electrical Code, addresses motor branch circuits, overload protection, controllers and disconnecting means in Article 430. The Eriez motor on the listed feeder is rated 1.49 kW (2 HP), 460 V and 60 Hz.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                    <h3>ASTM A240/A240M: Stainless Steel Plate</h3>
+                    <p>ASTM A240/A240M specifies the composition and mechanical properties of stainless steel plate, sheet and strip. Type 316 (UNS S31600), the grade named on the feeder listing, is one of its materials.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                    <h3>29 CFR 1910.212: Machine Guarding</h3>
+                    <p>29 CFR 1910.212 protects operators from rotating parts and nip points. The motor and the moving tray of a vibrating feeder come under this OSHA rule.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                    <h3>29 CFR 1910.147: Lockout Before Servicing</h3>
+                    <p>29 CFR 1910.147 requires control of hazardous energy before servicing starts. On a vibrating feeder the motor drive and the loaded springs both hold that energy.</p>
+                </article>
+                <article class="cs-card">
+                    <div class="cs-icon" aria-hidden="true"><i class="fas fa-volume-up"></i></div>
+                    <h3>29 CFR 1910.95: Noise Exposure</h3>
+                    <p>29 CFR 1910.95 requires a hearing conservation program where noise exposure reaches 85 dBA or higher over 8 hours. The plant measures the vibration noise at the operator position.</p>
+                </article>
+            </div>
+            <button type="button" class="cs-btn cs-prev" aria-label="Previous cards" disabled><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="cs-btn cs-next" aria-label="Next cards"><i class="fas fa-chevron-right"></i></button>
+            <div class="cs-dots"></div>
+        </div>
     </div>
 </section>
 
@@ -1787,8 +1843,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="advantages">
     <div class="container">
         <div class="section-header">
-            <h2>Advantages of Buying <span>Used Vibrating Feeders</span> from International Process Plants</h2>
-            <p>International Process Plants combines over 46 years of process equipment expertise, nearly 150 colleagues across 15 countries, and an inventory of 15,000 process systems and major equipment pieces to deliver vibrating feeders ready for production. Six advantages set our vibratory equipment apart: lower capital cost, stock on hand, a named Eriez Magnetics build, published tray and motor data, offices in 15 countries and a stated condition grade.</p>
+            <h2>Why Buy <span>Used Vibrating Feeders</span> from International Process Plants?</h2>
+            <p>Plants buy used vibrating feeders from International Process Plants to lower capital cost, receive a unit already in stock and compare a named Eriez Magnetics build with published tray and motor data. Offices in 15 countries, a stated condition grade and over 46 years of expertise in process equipment back each purchase.</p>
         </div>
 
         <div class="advantage-grid">
@@ -1836,8 +1892,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="process">
     <div class="container">
         <div class="section-header">
-            <h2>How Purchasing a <span>Used Vibrating Feeder</span> Works</h2>
-            <p>Buying a used vibrating feeder from International Process Plants follows five steps, from specification to delivery.</p>
+            <h2>How Does Purchasing a <span>Used Vibrating Feeder</span> Work?</h2>
+            <p>Purchasing a used vibrating feeder works in five steps: submit the requirements, receive the data package, inspect the equipment, review the refurbishment options, and arrange packaging and delivery.</p>
         </div>
 
         <div class="process-grid">
@@ -1872,7 +1928,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 
 <div class="cta-banner">
     <div class="container">
-        <h2>Need a Vibrating Feeder? Ask Our Experts.</h2>
+        <h2>Looking for a Specific Vibrating Feeder?</h2>
         <p>Send International Process Plants the bulk material, feed rate and tray size. Our team will compare the requirement with the Eriez EMF 2-248 in stock, search the global market for other vibrating feeders and provide a detailed quote.</p>
         <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-envelope"></i> Request a Quote</a>
     </div>
@@ -1882,8 +1938,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="industries">
     <div class="container">
         <div class="section-header">
-            <h2>Industries That Buy <span>Used Vibrating Feeders</span></h2>
-            <p>International Process Plants supplies used vibrating feeders to manufacturers across 10 process industries worldwide, from pharmaceutical and chemical processing to food and beverage and petrochemicals.</p>
+            <h2>Which Industries Buy <span>Used Vibrating Feeders</span>?</h2>
+            <p>The industries that buy used vibrating feeders are pharmaceutical, chemical processing, biotechnology, food and beverage, cosmetics, fine chemicals, agrochemicals, polymers and resins, paints and coatings, and petrochemicals. International Process Plants supplies manufacturers in all 10 industries worldwide.</p>
         </div>
 
         <div class="industry-grid">
@@ -1901,12 +1957,59 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
     </div>
 </section>
 
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Is the Difference Between Motor Driven and Electromagnetic <span>Vibrating Feeders</span>?</h2>
+            <p>The difference between motor driven and electromagnetic vibrating feeders is the source of the vibration. A motor driven or electromechanical feeder turns motor rotation into vibration through unbalanced weights or a mechanical exciter. An electromagnetic feeder pulses a magnet against a spring-mounted armature, so its tray vibrates without a rotating motor.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Motor Driven Vibrating Feeder</th>
+                    <th>Electromagnetic Vibrating Feeder</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Vibration Source</strong></td>
+                    <td class="highlight">An electric motor turning unbalanced weights or a mechanical exciter</td>
+                    <td>An electromagnet pulsing against an armature and springs</td>
+                </tr>
+                <tr>
+                    <td><strong>Tray Motion</strong></td>
+                    <td class="highlight">Larger amplitude at a lower frequency</td>
+                    <td>Smaller amplitude at a high frequency tied to the power supply</td>
+                </tr>
+                <tr>
+                    <td><strong>Feed Rate Control</strong></td>
+                    <td class="highlight">Motor speed and the setting of the unbalanced weights</td>
+                    <td>Voltage input, which changes the stroke length while the feeder runs</td>
+                </tr>
+                <tr>
+                    <td><strong>Rotating Parts</strong></td>
+                    <td class="highlight">Motor shaft, bearings and weights</td>
+                    <td>None in the drive</td>
+                </tr>
+                <tr>
+                    <td><strong>Material Supply</strong></td>
+                    <td class="highlight">A hopper, bin or storage vessel such as our <a href="https://internationalprocessplants.com/process-equipment/tank/">used tanks</a></td>
+                    <td>A hopper, bin or storage vessel</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <!-- ===== USED VS NEW ===== -->
 <section id="used-vs-new">
     <div class="container">
         <div class="section-header">
-            <h2>Buying Used Vibrating Feeders vs <span>Buying New</span></h2>
-            <p>Buying a used vibrating feeder from International Process Plants can save up to 50% of capital and 90% of lead time versus buying new. The table sets the Eriez EMF 2-248 in our inventory beside a new OEM build across key factors.</p>
+            <h2>How Do <span>Used Vibrating Feeders</span> Compare with New Ones?</h2>
+            <p>Used vibrating feeders compare with new ones on cost, delivery and configuration: the capital saving is up to 50%, and no fabrication wait applies to a unit in stock. The Eriez EMF 2-248 in our stock has a fixed tray size, drive and stainless steel 316 build, while a new feeder is built to specification at the full list price.</p>
         </div>
 
         <table class="comparison-table">
@@ -1962,8 +2065,8 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <section id="faq">
     <div class="container">
         <div class="section-header">
-            <h2>Frequently Asked Questions About <span>Buying Used Vibrating Feeders</span></h2>
-            <p>Answers to the most common questions from engineering and procurement teams evaluating used vibrating feeders from International Process Plants.</p>
+            <h2>What Do Buyers Ask About <span>Used Vibrating Feeders</span>?</h2>
+            <p>Buyers ask about used vibrating feeder stock, savings, condition, delivery, working principle, specifications and standards. The answers below cover the Eriez Magnetics EMF 2-248 we list and the way vibratory feeding meters a bulk solid.</p>
         </div>
 
         <div class="faq-wrapper">
@@ -2022,7 +2125,7 @@ html.cf-lock, html.cf-lock body { overflow: hidden; }
 <div class="cta-banner">
     <div class="container">
         <h2>Ready to Buy a Used Vibrating Feeder?</h2>
-        <p>International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers. Send us the bulk material, feed rate and tray size, and our team will respond with pricing and matching vibrating feeders.</p>
+        <p>Send us the bulk material, feed rate and tray size, and our team will respond with pricing and matching vibrating feeders. International Process Plants has supplied quality process equipment worldwide since 1980, serving 160,000+ customers.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="https://internationalprocessplants.com/contact/" class="btn-primary"><i class="fas fa-comments"></i> Talk to Our Team</a>
             <a href="https://ims.internationalprocessplants.com/inventory/search/equipment/feeder/vibrating" class="btn-secondary" style="border-color: rgba(255,255,255,0.4);"><i class="fas fa-search"></i> Search Vibrating Feeder Inventory</a>
@@ -2375,6 +2478,79 @@ document.querySelectorAll('.src-link').forEach(el => el.style.display = 'none');
     } else { bar.classList.add('on'); }
     (MQ.addEventListener ? MQ.addEventListener('change', place) : MQ.addListener(place));
     refresh();
+  });
+})();
+
+(function () {
+  var sec = document.getElementById('equipment-types'); if (!sec) { return; }
+  var tabs = [].slice.call(sec.querySelectorAll('.ty-nav [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if (p) { p.classList.toggle('active', on); }
+    });
+    if (focus) { t.focus(); }
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b, false); });
+    b.addEventListener('keydown', function (ev) {
+      var j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { ev.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+  sec.querySelectorAll('button.ty-cta').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var boxes = [].slice.call(document.querySelectorAll('.rf input[type=checkbox]'));
+      boxes.forEach(function (b) {
+        var on = b.getAttribute('data-g') === btn.getAttribute('data-g') && b.value === btn.getAttribute('data-v');
+        if (b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var rf = document.querySelector('section.rf');
+      if (!rf) { return; }
+      var go = function (how) { window.scrollTo({ top: rf.getBoundingClientRect().top + window.pageYOffset - 90, behavior: how }); };
+      go('smooth');
+      setTimeout(function () { if (Math.abs(rf.getBoundingClientRect().top - 90) > 40) { go('instant'); } }, 900);
+    });
+  });
+})();
+
+(function () {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    var tr = cs.querySelector('.cs-track'), cards = [].slice.call(tr.children), prev = cs.querySelector('.cs-prev'), next = cs.querySelector('.cs-next'), dots = cs.querySelector('.cs-dots'), n = 0, aim = null, idle;
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function per() { return Math.max(1, Math.round((tr.clientWidth - 16) / step())); }
+    function first() { return Math.round(tr.scrollLeft / step()); }
+    function end() { return tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, i) * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function mark() {
+      var at = end() ? n - 1 : Math.min(n - 1, Math.floor(first() / per()));
+      [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); });
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end();
+    }
+    function build() {
+      var m = Math.ceil(cards.length / per());
+      if (m !== n) {
+        n = m; dots.innerHTML = '';
+        for (var i = 0; n > 1 && i < n; i++) {
+          (function (i) {
+            var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show cards, page ' + (i + 1) + ' of ' + n);
+            d.addEventListener('click', function () { go(i * per()); }); dots.appendChild(d);
+          })(i);
+        }
+      }
+      mark();
+    }
+    function move(d) {                                  // quick repeat taps add up while the slide is still moving
+      var last = Math.max(0, cards.length - per());
+      aim = Math.min(last, Math.max(0, (aim === null ? first() : aim) + d * per())); go(aim);
+      clearTimeout(idle); idle = setTimeout(function () { aim = null; }, 900);
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener('resize', build); window.addEventListener('load', build); build();
   });
 })();
 
